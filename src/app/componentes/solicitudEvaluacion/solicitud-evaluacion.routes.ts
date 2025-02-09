@@ -1,0 +1,18 @@
+import { Routes } from '@angular/router';
+import { SolicitudEvaluacionComponent } from './solicitud-evaluacion/solicitud-evaluacion.component';
+import { PorAtenderComponent } from './solicitud-evaluacion/por-atender/por-atender.component';
+import { ProgramadasComponent } from './solicitud-evaluacion/programadas/programadas.component';
+import { AtendidasComponent } from './solicitud-evaluacion/atendidas/atendidas.component';
+
+export const solicitudEvaluacionRoutes: Routes = [
+  { path: '', 
+    component: SolicitudEvaluacionComponent,
+    children: [
+      { path: 'por-atender', component: PorAtenderComponent },
+      { path: 'programadas', component: ProgramadasComponent },
+      { path: 'atendidas', component: AtendidasComponent },
+      { path: '', redirectTo: 'por-atender', pathMatch: 'full' } // Ruta por defecto
+    ]
+  }
+];
+

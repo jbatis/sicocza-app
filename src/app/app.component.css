@@ -89,13 +89,35 @@ nav {
     width: 100%;
   }
   
-  /* 🔹 Hace que <main> ocupe todo el espacio disponible */
-.workspace {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    height: calc(100vh - 80px); /* Resta la altura del encabezado y pie de página */
-    overflow: hidden;
-  }
   
+/* Aplica un scroll vertical al área de trabajo */
+.workspace {
+  flex-grow: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* Permite scroll solo vertical */
+  padding: 20px;
+  background: #f8f9fa;
+}
 
+/* Ajuste para tablas y listas dentro de la página */
+.scroll-container {
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+/* Scroll personalizado */
+.scroll-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #007bff;
+  border-radius: 5px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}

@@ -30,7 +30,7 @@ export class BreadcrumbComponent {
     
     this.breadcrumbs = [
       { 
-        label: 'Inicio', 
+        label: 'INICIO', 
         url: '/', icon: 'bi-house' 
       }, 
       ...segments.map(segment => {

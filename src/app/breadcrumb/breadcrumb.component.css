@@ -19,12 +19,12 @@
   
   .breadcrumb-item a {
     text-decoration: none;
-    color: #007bff;
+    color: #611232;
     transition: color 0.3s;
   }
   
   .breadcrumb-item a:hover {
-    color: #0056b3;
+    color: #6c757d;
   }
   
   .breadcrumb-item .active {

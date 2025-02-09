@@ -1,0 +1,43 @@
+<div class="container-body">
+    <h2 class="text-primary">Solicitud de Evaluación</h2>
+    <div class="solicitud-evaluacion-container">
+        <div class="row justify-content-center">
+          <!-- Tarjeta: Por Atender -->
+          <div class="col-md-4">
+            <div class="card mb-3">
+              <div class="card-header">📌 <a [routerLink]="['/solicitud-evaluacion', 'por-atender']" class="mx-2" routerLinkActive="active">Por Atender</a></div>
+              <div class="card-body text-center">
+                <h5 class="card-title">15 Solicitudes</h5>
+                <p class="card-text">Pendientes de revisión.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Tarjeta: Programadas -->
+          <div class="col-md-4">
+            <div class="card mb-3">
+              <div class="card-header">📅 <a [routerLink]="['/solicitud-evaluacion', 'programadas']" class="mx-2" routerLinkActive="active">Programadas</a></div>
+              <div class="card-body text-center">
+                <h5 class="card-title">8 Solicitudes</h5>
+                <p class="card-text">Agendadas para evaluación.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Tarjeta: Atendidas -->
+          <div class="col-md-4">
+            <div class="card mb-3">
+              <div class="card-header">✅ <a [routerLink]="['/solicitud-evaluacion', 'atendidas']" class="mx-2" routerLinkActive="active">Atendidas</a></div>
+              <div class="card-body text-center">
+                <h5 class="card-title">20 Solicitudes</h5>
+                <p class="card-text">Completadas con éxito.</p>
+              </div>
+            </div>
+          </div>
+        </div>      
+        <!-- Área de contenido dinámico -->
+        <div class="status-content">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+</div>
+
+

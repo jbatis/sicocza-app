@@ -14,3 +14,7 @@
     --bs-text-opacity: 1;
     color: #611232 !important;
   }
+
+  a {
+    color: #611232;
+  }

@@ -1,0 +1,40 @@
+
+.container-body {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.solicitud-evaluacion-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh; /* Para que ocupe todo el espacio disponible */
+    background: #f8f9fa;
+  }
+  
+  .row {
+    width: 100%;
+    max-width: 900px; /* Ajusta el ancho de las tarjetas */
+  }
+  
+  /* Ajuste para las tarjetas */
+  .card {
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .status-content {
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .active {
+    font-weight: bold;
+    border-bottom: 2px solid white;
+  }
+  
