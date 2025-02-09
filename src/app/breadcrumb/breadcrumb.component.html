@@ -1,0 +1,16 @@
+<nav class="breadcrumb-container">
+    <ul class="breadcrumb">
+      <li *ngFor="let crumb of breadcrumbs; let first = first; let last = last" class="breadcrumb-item">
+        <!-- Si es el primer breadcrumb (Inicio), muestra el icono de casa -->
+        <a *ngIf="!last; else lastCrumb" [routerLink]="crumb.url">
+          <i *ngIf="first && crumb.icon" class="bi" [ngClass]="crumb.icon"></i> {{ crumb.label }}
+        </a>
+        <ng-template #lastCrumb>
+          <span class="active">
+            <i *ngIf="first && crumb.icon" class="bi" [ngClass]="crumb.icon"></i> {{ crumb.label }}
+          </span>
+        </ng-template>
+      </li>
+    </ul>
+  </nav>
+  

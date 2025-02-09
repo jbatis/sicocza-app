@@ -1,1 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
+
+.bg-primary {
+    --bs-bg-opacity: 1;
+    background-color: #611232 !important;
+  }
+
+  .bg-dark {
+    --bs-bg-opacity: 1;
+    background-color: #611232 !important;
+  }
+
+  .text-primary {
+    --bs-text-opacity: 1;
+    color: #611232 !important;
+  }

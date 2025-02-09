@@ -1,0 +1,101 @@
+/* Transiciones suaves */
+nav {
+    width: 250px;
+    transition: all 0.3s ease-in-out;
+}
+
+.menu-hidden {
+    width: 0;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+}
+
+.menu-visible {
+    width: 250px;
+}
+
+.logo-main {
+    background-image: url("https://framework-gb.cdn.gob.mx/gobmx/img/logo_blanco.svg") !important;
+    top: 0px;
+    height: 50px;
+    margin: 1px auto 0 auto;
+    width: 150px;
+    background-repeat: no-repeat;
+    background-size: 95%;
+}
+
+.ajusta-titulo-app {
+    margin-left: 6rem !important;
+}
+
+
+/* Estilos del menú lateral */
+.sidebar {
+    width: 250px;
+    background-color: #f8f9fa;
+    border-right: 2px solid #dee2e6;
+    box-shadow: 3px 0 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+    padding-top: 10px;
+  }
+  
+  
+  /* Estilos de los elementos del menú */
+  .nav-link {
+    font-size: 16px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  /* Iconos dentro del menú */
+  .nav-link i {
+    font-size: 20px;
+    color: #555;
+  }
+  
+  /* Hover en el menú */
+  .nav-link:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 5px;
+  }
+  
+  /* Estilos para el título del menú */
+  .menu-title {
+    font-weight: bold;
+    color: #611232;
+    font-size: 18px;
+  }
+  
+  /* Submenús */
+  .submenu .nav-link {
+    font-size: 14px;
+    padding-left: 30px;
+    color: #666;
+  }
+  
+  /* Submenú hover */
+  .submenu .nav-link:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+  }
+  
+  /* Estilos para expandir contenido */
+  .content-expanded {
+    flex-grow: 1;
+    width: 100%;
+  }
+  
+  /* 🔹 Hace que <main> ocupe todo el espacio disponible */
+.workspace {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 80px); /* Resta la altura del encabezado y pie de página */
+    overflow: hidden;
+  }
+  
+
