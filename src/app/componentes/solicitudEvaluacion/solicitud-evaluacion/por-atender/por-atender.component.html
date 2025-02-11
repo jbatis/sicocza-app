@@ -1,22 +1,24 @@
 
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h3 class="text-warning mb-0"><i class="bi bi-person-exclamation"></i> Solicitudes Por Atender</h3>
-    <div class="d-flex gap-2">
-      <button class="btn btn-primary" (click)="exportarExcel()">Descargar Excel</button>
-      <button class="btn btn-primary">Agregar Registro</button>
-    </div>
   </div>
 
   <!-- Filtros -->
   <div class="row mb-3">
-    <div class="col-md-4">
+    <div class="col-md-3">
       <input type="text" [(ngModel)]="filtroRFC" class="form-control" placeholder="Buscar por RFC">
     </div>
-    <div class="col-md-4">
+    <div class="col-md-2">
       <input type="date" [(ngModel)]="filtroFecha" class="form-control">
     </div>
-    <div class="col-md-4">
+    <div class="col-md-3">
       <input type="text" [(ngModel)]="filtroInstitucion" class="form-control" placeholder="Buscar por Institución">
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary" (click)="exportarExcel()"><i class="bi bi-cloud-download-fill"></i> Descargar Excel</button>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary" (click)="doAgregaRegistro()"><i class="bi bi-bookmark-plus-fill"></i> Agregar Solicitud</button>
     </div>
   </div>
 
@@ -26,12 +28,11 @@
     <table class="table table-bordered table-hover">
       <thead class="table-light">
         <tr>
-          <th>Nombre</th>
-          <th>RFC</th>
-          <th>Fecha de Solicitud</th>
-          <th>Institución</th>
-          <th>Estatus de Evaluación</th>
-          <th>Acciones</th>
+          <th style="width: 20%;">Nombre</th>
+          <th style="width: 20%;">RFC</th>
+          <th style="width: 25%;">Fecha de Solicitud</th>
+          <th style="width: 25%;">Institución</th>
+          <th style="width: 10%;">Acciones</th>
         </tr>
       </thead>
       <tbody>
@@ -40,11 +41,12 @@
           <td>{{ solicitud.rfc }}</td>
           <td>{{ solicitud.fechaSolicitud }}</td>
           <td>{{ solicitud.institucion }}</td>
-          <td>{{ solicitud.estatus }}</td>
           <td class="text-center">
-            <button class="btn btn-outline-warning btn-sm mx-1"><i class="bi bi-clock"></i></button>
-            <button class="btn btn-outline-primary btn-sm mx-1"><i class="bi bi-eye"></i></button>
-          </td>
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-outline-warning btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Programar"><i class="bi bi-clock"></i></button>
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Consultar"><i class="bi bi-eye"></i></button>
+            </div>
+          </td>          
         </tr>
       </tbody>
     </table>

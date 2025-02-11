@@ -3,6 +3,7 @@ import { SolicitudEvaluacionComponent } from './solicitud-evaluacion/solicitud-e
 import { PorAtenderComponent } from './solicitud-evaluacion/por-atender/por-atender.component';
 import { ProgramadasComponent } from './solicitud-evaluacion/programadas/programadas.component';
 import { AtendidasComponent } from './solicitud-evaluacion/atendidas/atendidas.component';
+import { NuevaSolicitudComponent } from './nueva-solicitud/nueva-solicitud.component';
 
 export const solicitudEvaluacionRoutes: Routes = [
   { path: '', 
@@ -13,6 +14,7 @@ export const solicitudEvaluacionRoutes: Routes = [
       { path: 'atendidas', component: AtendidasComponent },
       { path: '', redirectTo: 'por-atender', pathMatch: 'full' } // Ruta por defecto
     ]
-  }
+  },
+  { path: 'nueva-solicitud', component: NuevaSolicitudComponent },
 ];
 

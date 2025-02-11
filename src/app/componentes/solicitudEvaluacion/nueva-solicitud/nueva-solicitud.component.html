@@ -1,0 +1,199 @@
+<div class="form-container">
+    <h3 class="text-primary">Datos de Solicitud</h3>
+    <form (ngSubmit)="enviarSolicitud()">
+      <div class="row">
+        <!-- Institución Solicitante -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Institución Solicitante</label>
+          <select class="form-select" [(ngModel)]="solicitud.institucion" name="institucion" required>
+            <option value="" disabled selected>Seleccione una institución</option>
+            <option *ngFor="let inst of instituciones" [value]="inst">{{ inst }}</option>
+          </select>
+        </div>
+        <!-- Solicitante -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Solicitante</label>
+          <select class="form-select" [(ngModel)]="solicitud.solicitante" name="solicitante" required>
+            <option value="" disabled selected>Seleccione un solicitante</option>
+            <option *ngFor="let sol of solicitantes" [value]="sol">{{ sol }}</option>
+          </select>
+        </div>
+        <!-- Fecha de Solicitud -->
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Fecha de Solicitud</label>
+            <input type="date" class="form-control" [(ngModel)]="solicitud.fechaSolicitud" name="fechaSolicitud" required>
+        </div>
+      </div>
+      <div class="row">
+        <!-- Vía de Solicitud -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Vía de Solicitud</label>
+          <select class="form-select" [(ngModel)]="solicitud.viaSolicitud" name="viaSolicitud" required>
+            <option value="" disabled selected>Seleccione una vía</option>
+            <option *ngFor="let via of viasSolicitud" [value]="via">{{ via }}</option>
+          </select>
+        </div>
+        <!-- Número de Documento -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Número de Documento</label>
+          <input type="text" class="form-control" [(ngModel)]="solicitud.numeroDocumento" name="numeroDocumento" required>
+        </div>
+        <!-- Objetivo de Evaluación -->
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Objetivo de Evaluación</label>
+            <select class="form-select" [(ngModel)]="solicitud.objetivoEvaluacion" name="objetivoEvaluacion" required>
+                <option value="" disabled selected>Seleccione un objetivo</option>
+                <option *ngFor="let obj of objetivosEvaluacion" [value]="obj">{{ obj }}</option>
+            </select>
+        </div>
+      </div>
+
+      <h3 class="text-primary">Datos de Candidato</h3>
+      <div class="row">
+        <!-- RFC -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">RFC</label>
+          <input type="text" class="form-control" [(ngModel)]="solicitud.rfc" name="rfc" required>
+        </div>
+
+        <!-- CURP -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">CURP</label>
+          <input type="text" class="form-control" [(ngModel)]="solicitud.curp" name="curp" required>
+        </div>
+
+      </div>
+
+      <div class="row">
+        <!-- Apellido Paterno -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Apellido Paterno</label>
+          <input type="text" class="form-control" [(ngModel)]="solicitud.apellidoPaterno" name="apellidoPaterno" required>
+        </div>
+        <!-- Apellido Materno -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Apellido Materno</label>
+          <input type="text" class="form-control" [(ngModel)]="solicitud.apellidoMaterno" name="apellidoMaterno">
+        </div>
+        <!-- Nombre -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" [(ngModel)]="solicitud.nombre" name="nombre" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Edad -->
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Edad</label>
+          <input type="number" class="form-control" [(ngModel)]="solicitud.edad" name="edad" required>
+        </div>
+        <!-- Estado Civil -->
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Estado Civil</label>
+          <select class="form-select" [(ngModel)]="solicitud.estadoCivil" name="estadoCivil" required>
+            <option *ngFor="let estado of estadosCiviles" [value]="estado">{{ estado }}</option>
+          </select>
+        </div>
+        <!-- Género -->
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Género</label>
+          <select class="form-select" [(ngModel)]="solicitud.genero" name="genero" required>
+            <option *ngFor="let genero of generos" [value]="genero">{{ genero }}</option>
+          </select>
+        </div>
+        <!-- Escolaridad -->
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Escolaridad</label>
+          <select class="form-select" [(ngModel)]="solicitud.escolaridad" name="escolaridad" required>
+            <option *ngFor="let nivel of escolaridades" [value]="nivel">{{ nivel }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+
+        <!-- Localidad -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Localidad</label>
+          <select class="form-select" [(ngModel)]="solicitud.localidad" name="localidad" required>
+            <option *ngFor="let estado of estados" [value]="estado">{{ estado }}</option>
+          </select>
+        </div>
+        <!-- Fecha de Solicitud -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Fecha de Ingreso a la Instituci&oacute;n</label>
+          <input type="date" class="form-control" [(ngModel)]="solicitud.fechaIngreso" name="fechaIngreso" required>
+        </div>
+
+        <!-- Motivo de Evaluación -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Motivo de Evaluación</label>
+          <select class="form-select" [(ngModel)]="solicitud.motivoEvaluacion" name="motivoEvaluacion" required>
+            <option *ngFor="let motivo of motivosEvaluacion" [value]="motivo">{{ motivo }}</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <!-- Unidad Responsable -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Unidad Responsable</label>
+          <select class="form-select" [(ngModel)]="solicitud.unidadResponsable" name="unidadResponsable" required>
+            <option *ngFor="let unidad of unidadesResponsables" [value]="unidad">{{ unidad }}</option>
+          </select>
+        </div>
+        <!-- Unidad Administrativa -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Unidad Administrativa</label>
+          <select class="form-select" [(ngModel)]="solicitud.unidadAdministrativa" name="unidadAdministrativa" required>
+            <option *ngFor="let unidad of unidadesAdministrativas" [value]="unidad">{{ unidad }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+
+        <!-- Puesto -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Puesto</label>
+          <select class="form-select" [(ngModel)]="solicitud.puesto" name="puesto" required>
+            <option *ngFor="let puesto of puestos" [value]="puesto">{{ puesto }}</option>
+          </select>
+        </div>
+        <!-- Nivel -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Nivel</label>
+          <select class="form-select" [(ngModel)]="solicitud.nivel" name="nivel" required>
+            <option *ngFor="let nivel of niveles" [value]="nivel">{{ nivel }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Funciones (Texto Ampliado) -->
+        <div class="col-md-12 mb-3">
+          <label class="form-label">Funciones</label>
+          <textarea class="form-control" [(ngModel)]="solicitud.funciones" name="funciones" rows="3" required></textarea>
+        </div>
+      </div>
+
+
+      <div class="row">
+        <div class="col-md-8 mb-3">&nbsp;</div>
+        <div class="col-md-2 mb-3">
+            <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
+        </div>
+        <div class="col-md-2 mb-3">
+            <!-- Botón de Enviar -->
+            <div class="text-center">
+                <button type="button" class="btn btn-primary" (click)="enviarSolicitud()" ><i class="bi bi-person-add"></i> Agregar Persona</button>
+            </div>
+        </div>
+      </div>
+    </form>
+    <app-notificacion></app-notificacion>
+  </div>
+  
