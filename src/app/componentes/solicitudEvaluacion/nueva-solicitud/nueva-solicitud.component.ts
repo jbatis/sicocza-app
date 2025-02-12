@@ -68,7 +68,7 @@ export class NuevaSolicitudComponent {
   }
 
   regresar() {
-    this.router.navigate(['/solicitud-evaluacion']); // 🔹 Redirige a una ruta específica
+    this.router.navigate(['/solicitud-evaluacion']); // Redirige a una ruta específica
   }
 
 

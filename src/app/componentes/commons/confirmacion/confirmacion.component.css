@@ -1,0 +1,8 @@
+/**
+para modal confirm
+*/
+@media (min-width: 576px) {
+    .modal {
+      --bs-modal-margin: 11.75rem;
+    }
+  }

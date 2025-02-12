@@ -1,10 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
 
 body {
-  font-family: "Montserrat", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /*font-family: "Noto Sans","Noso Sans", serif,"Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;*/
   font-size: 18px;
   line-height: 1.428571429;
   color: #404041;
+  font-weight: 300;
 }
 
 .bg-primary {
@@ -106,3 +107,26 @@ configuración de los botones.
   --bs-gradient: none;
 }
 
+
+/**
+para hr con estilo
+*/
+hr {
+  margin-top: 25px;
+  margin-bottom: 25px;
+  border-top: 1px solid #000;
+    border-top-color: rgb(238, 238, 238);
+}
+
+hr.red {
+  margin: 10px 0 10px;
+  border-top-color: #DCE0E0;
+}
+
+hr.red::before {
+  content: "";
+  width: 35px;
+  height: 5px;
+  background-color: #B38E5D;
+  position: absolute;
+}

@@ -48,4 +48,8 @@ export class PorAtenderComponent {
     this.router.navigate(['/solicitud-evaluacion/nueva-solicitud']);
   }
 
+  public doProgramarSolicitud() {
+    this.router.navigate(['/solicitud-evaluacion/programar-solicitud']);
+  }
+
 }

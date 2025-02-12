@@ -4,6 +4,7 @@ import { PorAtenderComponent } from './solicitud-evaluacion/por-atender/por-aten
 import { ProgramadasComponent } from './solicitud-evaluacion/programadas/programadas.component';
 import { AtendidasComponent } from './solicitud-evaluacion/atendidas/atendidas.component';
 import { NuevaSolicitudComponent } from './nueva-solicitud/nueva-solicitud.component';
+import { ProgramarSolicitudComponent } from './programar-solicitud/programar-solicitud.component';
 
 export const solicitudEvaluacionRoutes: Routes = [
   { path: '', 
@@ -16,5 +17,6 @@ export const solicitudEvaluacionRoutes: Routes = [
     ]
   },
   { path: 'nueva-solicitud', component: NuevaSolicitudComponent },
+  { path: 'programar-solicitud', component: ProgramarSolicitudComponent },
 ];
 
