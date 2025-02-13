@@ -1,5 +1,71 @@
 <div class="status-container">
     <h3 class="text-info"><i class="bi bi-calendar-date"></i> Solicitudes Programadas</h3>
-    <p>Solicitudes que han sido programadas para revisión.</p>
+    <hr class="red">
+    <p>Solicitudes que han sido programadas y que contienen un horario de evaluación.</p>
+</div>
+
+<div class="container">
+  <div class="row mb-3">
+    <div class="col-md-5">
+      <label for="fechaInicial">Fecha Inicial:</label>
+      <input type="date" id="fechaInicial" class="form-control" [(ngModel)]="fechaInicial" />
+    </div>
+    <div class="col-md-5">
+      <label for="fechaFinal">Fecha Final:</label>
+      <input type="date" id="fechaFinal" class="form-control" [(ngModel)]="fechaFinal" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button class="btn btn-primary"><i class="bi bi-cloud-download-fill"></i> Descargar Excel</button>
+    </div>
   </div>
   
+  <div class="scroll-container p-3">
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>Nombre</th>
+            <th>RFC</th>
+            <th>Motivo de Evaluación</th>
+            <th>Institución</th>
+            <th>Fecha Inicial</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let evaluacion of evaluacionesFiltradas">
+            <td>{{ evaluacion.nombre }}</td>
+            <td>{{ evaluacion.rfc }}</td>
+            <td>{{ evaluacion.motivo }}</td>
+            <td>{{ evaluacion.institucion }}</td>
+            <td>{{ evaluacion.fechaInicial }}</td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Asignación de Evaluadores">
+                  <i class="bi bi-person-badge-fill"></i>
+                </button>                
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Reprogramar"><i class="bi bi-arrow-counterclockwise"></i></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <nav>
+        <ul class="pagination">
+          <li class="page-item" [class.disabled]="paginaActual() === 1">
+            <button class="page-link" (click)="cambiarPagina(paginaActual() - 1)">Anterior</button>
+          </li>
+          <li class="page-item" *ngFor="let pagina of getPaginas(); let i = index">
+            <button class="page-link" (click)="cambiarPagina(pagina)">{{ pagina }}</button>
+          </li>        
+          <li class="page-item" [class.disabled]="paginaActual() === totalPaginas">
+            <button class="page-link" (click)="cambiarPagina(paginaActual() + 1)">Siguiente</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>

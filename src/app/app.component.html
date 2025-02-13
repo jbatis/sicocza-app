@@ -2,11 +2,12 @@
   <!-- Encabezado -->
   <header class="bg-primary text-white p-3 d-flex justify-content-between align-items-center">
     <div class="d-flex align-items-center">
-      <div class="logo-main"></div>
-      <button class="btn btn-light me-3 d-md-none" (click)="toggleMenu()">
+      <div class="logo-main d-none d-md-block"></div>
+      <button class="btn btn-primary me-3" style="width: 0%; padding-right: 30px;" (click)="toggleMenu()">
         <i class="bi" [ngClass]="{'bi-list': isMenuHidden, 'bi-x-lg': !isMenuHidden}"></i>
       </button>
-      <h2 class="ajusta-titulo-app mb-0">Sistema de Control de Confianza</h2>
+      <h2 class="mb-0 d-none d-md-block">Sistema de Control de Confianza</h2>
+      <h2 class="mb-0 d-md-none">Sicocza</h2>
     </div>
     <div class="d-flex align-items-center">
       <span class="me-3">Usuario: <strong>Juan Pérez</strong></span>
@@ -18,6 +19,18 @@
     <!--  Menú de navegación lateral -->
     <nav [ngClass]="{'menu-hidden': isMenuHidden, 'menu-visible': !isMenuHidden}" class="sidebar">
       <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link menu-title" data-bs-toggle="collapse" href="#adminMenu1">
+            <i class="bi bi-calendar-check"></i> Programaci&oacute;n
+          </a>
+          <div class="collapse show" id="adminMenu1">
+            <ul class="nav flex-column submenu">
+              <li class="nav-item">
+                <a class="nav-link" href="/solicitud-evaluacion"><i class="bi bi-card-text"></i> Solicitud de Evaluación</a>
+              </li>
+            </ul>
+          </div>
+        </li>
         <!--  Administrador -->
         <li class="nav-item">
           <a class="nav-link menu-title" data-bs-toggle="collapse" href="#adminMenu">
@@ -31,26 +44,6 @@
             </ul>
           </div>
         </li>
-
-        <li class="nav-item">
-          <a class="nav-link menu-title" data-bs-toggle="collapse" href="#adminMenu1">
-            <i class="bi bi-gear"></i> Evaluaciones
-          </a>
-          <div class="collapse show" id="adminMenu1">
-            <ul class="nav flex-column submenu">
-              <li class="nav-item">
-                <a class="nav-link" href="/solicitud-evaluacion"><i class="bi bi-file-earmark-text"></i> Solicitud de Evaluación</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/solicitud-evaluacion"><i class="bi bi-file-earmark-text"></i> Programar Evaluaciones</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/solicitud-evaluacion"><i class="bi bi-file-earmark-text"></i> Reprogramar Evaluaciones</a>
-              </li>
-            </ul>
-          </div>
-        </li>
-
       </ul>
     </nav>
     <!-- Contenido Principal con efecto de expansión -->
@@ -59,7 +52,6 @@
       <router-outlet></router-outlet>
     </main>
   </div>
-
   <!-- Pie de Página -->
   <footer class="bg-dark text-white text-center p-2">
     <small>Sicocza App - Versión 1.0.0</small>

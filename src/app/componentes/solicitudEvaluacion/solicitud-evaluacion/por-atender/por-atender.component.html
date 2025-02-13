@@ -1,8 +1,11 @@
 
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="status-container">
     <h3 class="text-warning mb-0"><i class="bi bi-person-exclamation"></i> Solicitudes Por Atender</h3>
+    <hr class="red">
+    <p>Solicitudes de evaluación pendientes de programar.</p>
   </div>
 
+  <div class="container">
   <!-- Filtros -->
   <div class="row mb-3">
     <div class="col-md-2">
@@ -23,37 +26,37 @@
   </div>
 
   <div class="scroll-container p-3">
-  <!-- Tabla con paginación -->
-  <div class="table-responsive">
-    <table class="table table-bordered table-hover">
-      <thead class="table-light">
-        <tr>
-          <th style="width: 20%;">Nombre</th>
-          <th style="width: 20%;">RFC</th>
-          <th style="width: 25%;">Fecha de Solicitud</th>
-          <th style="width: 25%;">Institución</th>
-          <th style="width: 10%;">Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
-          <td>{{ solicitud.nombre }}</td>
-          <td>{{ solicitud.rfc }}</td>
-          <td>{{ solicitud.fechaSolicitud }}</td>
-          <td>{{ solicitud.institucion }}</td>
-          <td class="text-center">
-            <div class="d-flex justify-content-center gap-2">
-              <button class="btn btn-outline-warning btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Programar" (click)="doProgramarSolicitud()"><i class="bi bi-clock"></i></button>
-              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Consultar"><i class="bi bi-eye"></i></button>
-            </div>
-          </td>          
-        </tr>
-      </tbody>
-    </table>
+    <!-- Tabla con paginación -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 20%;">Nombre</th>
+            <th style="width: 20%;">RFC</th>
+            <th style="width: 25%;">Fecha de Solicitud</th>
+            <th style="width: 25%;">Institución</th>
+            <th style="width: 10%;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
+            <td>{{ solicitud.nombre }}</td>
+            <td>{{ solicitud.rfc }}</td>
+            <td>{{ solicitud.fechaSolicitud }}</td>
+            <td>{{ solicitud.institucion }}</td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-outline-warning btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Programar" (click)="doProgramarSolicitud()"><i class="bi bi-clock"></i></button>
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Consultar"><i class="bi bi-eye"></i></button>
+              </div>
+            </td>          
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Paginación -->
+    <div class="pagination-container">
+      <pagination-controls (pageChange)="page = $event"></pagination-controls>
+    </div>
   </div>
-
-  <!-- Paginación -->
-  <div class="pagination-container">
-    <pagination-controls (pageChange)="page = $event"></pagination-controls>
-  </div>
-  </div>
+</div>
