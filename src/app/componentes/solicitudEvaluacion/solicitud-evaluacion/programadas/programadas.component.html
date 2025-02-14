@@ -4,18 +4,22 @@
     <p>Solicitudes que han sido programadas y que contienen un horario de evaluación.</p>
 </div>
 
-<div class="container">
   <div class="row mb-3">
-    <div class="col-md-5">
+    <div class="col-md-3">
+      <label for="rfc">RFC:</label>
+      <input type="text" id="rfc" class="form-control" [(ngModel)]="rfc" placeholder="Ingresa el RFC"/>
+    </div>
+    <div class="col-md-2">
       <label for="fechaInicial">Fecha Inicial:</label>
       <input type="date" id="fechaInicial" class="form-control" [(ngModel)]="fechaInicial" />
     </div>
-    <div class="col-md-5">
+    <div class="col-md-2">
       <label for="fechaFinal">Fecha Final:</label>
       <input type="date" id="fechaFinal" class="form-control" [(ngModel)]="fechaFinal" />
     </div>
+    <div class="col-md-3"></div>
     <div class="col-md-2 d-flex align-items-end">
-      <button class="btn btn-primary"><i class="bi bi-cloud-download-fill"></i> Descargar Excel</button>
+      <button class="btn btn-primary"><i class="bi bi-cloud-download-fill"></i> Descargar</button>
     </div>
   </div>
   
@@ -41,10 +45,10 @@
             <td>{{ evaluacion.fechaInicial }}</td>
             <td class="text-center">
               <div class="d-flex justify-content-center gap-2">
-                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Asignación de Evaluadores">
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Asignación de Evaluadores" (click)="abrirModal()">
                   <i class="bi bi-person-badge-fill"></i>
                 </button>                
-                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Reprogramar"><i class="bi bi-arrow-counterclockwise"></i></button>
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" (click)="doSendReprogramar()" title="Reprogramar"><i class="bi bi-arrow-counterclockwise"></i></button>
               </div>
             </td>
           </tr>
@@ -68,4 +72,4 @@
       </nav>
     </div>
   </div>
-</div>
+  <modal-asignar-evaluadores *ngIf="mostrarModal" (cerrar)="cerrarModal()" (enviarDatos)="recibirDatos($event)"></modal-asignar-evaluadores>

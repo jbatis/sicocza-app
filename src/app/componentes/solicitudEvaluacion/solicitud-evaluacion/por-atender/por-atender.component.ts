@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { AfterViewInit, Component, inject, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { NgxPaginationModule } from 'ngx-pagination'
 import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
 import { NotificacionService } from '../../../commons/notificacion/notificacion.service';
+import { Tooltip } from 'bootstrap';
 
 @Component({
   selector: 'app-por-atender',
@@ -12,7 +13,9 @@ import { NotificacionService } from '../../../commons/notificacion/notificacion.
   templateUrl: './por-atender.component.html',
   styleUrl: './por-atender.component.css'
 })
-export class PorAtenderComponent {
+export class PorAtenderComponent implements AfterViewInit, OnDestroy {
+
+  private tooltips: Tooltip[] = [];
 
   constructor(private router: Router) { }  
 
@@ -38,6 +41,18 @@ export class PorAtenderComponent {
       (this.filtroFecha ? s.fechaSolicitud.includes(this.filtroFecha) : true) &&
       (this.filtroInstitucion ? s.institucion.includes(this.filtroInstitucion) : true)
     );
+  }
+
+  public ngAfterViewInit(): void {
+    // inicializar los tooltips.
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    this.tooltips = Array.from(tooltipTriggerList).map(el => new Tooltip(el));
+  }
+
+  ngOnDestroy(): void {
+    // Destruir los tooltips para que desaparezcan
+    this.tooltips.forEach(tooltip => tooltip.dispose());
+    this.tooltips = [];
   }
 
   exportarExcel() {

@@ -130,3 +130,11 @@ hr.red::before {
   background-color: #B38E5D;
   position: absolute;
 }
+
+
+.container-body {
+  padding: 20px;
+  padding-top: 0px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}

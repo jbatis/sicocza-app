@@ -5,7 +5,6 @@
     <p>Solicitudes de evaluación pendientes de programar.</p>
   </div>
 
-  <div class="container">
   <!-- Filtros -->
   <div class="row mb-3">
     <div class="col-md-2">
@@ -46,8 +45,8 @@
             <td>{{ solicitud.institucion }}</td>
             <td class="text-center">
               <div class="d-flex justify-content-center gap-2">
-                <button class="btn btn-outline-warning btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Programar" (click)="doProgramarSolicitud()"><i class="bi bi-clock"></i></button>
-                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Consultar"><i class="bi bi-eye"></i></button>
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud()"><i class="bi bi-clock"></i></button>
+                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Consultar"><i class="bi bi-eye"></i></button>
               </div>
             </td>          
           </tr>
@@ -59,4 +58,4 @@
       <pagination-controls (pageChange)="page = $event"></pagination-controls>
     </div>
   </div>
-</div>
+

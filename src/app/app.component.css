@@ -13,6 +13,7 @@ nav {
 
 .menu-visible {
     width: 250px;
+    padding-right: 250px;
 }
 
 .logo-main {
@@ -25,7 +26,9 @@ nav {
     background-size: 95%;
 }
 
-
+.nav-item {
+  width: 250px;
+}
 
 
 /* Estilos del menú lateral */

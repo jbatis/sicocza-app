@@ -17,6 +17,6 @@ export const solicitudEvaluacionRoutes: Routes = [
     ]
   },
   { path: 'nueva-solicitud', component: NuevaSolicitudComponent },
-  { path: 'programar-solicitud', component: ProgramarSolicitudComponent },
+  { path: 'programar-solicitud', component: ProgramarSolicitudComponent }
 ];
 

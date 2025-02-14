@@ -1,4 +1,4 @@
-<div class="form-container">
+<div class="container-body">
     <h3 class="text-primary">Detalles de Evaluación</h3>
     <hr class="red">
     <div class="row">
@@ -32,16 +32,6 @@
       </div>
       <div class="col-md-4 mb-3">
         &nbsp;
-      </div>
-      <div class="col-md-4 d-flex flex-column">
-        <div class="row mt-auto">
-          <div class="col-md-6 mb-3">
-            <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
-          </div>
-          <div class="col-md-6 mb-3">
-            <button type="button" class="btn btn-primary" (click)="doGuardaPrograma()" ><i class="bi bi-person-gear"></i> Programar Solicitud</button>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -84,6 +74,22 @@
         </tbody>
     </table>
     </div>
-  </div>
+
+    <hr class="red">
+    <div class="row">
+      <div class="col-md-8"></div>
+      <div class="col-md-4 d-flex flex-column">
+        <div class="row mt-auto">
+          <div class="col-md-5 mb-3">
+            <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
+          </div>
+          <div class="col-md-7 mb-3">
+            <button type="button" class="btn btn-primary" (click)="doGuardaPrograma()" ><i class="bi bi-person-gear"></i> Guardar Programación</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
   <app-notificacion></app-notificacion>
   <app-confirmacion #confirmDialog></app-confirmacion>
