@@ -25,7 +25,8 @@ export class BreadcrumbComponent {
   }
 
   private generateBreadcrumbs() {
-    const segments = this.router.url.split('/').filter(segment => segment);
+    const cleanUrl = this.router.url.split('?')[0];
+    const segments = cleanUrl.split('/').filter(segment => segment);
     let url = '';
     
     this.breadcrumbs = [

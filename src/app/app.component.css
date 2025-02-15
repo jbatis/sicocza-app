@@ -17,7 +17,7 @@ nav {
 }
 
 .logo-main {
-    background-image: url("https://framework-gb.cdn.gob.mx/gobmx/img/logo_blanco.svg") !important;
+    background-image: url("/logo_blanco_mx.svg") !important;
     top: 0px;
     height: 50px;
     margin: 1px auto 0 auto;
