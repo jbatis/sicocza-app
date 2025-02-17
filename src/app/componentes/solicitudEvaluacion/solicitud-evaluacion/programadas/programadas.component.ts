@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, signal } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Tooltip } from 'bootstrap';
 import { AsignarEvaluadoresComponent } from '../../modals/asignar-evaluadores/asignar-evaluadores.component';
@@ -15,15 +15,17 @@ interface Evaluacion {
 
 @Component({
   selector: 'app-programadas',
-  imports: [CommonModule, FormsModule, AsignarEvaluadoresComponent],
+  imports: [CommonModule, FormsModule],
   templateUrl: './programadas.component.html',
   styleUrl: './programadas.component.css'
 })
-export class ProgramadasComponent implements AfterViewInit {
+export class ProgramadasComponent implements AfterViewInit, OnDestroy {
 
-  fechaInicial: string = '';
-  fechaFinal: string = '';
-  rfc:string = '';
+  private tooltips: Tooltip[] = [];
+
+  public fechaInicial: string = '';
+  public fechaFinal: string = '';
+  public rfc:string = '';
 
   paginaActual = signal(1);
   
@@ -33,12 +35,9 @@ export class ProgramadasComponent implements AfterViewInit {
     { nombre: 'María Gómez', rfc: 'MAGO880202ABC', motivo: 'Ingreso', institucion: 'Instituto B', fechaInicial: '2025-02-11' }
   ];
 
-  public mostrarModal = false;
-  private datosFormulario: any = null;
-  
   constructor(private router: Router) { }
 
-  ngAfterViewInit(): void {
+  public ngAfterViewInit(): void {
     const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
     tooltipTriggerList.forEach(tooltipEl => new Tooltip(tooltipEl));
   }
@@ -58,19 +57,6 @@ export class ProgramadasComponent implements AfterViewInit {
   getPaginas(): number[] {
     return Array.from({ length: this.totalPaginas }, (_, i) => i + 1);
   }
-  
-  public abrirModal() {
-    this.mostrarModal = true;
-  }
-
-  public cerrarModal() {
-    this.mostrarModal = false;
-  }
-
-  recibirDatos(datos: any) {
-    this.datosFormulario = datos;
-    console.log('Datos recibidos del modal:', datos);
-  }
 
   filtrar() {
     this.paginaActual.set(1);
@@ -88,6 +74,13 @@ export class ProgramadasComponent implements AfterViewInit {
 
   public doSendReprogramar() {
     this.router.navigate(['/reprogramar/solicitud']);
+  }
+
+  public ngOnDestroy(): void {
+    // Destruir los tooltips para que desaparezcan
+    this.tooltips.forEach(tooltip => tooltip.dispose());
+    this.tooltips = [];
+    console.info('Cerrando....')
   }
 
 }

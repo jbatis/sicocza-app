@@ -1,5 +1,5 @@
 import { CommonModule, Location } from '@angular/common';
-import { Component, inject, ViewChild } from '@angular/core';
+import { Component, inject, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
 import { ConfirmacionComponent } from '../../../commons/confirmacion/confirmacion.component';
@@ -22,6 +22,7 @@ interface Evaluation {
 })
 export class ReprogramarComponent {
 
+
   @ViewChild('confirmDialog') 
   public confirmDialog!: ConfirmacionComponent;
 
@@ -29,11 +30,7 @@ export class ReprogramarComponent {
 
   public sedes = ['Central', 'La Virgen'];
 
-  public evaluadores = ['Evaluador Núm. 1', 'Evaluador Núm. 2', 'Evaluador Núm. 3', 'Evaluador Núm. 4'];
-
   constructor(private location: Location) { }
-
-  
 
   evaluations: Evaluation[] = [
     { id: 1, phase: 'Psicotécnica', location: 'Central', date: new Date().toISOString().split('T')[0], time: '07:00', evaluador: 'Evaluador Núm. 1' },
@@ -55,6 +52,5 @@ export class ReprogramarComponent {
   regresar() {
     this.location.back();
   }
-
 
 }

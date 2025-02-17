@@ -49,7 +49,7 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy {
     this.tooltips = Array.from(tooltipTriggerList).map(el => new Tooltip(el));
   }
 
-  ngOnDestroy(): void {
+  public ngOnDestroy(): void {
     // Destruir los tooltips para que desaparezcan
     this.tooltips.forEach(tooltip => tooltip.dispose());
     this.tooltips = [];

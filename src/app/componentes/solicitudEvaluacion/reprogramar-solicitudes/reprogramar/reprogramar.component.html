@@ -46,7 +46,6 @@
             <th>Sede de Evaluación</th>
             <th>Fecha de Evaluación</th>
             <th>Hora de Evaluación</th>
-            <th>Configurado</th>
         </tr>
         </thead>
         <tbody>
@@ -65,12 +64,6 @@
             </td>
             <td>
               <input type="time" class="form-control" [(ngModel)]="eval.time">
-            </td>
-            <td>
-              <select class="form-select" style="width: 100%;" [(ngModel)]="eval.evaluador" name="evaluador" required placeholder="Seleccione" >
-                <option value="" disabled selected>Seleccione una opción...</option>
-                <option *ngFor="let evaluador of evaluadores" [value]="evaluador">{{ evaluador }}</option>
-            </select>
             </td>
         </tr>
         </tbody>

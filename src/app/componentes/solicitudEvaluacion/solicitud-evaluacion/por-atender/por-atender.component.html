@@ -16,11 +16,9 @@
     <div class="col-md-4">
       <input type="text" [(ngModel)]="filtroInstitucion" class="form-control" placeholder="Buscar por Institución">
     </div>
-    <div class="col-md-2">
-      <button class="btn btn-primary" (click)="exportarExcel()"><i class="bi bi-cloud-download-fill"></i> Descargar Excel</button>
-    </div>
-    <div class="col-md-2">
-      <button class="btn btn-primary" (click)="doAgregaRegistro()"><i class="bi bi-bookmark-plus-fill"></i> Agrega Solicitud</button>
+    <div class="col-md-4 d-flex justify-content-end align-items-end">
+      <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i class="bi bi-cloud-download-fill"></i> Descargar Excel</button>
+      <button style="width: auto;" class="btn btn-primary" (click)="doAgregaRegistro()"><i class="bi bi-bookmark-plus-fill"></i> Agrega Solicitud</button>
     </div>
   </div>
 
@@ -45,8 +43,8 @@
             <td>{{ solicitud.institucion }}</td>
             <td class="text-center">
               <div class="d-flex justify-content-center gap-2">
-                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud()"><i class="bi bi-clock"></i></button>
-                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Consultar"><i class="bi bi-eye"></i></button>
+                <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud()"><i class="bi bi-clock"></i></button>
+                <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Consultar"><i class="bi bi-eye"></i></button>
               </div>
             </td>          
           </tr>
