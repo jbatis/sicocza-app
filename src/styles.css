@@ -138,3 +138,12 @@ hr.red::before {
   background: #f8f9fa;
   border-radius: 10px;
 }
+
+.text-guin {
+  color: #611232 !important;
+}
+
+
+.border-bottom-primary {
+  border-bottom: 0.25rem solid #611232 !important;
+}

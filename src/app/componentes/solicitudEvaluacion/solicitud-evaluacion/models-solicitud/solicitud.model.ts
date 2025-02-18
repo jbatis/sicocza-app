@@ -1,0 +1,27 @@
+export class Solicitud {
+  constructor(
+    public institucion_solicitante: string,
+    public solicitante: string,
+    public fecha_solicitud: string,
+    public via_solicitud: string,
+    public numero_documento: string,
+    public objetivo_evaluacion: string,
+    public rfc: string,
+    public curp: string,
+    public a_paterno: string,
+    public a_materno: string,
+    public nombre: string,
+    public edad: number,
+    public estado_civil: string,
+    public genero: string,
+    public escolaridad: string,
+    public localidad: string,
+    public fecha_ingreso: string,
+    public motivo_evaluacion: string,
+    public unidad_responsable: string,
+    public unidad_administrativa: string,
+    public puesto: string,
+    public nivel: string,
+    public funciones: string,
+  ) {}
+}
