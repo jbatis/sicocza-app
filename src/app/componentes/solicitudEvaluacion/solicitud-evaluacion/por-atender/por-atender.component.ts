@@ -3,8 +3,6 @@ import { AfterViewInit, Component, inject, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { NgxPaginationModule } from 'ngx-pagination'
-import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
-import { NotificacionService } from '../../../commons/notificacion/notificacion.service';
 import { Tooltip } from 'bootstrap';
 
 @Component({
@@ -17,13 +15,16 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy {
 
   private tooltips: Tooltip[] = [];
 
+  public estatuSolicitud = ['Por Atender', 'Reprogramada'];
+
   constructor(private router: Router) { }  
 
   solicitudes = Array.from({ length: 500 }, (_, i) => ({
     nombre: `Usuario ${i + 1}`,
     rfc: `RFC${i + 1}XYZ`,
     fechaSolicitud: `2024-02-${(i % 28) + 1}`,
-    institucion: `Institución ${(i % 10) + 1}`  
+    institucion: `Institución ${(i % 10) + 1}`,
+    estatus: 'POR ATENDER'
   }));
 
   // Paginación
@@ -31,9 +32,10 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy {
   pageSize = 10;
 
   // Filtros
-  filtroRFC = '';
-  filtroFecha = '';
-  filtroInstitucion = '';
+  public filtroRFC = '';
+  public filtroFecha = '';
+  public filtroInstitucion = '';
+  public filtroEstatus = '';
 
   get datosFiltrados() {
     return this.solicitudes.filter(s =>

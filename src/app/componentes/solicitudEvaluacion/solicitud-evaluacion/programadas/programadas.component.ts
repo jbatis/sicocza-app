@@ -73,7 +73,7 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy {
   }
 
   public doSendReprogramar() {
-    this.router.navigate(['/reprogramar/solicitud']);
+    
   }
 
   public ngOnDestroy(): void {
