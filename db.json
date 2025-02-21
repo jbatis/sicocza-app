@@ -1,0 +1,1204 @@
+{
+    "estadosCiviles":[
+        {
+            "id": 1,
+            "estadoCivil": "Soltero"
+        },
+        {
+            "id": 2,
+            "estadoCivil": "Casado"
+        },
+        {
+            "id": 3,
+            "estadoCivil": "Divorciado"
+        },
+        {
+            "id": 4,
+            "estadoCivil": "Viudo"
+        },
+        {
+            "id": 5,
+            "estadoCivil": "Unión Libre"
+        }
+    ],
+    "objetivosEvaluacion": [
+        {
+            "id" : 1,
+            "objetivo" : "Certificación"
+        },
+        {
+            "id" : 2,
+            "objetivo" : "Calidad Académica"
+        },
+        {
+            "id" : 3,
+            "objetivo" : "Acreditación"
+        }
+    ],
+    "viasSolicitud": [
+        {
+            "id" : 1,
+            "via" : "Correo Electrónico"
+        },
+        {
+            "id" : 2,
+            "via" : "Oficio"
+        }
+    ],
+    "solicitantes": [
+        {
+            "id" : 1,
+            "solicitante" : "Juan Pérez"
+        },
+        {
+            "id" : 2,
+            "solicitante" : "María González"
+        },
+        {
+            "id" : 3,
+            "solicitante" : "Carlos Ramírez"
+        },
+        {
+            "id" : 4,
+            "solicitante" : "Pedro Paramo"
+        }
+    ],
+    "instituciones": [
+        {
+            "id" : 23,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL ALTAMIRA, S.A. DE C.V."
+        },
+        {
+            "id" : 367,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL DOS BOCAS, S.A. DE C.V."
+        },
+        {
+            "id" : 395,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL ENSENADA, S.A. DE C.V."
+        },
+        {
+            "id" : 403,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL GUAYMAS, S.A. DE C.V."
+        },
+        {
+            "id" : 17,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL LAZARO CARDENAS, S.A. DE C.V."
+        },
+        {
+            "id" : 123,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL MANZANILLO, S.A. DE C.V."
+        },
+        {
+            "id" : 264,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL MAZATLAN, S.A. DE C.V."
+        },
+        {
+            "id" : 27,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL PROGRESO, S.A. DE C.V."
+        },
+        {
+            "id" : 242,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL PUERTO CHIAPAS, S.A. DE C.V."
+        },
+        {
+            "id" : 360,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL PUERTO VALLARTA, S.A. DE C.V."
+        },
+        {
+            "id" : 317,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL TAMPICO, S.A. DE C.V."
+        },
+        {
+            "id" : 281,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL TOPOLOBAMPO, S.A. DE C.V."
+        },
+        {
+            "id" : 375,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL TUXPAN, S.A. DE C.V."
+        },
+        {
+            "id" : 327,
+            "ds_dependencia" : "ADMINISTRACION DEL SISTEMA PORTUARIO NACIONAL VERACRUZ, S.A. DE C.V."
+        },
+        {
+            "id" : 336,
+            "ds_dependencia" : "ADMINISTRACION PORTUARIA INTEGRAL DE COATZACOALCOS, S.A. DE C.V."
+        },
+        {
+            "id" : 132,
+            "ds_dependencia" : "ADMINISTRACION PORTUARIA INTEGRAL DE SALINA CRUZ, S.A. DE C.V."
+        },
+        {
+            "id" : 511,
+            "ds_dependencia" : "ADMINISTRACIÓN DEL SISTEMA PORTUARIO NACIONAL COATZACOALCOS, S.A. DE C.V."
+        },
+        {
+            "id" : 512,
+            "ds_dependencia" : "ADMINISTRACIÓN DEL SISTEMA PORTUARIO NACIONAL SALINA CRUZ, S.A. DE C.V."
+        },
+        {
+            "id" : 2753,
+            "ds_dependencia" : "AEROLÍNEA DEL ESTADO MEXICANO, S. A. DE C. V."
+        },
+        {
+            "id" : 249,
+            "ds_dependencia" : "AEROPUERTO INTERNACIONAL DE LA CIUDAD DE MEXICO, S.A. DE C.V."
+        },
+        {
+            "id" : 448,
+            "ds_dependencia" : "AEROPUERTO INTERNACIONAL FELIPE ÁNGELES, S.A DE C.V."
+        },
+        {
+            "id" : 36,
+            "ds_dependencia" : "AEROPUERTOS Y SERVICIOS AUXILIARES"
+        },
+        {
+            "id" : 124,
+            "ds_dependencia" : "AGENCIA DE SERVICIOS A LA COMERCIALIZACION Y DESARROLLO DE MERCADOS AGROPECUARIOS"
+        },
+        {
+            "id" : 278,
+            "ds_dependencia" : "AGENCIA ESPACIAL MEXICANA"
+        },
+        {
+            "id" : 341,
+            "ds_dependencia" : "AGENCIA FEDERAL DE AVIACION CIVIL"
+        },
+        {
+            "id" : 509,
+            "ds_dependencia" : "AGENCIA NACIONAL DE ADUANAS DE MÉXICO"
+        },
+        {
+            "id" : 33,
+            "ds_dependencia" : "AGENCIA NACIONAL DE SEGURIDAD INDUSTRIAL Y DE PROTECCION AL MEDIO AMBIENTE DEL SECTOR HIDROCARBUROS"
+        },
+        {
+            "id" : 117,
+            "ds_dependencia" : "AGENCIA REGULADORA DEL TRANSPORTE FERROVIARIO"
+        },
+        {
+            "id" : 31,
+            "ds_dependencia" : "AGROASEMEX, S.A."
+        },
+        {
+            "id" : 439,
+            "ds_dependencia" : "ARCHIVO GENERAL DE LA NACION"
+        },
+        {
+            "id" : 202,
+            "ds_dependencia" : "AUTORIDAD EDUCATIVA FEDERAL EN LA CIUDAD DE MEXICO"
+        },
+        {
+            "id" : 16,
+            "ds_dependencia" : "BANCO DEL BIENESTAR S.N.C., I.B.D."
+        },
+        {
+            "id" : 230,
+            "ds_dependencia" : "BANCO NACIONAL DE COMERCIO EXTERIOR, S.N.C."
+        },
+        {
+            "id" : 438,
+            "ds_dependencia" : "BANCO NACIONAL DE OBRAS Y SERVICIOS PUBLICOS, S.N.C."
+        },
+        {
+            "id" : 184,
+            "ds_dependencia" : "BANCO NACIONAL DEL EJERCITO, FUERZA AEREA Y ARMADA, S.N.C."
+        },
+        {
+            "id" : 308,
+            "ds_dependencia" : "CAMINOS Y PUENTES FEDERALES DE INGRESOS Y SERVICIOS CONEXOS"
+        },
+        {
+            "id" : 4,
+            "ds_dependencia" : "CASA DE MONEDA DE MEXICO"
+        },
+        {
+            "id" : 402,
+            "ds_dependencia" : "CENTRO DE CAPACITACION CINEMATOGRAFICA, A.C."
+        },
+        {
+            "id" : 334,
+            "ds_dependencia" : "CENTRO DE ENSENANZA TECNICA INDUSTRIAL"
+        },
+        {
+            "id" : 250,
+            "ds_dependencia" : "CENTRO DE INGENIERIA Y DESARROLLO INDUSTRIAL"
+        },
+        {
+            "id" : 146,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION CIENTIFICA DE YUCATAN, A.C."
+        },
+        {
+            "id" : 69,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION CIENTIFICA Y DE EDUCACION SUPERIOR DE ENSENADA, BAJA CALIFORNIA"
+        },
+        {
+            "id" : 415,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION EN ALIMENTACION Y DESARROLLO, A.C."
+        },
+        {
+            "id" : 435,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION EN CIENCIAS DE INFORMACION GEOESPACIAL, A.C."
+        },
+        {
+            "id" : 245,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION EN MATEMATICAS, A.C."
+        },
+        {
+            "id" : 5,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION EN MATERIALES AVANZADOS, S.C."
+        },
+        {
+            "id" : 320,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION EN QUIMICA APLICADA"
+        },
+        {
+            "id" : 178,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION Y ASISTENCIA EN TECNOLOGIA Y DISENO DEL ESTADO DE JALISCO, A.C."
+        },
+        {
+            "id" : 330,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION Y DE ESTUDIOS AVANZADOS DEL INSTITUTO POLITECNICO NACIONAL"
+        },
+        {
+            "id" : 50,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION Y DESARROLLO TECNOLOGICO EN ELECTROQUIMICA, S.C."
+        },
+        {
+            "id" : 363,
+            "ds_dependencia" : "CENTRO DE INVESTIGACION Y DOCENCIA ECONOMICAS, A.C."
+        },
+        {
+            "id" : 379,
+            "ds_dependencia" : "CENTRO DE INVESTIGACIONES BIOLOGICAS DEL NOROESTE, S.C."
+        },
+        {
+            "id" : 3,
+            "ds_dependencia" : "CENTRO DE INVESTIGACIONES EN OPTICA, A.C."
+        },
+        {
+            "id" : 155,
+            "ds_dependencia" : "CENTRO DE INVESTIGACIONES Y ESTUDIOS SUPERIORES EN ANTROPOLOGIA SOCIAL"
+        },
+        {
+            "id" : 125,
+            "ds_dependencia" : "CENTRO DE PRODUCCION DE PROGRAMAS INFORMATIVOS Y ESPECIALES"
+        },
+        {
+            "id" : 61,
+            "ds_dependencia" : "CENTRO FEDERAL DE CONCILIACION Y REGISTRO LABORAL"
+        },
+        {
+            "id" : 64,
+            "ds_dependencia" : "CENTRO NACIONAL DE CONTROL DE ENERGIA"
+        },
+        {
+            "id" : 276,
+            "ds_dependencia" : "CENTRO NACIONAL DE CONTROL DEL GAS NATURAL"
+        },
+        {
+            "id" : 268,
+            "ds_dependencia" : "CENTRO NACIONAL DE INTELIGENCIA"
+        },
+        {
+            "id" : 207,
+            "ds_dependencia" : "CENTRO NACIONAL DE METROLOGIA"
+        },
+        {
+            "id" : 18,
+            "ds_dependencia" : "CENTRO NACIONAL DE PREVENCION DE DESASTRES"
+        },
+        {
+            "id" : 148,
+            "ds_dependencia" : "CENTRO REGIONAL DE ALTA ESPECIALIDAD DE CHIAPAS"
+        },
+        {
+            "id" : 173,
+            "ds_dependencia" : "CENTROS DE INTEGRACION JUVENIL, A.C."
+        },
+        {
+            "id" : 107,
+            "ds_dependencia" : "CIATEC, A.C. \"\"CENTRO DE INNOVACION APLICADA EN TECNOLOGIAS COMPETITIVAS\"\""
+        },
+        {
+            "id" : 53,
+            "ds_dependencia" : "CIATEQ, A.C. CENTRO DE TECNOLOGIA AVANZADA"
+        },
+        {
+            "id" : 410,
+            "ds_dependencia" : "COLEGIO DE BACHILLERES"
+        },
+        {
+            "id" : 428,
+            "ds_dependencia" : "COLEGIO DE POSTGRADUADOS"
+        },
+        {
+            "id" : 43,
+            "ds_dependencia" : "COLEGIO NACIONAL DE EDUCACION PROFESIONAL TECNICA"
+        },
+        {
+            "id" : 215,
+            "ds_dependencia" : "COLEGIO SUPERIOR AGROPECUARIO DEL ESTADO DE GUERRERO"
+        },
+        {
+            "id" : 81,
+            "ds_dependencia" : "COMISION DE APELACION Y ARBITRAJE DEL DEPORTE"
+        },
+        {
+            "id" : 176,
+            "ds_dependencia" : "COMISION DE OPERACION Y FOMENTO DE ACTIVIDADES ACADEMICAS DEL INSTITUTO POLITECNICO NACIONAL"
+        },
+        {
+            "id" : 378,
+            "ds_dependencia" : "COMISION EJECUTIVA DE ATENCION A VICTIMAS"
+        },
+        {
+            "id" : 85,
+            "ds_dependencia" : "COMISION NACIONAL BANCARIA Y DE VALORES"
+        },
+        {
+            "id" : 180,
+            "ds_dependencia" : "COMISION NACIONAL DE ACUACULTURA Y PESCA"
+        },
+        {
+            "id" : 288,
+            "ds_dependencia" : "COMISION NACIONAL DE AREAS NATURALES PROTEGIDAS"
+        },
+        {
+            "id" : 266,
+            "ds_dependencia" : "COMISION NACIONAL DE CULTURA FISICA Y DEPORTE"
+        },
+        {
+            "id" : 79,
+            "ds_dependencia" : "COMISION NACIONAL DE HIDROCARBUROS"
+        },
+        {
+            "id" : 26,
+            "ds_dependencia" : "COMISION NACIONAL DE LAS ZONAS ARIDAS"
+        },
+        {
+            "id" : 380,
+            "ds_dependencia" : "COMISION NACIONAL DE LIBROS DE TEXTO GRATUITOS"
+        },
+        {
+            "id" : 406,
+            "ds_dependencia" : "COMISION NACIONAL DE LOS SALARIOS MINIMOS"
+        },
+        {
+            "id" : 130,
+            "ds_dependencia" : "COMISION NACIONAL DE MEJORA REGULATORIA"
+        },
+        {
+            "id" : 95,
+            "ds_dependencia" : "COMISION NACIONAL DE SEGURIDAD NUCLEAR Y SALVAGUARDIAS"
+        },
+        {
+            "id" : 364,
+            "ds_dependencia" : "COMISION NACIONAL DE SEGUROS Y FIANZAS"
+        },
+        {
+            "id" : 231,
+            "ds_dependencia" : "COMISION NACIONAL DE VIVIENDA"
+        },
+        {
+            "id" : 324,
+            "ds_dependencia" : "COMISION NACIONAL DEL AGUA"
+        },
+        {
+            "id" : 153,
+            "ds_dependencia" : "COMISION NACIONAL DEL SISTEMA DE AHORRO PARA EL RETIRO"
+        },
+        {
+            "id" : 166,
+            "ds_dependencia" : "COMISION NACIONAL FORESTAL"
+        },
+        {
+            "id" : 425,
+            "ds_dependencia" : "COMISION NACIONAL PARA EL USO EFICIENTE DE LA ENERGIA"
+        },
+        {
+            "id" : 243,
+            "ds_dependencia" : "COMISION NACIONAL PARA LA MEJORA CONTINUA DE LA EDUCACION"
+        },
+        {
+            "id" : 394,
+            "ds_dependencia" : "COMISION NACIONAL PARA LA PROTECCION Y DEFENSA DE LOS USUARIOS DE SERVICIOS FINANCIEROS"
+        },
+        {
+            "id" : 147,
+            "ds_dependencia" : "COMISION NACIONAL PARA PREVENIR Y ERRADICAR LA VIOLENCIA CONTRA LAS MUJERES"
+        },
+        {
+            "id" : 282,
+            "ds_dependencia" : "COMISION REGULADORA DE ENERGIA"
+        },
+        {
+            "id" : 389,
+            "ds_dependencia" : "COMISIÓN NACIONAL DE BÚSQUEDA DE PERSONAS"
+        },
+        {
+            "id" : 279,
+            "ds_dependencia" : "COMITE NACIONAL PARA EL DESARROLLO SUSTENTABLE DE LA CANA DE AZUCAR"
+        },
+        {
+            "id" : 361,
+            "ds_dependencia" : "COMPANIA MEXICANA DE EXPLORACIONES, S.A. DE C.V."
+        },
+        {
+            "id" : 159,
+            "ds_dependencia" : "COMPANIA OPERADORA DEL CENTRO CULTURAL Y TURISTICO DE TIJUANA, S.A. DE C.V."
+        },
+        {
+            "id" : 68,
+            "ds_dependencia" : "CONSEJERIA JURIDICA DEL EJECUTIVO FEDERAL"
+        },
+        {
+            "id" : 203,
+            "ds_dependencia" : "CONSEJO NACIONAL DE CIENCIA Y TECNOLOGIA"
+        },
+        {
+            "id" : 46,
+            "ds_dependencia" : "CONSEJO NACIONAL DE EVALUACION DE LA POLITICA DE DESARROLLO SOCIAL"
+        },
+        {
+            "id" : 181,
+            "ds_dependencia" : "CONSEJO NACIONAL DE FOMENTO EDUCATIVO"
+        },
+        {
+            "id" : 105,
+            "ds_dependencia" : "CONSEJO NACIONAL PARA EL DESARROLLO Y LA INCLUSION DE LAS PERSONAS CON DISCAPACIDAD"
+        },
+        {
+            "id" : 156,
+            "ds_dependencia" : "CONSEJO NACIONAL PARA PREVENIR LA DISCRIMINACION"
+        },
+        {
+            "id" : 6,
+            "ds_dependencia" : "COORDINACION GENERAL @PRENDE.MX"
+        },
+        {
+            "id" : 163,
+            "ds_dependencia" : "COORDINACION GENERAL DE LA COMISION MEXICANA DE AYUDA A REFUGIADOS"
+        },
+        {
+            "id" : 109,
+            "ds_dependencia" : "COORDINACION NACIONAL DE BECAS PARA EL BIENESTAR BENITO JUAREZ"
+        },
+        {
+            "id" : 1,
+            "ds_dependencia" : "COORDINACION PARA LA ATENCION INTEGRAL DE LA MIGRACION EN LA FRONTERA SUR"
+        },
+        {
+            "id" : 246,
+            "ds_dependencia" : "COORDINACIÓN NACIONAL ANTISECUESTRO"
+        },
+        {
+            "id" : 253,
+            "ds_dependencia" : "CORPORACION MEXICANA DE INVESTIGACION EN MATERIALES, S.A. DE C.V."
+        },
+        {
+            "id" : 318,
+            "ds_dependencia" : "CORREDOR INTEROCEANICO DEL ISTMO DE TEHUANTEPEC"
+        },
+        {
+            "id" : 2718,
+            "ds_dependencia" : "CORREDOR INTEROCEÁNICO DEL ISTMO DE TEHUANTEPEC"
+        },
+        {
+            "id" : 305,
+            "ds_dependencia" : "DICONSA, S.A. DE C.V."
+        },
+        {
+            "id" : 193,
+            "ds_dependencia" : "EDUCAL, S.A. DE C.V."
+        },
+        {
+            "id" : 2806,
+            "ds_dependencia" : "EJEMPLO NUEVO"
+        },
+        {
+            "id" : 179,
+            "ds_dependencia" : "EL COLEGIO DE LA FRONTERA NORTE, A.C."
+        },
+        {
+            "id" : 25,
+            "ds_dependencia" : "EL COLEGIO DE LA FRONTERA SUR"
+        },
+        {
+            "id" : 76,
+            "ds_dependencia" : "EL COLEGIO DE MEXICO, A.C."
+        },
+        {
+            "id" : 165,
+            "ds_dependencia" : "EL COLEGIO DE MICHOACAN, A.C."
+        },
+        {
+            "id" : 409,
+            "ds_dependencia" : "EL COLEGIO DE SAN LUIS, A.C."
+        },
+        {
+            "id" : 238,
+            "ds_dependencia" : "ESTUDIOS CHURUBUSCO AZTECA, S.A."
+        },
+        {
+            "id" : 333,
+            "ds_dependencia" : "EXPORTADORA DE SAL, S.A. DE C.V."
+        },
+        {
+            "id" : 2032,
+            "ds_dependencia" : "FERROCARRIL DEL ISTMO DE TEHUANTEPEC, S.A. DE C.V."
+        },
+        {
+            "id" : 368,
+            "ds_dependencia" : "FERROCARRIL DEL ISTMO DE TEHUANTEPEC, S.A. DE C.V."
+        },
+        {
+            "id" : 347,
+            "ds_dependencia" : "FIDEICOMISO DE FOMENTO MINERO"
+        },
+        {
+            "id" : 211,
+            "ds_dependencia" : "FIDEICOMISO DE LOS SISTEMAS NORMALIZADO DE COMPETENCIA LABORAL Y DE CERTIFICACION DE COMPETENCIA LABORAL"
+        },
+        {
+            "id" : 189,
+            "ds_dependencia" : "FIDEICOMISO DE RIESGO COMPARTIDO"
+        },
+        {
+            "id" : 248,
+            "ds_dependencia" : "FIDEICOMISO FONDO NACIONAL DE FOMENTO EJIDAL"
+        },
+        {
+            "id" : 127,
+            "ds_dependencia" : "FIDEICOMISO FONDO NACIONAL DE HABITACIONES POPULARES"
+        },
+        {
+            "id" : 48,
+            "ds_dependencia" : "FIDEICOMISO PARA LA CINETECA NACIONAL"
+        },
+        {
+            "id" : 52,
+            "ds_dependencia" : "FIDEICOMISO UNIVERSIDAD MARÍTIMA Y PORTUARIA DE MÉXICO"
+        },
+        {
+            "id" : 385,
+            "ds_dependencia" : "FINANCIERA NACIONAL DE DESARROLLO AGROPECUARIO, RURAL, FORESTAL Y PESQUERO"
+        },
+        {
+            "id" : 38,
+            "ds_dependencia" : "FINANCIERA PARA EL BIENESTAR"
+        },
+        {
+            "id" : 200,
+            "ds_dependencia" : "FONATUR CONSTRUCTORA, S.A. DE C.V."
+        },
+        {
+            "id" : 199,
+            "ds_dependencia" : "FONATUR INFRAESTRUCTURA, S.A. DE C.V."
+        },
+        {
+            "id" : 514,
+            "ds_dependencia" : "FONATUR SOLAR, S.A. DE C.V."
+        },
+        {
+            "id" : 201,
+            "ds_dependencia" : "FONATUR TREN MAYA, S.A. DE C.V."
+        },
+        {
+            "id" : 393,
+            "ds_dependencia" : "FONDO DE CAPITALIZACION E INVERSION DEL SECTOR RURAL"
+        },
+        {
+            "id" : 290,
+            "ds_dependencia" : "FONDO DE CULTURA ECONOMICA"
+        },
+        {
+            "id" : 269,
+            "ds_dependencia" : "FONDO DE EMPRESAS EXPROPIADAS DEL SECTOR AZUCARERO"
+        },
+        {
+            "id" : 261,
+            "ds_dependencia" : "FONDO DE GARANTIA Y FOMENTO PARA LA AGRICULTURA, GANADERIA Y AVICULTURA"
+        },
+        {
+            "id" : 197,
+            "ds_dependencia" : "FONDO DE GARANTIA Y FOMENTO PARA LAS ACTIVIDADES PESQUERAS"
+        },
+        {
+            "id" : 59,
+            "ds_dependencia" : "FONDO DE OPERACION Y FINANCIAMIENTO BANCARIO A LA VIVIENDA"
+        },
+        {
+            "id" : 295,
+            "ds_dependencia" : "FONDO ESPECIAL DE ASISTENCIA TECNICA Y GARANTIA PARA CREDITOS AGROPECUARIOS"
+        },
+        {
+            "id" : 60,
+            "ds_dependencia" : "FONDO ESPECIAL PARA FINANCIAMIENTOS AGROPECUARIOS"
+        },
+        {
+            "id" : 37,
+            "ds_dependencia" : "FONDO NACIONAL DE FOMENTO AL TURISMO"
+        },
+        {
+            "id" : 458,
+            "ds_dependencia" : "FONDO NACIONAL PARA EL FOMENTO DE LAS ARTESANIAS"
+        },
+        {
+            "id" : 312,
+            "ds_dependencia" : "FONDO PARA EL DESARROLLO DE RECURSOS HUMANOS"
+        },
+        {
+            "id" : 39,
+            "ds_dependencia" : "GRUPO AEROPORTUARIO DE LA CIUDAD DE MEXICO, S.A. DE C.V."
+        },
+        {
+            "id" : 2735,
+            "ds_dependencia" : "GRUPO AEROPORTUARIO, FERROVIARIO, DE SERVICIOS AUXILIARES Y CONEXOS, OLMECA-MAYA-MEXICA, S.A. DE C.V."
+        },
+        {
+            "id" : 54,
+            "ds_dependencia" : "GUARDIA NACIONAL"
+        },
+        {
+            "id" : 366,
+            "ds_dependencia" : "HOSPITAL GENERAL \"\"DR. MANUEL GEA GONZALEZ\"\""
+        },
+        {
+            "id" : 358,
+            "ds_dependencia" : "HOSPITAL GENERAL DE MEXICO \"\"DR. EDUARDO LICEAGA\"\""
+        },
+        {
+            "id" : 372,
+            "ds_dependencia" : "HOSPITAL INFANTIL DE MEXICO FEDERICO GOMEZ"
+        },
+        {
+            "id" : 218,
+            "ds_dependencia" : "HOSPITAL JUAREZ DE MEXICO"
+        },
+        {
+            "id" : 300,
+            "ds_dependencia" : "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DE CIUDAD VICTORIA \"\"BICENTENARIO 2010\"\""
+        },
+        {
+            "id" : 411,
+            "ds_dependencia" : "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DE IXTAPALUCA"
+        },
+        {
+            "id" : 131,
+            "ds_dependencia" : "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DE LA PENINSULA DE YUCATAN"
+        },
+        {
+            "id" : 220,
+            "ds_dependencia" : "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DE OAXACA"
+        },
+        {
+            "id" : 418,
+            "ds_dependencia" : "HOSPITAL REGIONAL DE ALTA ESPECIALIDAD DEL BAJIO"
+        },
+        {
+            "id" : 286,
+            "ds_dependencia" : "IMPRESORA Y ENCUADERNADORA PROGRESO, S.A. DE C.V."
+        },
+        {
+            "id" : 325,
+            "ds_dependencia" : "INFOTEC CENTRO DE INVESTIGACION E INNOVACION EN TECNOLOGIAS DE LA INFORMACION Y COMUNICACION"
+        },
+        {
+            "id" : 88,
+            "ds_dependencia" : "INFRAESTRUCTURA, COMUNICACIONES Y TRANSPORTES"
+        },
+        {
+            "id" : 113,
+            "ds_dependencia" : "INSTITUTO DE ADMINISTRACION Y AVALUOS DE BIENES NACIONALES"
+        },
+        {
+            "id" : 110,
+            "ds_dependencia" : "INSTITUTO DE ECOLOGIA, A.C."
+        },
+        {
+            "id" : 433,
+            "ds_dependencia" : "INSTITUTO DE INVESTIGACIONES \"\"DR. JOSE MARIA LUIS MORA\"\""
+        },
+        {
+            "id" : 2,
+            "ds_dependencia" : "INSTITUTO DE SALUD PARA EL BIENESTAR"
+        },
+        {
+            "id" : 47,
+            "ds_dependencia" : "INSTITUTO DE SEGURIDAD SOCIAL PARA LAS FUERZAS ARMADAS MEXICANAS"
+        },
+        {
+            "id" : 119,
+            "ds_dependencia" : "INSTITUTO DEL FONDO NACIONAL PARA EL CONSUMO DE LOS TRABAJADORES"
+        },
+        {
+            "id" : 339,
+            "ds_dependencia" : "INSTITUTO MEXICANO DE CINEMATOGRAFIA"
+        },
+        {
+            "id" : 209,
+            "ds_dependencia" : "INSTITUTO MEXICANO DE LA JUVENTUD"
+        },
+        {
+            "id" : 104,
+            "ds_dependencia" : "INSTITUTO MEXICANO DE LA PROPIEDAD INDUSTRIAL"
+        },
+        {
+            "id" : 457,
+            "ds_dependencia" : "INSTITUTO MEXICANO DE LA RADIO"
+        },
+        {
+            "id" : 289,
+            "ds_dependencia" : "INSTITUTO MEXICANO DE TECNOLOGIA DEL AGUA"
+        },
+        {
+            "id" : 342,
+            "ds_dependencia" : "INSTITUTO MEXICANO DEL PETROLEO"
+        },
+        {
+            "id" : 171,
+            "ds_dependencia" : "INSTITUTO MEXICANO DEL TRANSPORTE"
+        },
+        {
+            "id" : 348,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE ANTROPOLOGIA E HISTORIA"
+        },
+        {
+            "id" : 205,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE ASTROFISICA, OPTICA Y ELECTRONICA"
+        },
+        {
+            "id" : 108,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE BELLAS ARTES Y LITERATURA"
+        },
+        {
+            "id" : 311,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE CANCEROLOGIA"
+        },
+        {
+            "id" : 150,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE CARDIOLOGIA IGNACIO CHAVEZ"
+        },
+        {
+            "id" : 310,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE CIENCIAS MEDICAS Y NUTRICION SALVADOR ZUBIRAN"
+        },
+        {
+            "id" : 67,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE ECOLOGIA Y CAMBIO CLIMATICO"
+        },
+        {
+            "id" : 226,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE ELECTRICIDAD Y ENERGIAS LIMPIAS"
+        },
+        {
+            "id" : 263,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE ENFERMEDADES RESPIRATORIAS ISMAEL COSIO VILLEGAS"
+        },
+        {
+            "id" : 149,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE ESTUDIOS HISTORICOS DE LAS REVOLUCIONES DE MEXICO"
+        },
+        {
+            "id" : 84,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE GERIATRIA"
+        },
+        {
+            "id" : 97,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE INVESTIGACIONES FORESTALES, AGRICOLAS Y PECUARIAS"
+        },
+        {
+            "id" : 259,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE INVESTIGACIONES NUCLEARES"
+        },
+        {
+            "id" : 164,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE LA ECONOMIA SOCIAL"
+        },
+        {
+            "id" : 91,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE LA INFRAESTRUCTURA FISICA EDUCATIVA"
+        },
+        {
+            "id" : 32,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE LAS MUJERES"
+        },
+        {
+            "id" : 83,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE LAS PERSONAS ADULTAS MAYORES"
+        },
+        {
+            "id" : 329,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE LENGUAS INDIGENAS"
+        },
+        {
+            "id" : 228,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE LOS PUEBLOS INDIGENAS"
+        },
+        {
+            "id" : 338,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE MEDICINA GENOMICA"
+        },
+        {
+            "id" : 376,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE MIGRACION"
+        },
+        {
+            "id" : 233,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE NEUROLOGIA Y NEUROCIRUGIA MANUEL VELASCO SUAREZ"
+        },
+        {
+            "id" : 30,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE PEDIATRIA"
+        },
+        {
+            "id" : 332,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE PERINATOLOGIA ISIDRO ESPINOSA DE LOS REYES"
+        },
+        {
+            "id" : 294,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE PESCA Y ACUACULTURA"
+        },
+        {
+            "id" : 236,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE PSIQUIATRIA RAMON DE LA FUENTE MUNIZ"
+        },
+        {
+            "id" : 382,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE REHABILITACION LUIS GUILLERMO IBARRA IBARRA"
+        },
+        {
+            "id" : 121,
+            "ds_dependencia" : "INSTITUTO NACIONAL DE SALUD PUBLICA"
+        },
+        {
+            "id" : 188,
+            "ds_dependencia" : "INSTITUTO NACIONAL DEL DERECHO DE AUTOR"
+        },
+        {
+            "id" : 345,
+            "ds_dependencia" : "INSTITUTO NACIONAL DEL SUELO SUSTENTABLE"
+        },
+        {
+            "id" : 322,
+            "ds_dependencia" : "INSTITUTO NACIONAL PARA EL DESARROLLO DE CAPACIDADES DEL SECTOR RURAL, A.C."
+        },
+        {
+            "id" : 274,
+            "ds_dependencia" : "INSTITUTO NACIONAL PARA EL FEDERALISMO Y EL DESARROLLO MUNICIPAL"
+        },
+        {
+            "id" : 135,
+            "ds_dependencia" : "INSTITUTO NACIONAL PARA LA EDUCACION DE LOS ADULTOS"
+        },
+        {
+            "id" : 303,
+            "ds_dependencia" : "INSTITUTO PARA DEVOLVER AL PUEBLO LO ROBADO"
+        },
+        {
+            "id" : 510,
+            "ds_dependencia" : "INSTITUTO PARA EL DESARROLLO TÉCNICO DE LAS HACIENDAS PÚBLICAS"
+        },
+        {
+            "id" : 55,
+            "ds_dependencia" : "INSTITUTO PARA LA PROTECCION AL AHORRO BANCARIO"
+        },
+        {
+            "id" : 397,
+            "ds_dependencia" : "INSTITUTO POLITECNICO NACIONAL"
+        },
+        {
+            "id" : 390,
+            "ds_dependencia" : "INSTITUTO POTOSINO DE INVESTIGACION CIENTIFICA Y TECNOLOGICA, A.C."
+        },
+        {
+            "id" : 352,
+            "ds_dependencia" : "LABORATORIOS DE BIOLOGICOS Y REACTIVOS DE MEXICO, S.A. DE C.V."
+        },
+        {
+            "id" : 314,
+            "ds_dependencia" : "LICONSA, S.A. DE C.V."
+        },
+        {
+            "id" : 377,
+            "ds_dependencia" : "LOTERIA NACIONAL PARA LA ASISTENCIA PUBLICA"
+        },
+        {
+            "id" : 326,
+            "ds_dependencia" : "NACIONAL FINANCIERA, S.N.C."
+        },
+        {
+            "id" : 229,
+            "ds_dependencia" : "NOTIMEX, AGENCIA DE NOTICIAS DEL ESTADO MEXICANO"
+        },
+        {
+            "id" : 437,
+            "ds_dependencia" : "OFICINA"
+        },
+        {
+            "id" : 292,
+            "ds_dependencia" : "ORGANISMO COORDINADOR DE LAS UNIVERSIDADES PARA EL BIENESTAR BENITO JUÁREZ GARCÍA"
+        },
+        {
+            "id" : 234,
+            "ds_dependencia" : "ORGANISMO PROMOTOR DE INVERSIONES EN TELECOMUNICACIONES"
+        },
+        {
+            "id" : 139,
+            "ds_dependencia" : "PATRONATO DE OBRAS E INSTALACIONES DEL INSTITUTO POLITECNICO NACIONAL"
+        },
+        {
+            "id" : 304,
+            "ds_dependencia" : "POLICIA FEDERAL"
+        },
+        {
+            "id" : 232,
+            "ds_dependencia" : "PREVENCION Y READAPTACION SOCIAL"
+        },
+        {
+            "id" : 151,
+            "ds_dependencia" : "PROCURADURIA AGRARIA"
+        },
+        {
+            "id" : 100,
+            "ds_dependencia" : "PROCURADURIA DE LA DEFENSA DEL CONTRIBUYENTE"
+        },
+        {
+            "id" : 337,
+            "ds_dependencia" : "PROCURADURIA FEDERAL DE LA DEFENSA DEL TRABAJO"
+        },
+        {
+            "id" : 206,
+            "ds_dependencia" : "PROCURADURIA FEDERAL DE PROTECCION AL AMBIENTE"
+        },
+        {
+            "id" : 115,
+            "ds_dependencia" : "PROCURADURIA FEDERAL DEL CONSUMIDOR"
+        },
+        {
+            "id" : 513,
+            "ds_dependencia" : "PROCURADURÍA GENERAL DE LA REPÚBLICA"
+        },
+        {
+            "id" : 80,
+            "ds_dependencia" : "PRODUCTORA NACIONAL DE BIOLOGICOS VETERINARIOS"
+        },
+        {
+            "id" : 404,
+            "ds_dependencia" : "PRONOSTICOS PARA LA ASISTENCIA PUBLICA"
+        },
+        {
+            "id" : 40,
+            "ds_dependencia" : "RADIO EDUCACION"
+        },
+        {
+            "id" : 66,
+            "ds_dependencia" : "REGISTRO AGRARIO NACIONAL"
+        },
+        {
+            "id" : 143,
+            "ds_dependencia" : "SECRETARIA DE AGRICULTURA Y DESARROLLO RURAL"
+        },
+        {
+            "id" : 223,
+            "ds_dependencia" : "SECRETARIA DE BIENESTAR"
+        },
+        {
+            "id" : 412,
+            "ds_dependencia" : "SECRETARIA DE CULTURA"
+        },
+        {
+            "id" : 93,
+            "ds_dependencia" : "SECRETARIA DE DESARROLLO AGRARIO, TERRITORIAL Y URBANO"
+        },
+        {
+            "id" : 302,
+            "ds_dependencia" : "SECRETARIA DE ECONOMIA"
+        },
+        {
+            "id" : 427,
+            "ds_dependencia" : "SECRETARIA DE EDUCACION PUBLICA"
+        },
+        {
+            "id" : 75,
+            "ds_dependencia" : "SECRETARIA DE ENERGIA"
+        },
+        {
+            "id" : 417,
+            "ds_dependencia" : "SECRETARIA DE GOBERNACION"
+        },
+        {
+            "id" : 98,
+            "ds_dependencia" : "SECRETARIA DE HACIENDA Y CREDITO PUBLICO"
+        },
+        {
+            "id" : 283,
+            "ds_dependencia" : "SECRETARIA DE LA DEFENSA NACIONAL"
+        },
+        {
+            "id" : 293,
+            "ds_dependencia" : "SECRETARIA DE LA FUNCION PUBLICA"
+        },
+        {
+            "id" : 128,
+            "ds_dependencia" : "SECRETARIA DE MARINA"
+        },
+        {
+            "id" : 42,
+            "ds_dependencia" : "SECRETARIA DE MEDIO AMBIENTE Y RECURSOS NATURALES"
+        },
+        {
+            "id" : 350,
+            "ds_dependencia" : "SECRETARIA DE RELACIONES EXTERIORES"
+        },
+        {
+            "id" : 92,
+            "ds_dependencia" : "SECRETARIA DE SALUD"
+        },
+        {
+            "id" : 291,
+            "ds_dependencia" : "SECRETARIA DE SEGURIDAD Y PROTECCION CIUDADANA"
+        },
+        {
+            "id" : 177,
+            "ds_dependencia" : "SECRETARIA DE TURISMO"
+        },
+        {
+            "id" : 19,
+            "ds_dependencia" : "SECRETARIA DEL TRABAJO Y PREVISION SOCIAL"
+        },
+        {
+            "id" : 343,
+            "ds_dependencia" : "SECRETARIA EJECUTIVA DEL SISTEMA NACIONAL ANTICORRUPCION"
+        },
+        {
+            "id" : 401,
+            "ds_dependencia" : "SECRETARIA EJECUTIVA DEL SISTEMA NACIONAL PARA LA PROTECCION INTEGRAL DE NIÑAS, NIÑOS Y ADOLESCENTES"
+        },
+        {
+            "id" : 369,
+            "ds_dependencia" : "SECRETARIA GENERAL DEL CONSEJO NACIONAL DE POBLACION"
+        },
+        {
+            "id" : 172,
+            "ds_dependencia" : "SECRETARIADO EJECUTIVO DEL SISTEMA NACIONAL DE SEGURIDAD PUBLICA"
+        },
+        {
+            "id" : 122,
+            "ds_dependencia" : "SEGURIDAD ALIMENTARIA MEXICANA"
+        },
+        {
+            "id" : 436,
+            "ds_dependencia" : "SEGUROS DE CREDITO A LA VIVIENDA SHF, S.A. DE C.V."
+        },
+        {
+            "id" : 227,
+            "ds_dependencia" : "SERVICIO DE ADMINISTRACION TRIBUTARIA"
+        },
+        {
+            "id" : 262,
+            "ds_dependencia" : "SERVICIO DE INFORMACION AGROALIMENTARIA Y PESQUERA"
+        },
+        {
+            "id" : 194,
+            "ds_dependencia" : "SERVICIO DE PROTECCION FEDERAL"
+        },
+        {
+            "id" : 440,
+            "ds_dependencia" : "SERVICIO GEOLOGICO MEXICANO"
+        },
+        {
+            "id" : 101,
+            "ds_dependencia" : "SERVICIO NACIONAL DE INSPECCION Y CERTIFICACION DE SEMILLAS"
+        },
+        {
+            "id" : 65,
+            "ds_dependencia" : "SERVICIO NACIONAL DE SANIDAD, INOCUIDAD Y CALIDAD AGROALIMENTARIA"
+        },
+        {
+            "id" : 182,
+            "ds_dependencia" : "SERVICIO POSTAL MEXICANO"
+        },
+        {
+            "id" : 387,
+            "ds_dependencia" : "SERVICIOS A LA NAVEGACION EN EL ESPACIO AEREO MEXICANO"
+        },
+        {
+            "id" : 321,
+            "ds_dependencia" : "SERVICIOS AEROPORTUARIOS DE LA CIUDAD DE MEXICO, S.A. DE C.V."
+        },
+        {
+            "id" : 2731,
+            "ds_dependencia" : "SERVICIOS DE SALUD DEL INSTITUTO MEXICANO DEL SEGURO SOCIAL PARA EL BIENESTAR"
+        },
+        {
+            "id" : 313,
+            "ds_dependencia" : "SISTEMA NACIONAL PARA EL DESARROLLO INTEGRAL DE LA FAMILIA"
+        },
+        {
+            "id" : 89,
+            "ds_dependencia" : "SISTEMA PUBLICO DE RADIODIFUSION DEL ESTADO MEXICANO"
+        },
+        {
+            "id" : 309,
+            "ds_dependencia" : "SOCIEDAD HIPOTECARIA FEDERAL, S.N.C."
+        },
+        {
+            "id" : 392,
+            "ds_dependencia" : "TALLERES GRAFICOS DE MEXICO"
+        },
+        {
+            "id" : 315,
+            "ds_dependencia" : "TECNOLOGICO NACIONAL DE MEXICO"
+        },
+        {
+            "id" : 120,
+            "ds_dependencia" : "TELEVISION METROPOLITANA S.A. DE C.V."
+        },
+        {
+            "id" : 2266,
+            "ds_dependencia" : "TREN MAYA SA DE CV"
+        },
+        {
+            "id" : 82,
+            "ds_dependencia" : "TRIBUNAL FEDERAL DE CONCILIACION Y ARBITRAJE"
+        },
+        {
+            "id" : 371,
+            "ds_dependencia" : "TRIBUNALES AGRARIOS"
+        },
+        {
+            "id" : 297,
+            "ds_dependencia" : "UNIDAD DEL SISTEMA PARA LA CARRERA DE LAS MAESTRAS Y MAESTROS"
+        },
+        {
+            "id" : 370,
+            "ds_dependencia" : "UNIVERSIDAD ABIERTA Y A DISTANCIA DE MEXICO"
+        },
+        {
+            "id" : 73,
+            "ds_dependencia" : "UNIVERSIDAD AUTONOMA AGRARIA ANTONIO NARRO"
+        },
+        {
+            "id" : 142,
+            "ds_dependencia" : "UNIVERSIDAD AUTONOMA CHAPINGO"
+        },
+        {
+            "id" : 237,
+            "ds_dependencia" : "UNIVERSIDAD AUTONOMA METROPOLITANA"
+        },
+        {
+            "id" : 102,
+            "ds_dependencia" : "UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO"
+        },
+        {
+            "id" : 423,
+            "ds_dependencia" : "UNIVERSIDAD PEDAGOGICA NACIONAL"
+        },
+        {
+            "id" : 323,
+            "ds_dependencia" : "XE-IPN CANAL 11"
+        }
+    ]
+  }

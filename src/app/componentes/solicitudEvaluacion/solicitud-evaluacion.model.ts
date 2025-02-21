@@ -1,0 +1,34 @@
+import dayjs from 'dayjs/esm';
+import { ComboModel } from "../commons/models/combo.model";
+
+
+// Permite realizar el llenado de la información de los datos que se recuperan del backend..
+export interface ISolicitudEvaluacion {
+    id: number;
+    institucionSolicitante?: ComboModel | null;
+    solicitante?: ComboModel | null;
+    fechaSolicitud?: dayjs.Dayjs | null;
+    viaSolicitud?: ComboModel | null;
+    numeroDocumento?: string | null;
+    objetivoEvaluacion?: ComboModel | null;
+    rfc?: string | null;
+    curp?: string | null;
+    apellidoPaterno?: string | null;
+    apellidoMaterno?: string | null;
+    nombres?: string | null;
+    edad?: number | null;
+    estadoCivil?: ComboModel | null;
+    genero?: ComboModel | null;
+    escolaridad?: ComboModel | null;
+    localidad?: string | null;
+    fechaIngresoInstitucion?: dayjs.Dayjs | null;
+    motivoEvaluacion?: ComboModel | null;
+    unidadResponsable?: ComboModel | null;
+    unidadAdministrativa?: ComboModel | null;
+    puesto?: ComboModel | null;
+    nivel?: string | null;
+    funciones?: string | null | undefined;
+}
+
+// Permite realizar el llenado de la información de los datos que se van a persistir en el backend.
+export type NewSolicitudEvaluacion = Omit<ISolicitudEvaluacion, 'id'> & { id: null };

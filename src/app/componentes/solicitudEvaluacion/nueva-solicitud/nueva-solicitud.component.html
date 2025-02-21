@@ -1,86 +1,99 @@
 <div class="form-container">
     <h3 class="text-primary">Datos de Solicitud</h3>
     <hr class="red">
-    <form (ngSubmit)="enviarSolicitud()">
+    <form name="solicitudForm" [formGroup]="solicitudForm" (ngSubmit)="enviarSolicitud()">
       <div class="row">
         <!-- Institución Solicitante -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">Institución Solicitante</label>
-          <select class="form-select" [(ngModel)]="solicitud.institucion" name="institucion" required>
-            <option value="" disabled selected>Seleccione una institución</option>
-            <option *ngFor="let inst of instituciones" [value]="inst">{{ inst }}</option>
+          <label class="form-label" for="field_intitucion">Institución Solicitante</label>
+          <select class="form-control" id="field_intitucion" data-cy="institucion" name="institucion" formControlName="institucionSolicitante" required>
+            <option [ngValue]="null" disabled selected>--Selecione una institución--</option>
+            @for (institucion of instituciones; track $index) {
+              <option [ngValue]="institucion">{{ institucion.label }}</option>
+            }
           </select>
         </div>
         <!-- Solicitante -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">Solicitante</label>
-          <select class="form-select" [(ngModel)]="solicitud.solicitante" name="solicitante" required>
-            <option value="" disabled selected>Seleccione un solicitante</option>
-            <option *ngFor="let sol of solicitantes" [value]="sol">{{ sol }}</option>
+          <label class="form-label" for="field_solicitante">Solicitante</label>
+          <select class="form-select" id="field_solicitante" data-cy="solicitante" name="solicitante" formControlName="solicitante" required>
+            <option [ngValue]="null" disabled selected>--Seleccione un solicitante--</option>
+            <option [ngValue]="sol" *ngFor="let sol of solicitantes" [value]="sol.value">{{ sol.label | uppercase }}</option>
           </select>
         </div>
         <!-- Fecha de Solicitud -->
         <div class="col-md-4 mb-3">
-            <label class="form-label">Fecha de Solicitud</label>
-            <input type="date" class="form-control" [(ngModel)]="solicitud.fechaSolicitud" name="fechaSolicitud" required>
+            <label class="form-label" for="field_fechaSolicitud">Fecha de Solicitud</label>
+            <input type="date" class="form-control" id="field_fechaSolicitud" formControlName="fechaSolicitud" name="fechaSolicitud" required>
         </div>
       </div>
+
       <div class="row">
         <!-- Vía de Solicitud -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">Vía de Solicitud</label>
-          <select class="form-select" [(ngModel)]="solicitud.viaSolicitud" name="viaSolicitud" required>
-            <option value="" disabled selected>Seleccione una vía</option>
-            <option *ngFor="let via of viasSolicitud" [value]="via">{{ via }}</option>
+          <label class="form-label" for="field_viaSolicitud">Vía de Solicitud</label>
+          <select class="form-select" id="viaSolicitud" data-cy="viaSolicitud" name="viaSolicitud" formControlName="viaSolicitud" required>
+            <option [ngValue]="null" disabled selected>--Seleccione una vía--</option>
+            <option [ngValue]="via" *ngFor="let via of viasSolicitud" [value]="via.value">{{ via.label | uppercase }}</option>
           </select>
         </div>
         <!-- Número de Documento -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">Número de Documento</label>
-          <input type="text" class="form-control" [(ngModel)]="solicitud.numeroDocumento" name="numeroDocumento" required>
+          <label class="form-label" for="field_numeroDocumento">Número de Documento</label>
+          <input type="text" class="form-control" id="field_numeroDocumento" formControlName="numeroDocumento" name="numeroDocumento" required (input)="transformToUppercase($event, 'numeroDocumento')">
         </div>
         <!-- Objetivo de Evaluación -->
         <div class="col-md-4 mb-3">
-            <label class="form-label">Objetivo de Evaluación</label>
-            <select class="form-select" [(ngModel)]="solicitud.objetivoEvaluacion" name="objetivoEvaluacion" required>
-                <option value="" disabled selected>Seleccione un objetivo</option>
-                <option *ngFor="let obj of objetivosEvaluacion" [value]="obj">{{ obj }}</option>
+            <label class="form-label" for="field_objetivoEvaluacion">Objetivo de Evaluación</label>
+            <select class="form-select" id="field_objetivoEvaluacion" data-cy="objetivoEvaluacion" name="objetivoEvaluacion" formControlName="objetivoEvaluacion" required>
+                <option [ngValue]="null" disabled selected>--Seleccione un objetivo--</option>
+                <option [ngValue]="obj" *ngFor="let obj of objetivosEvaluacion" [value]="obj.value">{{ obj.label | uppercase }}</option>
             </select>
         </div>
       </div>
 
+
       <h3 class="text-primary">Datos de Candidato</h3>
       <hr class="red">
+
       <div class="row">
         <!-- RFC -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">RFC</label>
-          <input type="text" class="form-control" [(ngModel)]="solicitud.rfc" name="rfc" required>
+          <label class="form-label" for="field_rfc">RFC {{solicitudForm.get('rfc')?.value}}</label>
+          <input type="text" class="form-control" id="field_rfc" formControlName="rfc" name="rfc" required 
+          [ngClass]="{'is-invalid': solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched}">
+          <div *ngIf="solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched" class="invalid-feedback">
+            <span *ngIf="solicitudForm.get('rfc')?.hasError('required')">El RFC es obligatorio.</span>
+            <span *ngIf="solicitudForm.get('rfc')?.hasError('pattern')">Formato incorrecto de RFC.</span>
+          </div>
         </div>
-
         <!-- CURP -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">CURP</label>
-          <input type="text" class="form-control" [(ngModel)]="solicitud.curp" name="curp" required>
+          <label class="form-label" for="field_curp">CURP</label>
+          <input type="text" class="form-control" id="field_curp" formControlName="curp" name="curp" required
+          [ngClass]="{'is-invalid': solicitudForm.get('curp')?.invalid && solicitudForm.get('curp')?.touched}">
+          <div *ngIf="solicitudForm.get('curp')?.invalid && solicitudForm.get('curp')?.touched" class="invalid-feedback">
+            <span *ngIf="solicitudForm.get('curp')?.hasError('required')">El CURP es obligatorio.</span>
+            <span *ngIf="solicitudForm.get('curp')?.hasError('pattern')">Formato incorrecto de CURP.</span>
+          </div>
         </div>
-
       </div>
 
       <div class="row">
         <!-- Apellido Paterno -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">Apellido Paterno</label>
-          <input type="text" class="form-control" [(ngModel)]="solicitud.apellidoPaterno" name="apellidoPaterno" required>
+          <label class="form-label" for="field_apellidoPaterno" >Apellido Paterno</label>
+          <input type="text" class="form-control" id="field_apellidoPaterno" formControlName="apellidoPaterno" name="apellidoPaterno" required (input)="transformToUppercase($event, 'apellidoPaterno')">
         </div>
         <!-- Apellido Materno -->
         <div class="col-md-4 mb-3">
           <label class="form-label">Apellido Materno</label>
-          <input type="text" class="form-control" [(ngModel)]="solicitud.apellidoMaterno" name="apellidoMaterno">
+          <input type="text" class="form-control" formControlName="apellidoMaterno" name="apellidoMaterno" (input)="transformToUppercase($event, 'apellidoMaterno')">
         </div>
         <!-- Nombre -->
         <div class="col-md-4 mb-3">
           <label class="form-label">Nombre</label>
-          <input type="text" class="form-control" [(ngModel)]="solicitud.nombre" name="nombre" required>
+          <input type="text" class="form-control" formControlName="nombres" name="nombre" required (input)="transformToUppercase($event, 'nombres')">
         </div>
       </div>
 
@@ -88,88 +101,90 @@
         <!-- Edad -->
         <div class="col-md-3 mb-3">
           <label class="form-label">Edad</label>
-          <input type="number" class="form-control" [(ngModel)]="solicitud.edad" name="edad" required>
+          <input type="number" class="form-control" formControlName="edad" name="edad" required>
         </div>
         <!-- Estado Civil -->
         <div class="col-md-3 mb-3">
           <label class="form-label">Estado Civil</label>
-          <select class="form-select" [(ngModel)]="solicitud.estadoCivil" name="estadoCivil" required>
-            <option *ngFor="let estado of estadosCiviles" [value]="estado">{{ estado }}</option>
+          <select class="form-select" formControlName="estadoCivil" name="estadoCivil" required>
+            <option [ngValue]="null" disabled selected>--Seleccione--</option>
+            <option [ngValue]="estado"  *ngFor="let estado of estadosCiviles" [value]="estado.value">{{ estado.label | uppercase }}</option>
           </select>
         </div>
         <!-- Género -->
-        <div class="col-md-3 mb-3">
-          <label class="form-label">Género</label>
-          <select class="form-select" [(ngModel)]="solicitud.genero" name="genero" required>
-            <option *ngFor="let genero of generos" [value]="genero">{{ genero }}</option>
+         <div class="col-md-3 mb-3">
+          <label class="form-label" for="field_genero">Género</label>
+          <select class="form-select" id="field_genero" formControlName="genero" name="genero" required>
+            <option [ngValue]="null" disabled selected>--Seleccione--</option>
+            <option *ngFor="let genero of generos" [value]="genero">{{ genero | uppercase }}</option>
           </select>
         </div>
         <!-- Escolaridad -->
         <div class="col-md-3 mb-3">
-          <label class="form-label">Escolaridad</label>
-          <select class="form-select" [(ngModel)]="solicitud.escolaridad" name="escolaridad" required>
-            <option *ngFor="let nivel of escolaridades" [value]="nivel">{{ nivel }}</option>
+          <label class="form-label" for="field_escolaridad">Escolaridad</label>
+          <select class="form-select" id="field_escolaridad" formControlName="escolaridad" name="escolaridad" required>
+            <option [ngValue]="null" disabled selected>--Seleccione--</option>
+            <option *ngFor="let nivel of escolaridades" [value]="nivel">{{ nivel | uppercase }}</option>
           </select>
         </div>
       </div>
 
       <div class="row">
-
         <!-- Localidad -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">Localidad</label>
-          <select class="form-select" [(ngModel)]="solicitud.localidad" name="localidad" required>
-            <option *ngFor="let estado of estados" [value]="estado">{{ estado }}</option>
+          <label class="form-label" for="field_localidad">Localidad</label>
+          <select class="form-select" id="field_localidad" formControlName="localidad" name="localidad" required>
+            <option [ngValue]="null" disabled selected>--Seleccione--</option>
+            <option *ngFor="let estado of estados" [value]="estado">{{ estado | uppercase }}</option>
           </select>
         </div>
         <!-- Fecha de Solicitud -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">Fecha de Ingreso a la Instituci&oacute;n</label>
-          <input type="date" class="form-control" [(ngModel)]="solicitud.fechaIngreso" name="fechaIngreso" required>
+          <label class="form-label" for="field_fechaIngreso">Fecha de Ingreso a la Instituci&oacute;n</label>
+          <input type="date" class="form-control" id="field_fechaIngreso" formControlName="fechaIngresoInstitucion" name="fechaIngresoInstitucion" required>
         </div>
 
         <!-- Motivo de Evaluación -->
         <div class="col-md-4 mb-3">
-          <label class="form-label">Motivo de Evaluación</label>
-          <select class="form-select" [(ngModel)]="solicitud.motivoEvaluacion" name="motivoEvaluacion" required>
-            <option *ngFor="let motivo of motivosEvaluacion" [value]="motivo">{{ motivo }}</option>
+          <label class="form-label" for="field_motivoEvaluacion">Motivo de Evaluación</label>
+          <select class="form-select" id="field_motivoEvaluacion"  formControlName="motivoEvaluacion" name="motivoEvaluacion" required>
+            <option [ngValue]="null" disabled selected>--Seleccione--</option>
+            <option *ngFor="let motivo of motivosEvaluacion" [value]="motivo">{{ motivo | uppercase }}</option>
           </select>
         </div>
-
       </div>
-
+      
       <div class="row">
-
         <!-- Unidad Responsable -->
-        <div class="col-md-4 mb-3">
-          <label class="form-label">Unidad Responsable</label>
-          <select class="form-select" [(ngModel)]="solicitud.unidadResponsable" name="unidadResponsable" required>
-            <option *ngFor="let unidad of unidadesResponsables" [value]="unidad">{{ unidad }}</option>
+        <div class="col-md-3 mb-3">
+          <label class="form-label" for="field_unidadResponsable">Unidad Responsable</label>
+          <select class="form-select" id="field_unidadResponsable" formControlName="unidadResponsable" name="unidadResponsable" required>
+            <option [ngValue]="null" disabled selected>--Seleccione--</option>
+            <option *ngFor="let unidad of unidadesResponsables" [value]="unidad">{{ unidad | uppercase }}</option>
           </select>
         </div>
         <!-- Unidad Administrativa -->
-        <div class="col-md-4 mb-3">
-          <label class="form-label">Unidad Administrativa</label>
-          <select class="form-select" [(ngModel)]="solicitud.unidadAdministrativa" name="unidadAdministrativa" required>
-            <option *ngFor="let unidad of unidadesAdministrativas" [value]="unidad">{{ unidad }}</option>
+        <div class="col-md-3 mb-3">
+          <label class="form-label" for="field_unidadAdministrativa">Unidad Administrativa</label>
+          <select class="form-select" id="field_unidadAdministrativa" formControlName="unidadAdministrativa" name="unidadAdministrativa" required>
+            <option [ngValue]="null" disabled selected>--Seleccione--</option>
+            <option *ngFor="let unidad of unidadesAdministrativas" [value]="unidad">{{ unidad | uppercase }}</option>
           </select>
         </div>
-      </div>
-
-      <div class="row">
-
         <!-- Puesto -->
-        <div class="col-md-4 mb-3">
-          <label class="form-label">Puesto</label>
-          <select class="form-select" [(ngModel)]="solicitud.puesto" name="puesto" required>
-            <option *ngFor="let puesto of puestos" [value]="puesto">{{ puesto }}</option>
+        <div class="col-md-3 mb-3">
+          <label class="form-label" for="field_puesto">Puesto</label>
+          <select class="form-select" id="field_puesto" formControlName="puesto" name="puesto" required>
+            <option [ngValue]="null" disabled selected>--Seleccione--</option>
+            <option *ngFor="let puesto of puestos" [value]="puesto">{{ puesto | uppercase }}</option>
           </select>
         </div>
         <!-- Nivel -->
-        <div class="col-md-4 mb-3">
-          <label class="form-label">Nivel</label>
-          <select class="form-select" [(ngModel)]="solicitud.nivel" name="nivel" required>
-            <option *ngFor="let nivel of niveles" [value]="nivel">{{ nivel }}</option>
+        <div class="col-md-3 mb-3">
+          <label class="form-label" for="field_nivel">Nivel</label>
+          <select class="form-select" id="field_nivel" formControlName="nivel" name="nivel" required>
+            <option [ngValue]="null" disabled selected>--Seleccione--</option>
+            <option *ngFor="let nivel of niveles" [value]="nivel">{{ nivel | uppercase }}</option>
           </select>
         </div>
       </div>
@@ -177,11 +192,10 @@
       <div class="row">
         <!-- Funciones (Texto Ampliado) -->
         <div class="col-md-12 mb-3">
-          <label class="form-label">Funciones</label>
-          <textarea class="form-control" [(ngModel)]="solicitud.funciones" name="funciones" rows="3" required></textarea>
+          <label class="form-label" for="field_funciones">Funciones</label>
+          <textarea class="form-control" id="field_funciones" formControlName="funciones" name="funciones" rows="3" required (input)="transformToUppercase($event, 'funciones')"></textarea>
         </div>
       </div>
-
 
       <div class="row">
         <div class="col-md-8 mb-3">&nbsp;</div>
@@ -191,11 +205,10 @@
         <div class="col-md-2 mb-3">
             <!-- Botón de Enviar -->
             <div class="text-center">
-                <button type="button" class="btn btn-primary" (click)="enviarSolicitud()" ><i class="bi bi-person-add"></i> Agregar Persona</button>
+                <button type="submit" id="save-entity" [disabled]="solicitudForm.invalid" class="btn btn-primary"><i class="bi bi-person-add"></i> Agregar Persona</button>
             </div>
         </div>
       </div>
     </form>
     <app-notificacion></app-notificacion>
   </div>
-  

@@ -57,3 +57,20 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Para pruebas locales orientadas solo al front se implementa ocupando *json-server*
+
+Para instalarlo:
+
+```bash
+npm install -g json-server
+```
+
+La base de datos temporal, se almacena en el archivo: db.json en la raíz de tu proyecto, la cual almacena los datos de ejemplo.
+
+
+Para levantar el servidor, ejecuta el siguiente comando para iniciar el servidor en el puerto 3000:
+
+```bash
+json-server --watch db.json --port 3000
+```
