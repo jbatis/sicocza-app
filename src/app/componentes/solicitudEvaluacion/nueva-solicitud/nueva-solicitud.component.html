@@ -52,14 +52,13 @@
         </div>
       </div>
 
-
       <h3 class="text-primary">Datos de Candidato</h3>
       <hr class="red">
 
       <div class="row">
         <!-- RFC -->
         <div class="col-md-4 mb-3">
-          <label class="form-label" for="field_rfc">RFC {{solicitudForm.get('rfc')?.value}}</label>
+          <label class="form-label" for="field_rfc">RFC</label>
           <input type="text" class="form-control" id="field_rfc" formControlName="rfc" name="rfc" required 
           [ngClass]="{'is-invalid': solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched}">
           <div *ngIf="solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched" class="invalid-feedback">
@@ -108,15 +107,15 @@
           <label class="form-label">Estado Civil</label>
           <select class="form-select" formControlName="estadoCivil" name="estadoCivil" required>
             <option [ngValue]="null" disabled selected>--Seleccione--</option>
-            <option [ngValue]="estado"  *ngFor="let estado of estadosCiviles" [value]="estado.value">{{ estado.label | uppercase }}</option>
+            <option [ngValue]="estadoCivil"  *ngFor="let estadoCivil of estadosCiviles" [value]="estadoCivil.value">{{ estadoCivil.label | uppercase }}</option>
           </select>
         </div>
         <!-- Género -->
          <div class="col-md-3 mb-3">
-          <label class="form-label" for="field_genero">Género</label>
+          <label class="form-label" for="field_genero">Género </label>
           <select class="form-select" id="field_genero" formControlName="genero" name="genero" required>
             <option [ngValue]="null" disabled selected>--Seleccione--</option>
-            <option *ngFor="let genero of generos" [value]="genero">{{ genero | uppercase }}</option>
+            <option [ngValue]="genero" *ngFor="let genero of generos" [value]="genero.value">{{ genero.label| uppercase }}</option>
           </select>
         </div>
         <!-- Escolaridad -->
@@ -124,7 +123,7 @@
           <label class="form-label" for="field_escolaridad">Escolaridad</label>
           <select class="form-select" id="field_escolaridad" formControlName="escolaridad" name="escolaridad" required>
             <option [ngValue]="null" disabled selected>--Seleccione--</option>
-            <option *ngFor="let nivel of escolaridades" [value]="nivel">{{ nivel | uppercase }}</option>
+            <option [ngValue]="escolaridad" *ngFor="let escolaridad of escolaridades" [value]="escolaridad.value">{{ escolaridad.label| uppercase }}</option>
           </select>
         </div>
       </div>
@@ -135,7 +134,7 @@
           <label class="form-label" for="field_localidad">Localidad</label>
           <select class="form-select" id="field_localidad" formControlName="localidad" name="localidad" required>
             <option [ngValue]="null" disabled selected>--Seleccione--</option>
-            <option *ngFor="let estado of estados" [value]="estado">{{ estado | uppercase }}</option>
+            <option [ngValue]="localidad" *ngFor="let localidad of estados" [value]="localidad.value">{{ localidad.label| uppercase }}</option>
           </select>
         </div>
         <!-- Fecha de Solicitud -->
@@ -149,7 +148,7 @@
           <label class="form-label" for="field_motivoEvaluacion">Motivo de Evaluación</label>
           <select class="form-select" id="field_motivoEvaluacion"  formControlName="motivoEvaluacion" name="motivoEvaluacion" required>
             <option [ngValue]="null" disabled selected>--Seleccione--</option>
-            <option *ngFor="let motivo of motivosEvaluacion" [value]="motivo">{{ motivo | uppercase }}</option>
+            <option [ngValue]="motivo" *ngFor="let motivo of motivosEvaluacion" [value]="motivo.value">{{ motivo.label| uppercase }}</option>
           </select>
         </div>
       </div>
@@ -160,7 +159,7 @@
           <label class="form-label" for="field_unidadResponsable">Unidad Responsable</label>
           <select class="form-select" id="field_unidadResponsable" formControlName="unidadResponsable" name="unidadResponsable" required>
             <option [ngValue]="null" disabled selected>--Seleccione--</option>
-            <option *ngFor="let unidad of unidadesResponsables" [value]="unidad">{{ unidad | uppercase }}</option>
+            <option [ngValue]="unidad" *ngFor="let unidad of unidadesResponsables" [value]="unidad.value">{{ unidad.label| uppercase }}</option>
           </select>
         </div>
         <!-- Unidad Administrativa -->
@@ -168,7 +167,7 @@
           <label class="form-label" for="field_unidadAdministrativa">Unidad Administrativa</label>
           <select class="form-select" id="field_unidadAdministrativa" formControlName="unidadAdministrativa" name="unidadAdministrativa" required>
             <option [ngValue]="null" disabled selected>--Seleccione--</option>
-            <option *ngFor="let unidad of unidadesAdministrativas" [value]="unidad">{{ unidad | uppercase }}</option>
+            <option [ngValue]="unidad" *ngFor="let unidad of unidadesAdministrativas" [value]="unidad.value">{{ unidad.label| uppercase }}</option>
           </select>
         </div>
         <!-- Puesto -->
@@ -176,7 +175,7 @@
           <label class="form-label" for="field_puesto">Puesto</label>
           <select class="form-select" id="field_puesto" formControlName="puesto" name="puesto" required>
             <option [ngValue]="null" disabled selected>--Seleccione--</option>
-            <option *ngFor="let puesto of puestos" [value]="puesto">{{ puesto | uppercase }}</option>
+            <option [ngValue]="puesto" *ngFor="let puesto of puestos" [value]="puesto.value">{{ puesto.label| uppercase }}</option>
           </select>
         </div>
         <!-- Nivel -->
@@ -184,7 +183,7 @@
           <label class="form-label" for="field_nivel">Nivel</label>
           <select class="form-select" id="field_nivel" formControlName="nivel" name="nivel" required>
             <option [ngValue]="null" disabled selected>--Seleccione--</option>
-            <option *ngFor="let nivel of niveles" [value]="nivel">{{ nivel | uppercase }}</option>
+            <option [ngValue]="nivel" *ngFor="let nivel of niveles" [value]="nivel.value">{{ nivel.label| uppercase }}</option>
           </select>
         </div>
       </div>

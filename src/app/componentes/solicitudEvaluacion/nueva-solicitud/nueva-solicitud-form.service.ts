@@ -148,7 +148,7 @@ export class SolicitudFormService {
      * @param form FormGroup asociado con la GUI y el contenido de un formulario de solicitud de evaluación.
      * @returns Datos de la solicitud de evaluación.
      */
-    public getSolicitudEvaluacionFormGroup(form: SolicitudEvaluacionFormGroup): ISolicitudEvaluacion | NewSolicitudEvaluacion {
+    public getSolicitudEvaluacion(form: SolicitudEvaluacionFormGroup): ISolicitudEvaluacion | NewSolicitudEvaluacion {
         return this.doParseSolicitudEvaluacionToSolicitudEvaluacionRawValue(form.getRawValue() as SolicitudEvaluacionFormRawValue | NewSolicitudEvaluacionFormRawValue);
     }
 

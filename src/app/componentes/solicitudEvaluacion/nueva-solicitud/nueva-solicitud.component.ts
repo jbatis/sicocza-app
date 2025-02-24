@@ -7,6 +7,9 @@ import { NotificacionService } from '../../commons/notificacion/notificacion.ser
 import { SolicitudFormService } from './nueva-solicitud-form.service';
 import { ComboModel } from '../../commons/models/combo.model';
 import { SolicitudEvaluacionServiceService } from '../service/solicitud-evaluacion.service';
+import { finalize, Observable } from 'rxjs';
+import { HttpResponse } from '@angular/common/http';
+import { ISolicitudEvaluacion, ResponseSolictudEvaluacion } from '../solicitud-evaluacion.model';
 
 @Component({
   selector: 'app-nueva-solicitud',
@@ -31,7 +34,40 @@ export class NuevaSolicitudComponent {
   public viasSolicitud: ComboModel[] = [];
   public objetivosEvaluacion: ComboModel[] = [];
   public estadosCiviles: ComboModel[] = [];
+  public estados: ComboModel[] = [];
+  public puestos: ComboModel[] = [];
+  public niveles: ComboModel[] = [];
+  public unidadesResponsables: ComboModel[] = [];
+  public generos: ComboModel[] = [
+    { value: 1, label: 'Masculino' },
+    { value: 2, label: 'Femenino' }
+  ];
+  public escolaridades: ComboModel[] = [
+    { value: 1, label: 'Primaria' },
+    { value: 2, label: 'Secundaria' },
+    { value: 3, label: 'Bachillerato o equivalente' },
+    { value: 4, label: 'Licenciatura' },
+    { value: 5, label: 'Maestría' },
+    { value: 6, label: 'Doctorado' }
+  ];
+  public motivosEvaluacion: ComboModel[] = [
+    { value: 1, label: 'Nuevo ingreso' },
+    { value: 2, label: 'Reingreso' },
+    { value: 3, label: 'Permanencia' },
+    { value: 4, label: 'Vigencia' }
+  ];
+  public unidadesAdministrativas: ComboModel[] = [
+    { value: 1, label: 'Unidad Administrativa 1' },
+    { value: 2, label: 'Unidad Administrativa 2' },
+    { value: 3, label: 'Unidad Administrativa 3' },
+    { value: 4, label: 'Unidad Administrativa 4' }
+  ];
+  
 
+  /**
+   * Constructor
+   * @param router 
+   */
   constructor(private router: Router) {
     this.solicitudEvaluacionServiceService.getInstituciones().subscribe(data => {
       this.instituciones = data;
@@ -48,30 +84,70 @@ export class NuevaSolicitudComponent {
     this.solicitudEvaluacionServiceService.getEstadosCiviles().subscribe(data => {
       this.estadosCiviles = data;
     });
+    this.solicitudEvaluacionServiceService.getEstados().subscribe(data => {
+      this.estados = data;
+    });
+    this.solicitudEvaluacionServiceService.getPuestos().subscribe(data => {
+      this.puestos = data;
+    });
+    this.solicitudEvaluacionServiceService.getNiveles().subscribe(data => {
+      this.niveles = data;
+    });
+    this.solicitudEvaluacionServiceService.getUnidadesResponsables().subscribe(data => {
+      this.unidadesResponsables = data;
+    });
   }
 
   // Catalogos y/o servicios
-  public generos = ['Masculino', 'Femenino'];
-  public escolaridades = ['Primaria', 'Secundaria', 'Preparatoria', 'Licenciatura', 'Maestría', 'Doctorado'];
-  public estados = ['Aguascalientes', 'Baja California', 'Campeche', 'Chiapas', 'Chihuahua', 'CDMX', 'Estado de México']; // Estados de prueba
-  public motivosEvaluacion = ['Promoción', 'Reubicación', 'Evaluación anual'];
-  public puestos = ['Analista', 'Coordinador', 'Gerente', 'Director'];
-  public niveles = ['Nivel 1', 'Nivel 2', 'Nivel 3'];
-  public unidadesResponsables = ['Recursos Humanos', 'Finanzas', 'Tecnología'];
-  public unidadesAdministrativas = ['Administración', 'Logística', 'Operaciones'];
 
   public enviarSolicitud() {
-    this.toastService.show('Operación exitosa!', 'success');
+    
+    const solicitud = this.solicitudFormService.getSolicitudEvaluacion(this.solicitudForm);
+    if (solicitud.id == null) {
+      this.subscribeToSaveResponse(this.solicitudEvaluacionServiceService.doCreate(solicitud));
+    } else {
+      
+    }
+    this.mostrarModal = true;
+    
+    /* 
     console.log('Solicitud enviada:', this.solicitudForm.getRawValue());
-
     if (this.solicitudForm.invalid) {
       this.solicitudForm.markAllAsTouched(); // Marca todos los campos como "tocados" para mostrar errores
       return;
-    }
-  
-    console.log("Formulario enviado", this.solicitudForm.value);
-
+    } */
   }
+
+  protected subscribeToSaveResponse(result: Observable<HttpResponse<ResponseSolictudEvaluacion>>): void {
+    result.pipe(
+      finalize(() => this.onSaveFinalize())).
+      subscribe({
+        next: (response) => this.onSaveSuccess(response),
+        error: (e) => this.onSaveError(e),
+    });
+  }
+
+  protected onSaveSuccess(response: HttpResponse<ResponseSolictudEvaluacion>): void {
+    console.log('Operación exitosa, para ID',response.body?.id);
+    console.log('Operación exitosa, para la data',response.body?.sp);
+    const idProceso = response.body?.id;
+    this.solicitudEvaluacionServiceService.getEstatusTask(idProceso).subscribe(
+      data => {
+      console.log('Estatus de la tarea body:', data[0].id);
+    });
+
+    this.toastService.show('Operación exitosa!', 'success');
+  }
+
+  protected onSaveError(error: any): void {
+    console.error('Error en el guardado:', error);
+    this.toastService.show('Error en en guardado!', 'error');
+  }
+
+  protected onSaveFinalize(): void {
+    //this.isSaving = false;
+  }
+
 
   regresar() {
     this.router.navigate(['/solicitud-evaluacion']); // Redirige a una ruta específica

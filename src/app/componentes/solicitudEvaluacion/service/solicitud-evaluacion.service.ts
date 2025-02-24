@@ -1,11 +1,11 @@
 import { inject, Injectable } from '@angular/core';
-import { ISolicitudEvaluacion, NewSolicitudEvaluacion } from '../solicitud-evaluacion.model';
+import { ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseSolictudEvaluacion } from '../solicitud-evaluacion.model';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
-import { ComboModel } from '../../commons/models/combo.model';
+import { ComboModel, EstatusTask } from '../../commons/models/combo.model';
 
-export type EntityResponseType = HttpResponse<ISolicitudEvaluacion>;
-
+export type EntityResponseType = HttpResponse<ResponseSolictudEvaluacion>;
+export type EstatusTaskResponseType = HttpResponse<EstatusTask>;
 
 @Injectable({
   providedIn: 'root'
@@ -14,15 +14,26 @@ export class SolicitudEvaluacionServiceService {
 
   private apiUrlBase = 'http://localhost:3000';
 
+  private apiBackendUrl = 'http://localhost:8081';
 
   protected readonly http = inject(HttpClient);
-
-  protected resourceUrl = 'api';
 
   constructor() { }
 
   public doCreate(solicitudEvaluacion: NewSolicitudEvaluacion): Observable<EntityResponseType> {
-    return this.http.post<ISolicitudEvaluacion>(this.resourceUrl, solicitudEvaluacion, { observe: 'response' });
+    const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
+    console.info(apiUrl);
+    let data = {
+      "sp": solicitudEvaluacion
+    }
+    return this.http.post<ResponseSolictudEvaluacion>(apiUrl, data, { observe: 'response' });
+  }
+
+  public getEstatusTask(id: string | undefined): Observable<EstatusTask[]> {
+    const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza/${id}/tasks`;
+    return this.http.get<EstatusTask[]>(
+      apiUrl
+    );
   }
 
   public getInstituciones(): Observable<ComboModel[]> {
@@ -31,7 +42,7 @@ export class SolicitudEvaluacionServiceService {
       map(data =>
         data.map(item => ({
           value: item.id,
-          label: item.ds_dependencia
+          label: item.institucion
         }))
       )
     );
@@ -82,4 +93,47 @@ export class SolicitudEvaluacionServiceService {
     );
   }
 
+  public getEstados(): Observable<ComboModel[]> {
+    return this.http.get<any[]>(`${this.apiUrlBase}/estados`).pipe(
+      map(data =>
+        data.map(item => ({
+          value: item.id,
+          label: item.estado
+        }))
+      )
+    );
+  }
+
+  public getPuestos(): Observable<ComboModel[]> {
+    return this.http.get<any[]>(`${this.apiUrlBase}/puestos`).pipe(
+      map(data =>
+        data.map(item => ({
+          value: item.id,
+          label: item.puesto
+        }))
+      )
+    );
+  }
+
+  public getNiveles(): Observable<ComboModel[]> {
+    return this.http.get<any[]>(`${this.apiUrlBase}/niveles`).pipe(
+      map(data =>
+        data.map(item => ({
+          value: item.id,
+          label: item.nivel
+        }))
+      )
+    );
+  }
+
+  public getUnidadesResponsables(): Observable<ComboModel[]> {
+    return this.http.get<any[]>(`${this.apiUrlBase}/unidadesResponsables`).pipe(
+      map(data =>
+        data.map(item => ({
+          value: item.id,
+          label: item.unidadResponsable
+        }))
+      )
+    );
+  }
 }
