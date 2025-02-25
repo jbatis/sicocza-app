@@ -22,7 +22,7 @@ export class EvaluacionesComponent {
   constructor(private router: Router) { }
 
   public doSend(evaluacion: any) {
-    this.router.navigate(['/turnado/evaluaciones/configurar'], { 
+    this.router.navigate(['/turnado/evaluaciones/configurar'], {
       queryParams: { evaluacion: JSON.stringify(evaluacion.tipo) }
   });
   }
