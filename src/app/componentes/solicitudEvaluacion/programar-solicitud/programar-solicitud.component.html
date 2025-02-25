@@ -1,95 +1,118 @@
 <div class="container-body">
-    <h3 class="text-primary">Detalles de Evaluación</h3>
-    <hr class="red">
-    <div class="row">
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Nombre</label>
-        <input type="text" class="form-control" value="Juan Pérez" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">RFC</label>
-        <input type="text" class="form-control" value="PEJU800101ABC" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">CURP</label>
-        <input type="text" class="form-control" value="PEJU800101HDFRRT09" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Institución</label>
-        <input type="text" class="form-control" value="Secretaría de Salud" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Puesto</label>
-        <input type="text" class="form-control" value="Médico General" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Motivo de Evaluación</label>
-        <input type="text" class="form-control" value="Renovación de Certificación" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Solicitante</label>
-        <input type="text" class="form-control" value="Dr. Roberto López" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        &nbsp;
-      </div>
+  <h3 class="text-primary">Detalles de Evaluación</h3>
+  <hr class="red">
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control" value="Juan Pérez" readonly>
     </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">RFC</label>
+      <input type="text" class="form-control" value="PEJU800101ABC" readonly>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">CURP</label>
+      <input type="text" class="form-control" value="PEJU800101HDFRRT09" readonly>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Institución</label>
+      <input type="text" class="form-control" value="Secretaría de Salud" readonly>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Puesto</label>
+      <input type="text" class="form-control" value="Médico General" readonly>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Motivo de Evaluación</label>
+      <input type="text" class="form-control" value="Renovación de Certificación" readonly>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Solicitante</label>
+      <input type="text" class="form-control" value="Dr. Roberto López" readonly>
+    </div>
+    <div class="col-md-4 mb-3">
+      &nbsp;
+    </div>
+  </div>
 
-    <h3 class="text-primary">Configuración de Fases de Evaluaciones</h3>  
-    <hr class="red">
-    <!-- Tabla Editable -->
-    <div class="table-responsive">
+  <h3 class="text-primary">Configuración de Fases de Evaluaciones</h3>
+  <hr class="red">
+  <!-- Tabla Editable -->
+  <div class="table-responsive">
     <table class="table table-striped table-hover mt-2">
-        <thead class="table-light">
+      <thead class="table-light">
         <tr>
-            <th>Fase de Evaluación</th>
-            <th>Sede de Evaluación</th>
-            <th>Fecha de Evaluación</th>
-            <th>Hora de Evaluación</th>
-            <th>Configurado</th>
+          <th>Fase de Evaluación</th>
+          <th>Sede de Evaluación</th>
+          <th>Fecha de Evaluación</th>
+          <th>Hora de Evaluación</th>
+          <th>Configurado</th>
         </tr>
-        </thead>
-        <tbody>
+      </thead>
+      <tbody>
         <tr *ngFor="let eval of evaluations">
-            <td>
-              <span>{{eval.phase}}</span>
-            </td>
-            <td>
-                <select class="form-select" style="width: 100%;" [(ngModel)]="eval.location" name="sede" required>
-                  <option value="" disabled selected>Seleccione</option>
-                  <option *ngFor="let sede of sedes" [value]="sede">{{ sede }}</option>
-                </select>
-            </td>
-            <td>
-              <input type="date" class="form-control" [(ngModel)]="eval.date">
-            </td>
-            <td>
-              <input type="time" class="form-control" [(ngModel)]="eval.time">
-            </td>
-            <td>
-              <i class="bi bi-exclamation-circle-fill"></i>
-              <!-- <i class="bi bi-check-circle-fill"></i> -->
-            </td>
+          <td>
+            <span>{{eval.phase}}</span>
+          </td>
+          <td>
+            <select class="form-select" style="width: 100%;" [(ngModel)]="eval.location" name="sede" required>
+              <option value="" disabled selected>Seleccione</option>
+              <option *ngFor="let sede of sedes" [value]="sede">{{ sede }}</option>
+            </select>
+          </td>
+          <td>
+            <input type="date" class="form-control" [(ngModel)]="eval.date">
+          </td>
+          <td>
+            <input type="time" class="form-control" [(ngModel)]="eval.time">
+          </td>
+          <td>
+            <i class="bi bi-exclamation-circle-fill"></i>
+            <!-- <i class="bi bi-check-circle-fill"></i> -->
+          </td>
         </tr>
-        </tbody>
+      </tbody>
     </table>
-    </div>
+  </div>
 
-    <hr class="red">
-    <div class="row">
-      <div class="col-md-8"></div>
-      <div class="col-md-4 d-flex flex-column">
-        <div class="row mt-auto">
-          <div class="col-md-5 mb-3">
-            <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
-          </div>
-          <div class="col-md-7 mb-3">
-            <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma()" ><i class="bi bi-person-gear"></i> Guardar Programación</button>
-          </div>
+  <hr class="red">
+  <!-- <div class="row">
+    <div class="col-md-8"></div>
+    <div class="col-md-4 d-flex flex-column">
+      <div class="row mt-auto">
+        <div class="col-md-5 mb-3">
+          <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i>
+            Regresar</button>
+        </div>
+        <div class="col-md-7 mb-3">
+          <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma()"><i
+              class="bi bi-person-gear"></i> Programar</button>
+        </div>
+        <div class="col-md-7 mb-3">
+          <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma()"><i
+              class="bi bi-person-gear"></i> Guardar Programación</button>
         </div>
       </div>
     </div>
+  </div> -->
 
-    
-  <app-notificacion></app-notificacion>
-  <app-confirmacion #confirmDialog></app-confirmacion>
+
+  <div class="row  justify-content-end">
+    <div class="col-auto">
+      <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i>
+        Regresar</button>
+    </div>
+    <div class="col-auto">
+      <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma()"><i
+          class="bi bi-person-gear"></i> Guardar Programación</button>
+    </div>
+    <div class="col-auto">
+      <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma()"><i
+          class="bi bi-person-gear"></i> Programar</button>
+    </div>
+
+  </div>
+</div>
+
+<app-notificacion></app-notificacion>
+<app-confirmacion #confirmDialog></app-confirmacion>

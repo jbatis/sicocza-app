@@ -17,14 +17,14 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy {
 
   public estatuSolicitud = ['Por Atender', 'Reprogramada'];
 
-  constructor(private router: Router) { }  
+  constructor(private router: Router) { }
 
   solicitudes = Array.from({ length: 500 }, (_, i) => ({
     nombre: `Usuario ${i + 1}`,
     rfc: `RFC${i + 1}XYZ`,
     fechaSolicitud: `2024-02-${(i % 28) + 1}`,
     institucion: `Institución ${(i % 10) + 1}`,
-    estatus: 'POR ATENDER'
+    estatus: 'POR PROGRAMAR'
   }));
 
   // Paginación
@@ -33,6 +33,7 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy {
 
   // Filtros
   public filtroRFC = '';
+  public filtroNombre = '';
   public filtroFecha = '';
   public filtroInstitucion = '';
   public filtroEstatus = '';

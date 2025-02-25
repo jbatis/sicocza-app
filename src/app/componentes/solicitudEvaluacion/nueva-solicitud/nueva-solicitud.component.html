@@ -44,7 +44,7 @@
         </div>
         <!-- Objetivo de Evaluación -->
         <div class="col-md-4 mb-3">
-            <label class="form-label" for="field_objetivoEvaluacion">Objetivo de Evaluación</label>
+            <label class="form-label" for="field_objetivoEvaluacion">Objeto de Evaluación</label>
             <select class="form-select" id="field_objetivoEvaluacion" data-cy="objetivoEvaluacion" name="objetivoEvaluacion" formControlName="objetivoEvaluacion" required>
                 <option [ngValue]="null" disabled selected>--Seleccione un objetivo--</option>
                 <option [ngValue]="obj" *ngFor="let obj of objetivosEvaluacion" [value]="obj.value">{{ obj.label | uppercase }}</option>
@@ -59,7 +59,7 @@
         <!-- RFC -->
         <div class="col-md-4 mb-3">
           <label class="form-label" for="field_rfc">RFC</label>
-          <input type="text" class="form-control" id="field_rfc" formControlName="rfc" name="rfc" required 
+          <input type="text" class="form-control" id="field_rfc" formControlName="rfc" name="rfc" required
           [ngClass]="{'is-invalid': solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched}">
           <div *ngIf="solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched" class="invalid-feedback">
             <span *ngIf="solicitudForm.get('rfc')?.hasError('required')">El RFC es obligatorio.</span>
@@ -152,7 +152,7 @@
           </select>
         </div>
       </div>
-      
+
       <div class="row">
         <!-- Unidad Responsable -->
         <div class="col-md-3 mb-3">
@@ -204,10 +204,11 @@
         <div class="col-md-2 mb-3">
             <!-- Botón de Enviar -->
             <div class="text-center">
-                <button type="submit" id="save-entity" [disabled]="solicitudForm.invalid" class="btn btn-primary"><i class="bi bi-person-add"></i> Agregar Persona</button>
+                <button type="submit" id="save-entity" [disabled]="solicitudForm.invalid" class="btn btn-primary"><i class="bi bi-person-add"></i> Agregar Solcitud</button>
             </div>
         </div>
       </div>
     </form>
     <app-notificacion></app-notificacion>
   </div>
+<!-- <app-spinner  #spinner></app-spinner> -->

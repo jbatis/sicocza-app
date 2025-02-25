@@ -7,13 +7,13 @@ import { NuevaSolicitudComponent } from './nueva-solicitud/nueva-solicitud.compo
 import { ProgramarSolicitudComponent } from './programar-solicitud/programar-solicitud.component';
 
 export const solicitudEvaluacionRoutes: Routes = [
-  { path: '', 
+  { path: '',
     component: SolicitudEvaluacionComponent,
     children: [
-      { path: 'por-atender', component: PorAtenderComponent },
+      { path: 'por-programar', component: PorAtenderComponent },
       { path: 'programadas', component: ProgramadasComponent },
       { path: 'atendidas', component: AtendidasComponent },
-      { path: '', redirectTo: 'por-atender', pathMatch: 'full' } // Ruta por defecto
+      { path: '', redirectTo: 'por-programar', pathMatch: 'full' } // Ruta por defecto
     ]
   },
   { path: 'nueva-solicitud', component: NuevaSolicitudComponent },
