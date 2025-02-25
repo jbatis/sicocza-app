@@ -10,19 +10,19 @@
       <div class="col-md-4 mb-3">
         <label class="form-label" for="field_rfc">RFC</label>
         <input type="text" class="form-control" id="field_rfc" formControlName="rfc" name="rfc" required>
-        <div *ngIf="solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched" class="invalid-feedback">
+        <!-- <div *ngIf="solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched" class="invalid-feedback">
           <span *ngIf="solicitudForm.get('rfc')?.hasError('required')">El RFC es obligatorio.</span>
           <span *ngIf="solicitudForm.get('rfc')?.hasError('pattern')">Formato incorrecto de RFC.</span>
-        </div>
+        </div> -->
       </div>
 
       <div class="col-md-4 mb-3">
         <label class="form-label" for="field_curp">CURP</label>
         <input type="text" class="form-control" id="field_curp" formControlName="curp" name="curp" required>
-        <div *ngIf="solicitudForm.get('curp')?.invalid && solicitudForm.get('curp')?.touched" class="invalid-feedback">
+        <!-- <div *ngIf="solicitudForm.get('curp')?.invalid && solicitudForm.get('curp')?.touched" class="invalid-feedback">
           <span *ngIf="solicitudForm.get('curp')?.hasError('required')">El CURP es obligatorio.</span>
           <span *ngIf="solicitudForm.get('curp')?.hasError('pattern')">Formato incorrecto de CURP.</span>
-        </div>
+        </div> -->
       </div>
 
       <div class="col-md-4 mb-3">
@@ -91,14 +91,14 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let eval of evaluations">
+        <tr >
           <td>
-            <span>{{eval.phase}}</span>
+            <span></span>
           </td>
           <td>
             <select class="form-select" style="width: 100%;" name="sede" required>
               <option value="" disabled selected>Seleccione</option>
-              <option *ngFor="let sede of sedes" [value]="sede">{{ sede }}</option>
+              <option ></option>
             </select>
           </td>
           <td>
