@@ -46,7 +46,7 @@
         <div class="col-md-4 mb-3">
             <label class="form-label" for="field_objetivoEvaluacion">Objeto de Evaluación</label>
             <select class="form-select" id="field_objetivoEvaluacion" data-cy="objetivoEvaluacion" name="objetivoEvaluacion" formControlName="objetivoEvaluacion" required>
-                <option [ngValue]="null" disabled selected>--Seleccione un objetivo--</option>
+                <option [ngValue]="null" disabled selected>--Seleccione un objeto de evaluación--</option>
                 <option [ngValue]="obj" *ngFor="let obj of objetivosEvaluacion" [value]="obj.value">{{ obj.label | uppercase }}</option>
             </select>
         </div>

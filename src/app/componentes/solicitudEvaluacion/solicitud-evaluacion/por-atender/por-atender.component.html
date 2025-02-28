@@ -1,83 +1,95 @@
 <div class="status-container">
   <h3 class="text-guin mb-0"><i class="bi bi-person-exclamation"></i> Solicitudes Por Programar</h3>
   <hr class="red">
-  <p>Solicitudes de evaluación pendientes de programar.</p>
-</div>
+  <div class="row align-items-center">
+    <div class="col-md-9">
+      <p class="mb-0">Solicitudes de evaluación pendientes de programar.</p>
+    </div>
+    <div class="col-md-3 d-flex justify-content-end">
+      <button style="width: auto;" class="btn btn-primary" (click)="doAgregaRegistro()"><i class="bi bi-bookmark-plus-fill"></i> Agrega Solicitud</button>
+    </div>
+  </div>  
 
-<!-- Filtros -->
-<div class="row">
-  <div class="col-md-2">
-    <label for="rfc">RFC:</label>
-    <input type="text" id="rfc" [(ngModel)]="filtroRFC" class="form-control" placeholder="Buscar por RFC">
-  </div>
-   <div class="col-md-2">
+  <!-- Filtros -->
+  <div class="row">
+    <div class="col-md-2">
     <label for="rfc">Nombre:</label>
-    <input type="text" id="nombre" [(ngModel)]="filtroNombre" class="form-control" placeholder="Buscar por Nombre">
-  </div>
-  <div class="col-md-2">
-    <label for="fecha">Fecha Solicitud:</label>
-    <input type="date" id="fecha" [(ngModel)]="filtroFecha" class="form-control">
-  </div>
-  <div class="col-md-2">
-    <label for="institucion">Institucion:</label>
-    <input type="text" id="institucion" [(ngModel)]="filtroInstitucion" class="form-control"
-      placeholder="Buscar por Institución">
-  </div>
-  <div class="col-md-1">
-    <label for="estatus">Estatus:</label>
-    <select class="form-select" [(ngModel)]="filtroEstatus" name="estatus">
-      <option value="">-- Seleccione un estatus --</option>
-      <option *ngFor="let estatus of estatuSolicitud" [value]="estatus">{{ estatus }}</option>
-    </select>
+    <input type="text" id="nombre" [(ngModel)]="filtro.nombre" class="form-control" placeholder="Buscar por Nombre">
+    </div>
+    <div class="col-md-2">
+      <label for="rfc">RFC:</label>
+      <input type="text" id="rfc" [(ngModel)]="filtro.rfc" class="form-control" placeholder="Buscar por RFC">
+    </div>
+    <div class="col-md-2">
+      <label for="fecha">Fecha Solicitud:</label>
+      <input type="date" id="fecha" [(ngModel)]="filtro.fechaSolicitud" class="form-control">
+    </div>
+    <div class="col-md-2">
+      <label for="institucion">Institucion:</label>
+      <input type="text" id="institucion" [(ngModel)]="filtro.institucion" class="form-control"
+        placeholder="Buscar por Institución">
+    </div>
+    <div class="col-md-2">
+      <label for="estatus">Estatus:</label>
+      <select class="form-select" [(ngModel)]="filtro.estatus" name="estatus">
+        <option value="">-- Seleccione estatus --</option>
+        <option *ngFor="let estatus of estatuSolicitud" [value]="estatus">{{ estatus }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end justify-content-end">
+      <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i
+        class="bi bi-cloud-download-fill"></i> Descargar</button>
+
+    </div>
   </div>
 
-  <div class="col-md-3 d-flex align-items-end">
-    <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i
-      class="bi bi-cloud-download-fill"></i> Descargar</button>
-  <button style="width: auto;" class="btn btn-primary" (click)="doAgregaRegistro()"><i
-      class="bi bi-bookmark-plus-fill"></i> Agrega Solicitud</button>
+  <div class="scroll-container p-3">
+    <!-- Tabla con paginación -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 25%;">Nombre</th>
+            <th style="width: 10%;">RFC</th>
+            <th style="width: 10%;">Fecha de Solicitud</th>
+            <th style="width: 35%;">Institución</th>
+            <th style="width: 10%;">Estatus</th>
+            <th style="width: 10%;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
+            <td>{{ solicitud.sp.nombres }} {{solicitud.sp.apellidoPaterno}} {{solicitud.sp.apellidoPaterno}}</td>
+            <td style="text-align: center;">{{ solicitud.sp.rfc }}</td>
+            <td style="text-align: center;">{{ solicitud.sp.fechaSolicitud }}</td>
+            <td>{{ solicitud.sp.institucionSolicitante?.label }}</td>
+            <td style="text-align: center;">{{ solicitud.sp.estatusEvaluacion | replaceUnderscore }}</td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center gap-2">
+                <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                  data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud()"><i
+                    class="bi bi-clock"></i></button>
+                <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                  data-bs-placement="top" title="Consultar/Editar"><i class="bi bi-eye"></i></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Paginación -->
+    <div class="pagination-container">
+      <pagination-controls 
+      (pageChange)="page = $event"
+      previousLabel="Anterior"
+      nextLabel="Siguiente"
+      screenReaderPaginationLabel="Paginación"
+      screenReaderPageLabel="página"
+      screenReaderCurrentLabel="Página actual">
+    </pagination-controls>
+    
+    
+
+    </div>
   </div>
-
-</div>
-
-
-
-<div class="scroll-container p-3">
-  <!-- Tabla con paginación -->
-  <div class="table-responsive">
-    <table class="table table-bordered table-hover">
-      <thead class="table-light">
-        <tr>
-          <th style="width: 25%;">Nombre</th>
-          <th style="width: 15%;">RFC</th>
-          <th style="width: 10%;">Fecha de Solicitud</th>
-          <th style="width: 30%;">Institución</th>
-          <th style="width: 10%;">Estatus</th>
-          <th style="width: 10%;">Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
-          <td>{{ solicitud.sp.nombres }}</td>
-          <td>{{ solicitud.sp.rfc }}</td>
-          <td>{{ solicitud.sp.fechaSolicitud }}</td>
-          <td>{{ solicitud.sp.institucionSolicitante?.label }}</td>
-          <td>{{ solicitud.sp.estatusEvaluacion }}</td>
-          <td class="text-center">
-            <div class="d-flex justify-content-center gap-2">
-              <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud()"><i
-                  class="bi bi-clock"></i></button>
-              <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                data-bs-placement="top" title="Consultar/Editar"><i class="bi bi-eye"></i></button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <!-- Paginación -->
-  <div class="pagination-container">
-    <pagination-controls (pageChange)="page = $event"></pagination-controls>
-  </div>
-</div>

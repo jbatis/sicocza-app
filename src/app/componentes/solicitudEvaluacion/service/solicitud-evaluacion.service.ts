@@ -3,6 +3,7 @@ import { FlujoSolicitudEvaluacion, ISolicitudEvaluacion, NewSolicitudEvaluacion,
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { ComboModel, EstatusTask } from '../../commons/models/combo.model';
+import { EstatusFlujo } from '../../commons/enums/estatus.flujo.enum';
 
 export type EntityResponseType = HttpResponse<ResponseSolictudEvaluacion>;
 export type EstatusTaskResponseType = HttpResponse<EstatusTask>;
@@ -26,13 +27,25 @@ export class SolicitudEvaluacionServiceService {
     return this.http.get<FlujoSolicitudEvaluacion[]>(apiUrl);
   }
 
-  // Filtrar solo las tareas con estatusEvaluacion = "POR_PROGRAMAR"
+  /**
+   * Permite obtener las solicitudes de evaluación que se encuentran por programar. 
+   * Con los estatus POR ATENDER y REPROGRAMADA.
+   * @returns Observable<FlujoSolicitudEvaluacion[]>
+   */
   public getFlujoSolicitudEvaluacionPorProgramar(): Observable<FlujoSolicitudEvaluacion[]> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
+    const estatusPermitidos = [EstatusFlujo.POR_ATENDER, EstatusFlujo.REPROGRAMADA];
     return this.http.get<FlujoSolicitudEvaluacion[]>(apiUrl).pipe(
-      map((tareas) => tareas.filter((t) => t.sp.estatusEvaluacion === 'POR_PROGRAMAR'))
+      map((tareas) => 
+        tareas.filter((t) => 
+          t.sp.estatusEvaluacion !== undefined && 
+          t.sp.estatusEvaluacion !== null && 
+          estatusPermitidos.includes(t.sp.estatusEvaluacion as EstatusFlujo)
+        )
+      )
     );
   }
+  
 
   public doCreate(solicitudEvaluacion: NewSolicitudEvaluacion): Observable<EntityResponseType> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
