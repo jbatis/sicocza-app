@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseSolictudEvaluacion } from '../solicitud-evaluacion.model';
+import { FlujoSolicitudEvaluacion, ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseSolictudEvaluacion } from '../solicitud-evaluacion.model';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { ComboModel, EstatusTask } from '../../commons/models/combo.model';
@@ -16,9 +16,23 @@ export class SolicitudEvaluacionServiceService {
 
   private apiBackendUrl = 'http://localhost:8081';
 
+
   protected readonly http = inject(HttpClient);
 
   constructor() { }
+
+  public getFlujoSolicitudEvaluacion(): Observable<FlujoSolicitudEvaluacion[]> {
+    const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
+    return this.http.get<FlujoSolicitudEvaluacion[]>(apiUrl);
+  }
+
+  // Filtrar solo las tareas con estatusEvaluacion = "POR_PROGRAMAR"
+  public getFlujoSolicitudEvaluacionPorProgramar(): Observable<FlujoSolicitudEvaluacion[]> {
+    const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
+    return this.http.get<FlujoSolicitudEvaluacion[]>(apiUrl).pipe(
+      map((tareas) => tareas.filter((t) => t.sp.estatusEvaluacion === 'POR_PROGRAMAR'))
+    );
+  }
 
   public doCreate(solicitudEvaluacion: NewSolicitudEvaluacion): Observable<EntityResponseType> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;

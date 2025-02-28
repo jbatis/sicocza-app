@@ -4,7 +4,7 @@ import { ComboModel } from "../commons/models/combo.model";
 
 // Permite realizar el llenado de la información de los datos que se recuperan del backend..
 export interface ISolicitudEvaluacion {
-    id: number | string;
+    id: string;
     institucionSolicitante?: ComboModel | null;
     solicitante?: ComboModel | null;
     fechaSolicitud?: dayjs.Dayjs | null;
@@ -28,6 +28,7 @@ export interface ISolicitudEvaluacion {
     puesto?: ComboModel | null;
     nivel?: ComboModel | null;
     funciones?: string | null | undefined;
+    estatusEvaluacion?: string | null;
 }
 
 // Permite realizar el llenado de la información de los datos que se van a persistir en el backend.
@@ -35,5 +36,13 @@ export type NewSolicitudEvaluacion = Omit<ISolicitudEvaluacion, 'id'> & { id: nu
 
 export type ResponseSolictudEvaluacion = {
     id: string;
+    isValidSolicitud: boolean;
     sp: NewSolicitudEvaluacion;
 }
+
+// Permite recuperar el registro del flujo de la solicitud de evaluación.
+export interface FlujoSolicitudEvaluacion {
+    id: string;
+    isValidSolicitud: boolean;
+    sp: ISolicitudEvaluacion;
+  }
