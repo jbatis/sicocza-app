@@ -36,7 +36,33 @@ type NewSolicitudEvaluacionFormRawValue = FormValueOf<NewSolicitudEvaluacion>;
 /**
  * Valores por defecto para un formulario de solicitud de evaluación.
  */
-type SolicitudEvaluacionFormDefaults = Pick<NewSolicitudEvaluacion, 'id' | 'fechaIngresoInstitucion' | 'fechaSolicitud'>;
+type SolicitudEvaluacionFormDefaults = Pick<NewSolicitudEvaluacion, 
+    'id' | 
+    'fechaIngresoInstitucion' | 
+    'fechaSolicitud'>;
+
+/**
+ * Valores que se deben de considerar para realizar las solicitudes
+ */
+type SolicitudEvaluacionResetDefaults = Pick<NewSolicitudEvaluacion, 
+    'rfc' |
+    'curp' |
+    'apellidoPaterno' |
+    'apellidoMaterno' |
+    'nombres' |
+    'edad' |
+    'estadoCivil' |
+    'genero' |
+    'escolaridad' |
+    'localidad' |
+    'fechaIngresoInstitucion' |
+    'motivoEvaluacion' |
+    'unidadResponsable' |
+    'unidadAdministrativa' |
+    'puesto' |
+    'nivel' |
+    'funciones' |
+    'estatusEvaluacion'>;
 
 /**
  * Tipo para el contenido de un formulario de solicitud de evaluación.
@@ -102,21 +128,29 @@ export class SolicitudFormService {
         return new FormGroup<SolicitudEvaluacionFormGroupContent>({
             id: new FormControl(
                 { value: solicitudEvaluacionRawValue.id, disabled: true },
-/*                 {
+                /* {
                     nonNullable: true,
                     validators: [Validators.required],
                 }, */
             ),
-            institucionSolicitante: new FormControl(solicitudEvaluacionRawValue.institucionSolicitante),
-            solicitante: new FormControl(solicitudEvaluacionRawValue.solicitante),
-
-            fechaSolicitud: new FormControl<dayjs.Dayjs | null>(
-                solicitudEvaluacionRawValue.fechaSolicitud ?? dayjs()
-            ),
-            
-            viaSolicitud: new FormControl(solicitudEvaluacionRawValue.viaSolicitud),
-            numeroDocumento: new FormControl(solicitudEvaluacionRawValue.numeroDocumento),
-            objetivoEvaluacion: new FormControl(solicitudEvaluacionRawValue.objetivoEvaluacion),
+            institucionSolicitante: new FormControl(solicitudEvaluacionRawValue.institucionSolicitante, [
+                Validators.required
+            ]),
+            solicitante: new FormControl(solicitudEvaluacionRawValue.solicitante, [
+                Validators.required
+            ]),
+            fechaSolicitud: new FormControl<dayjs.Dayjs | null>(solicitudEvaluacionRawValue.fechaSolicitud ?? dayjs(),[
+                Validators.required
+            ]),
+            viaSolicitud: new FormControl(solicitudEvaluacionRawValue.viaSolicitud, [
+                Validators.required
+            ]),
+            numeroDocumento: new FormControl(solicitudEvaluacionRawValue.numeroDocumento, [
+                Validators.required
+            ]),
+            objetivoEvaluacion: new FormControl(solicitudEvaluacionRawValue.objetivoEvaluacion, [
+                Validators.required
+            ]),
             rfc: new FormControl(solicitudEvaluacionRawValue.rfc, [
                 Validators.required,
                 Validators.pattern(RFC_REGEX)
@@ -125,21 +159,49 @@ export class SolicitudFormService {
                 Validators.required,
                 Validators.pattern(CURP_REGEX)
             ]),
-            apellidoPaterno: new FormControl(solicitudEvaluacionRawValue.apellidoPaterno),
+            apellidoPaterno: new FormControl(solicitudEvaluacionRawValue.apellidoPaterno, [
+                Validators.required
+            ]),
             apellidoMaterno: new FormControl(solicitudEvaluacionRawValue.apellidoMaterno),
-            nombres: new FormControl(solicitudEvaluacionRawValue.nombres),
-            edad: new FormControl(solicitudEvaluacionRawValue.edad),
-            estadoCivil: new FormControl(solicitudEvaluacionRawValue.estadoCivil),
-            genero: new FormControl(solicitudEvaluacionRawValue.genero),
-            escolaridad: new FormControl(solicitudEvaluacionRawValue.escolaridad),
-            localidad: new FormControl(solicitudEvaluacionRawValue.localidad),
-            fechaIngresoInstitucion: new FormControl(solicitudEvaluacionRawValue.fechaIngresoInstitucion),
-            motivoEvaluacion: new FormControl(solicitudEvaluacionRawValue.motivoEvaluacion),
-            unidadResponsable: new FormControl(solicitudEvaluacionRawValue.unidadResponsable),
-            unidadAdministrativa: new FormControl(solicitudEvaluacionRawValue.unidadAdministrativa),
-            puesto: new FormControl(solicitudEvaluacionRawValue.puesto),
-            nivel: new FormControl(solicitudEvaluacionRawValue.nivel),
-            funciones: new FormControl(solicitudEvaluacionRawValue.funciones),
+            nombres: new FormControl(solicitudEvaluacionRawValue.nombres, [
+                Validators.required
+            ]),
+            edad: new FormControl(solicitudEvaluacionRawValue.edad, [
+                Validators.required
+            ]),
+            estadoCivil: new FormControl(solicitudEvaluacionRawValue.estadoCivil, [
+                Validators.required
+            ]),
+            genero: new FormControl(solicitudEvaluacionRawValue.genero, [
+                Validators.required
+            ]),
+            escolaridad: new FormControl(solicitudEvaluacionRawValue.escolaridad, [
+                Validators.required
+            ]),
+            localidad: new FormControl(solicitudEvaluacionRawValue.localidad, [
+                Validators.required
+            ]),
+            fechaIngresoInstitucion: new FormControl(solicitudEvaluacionRawValue.fechaIngresoInstitucion, [
+                Validators.required
+            ]),
+            motivoEvaluacion: new FormControl(solicitudEvaluacionRawValue.motivoEvaluacion, [
+                Validators.required
+            ]),
+            unidadResponsable: new FormControl(solicitudEvaluacionRawValue.unidadResponsable, [
+                Validators.required
+            ]),
+            unidadAdministrativa: new FormControl(solicitudEvaluacionRawValue.unidadAdministrativa, [
+                Validators.required
+            ]),
+            puesto: new FormControl(solicitudEvaluacionRawValue.puesto, [
+                Validators.required
+            ]),
+            nivel: new FormControl(solicitudEvaluacionRawValue.nivel, [
+                Validators.required
+            ]),
+            funciones: new FormControl(solicitudEvaluacionRawValue.funciones, [
+                Validators.required
+            ]),
         });
     }
 
@@ -157,9 +219,8 @@ export class SolicitudFormService {
      * @param form FormGroup asociado con la GUI y el contenido de un formulario de solicitud de evaluación.
      * @param solicitudEvaluacion Datos de la solicitud de evaluación.
      */
-    public doResetForm(form: SolicitudEvaluacionFormGroup, solicitudEvaluacion: SolicitudEvaluacionFormGroupInput = { id: null }): void {
-        const solicitudEvaluacionRawValue = this.doParseSolicitudEvaluacionToSolicitudEvaluacionRawValue({ ...this.getFormDefaults(), ...solicitudEvaluacion });
-        form.reset(solicitudEvaluacionRawValue);
+    public doResetPartialForm(form: SolicitudEvaluacionFormGroup): void {
+        form.patchValue(this.getFormDefaultPartial());
     }
 
     /** Obtiene los valores por defecto para un formulario de solicitud de evaluación. */
@@ -168,9 +229,33 @@ export class SolicitudFormService {
         return {
           id: null,
           fechaIngresoInstitucion: currentTime,
-          fechaSolicitud: currentTime
+          fechaSolicitud: currentTime,
         };
-      }
+    }
+
+    private getFormDefaultPartial(): SolicitudEvaluacionResetDefaults {
+        const currentTime = dayjs();
+        return {
+            rfc: null,
+            curp: null,
+            apellidoPaterno: null,
+            apellidoMaterno: null,
+            nombres: null,
+            edad: null,
+            estadoCivil: null,
+            genero: null,
+            escolaridad: null,
+            localidad: null,
+            fechaIngresoInstitucion: currentTime,
+            motivoEvaluacion: null,
+            unidadResponsable: null,
+            unidadAdministrativa: null,
+            puesto: null,
+            nivel: null,
+            funciones: null,
+            estatusEvaluacion: null,
+        }
+    }
 
     /**
      * Convierte los valores del formulario de solicitud de evaluación en un objeto de solicitud de evaluación.

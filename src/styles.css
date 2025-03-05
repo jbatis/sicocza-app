@@ -183,3 +183,8 @@ tr:nth-child(even) {
 tr:hover {
   background-color: #eaeaea;
 }
+
+.obligatorio {
+  font-weight: bold;
+  color: #611232;
+}
