@@ -45,4 +45,12 @@ export interface FlujoSolicitudEvaluacion {
     id: string;
     isValidSolicitud: boolean;
     sp: ISolicitudEvaluacion;
-  }
+}
+
+// Detalla la información de la solicitud.
+export interface SolicitudExistente {
+    id: number;
+    rfc: string;
+    idSolicitud: string;
+    estatu: string;
+}

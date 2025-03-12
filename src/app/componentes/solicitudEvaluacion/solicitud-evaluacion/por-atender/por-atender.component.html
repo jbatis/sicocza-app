@@ -21,7 +21,7 @@
       <input type="text" id="rfc" [(ngModel)]="filtro.rfc" class="form-control" placeholder="Buscar por RFC">
     </div>
     <div class="col-md-2">
-      <label for="fecha">Fecha Solicitud:</label>
+      <label for="fecha">Fecha de Solicitud:</label>
       <input type="date" id="fecha" [(ngModel)]="filtro.fechaSolicitud" class="form-control">
     </div>
     <div class="col-md-2">
@@ -40,7 +40,6 @@
     <div class="col-md-2 d-flex align-items-end justify-content-end">
       <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i
         class="bi bi-cloud-download-fill"></i> Descargar</button>
-
     </div>
   </div>
 
@@ -62,7 +61,7 @@
           <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
             <td>{{ solicitud.sp.nombres }} {{solicitud.sp.apellidoPaterno}} {{solicitud.sp.apellidoPaterno}}</td>
             <td style="text-align: center;">{{ solicitud.sp.rfc }}</td>
-            <td style="text-align: center;">{{ solicitud.sp.fechaSolicitud }}</td>
+            <td style="text-align: center;">{{ solicitud.sp.fechaSolicitud | dayjsDateFormat  }}</td>
             <td>{{ solicitud.sp.institucionSolicitante?.label }}</td>
             <td style="text-align: center;">{{ solicitud.sp.estatusEvaluacion | replaceUnderscore }}</td>
             <td class="text-center">
@@ -88,8 +87,5 @@
       screenReaderPageLabel="página"
       screenReaderCurrentLabel="Página actual">
     </pagination-controls>
-    
-    
-
     </div>
   </div>

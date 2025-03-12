@@ -9,10 +9,11 @@ import { FlujoSolicitudEvaluacion } from '../../solicitud-evaluacion.model';
 import { ReplaceUnderscorePipe } from '../../../pipes/replace-underscore.pipe';
 import { EstatusFlujo } from '../../../commons/enums/estatus.flujo.enum';
 import dayjs from 'dayjs/esm';
+import { DayjsDatePipe } from '../../../pipes/dayjs-date.pipe';
 
 @Component({
   selector: 'app-por-atender',
-  imports: [CommonModule, RouterModule, NgxPaginationModule, FormsModule, ReplaceUnderscorePipe],
+  imports: [CommonModule, RouterModule, NgxPaginationModule, FormsModule, ReplaceUnderscorePipe, DayjsDatePipe],
   templateUrl: './por-atender.component.html',
   styleUrl: './por-atender.component.css'
 })
@@ -53,14 +54,17 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
   get datosFiltrados() {
     return this.tareasPorProgramar.filter(solicitud => {
       const nombreCompleto = `${solicitud.sp.nombres} ${solicitud.sp.apellidoPaterno} ${solicitud.sp.apellidoMaterno}`.toLowerCase();
-      const fechaSolicitudFormatted = solicitud.sp.fechaIngresoInstitucion
-        ? dayjs(solicitud.sp.fechaIngresoInstitucion).format('YYYY-MM-DD') : '';
+      const fechaSolicitudFormatted = solicitud.sp.fechaSolicitud
+        ? dayjs(solicitud.sp.fechaSolicitud).format('DD/MM/YYYY') : '';
       // Convertir la fecha ingresada en el input a Dayjs
       const fechaFiltro = this.filtro.fechaSolicitud ? dayjs(this.filtro.fechaSolicitud) : null;
+      console.info("fechaFiltro")
+      console.info(fechaFiltro)
+      console.info(fechaSolicitudFormatted)
       return (
         nombreCompleto.includes(this.filtro.nombre.toLowerCase()) &&
         solicitud.sp.rfc?.toLowerCase().includes(this.filtro.rfc.toLowerCase()) &&
-        (!fechaFiltro || fechaFiltro.format('YYYY-MM-DD') === fechaSolicitudFormatted) &&
+        (!fechaFiltro || fechaFiltro.format('DD/MM/YYYY') === fechaSolicitudFormatted) &&
         solicitud.sp.institucionSolicitante?.label.toLowerCase().includes(this.filtro.institucion.toLowerCase()) &&
         solicitud.sp.estatusEvaluacion?.replace('_', ' ').includes(this.filtro.estatus)
       );
@@ -90,5 +94,6 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
   public doProgramarSolicitud() {
     this.router.navigate(['/solicitud-evaluacion/programar-solicitud']);
   }
+
 
 }

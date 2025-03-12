@@ -7,12 +7,14 @@ import { NotificacionService } from '../../commons/notificacion/notificacion.ser
 import { SolicitudFormService } from './nueva-solicitud-form.service';
 import { ComboModel } from '../../commons/models/combo.model';
 import { SolicitudEvaluacionServiceService } from '../service/solicitud-evaluacion.service';
-import { finalize, forkJoin, Observable } from 'rxjs';
+import { catchError, finalize, forkJoin, from, Observable, of, switchMap, tap } from 'rxjs';
 import { HttpResponse } from '@angular/common/http';
 import {
   ISolicitudEvaluacion,
+  NewSolicitudEvaluacion,
   ResponseSolictudEvaluacion,
 } from '../solicitud-evaluacion.model';
+import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
 
 
 @Component({
@@ -22,6 +24,7 @@ import {
     FormsModule,
     NotificacionComponent,
     ReactiveFormsModule,
+    ConfirmacionComponent
   ],
   templateUrl: './nueva-solicitud.component.html',
   styleUrl: './nueva-solicitud.component.css',
@@ -29,11 +32,15 @@ import {
 export class NuevaSolicitudComponent implements OnInit {
   private toastService = inject(NotificacionService);
   private solicitudFormService = inject(SolicitudFormService);
-  private solicitudEvaluacionServiceService = inject(
-    SolicitudEvaluacionServiceService
-  );
+  private solicitudEvaluacionServiceService = inject(SolicitudEvaluacionServiceService);
 
   public mostrarModal = false;
+
+  @ViewChild('confirmDialog') 
+  public confirmDialog!: ConfirmacionComponent;
+
+  @ViewChild('confirmDialogValidate') 
+  public confirmDialogValidate!: ConfirmacionComponent;
 
   // Formulario de solicitud de evaluación
   public solicitudForm = this.solicitudFormService.createSolicitudEvaluacionFormGroup();
@@ -150,51 +157,73 @@ export class NuevaSolicitudComponent implements OnInit {
     return item.id;
   }
 
+  /**
+   * Permite realizar el guardado de la solicitud.
+   */
   public enviarSolicitud() {
-    // this.spinner.mostrar();
     const solicitud = this.solicitudFormService.getSolicitudEvaluacion(this.solicitudForm);
-    if (solicitud.id == null) {
-      this.subscribeToSaveResponse(this.solicitudEvaluacionServiceService.doCreate(solicitud));
-    } else {
-    }
-    this.mostrarModal = true;
+    // Asegurar que id sea null antes de llamar a doCreate
+    const nuevaSolicitud: NewSolicitudEvaluacion = { ...solicitud, id: null };
+    const rfc = this.solicitudForm.get('rfc')?.value ?? '';
+    this.mostrarDialogoConfirmacion().subscribe( confirmado => {
+      // si el usuario confirma que si decea guardar, entonces... 
+      if (confirmado == true) {
+        this.solicitudEvaluacionServiceService.validarSolicitudPorRfc(rfc).pipe(
+          switchMap(solicitudes => {
+            if (solicitudes.length > 0) {
+              // Si hay registros, preguntar al usuario si desea continuar
+              const msgValidacionRFC = `El RFC ${rfc} ingresado ya existe, deseas continuar?`;
+              return this.mostrarDialogoConfirmacionValidate(msgValidacionRFC).pipe(
+                switchMap(confirmado => {
+                  if (confirmado == true) {
+                    return this.solicitudEvaluacionServiceService.doCreate(nuevaSolicitud);
+                  } else {
+                    return of(null); // Se cancela la operación
+                  }
+                })
+              );
+            } else {
+              // Si no hay registros, se crea la solicitud de inmediato
+              return this.solicitudEvaluacionServiceService.doCreate(nuevaSolicitud);
+            }
+          }),
+          catchError(error => {
+            console.error('Error en el proceso:', error);
+            this.toastService.show('Error en en guardado!', 'error');
+            return of(null);
+          })
+        ).subscribe(response => {
+          if (response) {
+            console.log('Solicitud creada:', response);
+            this.toastService.show('Operación exitosa!', 'success');
+            this.solicitudFormService.doResetPartialForm(this.solicitudForm);
+          } else {
+            console.log('Operación cancelada.');
+          }
+        });
+      }
+    })
   }
 
-  protected subscribeToSaveResponse(
-    result: Observable<HttpResponse<ResponseSolictudEvaluacion>>
-  ): void {
-    result.pipe(finalize(() => this.onSaveFinalize())).subscribe({
-      next: (response) => this.onSaveSuccess(response),
-      error: (e) => this.onSaveError(e),
-    });
+  // Muestra un diálogo de confirmación y devuelve un Observable<boolean>
+  private mostrarDialogoConfirmacion(): Observable<boolean> {
+    const msg = "¿Estás seguro de guardar la programación?";
+    return from(this.confirmDialog.confirm(msg))
   }
 
-  protected onSaveSuccess(
-    response: HttpResponse<ResponseSolictudEvaluacion>
-  ): void {
-    console.log('Operación exitosa, para ID', response.body?.id);
-    console.log('Operación exitosa, para la data', response.body?.sp);
-    const idProceso = response.body?.id;
-    this.solicitudEvaluacionServiceService
-      .getEstatusTask(idProceso)
-      .subscribe((data) => {
-        console.log('Estatus de la tarea body:', data[0].id);
-      });
-
-    this.toastService.show('Operación exitosa!', 'success');
+  /**
+   * Este es para abrir el dialog de confirmación cuando esta el rfc.
+   * @param msg 
+   * @returns 
+   */
+  private mostrarDialogoConfirmacionValidate(msg: string): Observable<boolean> {
+    return from(this.confirmDialogValidate.confirm(msg))
   }
 
-  protected onSaveError(error: any): void {
-    console.error('Error en el guardado:', error);
-    this.toastService.show('Error en en guardado!', 'error');
-  }
-
-  protected onSaveFinalize(): void {
-    //this.isSaving = false;
-    this.solicitudFormService.doResetPartialForm(this.solicitudForm);
-  }
-
-  regresar() {
+  /**
+   * Permite realizar inmediatamente a la pagina anterior.
+   */
+  public regresar() {
     this.router.navigate(['/solicitud-evaluacion']); // Redirige a una ruta específica
   }
 
@@ -205,4 +234,5 @@ export class NuevaSolicitudComponent implements OnInit {
       control.setValue(uppercaseValue, { emitEvent: false }); // Evita bucles infinitos
     }
   }
+
 }

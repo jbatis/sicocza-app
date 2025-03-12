@@ -106,6 +106,7 @@ const RFC_REGEX = /^[A-ZÑ&]{4}\d{6}[A-Z\d]{3}$/;
 // Expresión regular para validar CURP
 const CURP_REGEX = /^[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z\d]{2}$/;
 
+
 @Injectable({
     providedIn: 'root'
 })
@@ -181,7 +182,7 @@ export class SolicitudFormService {
             localidad: new FormControl(solicitudEvaluacionRawValue.localidad, [
                 Validators.required
             ]),
-            fechaIngresoInstitucion: new FormControl(solicitudEvaluacionRawValue.fechaIngresoInstitucion, [
+            fechaIngresoInstitucion: new FormControl<dayjs.Dayjs | null>(solicitudEvaluacionRawValue.fechaIngresoInstitucion ?? dayjs(),[
                 Validators.required
             ]),
             motivoEvaluacion: new FormControl(solicitudEvaluacionRawValue.motivoEvaluacion, [
@@ -234,7 +235,6 @@ export class SolicitudFormService {
     }
 
     private getFormDefaultPartial(): SolicitudEvaluacionResetDefaults {
-        const currentTime = dayjs();
         return {
             rfc: null,
             curp: null,
@@ -246,7 +246,7 @@ export class SolicitudFormService {
             genero: null,
             escolaridad: null,
             localidad: null,
-            fechaIngresoInstitucion: currentTime,
+            fechaIngresoInstitucion: null,
             motivoEvaluacion: null,
             unidadResponsable: null,
             unidadAdministrativa: null,
@@ -269,5 +269,6 @@ export class SolicitudFormService {
             ...solicitudEvaluacion
         };
     }
+
 
 }

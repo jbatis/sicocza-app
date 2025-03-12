@@ -38,4 +38,9 @@ export class ConfirmacionComponent implements AfterViewInit {
     this.modal.hide();
   }
 
+  onCancel() {
+    this.resolvePromise(false);
+    this.modal.hide();
+  }
+
 }

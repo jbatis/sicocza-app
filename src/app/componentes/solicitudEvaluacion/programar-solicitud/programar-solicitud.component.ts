@@ -28,6 +28,104 @@ export class ProgramarSolicitudComponent {
 
   public sedes = ['Central', 'La Virgen'];
 
+
+  public sections = [
+    { id: 'one', title: '1099293-XEXX010101HNEXXXA4-2020', content: 
+      [
+        {
+          objetoEvaliacion: 'ACREDITACIÓN',
+          motivoEvaliacion: 'PERMANENCIA',
+          faseEvaliacion: 'Psicotécnica',
+          fechaFaseEvaliacion: '01/01/2020',
+          resultadoPrueba: 'RESULTADO X',
+          sedeEvaluacion: 'SEDE X'
+        },
+        {
+          objetoEvaliacion: 'ACREDITACIÓN',
+          motivoEvaliacion: 'PERMANENCIA',
+          faseEvaliacion: 'Psicológica',
+          fechaFaseEvaliacion: '01/01/2020',
+          resultadoPrueba: 'RESULTADO X',
+          sedeEvaluacion: 'SEDE X'
+        },
+        {
+          objetoEvaliacion: 'ACREDITACIÓN',
+          motivoEvaliacion: 'PERMANENCIA',
+          faseEvaliacion: 'Socioeconómica',
+          fechaFaseEvaliacion: '01/01/2020',
+          resultadoPrueba: 'RESULTADO X',
+          sedeEvaluacion: 'SEDE X'
+        },
+        {
+          objetoEvaliacion: 'ACREDITACIÓN',
+          motivoEvaliacion: 'PERMANENCIA',
+          faseEvaliacion: 'Toxicológica',
+          fechaFaseEvaliacion: '01/01/2020',
+          resultadoPrueba: 'RESULTADO X',
+          sedeEvaluacion: 'SEDE X'
+        },
+        {
+          objetoEvaliacion: 'ACREDITACIÓN',
+          motivoEvaliacion: 'PERMANENCIA',
+          faseEvaliacion: 'Médica',
+          fechaFaseEvaliacion: '01/01/2020',
+          resultadoPrueba: 'RESULTADO X',
+          sedeEvaluacion: 'SEDE X'
+        }
+      ]
+     },
+    { id: 'two', title: '1823439-XEXX010101HNEXXXA4-2023', content:       [
+      {
+        objetoEvaliacion: 'ACREDITACIÓN',
+        motivoEvaliacion: 'PERMANENCIA',
+        faseEvaliacion: 'Psicotécnica',
+        fechaFaseEvaliacion: '01/01/2020',
+        resultadoPrueba: 'RESULTADO X',
+        sedeEvaluacion: 'SEDE X'
+      },
+      {
+        objetoEvaliacion: 'ACREDITACIÓN',
+        motivoEvaliacion: 'PERMANENCIA',
+        faseEvaliacion: 'Psicológica',
+        fechaFaseEvaliacion: '01/01/2020',
+        resultadoPrueba: 'RESULTADO X',
+        sedeEvaluacion: 'SEDE X'
+      },
+      {
+        objetoEvaliacion: 'ACREDITACIÓN',
+        motivoEvaliacion: 'PERMANENCIA',
+        faseEvaliacion: 'Socioeconómica',
+        fechaFaseEvaliacion: '01/01/2020',
+        resultadoPrueba: 'RESULTADO X',
+        sedeEvaluacion: 'SEDE X'
+      },
+      {
+        objetoEvaliacion: 'ACREDITACIÓN',
+        motivoEvaliacion: 'PERMANENCIA',
+        faseEvaliacion: 'Toxicológica',
+        fechaFaseEvaliacion: '01/01/2020',
+        resultadoPrueba: 'RESULTADO X',
+        sedeEvaluacion: 'SEDE X'
+      },
+      {
+        objetoEvaliacion: 'ACREDITACIÓN',
+        motivoEvaliacion: 'PERMANENCIA',
+        faseEvaliacion: 'Médica',
+        fechaFaseEvaliacion: '01/01/2020',
+        resultadoPrueba: 'RESULTADO X',
+        sedeEvaluacion: 'SEDE X'
+      }
+    ]
+  },
+
+  ];
+
+  activeSection: string | null = null; // Ninguna sección abierta al inicio
+
+  public toggleSection(sectionId: string) {
+    this.activeSection = this.activeSection === sectionId ? null : sectionId;
+  }
+
   constructor(private location: Location) { }
 
   evaluations: Evaluation[] = [
@@ -50,5 +148,6 @@ export class ProgramarSolicitudComponent {
   regresar() {
     this.location.back();
   }
+
 
 }

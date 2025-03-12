@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { FlujoSolicitudEvaluacion, ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseSolictudEvaluacion } from '../solicitud-evaluacion.model';
+import { FlujoSolicitudEvaluacion, ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseSolictudEvaluacion, SolicitudExistente } from '../solicitud-evaluacion.model';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { ComboModel, EstatusTask } from '../../commons/models/combo.model';
@@ -21,6 +21,16 @@ export class SolicitudEvaluacionServiceService {
   protected readonly http = inject(HttpClient);
 
   constructor() { }
+
+  /**
+   * Verifica si existe una solicitud por RFC
+   * @param rfc 
+   * @returns listado de solicitudes.
+   */
+  public validarSolicitudPorRfc(rfc: string): Observable<SolicitudExistente[]> {
+    const url = `${this.apiBackendUrl}/solicitudes/rfc/${rfc}`;
+    return this.http.get<SolicitudExistente[]>(url);
+  }
 
   public getFlujoSolicitudEvaluacion(): Observable<FlujoSolicitudEvaluacion[]> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
@@ -49,7 +59,6 @@ export class SolicitudEvaluacionServiceService {
 
   public doCreate(solicitudEvaluacion: NewSolicitudEvaluacion): Observable<EntityResponseType> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
-    console.info(apiUrl);
     let data = {
       "sp": solicitudEvaluacion
     }
