@@ -1,0 +1,67 @@
+<div class="status-container">
+    <h3 class="text-guin mb-0"><i class="bi bi-person-exclamation"></i> Evaluaciones para prueba {{evaluacion}} por turnar</h3>
+    <hr class="red">
+    <p>Seleccione el registro de la persona que evaluaras.</p>
+  </div>
+  
+  <!-- Filtros -->
+  <div class="row mb-3">
+    <div class="col-md-2">
+        <label for="rfc">Nombre:</label>
+        <input type="text" id="nombre" [(ngModel)]="filtroNombre" class="form-control" placeholder="Buscar por Nombre">
+      </div>
+    <div class="col-md-2">
+      <label for="rfc">RFC:</label>
+      <input type="text" id="rfc" [(ngModel)]="filtroRFC" class="form-control" placeholder="Buscar por RFC">
+    </div>
+    <div class="col-md-2">
+      <label for="fecha">Fecha Evaluación:</label>
+      <input type="date" id="fecha" [(ngModel)]="filtroFechaEvaluacion" class="form-control">
+    </div>
+    <div class="col-md-6 d-flex justify-content-end align-items-end">
+        <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i class="bi bi-cloud-download-fill"></i> Descargar</button>
+        <button style="width: auto;" class="btn btn-primary" (click)="doAsignaEvaluador()"><i class="bi bi-person-lines-fill"></i> Asignar Evaluador</button>
+    </div>
+  </div>
+
+  
+  <div class="scroll-container p-3">
+    <!-- Tabla con paginación -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 5%;">
+                <div class="form-check d-flex justify-content-center">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckIndeterminate">
+                </div>
+            </th>
+            <th style="width: 25%;">Nombre</th>
+            <th style="width: 20%;">RFC</th>
+            <th style="width: 10%;">Fecha de Evaluación</th>
+            <th style="width: 10%;">Hora de Evaluación</th>
+            <th style="width: 30%;">Puesto</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let evaluacion of evaluacionesFiltradas">
+                <td>
+                    <div class="form-check d-flex justify-content-center">
+                        <input class="form-check-input" type="checkbox" value="" id="flexCheckIndeterminate">
+                    </div>
+                </td>
+                <td>{{ evaluacion.nombre }}</td>
+                <td>{{ evaluacion.rfc }}</td>
+                <td>{{ evaluacion.fechaEvaluacion }}</td>
+                <td>{{ evaluacion.horaEvaluacion }}</td>
+                <td>{{ evaluacion.puesto }}</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Paginación -->
+    <div class="pagination-container">
+    <pagination-controls (pageChange)="page = $event"></pagination-controls>
+    </div>
+  </div>
+    <modal-asignar-evaluador *ngIf="mostrarModal" (cerrar)="cerrarModal()" (enviarDatos)="recibirDatos($event)"></modal-asignar-evaluador>

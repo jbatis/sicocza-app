@@ -1,48 +1,74 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, inject, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { NgxPaginationModule } from 'ngx-pagination'
 import { Tooltip } from 'bootstrap';
+import { SolicitudEvaluacionServiceService } from '../../service/solicitud-evaluacion.service';
+import { FlujoSolicitudEvaluacion } from '../../solicitud-evaluacion.model';
+import { ReplaceUnderscorePipe } from '../../../pipes/replace-underscore.pipe';
+import { EstatusFlujo } from '../../../commons/enums/estatus.flujo.enum';
+import dayjs from 'dayjs/esm';
+import { DayjsDatePipe } from '../../../pipes/dayjs-date.pipe';
 
 @Component({
   selector: 'app-por-atender',
-  imports: [CommonModule, RouterModule, NgxPaginationModule, FormsModule],
+  imports: [CommonModule, RouterModule, NgxPaginationModule, FormsModule, ReplaceUnderscorePipe, DayjsDatePipe],
   templateUrl: './por-atender.component.html',
   styleUrl: './por-atender.component.css'
 })
-export class PorAtenderComponent implements AfterViewInit, OnDestroy {
+export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
 
   private tooltips: Tooltip[] = [];
 
-  public estatuSolicitud = ['Por Atender', 'Reprogramada'];
 
-  constructor(private router: Router) { }  
-
-  solicitudes = Array.from({ length: 500 }, (_, i) => ({
-    nombre: `Usuario ${i + 1}`,
-    rfc: `RFC${i + 1}XYZ`,
-    fechaSolicitud: `2024-02-${(i % 28) + 1}`,
-    institucion: `Institución ${(i % 10) + 1}`,
-    estatus: 'POR ATENDER'
-  }));
+  public estatuSolicitud = [EstatusFlujo.POR_ATENDER, EstatusFlujo.REPROGRAMADA];
 
   // Paginación
-  page = 1;
-  pageSize = 10;
+  public page = 1;
+  public pageSize = 10;
 
-  // Filtros
-  public filtroRFC = '';
-  public filtroFecha = '';
-  public filtroInstitucion = '';
-  public filtroEstatus = '';
+  // Filtro
+  public filtro = {
+    nombre: '',
+    rfc: '',
+    fechaSolicitud: '',
+    institucion: '',
+    estatus: ''
+  };
+
+  constructor(
+    private router: Router, 
+    private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
+
+
+
+  private tareasPorProgramar: FlujoSolicitudEvaluacion[] = [];
+
+  ngOnInit(): void {
+    this.solicitudEvaluacionService.getFlujoSolicitudEvaluacion().subscribe((data) => {
+      this.tareasPorProgramar = data;
+    });
+  }
 
   get datosFiltrados() {
-    return this.solicitudes.filter(s =>
-      (this.filtroRFC ? s.rfc.includes(this.filtroRFC) : true) &&
-      (this.filtroFecha ? s.fechaSolicitud.includes(this.filtroFecha) : true) &&
-      (this.filtroInstitucion ? s.institucion.includes(this.filtroInstitucion) : true)
-    );
+    return this.tareasPorProgramar.filter(solicitud => {
+      const nombreCompleto = `${solicitud.sp.nombres} ${solicitud.sp.apellidoPaterno} ${solicitud.sp.apellidoMaterno}`.toLowerCase();
+      const fechaSolicitudFormatted = solicitud.sp.fechaSolicitud
+        ? dayjs(solicitud.sp.fechaSolicitud).format('DD/MM/YYYY') : '';
+      // Convertir la fecha ingresada en el input a Dayjs
+      const fechaFiltro = this.filtro.fechaSolicitud ? dayjs(this.filtro.fechaSolicitud) : null;
+      console.info("fechaFiltro")
+      console.info(fechaFiltro)
+      console.info(fechaSolicitudFormatted)
+      return (
+        nombreCompleto.includes(this.filtro.nombre.toLowerCase()) &&
+        solicitud.sp.rfc?.toLowerCase().includes(this.filtro.rfc.toLowerCase()) &&
+        (!fechaFiltro || fechaFiltro.format('DD/MM/YYYY') === fechaSolicitudFormatted) &&
+        solicitud.sp.institucionSolicitante?.label.toLowerCase().includes(this.filtro.institucion.toLowerCase()) &&
+        solicitud.sp.estatusEvaluacion?.replace('_', ' ').includes(this.filtro.estatus)
+      );
+    });
   }
 
   public ngAfterViewInit(): void {
@@ -68,5 +94,6 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy {
   public doProgramarSolicitud() {
     this.router.navigate(['/solicitud-evaluacion/programar-solicitud']);
   }
+
 
 }

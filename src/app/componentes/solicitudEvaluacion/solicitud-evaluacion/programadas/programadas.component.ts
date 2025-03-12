@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Tooltip } from 'bootstrap';
-import { AsignarEvaluadoresComponent } from '../../modals/asignar-evaluadores/asignar-evaluadores.component';
 import { Router } from '@angular/router';
 
 interface Evaluacion {

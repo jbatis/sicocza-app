@@ -1,8 +1,9 @@
 import { inject, Injectable } from '@angular/core';
-import { ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseSolictudEvaluacion } from '../solicitud-evaluacion.model';
+import { FlujoSolicitudEvaluacion, ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseSolictudEvaluacion, SolicitudExistente } from '../solicitud-evaluacion.model';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { ComboModel, EstatusTask } from '../../commons/models/combo.model';
+import { EstatusFlujo } from '../../commons/enums/estatus.flujo.enum';
 
 export type EntityResponseType = HttpResponse<ResponseSolictudEvaluacion>;
 export type EstatusTaskResponseType = HttpResponse<EstatusTask>;
@@ -16,13 +17,48 @@ export class SolicitudEvaluacionServiceService {
 
   private apiBackendUrl = 'http://localhost:8081';
 
+
   protected readonly http = inject(HttpClient);
 
   constructor() { }
 
+  /**
+   * Verifica si existe una solicitud por RFC
+   * @param rfc 
+   * @returns listado de solicitudes.
+   */
+  public validarSolicitudPorRfc(rfc: string): Observable<SolicitudExistente[]> {
+    const url = `${this.apiBackendUrl}/solicitudes/rfc/${rfc}`;
+    return this.http.get<SolicitudExistente[]>(url);
+  }
+
+  public getFlujoSolicitudEvaluacion(): Observable<FlujoSolicitudEvaluacion[]> {
+    const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
+    return this.http.get<FlujoSolicitudEvaluacion[]>(apiUrl);
+  }
+
+  /**
+   * Permite obtener las solicitudes de evaluación que se encuentran por programar. 
+   * Con los estatus POR ATENDER y REPROGRAMADA.
+   * @returns Observable<FlujoSolicitudEvaluacion[]>
+   */
+  public getFlujoSolicitudEvaluacionPorProgramar(): Observable<FlujoSolicitudEvaluacion[]> {
+    const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
+    const estatusPermitidos = [EstatusFlujo.POR_ATENDER, EstatusFlujo.REPROGRAMADA];
+    return this.http.get<FlujoSolicitudEvaluacion[]>(apiUrl).pipe(
+      map((tareas) => 
+        tareas.filter((t) => 
+          t.sp.estatusEvaluacion !== undefined && 
+          t.sp.estatusEvaluacion !== null && 
+          estatusPermitidos.includes(t.sp.estatusEvaluacion as EstatusFlujo)
+        )
+      )
+    );
+  }
+  
+
   public doCreate(solicitudEvaluacion: NewSolicitudEvaluacion): Observable<EntityResponseType> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
-    console.info(apiUrl);
     let data = {
       "sp": solicitudEvaluacion
     }

@@ -1,95 +1,177 @@
 <div class="container-body">
-    <h3 class="text-primary">Detalles de Evaluación</h3>
-    <hr class="red">
-    <div class="row">
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Nombre</label>
-        <input type="text" class="form-control" value="Juan Pérez" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">RFC</label>
-        <input type="text" class="form-control" value="PEJU800101ABC" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">CURP</label>
-        <input type="text" class="form-control" value="PEJU800101HDFRRT09" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Institución</label>
-        <input type="text" class="form-control" value="Secretaría de Salud" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Puesto</label>
-        <input type="text" class="form-control" value="Médico General" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Motivo de Evaluación</label>
-        <input type="text" class="form-control" value="Renovación de Certificación" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Solicitante</label>
-        <input type="text" class="form-control" value="Dr. Roberto López" readonly>
-      </div>
-      <div class="col-md-4 mb-3">
-        &nbsp;
-      </div>
+  <h2 class="text-primary">Detalles de Evaluación</h2>
+  <hr class="red">
+  <div class="row">
+    <div class="col-md-3 mb-2">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control form-control-sm" value="Juan Pérez" readonly>
     </div>
-
-    <h3 class="text-primary">Configuración de Fases de Evaluaciones</h3>  
-    <hr class="red">
-    <!-- Tabla Editable -->
-    <div class="table-responsive">
-    <table class="table table-striped table-hover mt-2">
-        <thead class="table-light">
-        <tr>
-            <th>Fase de Evaluación</th>
-            <th>Sede de Evaluación</th>
-            <th>Fecha de Evaluación</th>
-            <th>Hora de Evaluación</th>
-            <th>Configurado</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr *ngFor="let eval of evaluations">
-            <td>
-              <span>{{eval.phase}}</span>
-            </td>
-            <td>
-                <select class="form-select" style="width: 100%;" [(ngModel)]="eval.location" name="sede" required>
-                  <option value="" disabled selected>Seleccione</option>
-                  <option *ngFor="let sede of sedes" [value]="sede">{{ sede }}</option>
-                </select>
-            </td>
-            <td>
-              <input type="date" class="form-control" [(ngModel)]="eval.date">
-            </td>
-            <td>
-              <input type="time" class="form-control" [(ngModel)]="eval.time">
-            </td>
-            <td>
-              <i class="bi bi-exclamation-circle-fill"></i>
-              <!-- <i class="bi bi-check-circle-fill"></i> -->
-            </td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="col-md-3 mb-2">
+      <label class="form-label">RFC</label>
+      <input type="text" class="form-control form-control-sm" value="PEJU800101ABC" readonly>
     </div>
+    <div class="col-md-3 mb-2">
+      <label class="form-label">CURP</label>
+      <input type="text" class="form-control form-control-sm" value="PEJU800101HDFRRT09" readonly>
+    </div>
+    <div class="col-md-3 mb-2">
+      <label class="form-label">Solicitante</label>
+      <input type="text" class="form-control form-control-sm" value="Dr. Roberto López" readonly>
+    </div>
+    <div class="col-md-4 mb-2">
+      <label class="form-label">Institución</label>
+      <input type="text" class="form-control form-control-sm" value="Secretaría de Salud" readonly>
+    </div>
+    <div class="col-md-3 mb-2">
+      <label class="form-label">Puesto</label>
+      <input type="text" class="form-control form-control-sm" value="Médico General" readonly>
+    </div>
+    <div class="col-md-3 mb-2">
+      <label class="form-label">Motivo de Evaluación</label>
+      <input type="text" class="form-control form-control-sm" value="Renovación de Certificación" readonly>
+    </div>
+    <div class="col-md-2 mb-2  d-flex  justify-content-center align-items-end">
+      <button style="width: auto;" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        <i class="bi bi-list-ol"></i> Ver Funciones</button>
+    </div>
+  </div>
 
-    <hr class="red">
-    <div class="row">
-      <div class="col-md-8"></div>
-      <div class="col-md-4 d-flex flex-column">
-        <div class="row mt-auto">
-          <div class="col-md-5 mb-3">
-            <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
-          </div>
-          <div class="col-md-7 mb-3">
-            <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma()" ><i class="bi bi-person-gear"></i> Guardar Programación</button>
+  <h3 class="text-primary">Historico de Evaluaciones</h3>
+  <hr class="red">
+  <div class="row">
+
+    <div class="accordion" id="accordionExample">
+      <div *ngFor="let section of sections" class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" [class.collapsed]="activeSection !== section.id" type="button" (click)="toggleSection(section.id)">
+            <span>ID Solicitud:</span> <b>{{ section.title }}</b>
+          </button>
+        </h2>
+        <div [id]="'collapse' + section.id" class="accordion-collapse collapse" [class.show]="activeSection === section.id">
+          <div class="accordion-body">
+            
+            <div class="table-responsive">
+              <table class="table table-striped table-hover mt-2">
+                <thead class="table-light">
+                  <tr>
+                    <th>Objeto de Evaluación</th>
+                    <th>Motivo de Evaluación</th>
+                    <th>Fase de Evaluación</th>
+                    <th>Fecha Fase de Evaluación</th>
+                    <th>Resultado de la Prueba</th>
+                    <th>Sede de Evaluación</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let contentData of section.content">
+                    <td style="text-align: center;">
+                      <span>{{contentData.objetoEvaliacion}}</span>
+                    </td>
+                    <td style="text-align: center;">
+                      <span>{{contentData.motivoEvaliacion}}</span>
+                    </td>
+                    <td style="text-align: center;">
+                      <span>{{contentData.faseEvaliacion}}</span>
+                    </td>
+                    <td style="text-align: center;">
+                      <span>{{contentData.fechaFaseEvaliacion}}</span>
+                    </td>
+                    <td style="text-align: center;">
+                      <span>{{contentData.resultadoPrueba}}</span>
+                    </td>
+                    <td style="text-align: center;">
+                      <span>{{contentData.sedeEvaluacion}}</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    
-  <app-notificacion></app-notificacion>
-  <app-confirmacion #confirmDialog></app-confirmacion>
+  <h3 class="text-primary">Configuración de Fases de Evaluaciones</h3>
+  <hr class="red">
+  <!-- Tabla Editable -->
+  <div class="table-responsive">
+    <table class="table table-striped table-hover mt-2">
+      <thead class="table-light">
+        <tr>
+          <th>Fase de Evaluación</th>
+          <th>Sede de Evaluación</th>
+          <th>Fecha de Evaluación</th>
+          <th>Hora de Evaluación</th>
+          <th>Configurado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let eval of evaluations">
+          <td>
+            <span>{{eval.phase}}</span>
+          </td>
+          <td>
+            <select class="form-select" style="width: 100%;" [(ngModel)]="eval.location" name="sede" required>
+              <option value="" disabled selected>Seleccione</option>
+              <option *ngFor="let sede of sedes" [value]="sede">{{ sede }}</option>
+            </select>
+          </td>
+          <td>
+            <input type="date" class="form-control" [(ngModel)]="eval.date">
+          </td>
+          <td>
+            <input type="time" class="form-control" [(ngModel)]="eval.time">
+          </td>
+          <td>
+            <i class="bi bi-exclamation-circle-fill"></i>
+            <!-- <i class="bi bi-check-circle-fill"></i> -->
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="red">
+
+  <div class="row  justify-content-end">
+    <div class="col-auto">
+      <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i>
+        Regresar</button>
+    </div>
+    <div class="col-auto">
+      <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma()"><i
+          class="bi bi-check2"></i> Guardar Programación</button>
+    </div>
+    <div class="col-auto">
+      <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma()"><i
+          class="bi bi-card-checklist"></i> Programar</button>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Funciones</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <textarea class="form-control" rows="20" readonly>FUNCIONES DEL SERVIDOR PUBLICO DETALLE.</textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<app-notificacion></app-notificacion>
+<app-confirmacion #confirmDialog></app-confirmacion>

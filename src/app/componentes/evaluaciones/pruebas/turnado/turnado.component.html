@@ -1,0 +1,34 @@
+<div class="container-body">
+    <h2 class="text-primary">Turnado de Evaluaciones para {{evaluacion}}</h2>
+    <hr class="red">
+    <div class="solicitud-evaluacion-container">
+        <div class="row justify-content-center">
+          <!-- Tarjeta: Por Atender -->
+          <div class="col-md-4">
+            <div class="card border-bottom-primary mb-3">
+              <div class="card-header">📌 <a [routerLink]="['/evaluacion/turnado/por-turnar']" class="mx-2" routerLinkActive="active">Por Turnar</a></div>
+              <div class="card-body text-center">
+                <h5 class="card-title">15 Solicitudes</h5>
+                <p class="card-text">Pendientes de ser turnadas.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Tarjeta: Programadas -->
+          <div class="col-md-4">
+            <div class="card border-bottom-primary mb-3">
+              <div class="card-header">📅 <a [routerLink]="['/evaluacion/turnado/reTurnar']" class="mx-2" routerLinkActive="active">Returnar</a></div>
+              <div class="card-body text-center">
+                <h5 class="card-title">8 Solicitudes</h5>
+                <p class="card-text">Turnadas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Área de contenido dinámico -->
+        <div class="status-content">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+</div>
+
+

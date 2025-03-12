@@ -1,5 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
 
+/*! normalize.css v3.0.3 | MIT License | github.com/necolas/normalize.css */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+.form-label {
+  font-family: 'Patria';
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://framework-gb.cdn.gob.mx/applications/cms/fonts/Patria_Regular.otf") format("opentype");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215, U+E0FF, U+EFFD, U+F000;
+}
+
 body {
   /*font-family: "Noto Sans","Noso Sans", serif,"Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;*/
   font-size: 18px;
@@ -64,7 +75,7 @@ configuración de la tablas
 }
 
 .table th {
-  background-color: #f1f1f1;
+  background-color: #a57f2c;
 }
 
 .table-hover tbody tr:hover {
@@ -146,4 +157,45 @@ hr.red::before {
 
 .border-bottom-primary {
   border-bottom: 0.25rem solid #611232 !important;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Roboto", sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #404041 !important;
+  vertical-align: middle;
+}
+
+th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  border-bottom: 2px solid #ccc;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tr:hover {
+  background-color: #eaeaea;
+}
+
+.obligatorio {
+  font-weight: bold;
+  color: #611232;
 }
