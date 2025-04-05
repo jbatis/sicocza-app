@@ -8,7 +8,6 @@ import { FlujoSolicitudEvaluacion } from '../../solicitud-evaluacion.model';
 import dayjs from 'dayjs/esm';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { DayjsDatePipe } from '../../../pipes/dayjs-date.pipe';
-import { ReplaceUnderscorePipe } from '../../../pipes/replace-underscore.pipe';
 
 interface Evaluacion {
   nombre: string;
@@ -20,7 +19,7 @@ interface Evaluacion {
 
 @Component({
   selector: 'app-programadas',
-  imports: [CommonModule, FormsModule, NgxPaginationModule, DayjsDatePipe, ReplaceUnderscorePipe],
+  imports: [CommonModule, FormsModule, NgxPaginationModule, DayjsDatePipe],
   templateUrl: './programadas.component.html',
   styleUrl: './programadas.component.css'
 })
