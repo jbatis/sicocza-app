@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { FlujoSolicitudEvaluacion, ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseSolictudEvaluacion, SolicitudExistente } from '../solicitud-evaluacion.model';
 import { HttpClient, HttpResponse } from '@angular/common/http';
-import { map, Observable } from 'rxjs';
+import { BehaviorSubject, map, Observable } from 'rxjs';
 import { ComboModel, EstatusTask } from '../../commons/models/combo.model';
 import { EstatusFlujo } from '../../commons/enums/estatus.flujo.enum';
 
@@ -22,6 +22,48 @@ export class SolicitudEvaluacionServiceService {
 
   constructor() { }
 
+  public doSaveSolictudEvaluacion(solicitudEvaluacion: FlujoSolicitudEvaluacion): Observable<EntityResponseType> {
+    const apiUrl = `${this.apiBackendUrl}/solicitudes/${solicitudEvaluacion.id}/fases`;
+    let data = {
+        "fasesEvaluacion": solicitudEvaluacion.sp.fasesEvaluacion
+    }
+    return this.http.patch<ResponseSolictudEvaluacion>(apiUrl, data, { observe: 'response' });
+  }
+
+
+  private tareasPorProgramarSubject = new BehaviorSubject<FlujoSolicitudEvaluacion[]>([]);
+  public tareasPorProgramar$: Observable<FlujoSolicitudEvaluacion[]> = this.tareasPorProgramarSubject.asObservable();
+
+  private tareasProgramadasSubject = new BehaviorSubject<FlujoSolicitudEvaluacion[]>([]);
+  public tareasProgramadas$: Observable<FlujoSolicitudEvaluacion[]> = this.tareasProgramadasSubject.asObservable();
+
+  // Actualiza el valor y notifica a los suscritos
+  public setTareasPorProgramar(tareas: FlujoSolicitudEvaluacion[]): void {
+    this.tareasPorProgramarSubject.next(tareas);
+  }
+
+  public setTareasProgramadas(tareas: FlujoSolicitudEvaluacion[]): void {
+    this.tareasProgramadasSubject.next(tareas);
+  }
+
+  public doMoveToPhaseProgramada(solicitudEvaluacion: FlujoSolicitudEvaluacion): Observable<EntityResponseType> {
+    const apiUrl = `${this.apiBackendUrl}/solicitudes/${solicitudEvaluacion.id}/moveToPhaseProgramada`;
+    let data = {
+        "fasesEvaluacion": solicitudEvaluacion.sp.fasesEvaluacion
+    }
+    return this.http.post<ResponseSolictudEvaluacion>(apiUrl, data, { observe: 'response' });
+  }
+
+  /**
+   * Permite solicitud de evaluación 
+   * @param idProceso 
+   * @returns FlujoSolicitudEvaluacion
+   */
+  public getSolicitudEvaluacion(idProceso: string | null): Observable<FlujoSolicitudEvaluacion> {
+    const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza/${idProceso}`;
+    return this.http.get<FlujoSolicitudEvaluacion>(apiUrl);
+  }
+
   /**
    * Verifica si existe una solicitud por RFC
    * @param rfc 
@@ -32,30 +74,38 @@ export class SolicitudEvaluacionServiceService {
     return this.http.get<SolicitudExistente[]>(url);
   }
 
+  /**
+   * Permite obtener todas las solicitudes de evaluación que se encuentran en el sistema.
+   * @returns Observable<FlujoSolicitudEvaluacion[]>
+   */
   public getFlujoSolicitudEvaluacion(): Observable<FlujoSolicitudEvaluacion[]> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
     return this.http.get<FlujoSolicitudEvaluacion[]>(apiUrl);
   }
 
   /**
-   * Permite obtener las solicitudes de evaluación que se encuentran por programar. 
-   * Con los estatus POR ATENDER y REPROGRAMADA.
+   * Permite obtener las solicitudes de evaluación que estan programadas o en otro caso.
+   * Con los estatus POR ATENDER, REPROGRAMADA y PROGRAMADA.
    * @returns Observable<FlujoSolicitudEvaluacion[]>
    */
-  public getFlujoSolicitudEvaluacionPorProgramar(): Observable<FlujoSolicitudEvaluacion[]> {
+  public getFlujoSolicitudEvaluacionByEstatus(tipoFlujo: string): Observable<FlujoSolicitudEvaluacion[]> {
+    let estatusPermitidos = null;
+    if (tipoFlujo == EstatusFlujo.PROGRAMADA) {
+      estatusPermitidos = [EstatusFlujo.PROGRAMADA];
+    } else {
+      estatusPermitidos = ["POR_ATENDER", EstatusFlujo.REPROGRAMADA];
+    }
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
-    const estatusPermitidos = [EstatusFlujo.POR_ATENDER, EstatusFlujo.REPROGRAMADA];
     return this.http.get<FlujoSolicitudEvaluacion[]>(apiUrl).pipe(
-      map((tareas) => 
-        tareas.filter((t) => 
-          t.sp.estatusEvaluacion !== undefined && 
-          t.sp.estatusEvaluacion !== null && 
-          estatusPermitidos.includes(t.sp.estatusEvaluacion as EstatusFlujo)
-        )
+    map((tareas) =>
+      tareas.filter((t) =>
+        t.sp?.estatusEvaluacion !== undefined &&
+        t.sp?.estatusEvaluacion !== null &&
+        estatusPermitidos.includes(t.sp.estatusEvaluacion as EstatusFlujo)
       )
-    );
+    )
+  );
   }
-  
 
   public doCreate(solicitudEvaluacion: NewSolicitudEvaluacion): Observable<EntityResponseType> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
@@ -67,9 +117,7 @@ export class SolicitudEvaluacionServiceService {
 
   public getEstatusTask(id: string | undefined): Observable<EstatusTask[]> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza/${id}/tasks`;
-    return this.http.get<EstatusTask[]>(
-      apiUrl
-    );
+    return this.http.get<EstatusTask[]>(apiUrl);
   }
 
   public getInstituciones(): Observable<ComboModel[]> {
@@ -172,4 +220,16 @@ export class SolicitudEvaluacionServiceService {
       )
     );
   }
+
+  public getSedes(): Observable<ComboModel[]> {
+    return this.http.get<any[]>(`${this.apiUrlBase}/sedes`).pipe(
+      map(data =>
+        data.map(item => ({
+          value: Number(item.id),
+          label: item.sede
+        }))
+      )
+    );
+  }
+
 }

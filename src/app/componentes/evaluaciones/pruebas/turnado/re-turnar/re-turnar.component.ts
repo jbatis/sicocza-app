@@ -59,7 +59,6 @@ export class ReTurnarComponent {
   }
 
   public doAsignaEvaluador() {
-    console.log('Asignar Evaluador');
     this.abrirModal();
   }
 

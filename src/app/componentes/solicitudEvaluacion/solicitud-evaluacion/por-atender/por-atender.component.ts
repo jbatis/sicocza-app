@@ -21,7 +21,6 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
 
   private tooltips: Tooltip[] = [];
 
-
   public estatuSolicitud = [EstatusFlujo.POR_ATENDER, EstatusFlujo.REPROGRAMADA];
 
   // Paginación
@@ -36,19 +35,14 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
     institucion: '',
     estatus: ''
   };
-
-  constructor(
-    private router: Router, 
-    private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
-
-
-
+  
   private tareasPorProgramar: FlujoSolicitudEvaluacion[] = [];
 
+  constructor(private router: Router, private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
+
   ngOnInit(): void {
-    this.solicitudEvaluacionService.getFlujoSolicitudEvaluacion().subscribe((data) => {
-      this.tareasPorProgramar = data;
-    });
+    // solo obtenermos las solicides por atender y reprogramadas.
+    this.solicitudEvaluacionService.tareasPorProgramar$.subscribe(tareas => this.tareasPorProgramar = tareas);
   }
 
   get datosFiltrados() {
@@ -58,9 +52,6 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
         ? dayjs(solicitud.sp.fechaSolicitud).format('DD/MM/YYYY') : '';
       // Convertir la fecha ingresada en el input a Dayjs
       const fechaFiltro = this.filtro.fechaSolicitud ? dayjs(this.filtro.fechaSolicitud) : null;
-      console.info("fechaFiltro")
-      console.info(fechaFiltro)
-      console.info(fechaSolicitudFormatted)
       return (
         nombreCompleto.includes(this.filtro.nombre.toLowerCase()) &&
         solicitud.sp.rfc?.toLowerCase().includes(this.filtro.rfc.toLowerCase()) &&
@@ -83,7 +74,7 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
     this.tooltips = [];
   }
 
-  exportarExcel() {
+  public exportarExcel() {
 
   }
 
@@ -91,8 +82,9 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
     this.router.navigate(['/solicitud-evaluacion/nueva-solicitud']);
   }
 
-  public doProgramarSolicitud() {
-    this.router.navigate(['/solicitud-evaluacion/programar-solicitud']);
+  public doProgramarSolicitud(solicitud: FlujoSolicitudEvaluacion) {
+    let idProceso = solicitud.id;
+    this.router.navigate(['/solicitud-evaluacion/programar-solicitud', idProceso]);
   }
 
 

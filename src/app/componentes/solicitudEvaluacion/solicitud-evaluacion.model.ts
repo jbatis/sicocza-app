@@ -1,6 +1,13 @@
 import dayjs from 'dayjs/esm';
 import { ComboModel } from "../commons/models/combo.model";
 
+export interface IProgramaFaseEvaluacion {
+    faseEvaluacion: string;
+    sedeEvaluacion?: ComboModel | null;
+    fechaEvaluacion?: dayjs.Dayjs | null;
+    horarioEvaluacion?: string | null;
+    configurado: boolean;
+}
 
 // Permite realizar el llenado de la información de los datos que se recuperan del backend..
 export interface ISolicitudEvaluacion {
@@ -29,10 +36,11 @@ export interface ISolicitudEvaluacion {
     nivel?: ComboModel | null;
     funciones?: string | null | undefined;
     estatusEvaluacion?: string | null;
+    fasesEvaluacion?: IProgramaFaseEvaluacion[] | null;
 }
 
 // Permite realizar el llenado de la información de los datos que se van a persistir en el backend.
-export type NewSolicitudEvaluacion = Omit<ISolicitudEvaluacion, 'id'> & { id: null };
+export type NewSolicitudEvaluacion = Omit<ISolicitudEvaluacion, 'id' | 'fasesEvaluacion'> & { id: null };
 
 export type ResponseSolictudEvaluacion = {
     id: string;

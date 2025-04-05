@@ -1,4 +1,14 @@
 {
+    "sedes": [
+        {
+            "id": 1,
+            "sede": "Sede Central"
+        },
+        {
+            "id": 2,
+            "sede": "Sede Regional"
+        }
+    ],
     "estadosCiviles":[
         {
             "id": 1,

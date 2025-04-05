@@ -19,7 +19,6 @@ export class AppComponent implements OnInit {
    */
   public toggleMenu() {
     this.isMenuHidden = !this.isMenuHidden;
-    console.info('this.isMenuHidden: ', this.isMenuHidden);
   }
 
   ngOnInit() {

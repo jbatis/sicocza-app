@@ -3,7 +3,7 @@ export enum EstatusFlujo {
     PROGRAMADA = "PROGRAMADA",
     REPROGRAMADA = "REPROGRAMADA",
     CANCELADA = "CANCELADA"
-  }
+}
   
 // Función para obtener el estatus de flujo a partir de la descripción
 export function getEstatusFlujo(descripcion: string): EstatusFlujo | null {

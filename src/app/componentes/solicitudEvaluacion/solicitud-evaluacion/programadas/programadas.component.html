@@ -1,71 +1,87 @@
 <div class="status-container">
-    <h3 class="text-primary"><i class="bi bi-calendar-date"></i> Solicitudes Programadas</h3>
-    <hr class="red">
-    <p>Solicitudes que han sido programadas y que contienen un horario de evaluación.</p>
+  <h3 class="text-guin mb-0"><i class="bi bi-person-exclamation"></i> Solicitudes Programadas</h3>
+  <hr class="red">
+  <div class="row align-items-center">
+    <div class="col-md-10">
+      <p class="mb-0">Solicitudes que han sido programadas y que contienen un horario de evaluación.</p>
+    </div>
+    <div class="col-md-2 d-flex justify-content-end">
+      <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i
+        class="bi bi-cloud-download-fill"></i> Descargar</button>
+    </div>
+  </div>
+
+    <!-- Filtros -->
+    <div class="row">
+      <div class="col-md-2">
+      <label for="rfc">Nombre:</label>
+      <input type="text" id="nombre" [(ngModel)]="filtro.nombre" class="form-control" placeholder="Buscar por Nombre">
+      </div>
+      <div class="col-md-2">
+        <label for="rfc">RFC:</label>
+        <input type="text" id="rfc" [(ngModel)]="filtro.rfc" class="form-control" placeholder="Buscar por RFC">
+      </div>
+      <div class="col-md-2">
+        <label for="fecha">Fecha de Solicitud:</label>
+        <input type="date" id="fecha" [(ngModel)]="filtro.fechaSolicitud" class="form-control">
+      </div>
+      <div class="col-md-3">
+        <label for="institucion">Institucion:</label>
+        <input type="text" id="institucion" [(ngModel)]="filtro.institucion" class="form-control"
+          placeholder="Buscar por Institución">
+      </div>
+      <div class="col-md-3">
+        <label for="motivoEvaluacion">Motivo de Evaluación:</label>
+        <input type="text" id="motivoEvaluacion" [(ngModel)]="filtro.motivoEvaluacion" class="form-control"
+          placeholder="Buscar por Motivo de Evaluación">
+      </div>
+    </div>
+
+    <div class="scroll-container p-3">
+      <!-- Tabla con paginación -->
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 20%;">Nombre</th>
+              <th style="width: 10%;">RFC</th>
+              <th style="width: 10%;">Fecha Solicitud</th>
+              <th style="width: 30%;">Institución</th>
+              <th style="width: 20%;">Motivo de Evaluación</th>
+              <th style="width: 10%;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
+              <td>{{ solicitud.sp.nombres }} {{solicitud.sp.apellidoPaterno}} {{solicitud.sp.apellidoPaterno}}</td>
+              <td style="text-align: center;">{{ solicitud.sp.rfc }}</td>
+              <td style="text-align: center;">{{ solicitud.sp.fechaSolicitud | dayjsDateFormat  }}</td>
+              <td>{{ solicitud.sp.institucionSolicitante?.label }}</td>
+              <td style="text-align: center;">{{ solicitud.sp.motivoEvaluacion?.label| uppercase }}</td>
+              <td class="text-center">
+                <div class="d-flex justify-content-center gap-2">
+                  <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                    data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud(solicitud)"><i
+                      class="bi bi-clock"></i></button>
+                  <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                    data-bs-placement="top" title="Consultar/Editar"><i class="bi bi-eye"></i></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Paginación -->
+      <div class="pagination-container">
+        <pagination-controls 
+        (pageChange)="page = $event"
+        previousLabel="Anterior"
+        nextLabel="Siguiente"
+        screenReaderPaginationLabel="Paginación"
+        screenReaderPageLabel="página"
+        screenReaderCurrentLabel="Página actual">
+      </pagination-controls>
+      </div>
+    </div>
+
 </div>
-
-  <div class="row mb-3">
-    <div class="col-md-3">
-      <label for="rfc">RFC:</label>
-      <input type="text" id="rfc" class="form-control" [(ngModel)]="rfc" placeholder="Ingresa el RFC"/>
-    </div>
-    <div class="col-md-2">
-      <label for="fechaInicial">Fecha Inicial:</label>
-      <input type="date" id="fechaInicial" class="form-control" [(ngModel)]="fechaInicial" />
-    </div>
-    <div class="col-md-2">
-      <label for="fechaFinal">Fecha Final:</label>
-      <input type="date" id="fechaFinal" class="form-control" [(ngModel)]="fechaFinal" />
-    </div>
-    <div class="col-md-3"></div>
-    <div class="col-md-2 d-flex justify-content-end align-items-end">
-      <button style="width: auto;" class="btn btn-primary"><i class="bi bi-cloud-download-fill"></i> Descargar</button>
-    </div>
-  </div>
-
-  <div class="scroll-container p-3">
-    <div class="table-responsive">
-      <table class="table table-bordered table-hover">
-        <thead class="table-light">
-          <tr>
-            <th>Nombre</th>
-            <th>RFC</th>
-            <th>Motivo de Evaluación</th>
-            <th>Institución</th>
-            <th>Fecha Inicial</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let evaluacion of evaluacionesFiltradas">
-            <td>{{ evaluacion.nombre }}</td>
-            <td>{{ evaluacion.rfc }}</td>
-            <td>{{ evaluacion.motivo }}</td>
-            <td>{{ evaluacion.institucion }}</td>
-            <td>{{ evaluacion.fechaInicial }}</td>
-            <td class="text-center">
-              <div class="d-flex justify-content-center gap-2">
-                <button style="width: auto;" class="btn btn-outline-primary btn-sm" (click)="doSendReprogramar()"><i class="bi bi-arrow-counterclockwise"></i></button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="d-flex justify-content-center">
-      <nav>
-        <ul class="pagination">
-          <li class="page-item" [class.disabled]="paginaActual() === 1">
-            <button class="page-link" (click)="cambiarPagina(paginaActual() - 1)">Anterior</button>
-          </li>
-          <li class="page-item" *ngFor="let pagina of getPaginas(); let i = index">
-            <button class="page-link" (click)="cambiarPagina(pagina)">{{ pagina }}</button>
-          </li>
-          <li class="page-item" [class.disabled]="paginaActual() === totalPaginas">
-            <button class="page-link" (click)="cambiarPagina(paginaActual() + 1)">Siguiente</button>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </div>

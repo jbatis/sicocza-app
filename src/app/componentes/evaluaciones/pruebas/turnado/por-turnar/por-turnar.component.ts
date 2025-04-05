@@ -53,11 +53,9 @@ export class PorTurnarComponent {
   }
 
   public exportarExcel() {
-    console.log('Exportar a Excel');
   }
 
   public doAsignaEvaluador() {
-    console.log('Asignar Evaluador');
     this.abrirModal();
   }
 
@@ -72,7 +70,6 @@ export class PorTurnarComponent {
 
   public recibirDatos(datos: any) {
     //this.datosFormulario = datos;
-    console.log('Datos recibidos del modal:', datos);
   }
 
 }

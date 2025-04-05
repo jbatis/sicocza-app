@@ -7,12 +7,9 @@ import { NotificacionService } from '../../commons/notificacion/notificacion.ser
 import { SolicitudFormService } from './nueva-solicitud-form.service';
 import { ComboModel } from '../../commons/models/combo.model';
 import { SolicitudEvaluacionServiceService } from '../service/solicitud-evaluacion.service';
-import { catchError, finalize, forkJoin, from, Observable, of, switchMap, tap } from 'rxjs';
-import { HttpResponse } from '@angular/common/http';
+import { catchError, forkJoin, from, Observable, of, switchMap } from 'rxjs';
 import {
-  ISolicitudEvaluacion,
   NewSolicitudEvaluacion,
-  ResponseSolictudEvaluacion,
 } from '../solicitud-evaluacion.model';
 import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
 
@@ -124,13 +121,11 @@ export class NuevaSolicitudComponent implements OnInit {
   public filtrarInstituciones(event: Event) {
     const texto = (event.target as HTMLInputElement).value;
     if (texto.length >=4 ) {
-      this.solicitudEvaluacionServiceService
-      .getInstituciones()
-      .subscribe((data) => {
-        this.institucionesFiltradas = data.filter(institucion =>
-          institucion.label.toLowerCase().includes(texto.toString())
-        );
-      });
+      this.solicitudEvaluacionServiceService .getInstituciones().subscribe(
+        data => {
+          this.institucionesFiltradas = data.filter(
+            institucion => institucion.label.toLowerCase().includes(texto.toString()));
+        });
       this.mostrarDropdown = true;
     } else {
       this.mostrarDropdown = false;
@@ -194,7 +189,6 @@ export class NuevaSolicitudComponent implements OnInit {
           })
         ).subscribe(response => {
           if (response) {
-            console.log('Solicitud creada:', response);
             this.toastService.show('Operación exitosa!', 'success');
             this.solicitudFormService.doResetPartialForm(this.solicitudForm);
           } else {
