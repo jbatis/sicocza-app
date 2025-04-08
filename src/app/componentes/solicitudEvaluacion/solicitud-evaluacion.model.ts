@@ -62,3 +62,9 @@ export interface SolicitudExistente {
     idSolicitud: string;
     estatu: string;
 }
+
+export interface ResponseGenerico {
+    id: string;
+    mensaje: string;
+    estatus: string;
+}

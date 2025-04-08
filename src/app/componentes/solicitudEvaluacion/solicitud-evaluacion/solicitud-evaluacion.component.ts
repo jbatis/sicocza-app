@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterModule, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterModule, RouterOutlet } from '@angular/router';
 import { SolicitudEvaluacionServiceService } from '../service/solicitud-evaluacion.service';
 import { FlujoSolicitudEvaluacion } from '../solicitud-evaluacion.model';
 import { EstatusFlujo } from '../../commons/enums/estatus.flujo.enum';
-import { forkJoin } from 'rxjs';
+import { filter, forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-solicitud-evaluacion',
@@ -13,13 +13,25 @@ import { forkJoin } from 'rxjs';
 })
 export class SolicitudEvaluacionComponent implements OnInit {
 
-  constructor(private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
+  constructor(private solicitudEvaluacionService: SolicitudEvaluacionServiceService, private router: Router) { }
 
   public numtTareasPorProgramar: number = 0;
   public numtTareasProgramadas: number = 0;
 
-
   ngOnInit(): void {
+    this.doInitSolicitides()
+
+    this.router.events
+    .pipe(
+      filter(event => event instanceof NavigationEnd),
+      filter(() => this.router.url === '/solicitud-evaluacion/por-programar')
+    )
+    .subscribe(() => {
+      this.doInitSolicitides();
+    });
+  }
+
+  public doInitSolicitides(): void {
     const tipoFlujoPorAtender = EstatusFlujo.POR_ATENDER;
     const tipoFlujoProgramada = EstatusFlujo.PROGRAMADA;
     forkJoin({

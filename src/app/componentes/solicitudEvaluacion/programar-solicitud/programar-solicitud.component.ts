@@ -7,7 +7,7 @@ import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.c
 import { ActivatedRoute } from '@angular/router';
 import { SolicitudEvaluacionServiceService } from '../service/solicitud-evaluacion.service';
 import { FlujoSolicitudEvaluacion, IProgramaFaseEvaluacion } from '../solicitud-evaluacion.model';
-import { forkJoin } from 'rxjs';
+import { forkJoin, timer } from 'rxjs';
 import { ComboModel } from '../../commons/models/combo.model';
 import { ServicesCommonsService } from '../../commons/service/services-commons.service';
 
@@ -139,10 +139,10 @@ export class ProgramarSolicitudComponent implements OnInit {
           if (!continuar) { 
             return;
           } else {
-            this.doProgrmaFaseEvaluacion();
+            this.doPorProgramarFaseEvaluacion();
           }
         } else {
-          this.doProgrmaFaseEvaluacion();
+          this.doPorProgramarFaseEvaluacion();
         }
       }
     } else {
@@ -165,12 +165,15 @@ export class ProgramarSolicitudComponent implements OnInit {
     }
   }
 
-  private doProgrmaFaseEvaluacion() {
+  private doPorProgramarFaseEvaluacion() {
     if (this.flujoControlConfianza) {
-      this.solicitudEvaluacionService.doMoveToPhaseProgramada(this.flujoControlConfianza).subscribe({
+      this.solicitudEvaluacionService.doMoveToPhasePorProgramar(this.flujoControlConfianza).subscribe({
         next: (response) => {
           this.toastService.show('Se realizó la programación correctamente!', 'success');
           console.info('Programación guardada correctamente!', response);
+          timer(1000).subscribe(() => {
+            this.location.back();
+          });
         },
         error: (err) => {
           this.toastService.show('Error al realizar la programación.', 'error');

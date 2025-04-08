@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, OnDestroy, signal } from '@angular/core';
+import { CommonModule, Location } from '@angular/common';
+import { AfterViewInit, Component, inject, OnDestroy, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Tooltip } from 'bootstrap';
 import { Router } from '@angular/router';
@@ -8,6 +8,10 @@ import { FlujoSolicitudEvaluacion } from '../../solicitud-evaluacion.model';
 import dayjs from 'dayjs/esm';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { DayjsDatePipe } from '../../../pipes/dayjs-date.pipe';
+import { from, Observable, timer } from 'rxjs';
+import { ConfirmacionComponent } from '../../../commons/confirmacion/confirmacion.component';
+import { NotificacionService } from '../../../commons/notificacion/notificacion.service';
+import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
 
 interface Evaluacion {
   nombre: string;
@@ -19,13 +23,24 @@ interface Evaluacion {
 
 @Component({
   selector: 'app-programadas',
-  imports: [CommonModule, FormsModule, NgxPaginationModule, DayjsDatePipe],
+  imports: [
+    CommonModule, 
+    FormsModule, 
+    NgxPaginationModule, 
+    DayjsDatePipe, 
+    ConfirmacionComponent,
+    NotificacionComponent],
   templateUrl: './programadas.component.html',
   styleUrl: './programadas.component.css'
 })
 export class ProgramadasComponent implements AfterViewInit, OnDestroy {
 
   private tooltips: Tooltip[] = [];
+
+  @ViewChild('confirmDialog') 
+  public confirmDialog!: ConfirmacionComponent;
+
+  private toastService = inject(NotificacionService);
 
   // Paginación
   public page = 1;
@@ -42,7 +57,7 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy {
 
   private tareasProgramadas: FlujoSolicitudEvaluacion[] = [];
 
-  constructor(private router: Router, private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
+  constructor(private location: Location, private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
 
   public ngAfterViewInit(): void {
     // solo obtenermos las solicides programadas.
@@ -80,8 +95,32 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy {
 
   }
 
-  public doProgramarSolicitud(solicitud: FlujoSolicitudEvaluacion) {
-    console.info(solicitud);
+
+// Muestra un diálogo de confirmación y devuelve un Observable<boolean>
+  private mostrarDialogoConfirmacion(): Observable<boolean> {
+    const msg = "¿Estás seguro de guardar la programación?";
+    return from(this.confirmDialog.confirm(msg))
+  }
+
+  public doReprogramarSolicitud(solicitud: FlujoSolicitudEvaluacion) {
+    this.mostrarDialogoConfirmacion().subscribe( confirmado => {
+          // si el usuario confirma que si decea guardar, entonces... 
+          if (confirmado == true) {
+            this.solicitudEvaluacionService.doReprogramarSolicitud(solicitud).subscribe({
+              next: (response) => {
+                console.log('Solicitud reprogramada:', response);
+                this.toastService.show('Se cambio estatus a Reprogramada.', 'success');
+                timer(1000).subscribe(() => {
+                  this.location.back();
+                });
+              },
+              error: (error) => {
+                console.error('Error en el proceso:', error);
+                this.toastService.show('Error en en guardado!', 'error');
+              }
+            });
+          }
+        })
   }
 
 }

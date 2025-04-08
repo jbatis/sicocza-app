@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { FlujoSolicitudEvaluacion, ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseSolictudEvaluacion, SolicitudExistente } from '../solicitud-evaluacion.model';
+import { FlujoSolicitudEvaluacion, ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseGenerico, ResponseSolictudEvaluacion, SolicitudExistente } from '../solicitud-evaluacion.model';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { ComboModel, EstatusTask } from '../../commons/models/combo.model';
@@ -7,6 +7,7 @@ import { EstatusFlujo } from '../../commons/enums/estatus.flujo.enum';
 
 export type EntityResponseType = HttpResponse<ResponseSolictudEvaluacion>;
 export type EstatusTaskResponseType = HttpResponse<EstatusTask>;
+export type ResponseGenericoType = HttpResponse<ResponseGenerico>;
 
 @Injectable({
   providedIn: 'root'
@@ -21,6 +22,16 @@ export class SolicitudEvaluacionServiceService {
   protected readonly http = inject(HttpClient);
 
   constructor() { }
+
+  /**
+   * Permite cambiar el estatus de la solicitud a reprogramar.
+   * @param solicitudEvaluacion 
+   * @returns Observable<ResponseSolictudEvaluacion>
+   */
+  public doReprogramarSolicitud(solicitud: FlujoSolicitudEvaluacion): Observable<ResponseGenericoType> {
+    const apiUrl = `${this.apiBackendUrl}/solicitudes/reprogramar/${solicitud.id}`;
+    return this.http.put<ResponseGenerico>(apiUrl, {}, { observe: 'response' });
+  }
 
   public doSaveSolictudEvaluacion(solicitudEvaluacion: FlujoSolicitudEvaluacion): Observable<EntityResponseType> {
     const apiUrl = `${this.apiBackendUrl}/solicitudes/${solicitudEvaluacion.id}/fases`;
@@ -46,8 +57,8 @@ export class SolicitudEvaluacionServiceService {
     this.tareasProgramadasSubject.next(tareas);
   }
 
-  public doMoveToPhaseProgramada(solicitudEvaluacion: FlujoSolicitudEvaluacion): Observable<EntityResponseType> {
-    const apiUrl = `${this.apiBackendUrl}/solicitudes/${solicitudEvaluacion.id}/moveToPhaseProgramada`;
+  public doMoveToPhasePorProgramar(solicitudEvaluacion: FlujoSolicitudEvaluacion): Observable<EntityResponseType> {
+    const apiUrl = `${this.apiBackendUrl}/solicitudes/${solicitudEvaluacion.id}/moveToPhasePorProgramar`;
     let data = {
         "fasesEvaluacion": solicitudEvaluacion.sp.fasesEvaluacion
     }
