@@ -1,5 +1,5 @@
 export interface ComboModel {
-    value: number | string;
+    value: number;
     label: string;
 }
 

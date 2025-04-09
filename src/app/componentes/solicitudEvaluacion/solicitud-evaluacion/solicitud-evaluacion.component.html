@@ -8,7 +8,7 @@
             <div class="card border-bottom-primary mb-3">
               <div class="card-header">📌 <a [routerLink]="['/solicitud-evaluacion', 'por-programar']" class="mx-2" routerLinkActive="active">Por Programar</a></div>
               <div class="card-body text-center">
-                <h5 class="card-title">15 Solicitudes</h5>
+                <h5 class="card-title">{{numtTareasPorProgramar }} Solicitudes</h5>
                 <p class="card-text">Pendientes de programacion.</p>
               </div>
             </div>
@@ -18,7 +18,7 @@
             <div class="card border-bottom-primary mb-3">
               <div class="card-header">📅 <a [routerLink]="['/solicitud-evaluacion', 'programadas']" class="mx-2" routerLinkActive="active">Programadas</a></div>
               <div class="card-body text-center">
-                <h5 class="card-title">8 Solicitudes</h5>
+                <h5 class="card-title">{{numtTareasProgramadas}} Solicitudes</h5>
                 <p class="card-text">Por asignar evaluador.</p>
               </div>
             </div>

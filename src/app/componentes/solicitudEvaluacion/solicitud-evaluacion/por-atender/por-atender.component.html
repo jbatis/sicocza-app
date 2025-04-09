@@ -36,7 +36,6 @@
         <option *ngFor="let estatus of estatuSolicitud" [value]="estatus">{{ estatus }}</option>
       </select>
     </div>
-
     <div class="col-md-2 d-flex align-items-end justify-content-end">
       <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i
         class="bi bi-cloud-download-fill"></i> Descargar</button>
@@ -67,10 +66,10 @@
             <td class="text-center">
               <div class="d-flex justify-content-center gap-2">
                 <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                  data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud()"><i
+                  data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud(solicitud)"><i
                     class="bi bi-clock"></i></button>
                 <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                  data-bs-placement="top" title="Consultar/Editar"><i class="bi bi-eye"></i></button>
+                  data-bs-placement="top" title="Consultar/Editar" (click)="doEditaSolicitud(solicitud)"><i class="bi bi-eye"></i></button>
               </div>
             </td>
           </tr>
@@ -89,3 +88,4 @@
     </pagination-controls>
     </div>
   </div>
+</div>

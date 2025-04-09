@@ -44,8 +44,6 @@ export class ReprogramarComponent {
     const confirmed = await this.confirmDialog.confirm('¿Estás seguro de guardar la programación?');
     if (confirmed) {
       this.toastService.show('Progamación guardada correctamente!', 'success');
-    } else {
-      console.log('Operación cancelada');
     }
   }
 

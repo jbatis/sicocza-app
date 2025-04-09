@@ -1,4 +1,87 @@
 {
+    "generos": [
+        {
+            "id": 1,
+            "genero": "Masculino"
+        },
+        {
+            "id": 2,
+            "genero": "Femenino"
+        }
+    ],
+    "escolaridades": [
+        {
+            "id": 1,
+            "escolaridad": "Primaria"
+        },
+        {
+            "id": 2,
+            "escolaridad": "Secundaria"
+        },
+        {
+            "id": 3,
+            "escolaridad": "Preparatoria"
+        },
+        {
+            "id": 4,
+            "escolaridad": "Licenciatura"
+        },
+        {
+            "id": 5,
+            "escolaridad": "Maestría"
+        },
+        {
+            "id": 6,
+            "escolaridad": "Doctorado"
+        }
+    ],
+    "motivosEvaluacion": [
+        {
+            "id": 1,
+            "motivo": "Nuevo ingreso"
+        },
+        {
+            "id": 2,
+            "motivo": "Reingreso"
+        },
+        {
+            "id": 3,
+            "motivo": "Permanencia"
+        },
+        {
+            "id": 4,
+            "motivo": "Vigencia"
+        }
+    ],
+    "unidadesAdministrativas": [
+        {
+            "id": 1,
+            "unidadAdministrativa": "Dirección General"
+        },
+        {
+            "id": 2,
+            "unidadAdministrativa": "Dirección de Recursos Humanos"
+        },
+        {
+            "id": 3,
+            "unidadAdministrativa": "Dirección de Finanzas"
+        },
+        {
+            "id": 4,
+            "unidadAdministrativa": "Dirección de Planeación"
+        }
+    ],
+    
+    "sedes": [
+        {
+            "id": 1,
+            "sede": "Sede Central"
+        },
+        {
+            "id": 2,
+            "sede": "Sede Regional"
+        }
+    ],
     "estadosCiviles":[
         {
             "id": 1,

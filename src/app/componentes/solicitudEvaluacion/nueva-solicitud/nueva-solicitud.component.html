@@ -22,7 +22,7 @@
           value="{{solicitudForm.get('institucionSolicitante')?.value?.label }}"
           [ngClass]="{'is-invalid': solicitudForm.get('institucionSolicitante')?.invalid && solicitudForm.get('institucionSolicitante')?.touched}"/>
           <div *ngIf="solicitudForm.get('institucionSolicitante')?.invalid && solicitudForm.get('institucionSolicitante')?.touched" class="invalid-feedback">
-            <span *ngIf="solicitudForm.get('rfc')?.hasError('required')">La Institución Solicitante es obligatoria.</span>
+            <span *ngIf="solicitudForm.get('institucionSolicitante')?.hasError('required')">La Institución Solicitante es obligatoria.</span>
           </div>
         <!-- Dropdown con Bootstrap -->
         <ul 
@@ -35,16 +35,19 @@
             {{ institucion.label }}
           </li>
         </ul>
+        
       </div>
 
       <!-- Solicitante -->
       <div class="col-md-4 mb-2">
           <label class="form-label" for="field_solicitante">Solicitante</label><span class="obligatorio"> *</span>
           <select class="form-select form-select-sm" id="field_solicitante" data-cy="solicitante" name="solicitante" formControlName="solicitante" required
-          [ngClass]="{'is-invalid': solicitudForm.get('solicitante')?.invalid && solicitudForm.get('solicitante')?.touched}">
-            <option [ngValue]="null" disabled selected>--Seleccione un solicitante--</option>
-            <option [ngValue]="sol" *ngFor="let sol of solicitantes" [value]="sol.value">{{ sol.label | uppercase }}</option>
-          </select>
+          [ngClass]="{'is-invalid': solicitudForm.get('solicitante')?.invalid && solicitudForm.get('solicitante')?.touched}" >
+            <option [ngValue]="null" disabled>--Seleccione un solicitante--</option>
+            <option *ngFor="let sol of solicitantes" [ngValue]="sol">
+              {{ sol.label | uppercase }}
+            </option>
+        </select>
       </div>
       <!-- Fecha de Solicitud -->
       <div class="col-md-4 mb-2">
@@ -52,19 +55,20 @@
             <input type="date" class="form-control form-control-sm" id="field_fechaSolicitud" formControlName="fechaSolicitud" name="fechaSolicitud" required
             [ngClass]="{'is-invalid': solicitudForm.get('fechaSolicitud')?.invalid && solicitudForm.get('fechaSolicitud')?.touched}">
             <div *ngIf="solicitudForm.get('fechaSolicitud')?.invalid && solicitudForm.get('fechaSolicitud')?.touched" class="invalid-feedback">
-              <span *ngIf="solicitudForm.get('rfc')?.hasError('required')">La Fecha de Solicitud es obligatoria.</span>
+              <span *ngIf="solicitudForm.get('fechaSolicitud')?.hasError('required')">La Fecha de Solicitud es obligatoria.</span>
             </div>
       </div>
     </div>
-
     <div class="row">
       <!-- Vía de Solicitud -->
       <div class="col-md-4 mb-2">
         <label class="form-label" for="field_viaSolicitud">Vía de Solicitud</label><span class="obligatorio"> *</span>
-        <select class="form-select form-select-sm" id="viaSolicitud" data-cy="viaSolicitud" name="viaSolicitud" formControlName="viaSolicitud" required
-        [ngClass]="{'is-invalid': solicitudForm.get('viaSolicitud')?.invalid && solicitudForm.get('viaSolicitud')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione una vía--</option>
-          <option [ngValue]="via" *ngFor="let via of viasSolicitud" [value]="via.value">{{ via.label | uppercase }}</option>
+        <select class="form-select form-select-sm" id="viaSolicitud" name="viaSolicitud" formControlName="viaSolicitud"
+        required [ngClass]="{'is-invalid': solicitudForm.get('viaSolicitud')?.invalid && solicitudForm.get('viaSolicitud')?.touched}">
+          <option [ngValue]="null" disabled>--Seleccione una vía de solicitud--</option>
+          <option *ngFor="let viaSolicitud of viasSolicitud" [ngValue]="viaSolicitud">
+            {{ viaSolicitud.label | uppercase }}
+          </option>
         </select>
       </div>
       <!-- Número de Documento -->
@@ -81,8 +85,10 @@
           <label class="form-label" for="field_objetivoEvaluacion">Objeto de Evaluación</label><span class="obligatorio"> *</span>
           <select class="form-select form-select-sm" id="field_objetivoEvaluacion" data-cy="objetivoEvaluacion" name="objetivoEvaluacion" formControlName="objetivoEvaluacion" required
           [ngClass]="{'is-invalid': solicitudForm.get('objetivoEvaluacion')?.invalid && solicitudForm.get('objetivoEvaluacion')?.touched}">
-              <option [ngValue]="null" disabled selected>--Seleccione un objeto de evaluación--</option>
-              <option [ngValue]="obj" *ngFor="let obj of objetivosEvaluacion" [value]="obj.value">{{ obj.label | uppercase }}</option>
+              <option [ngValue]="null" disabled>--Seleccione un objeto de evaluación--</option>
+              <option *ngFor="let obj of objetivosEvaluacion" [ngValue]="obj">
+                {{ obj.label | uppercase }}
+              </option>
           </select>
       </div>
     </div>
@@ -150,8 +156,10 @@
         <label class="form-label">Estado Civil</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" formControlName="estadoCivil" name="estadoCivil" required
         [ngClass]="{'is-invalid': solicitudForm.get('estadoCivil')?.invalid && solicitudForm.get('estadoCivil')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione--</option>
-          <option [ngValue]="estadoCivil"  *ngFor="let estadoCivil of estadosCiviles" [value]="estadoCivil.value">{{ estadoCivil.label | uppercase }}</option>
+          <option [ngValue]="null" disabled>--Seleccione--</option>
+          <option *ngFor="let estadoCivil of estadosCiviles" [ngValue]="estadoCivil">
+            {{ estadoCivil.label | uppercase }}
+          </option>
         </select>
       </div>
       <!-- Género -->
@@ -159,8 +167,10 @@
         <label class="form-label" for="field_genero">Género </label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_genero" formControlName="genero" name="genero" required
         [ngClass]="{'is-invalid': solicitudForm.get('genero')?.invalid && solicitudForm.get('genero')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione--</option>
-          <option [ngValue]="genero" *ngFor="let genero of generos" [value]="genero.value">{{ genero.label| uppercase }}</option>
+          <option [ngValue]="null" disabled>--Seleccione--</option>
+          <option *ngFor="let genero of generos" [ngValue]="genero">
+            {{ genero.label | uppercase }}
+          </option>
         </select>
       </div>
       <!-- Escolaridad -->
@@ -168,8 +178,10 @@
         <label class="form-label" for="field_escolaridad">Escolaridad</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_escolaridad" formControlName="escolaridad" name="escolaridad" required
         [ngClass]="{'is-invalid': solicitudForm.get('escolaridad')?.invalid && solicitudForm.get('escolaridad')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione--</option>
-          <option [ngValue]="escolaridad" *ngFor="let escolaridad of escolaridades" [value]="escolaridad.value">{{ escolaridad.label| uppercase }}</option>
+          <option [ngValue]="null" disabled>--Seleccione--</option>
+          <option *ngFor="let escolaridad of escolaridades" [ngValue]="escolaridad">
+            {{ escolaridad.label | uppercase }}
+          </option>
         </select>
       </div>
     </div>
@@ -180,8 +192,10 @@
         <label class="form-label" for="field_localidad">Localidad</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_localidad" formControlName="localidad" name="localidad" required
         [ngClass]="{'is-invalid': solicitudForm.get('localidad')?.invalid && solicitudForm.get('localidad')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione--</option>
-          <option [ngValue]="localidad" *ngFor="let localidad of estados" [value]="localidad.value">{{ localidad.label| uppercase }}</option>
+          <option [ngValue]="null" disabled>--Seleccione--</option>
+          <option *ngFor="let localidad of estados" [ngValue]="localidad">
+            {{ localidad.label | uppercase }}
+          </option>
         </select>
       </div>
       <!-- Fecha de Solicitud -->
@@ -195,8 +209,10 @@
         <label class="form-label" for="field_motivoEvaluacion">Motivo de Evaluación</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_motivoEvaluacion"  formControlName="motivoEvaluacion" name="motivoEvaluacion" required
         [ngClass]="{'is-invalid': solicitudForm.get('motivoEvaluacion')?.invalid && solicitudForm.get('motivoEvaluacion')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione--</option>
-          <option [ngValue]="motivo" *ngFor="let motivo of motivosEvaluacion" [value]="motivo.value">{{ motivo.label| uppercase }}</option>
+          <option [ngValue]="null" disabled>--Seleccione--</option>
+          <option *ngFor="let motivo of motivosEvaluacion" [ngValue]="motivo">
+            {{ motivo.label | uppercase }}
+          </option>
         </select>
       </div>
     </div>
@@ -207,8 +223,10 @@
         <label class="form-label" for="field_unidadResponsable">Unidad Responsable</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_unidadResponsable" formControlName="unidadResponsable" name="unidadResponsable" required
         [ngClass]="{'is-invalid': solicitudForm.get('unidadResponsable')?.invalid && solicitudForm.get('unidadResponsable')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione--</option>
-          <option [ngValue]="unidad" *ngFor="let unidad of unidadesResponsables" [value]="unidad.value">{{ unidad.label| uppercase }}</option>
+          <option [ngValue]="null" disabled>--Seleccione--</option>
+          <option *ngFor="let unidad of unidadesResponsables" [ngValue]="unidad">
+            {{ unidad.label | uppercase }}
+          </option>
         </select>
       </div>
       <!-- Unidad Administrativa -->
@@ -216,8 +234,10 @@
         <label class="form-label" for="field_unidadAdministrativa">Unidad Administrativa</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_unidadAdministrativa" formControlName="unidadAdministrativa" name="unidadAdministrativa" required
         [ngClass]="{'is-invalid': solicitudForm.get('unidadAdministrativa')?.invalid && solicitudForm.get('unidadAdministrativa')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione--</option>
-          <option [ngValue]="unidad" *ngFor="let unidad of unidadesAdministrativas" [value]="unidad.value">{{ unidad.label| uppercase }}</option>
+          <option [ngValue]="null" disabled>--Seleccione--</option>
+          <option *ngFor="let unidad of unidadesAdministrativas" [ngValue]="unidad">
+            {{ unidad.label | uppercase }}
+          </option>
         </select>
       </div>
       <!-- Puesto -->
@@ -225,8 +245,10 @@
         <label class="form-label" for="field_puesto">Puesto</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_puesto" formControlName="puesto" name="puesto" required
         [ngClass]="{'is-invalid': solicitudForm.get('puesto')?.invalid && solicitudForm.get('puesto')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione--</option>
-          <option [ngValue]="puesto" *ngFor="let puesto of puestos" [value]="puesto.value">{{ puesto.label| uppercase }}</option>
+          <option [ngValue]="null" disabled>--Seleccione--</option>
+          <option *ngFor="let puesto of puestos" [ngValue]="puesto">
+            {{ puesto.label | uppercase }}
+          </option>
         </select>
       </div>
       <!-- Nivel -->
@@ -234,8 +256,10 @@
         <label class="form-label" for="field_nivel">Nivel</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_nivel" formControlName="nivel" name="nivel" required
         [ngClass]="{'is-invalid': solicitudForm.get('nivel')?.invalid && solicitudForm.get('nivel')?.touched}">
-          <option [ngValue]="null" disabled selected>--Seleccione--</option>
-          <option [ngValue]="nivel" *ngFor="let nivel of niveles" [value]="nivel.value">{{ nivel.label| uppercase }}</option>
+          <option [ngValue]="null" disabled>--Seleccione--</option>
+          <option *ngFor="let nivel of niveles" [ngValue]="nivel">
+            {{ nivel.label | uppercase }}
+          </option>
         </select>
       </div>
     </div>
@@ -253,7 +277,8 @@
       </div>
     </div>
 
-    <div class="row">
+    
+    <div class="row" *ngIf="esEdicion == false">
       <div class="col-md-8 mb-2">&nbsp;</div>
       <div class="col-md-2 mb-2">
           <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
@@ -266,6 +291,20 @@
       </div>
     </div>
 
+    <div class="row" *ngIf="esEdicion == true">
+      <div class="col-md-6 mb-2">&nbsp;</div>
+      <div class="col-md-2 mb-2">
+          <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
+      </div>
+      <div class="col-md-2 mb-2">
+        <button type="button" class="btn btn-primary" (click)="doCancelarSolicitudu()"><i class="bi bi-arrow-left"></i> Cancelar Solicitud</button>
+    </div>
+      <div class="col-md-2 mb-2">
+          <div class="text-center">
+              <button type="submit" id="save-entity" [disabled]="solicitudForm.invalid" class="btn btn-primary"><i class="bi bi-person-add"></i> Editar Solicitud</button>
+          </div>
+      </div>
+    </div>
   </form>
   <app-notificacion></app-notificacion>
 </div>

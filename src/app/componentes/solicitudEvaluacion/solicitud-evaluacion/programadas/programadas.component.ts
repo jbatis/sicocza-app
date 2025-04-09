@@ -1,8 +1,17 @@
-import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, OnDestroy, signal } from '@angular/core';
+import { CommonModule, Location } from '@angular/common';
+import { AfterViewInit, Component, inject, OnDestroy, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Tooltip } from 'bootstrap';
 import { Router } from '@angular/router';
+import { SolicitudEvaluacionServiceService } from '../../service/solicitud-evaluacion.service';
+import { FlujoSolicitudEvaluacion } from '../../solicitud-evaluacion.model';
+import dayjs from 'dayjs/esm';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { DayjsDatePipe } from '../../../pipes/dayjs-date.pipe';
+import { from, Observable, timer } from 'rxjs';
+import { ConfirmacionComponent } from '../../../commons/confirmacion/confirmacion.component';
+import { NotificacionService } from '../../../commons/notificacion/notificacion.service';
+import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
 
 interface Evaluacion {
   nombre: string;
@@ -14,7 +23,13 @@ interface Evaluacion {
 
 @Component({
   selector: 'app-programadas',
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule, 
+    FormsModule, 
+    NgxPaginationModule, 
+    DayjsDatePipe, 
+    ConfirmacionComponent,
+    NotificacionComponent],
   templateUrl: './programadas.component.html',
   styleUrl: './programadas.component.css'
 })
@@ -22,64 +37,90 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy {
 
   private tooltips: Tooltip[] = [];
 
-  public fechaInicial: string = '';
-  public fechaFinal: string = '';
-  public rfc:string = '';
+  @ViewChild('confirmDialog') 
+  public confirmDialog!: ConfirmacionComponent;
 
-  paginaActual = signal(1);
-  
-  elementosPorPagina = 10;
-  evaluaciones: Evaluacion[] = [
-    { nombre: 'Juan Pérez', rfc: 'JUPE900101XYZ', motivo: 'Promoción', institucion: 'Instituto A', fechaInicial: '2025-02-10' },
-    { nombre: 'María Gómez', rfc: 'MAGO880202ABC', motivo: 'Ingreso', institucion: 'Instituto B', fechaInicial: '2025-02-11' }
-  ];
+  private toastService = inject(NotificacionService);
 
-  constructor(private router: Router) { }
+  // Paginación
+  public page = 1;
+  public pageSize = 10;
+
+  // Filtro
+  public filtro = {
+    nombre: '',
+    rfc: '',
+    fechaSolicitud: '',
+    institucion: '',
+    motivoEvaluacion: '',
+  };
+
+  private tareasProgramadas: FlujoSolicitudEvaluacion[] = [];
+
+  constructor(private location: Location, private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
 
   public ngAfterViewInit(): void {
+    // solo obtenermos las solicides programadas.
+    this.solicitudEvaluacionService.tareasProgramadas$.subscribe(tareas => this.tareasProgramadas = tareas);
     const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
     tooltipTriggerList.forEach(tooltipEl => new Tooltip(tooltipEl));
+    this.tooltips = Array.from(tooltipTriggerList).map(el => new Tooltip(el));
   }
 
-  get totalPaginas(): number {
-    return Math.ceil(this.evaluaciones.length / this.elementosPorPagina);
-  }
 
-  get evaluacionesFiltradas(): Evaluacion[] {
-    return this.evaluaciones
-    .filter(e => this.rfc === '' || e.rfc == this.rfc)
-      .filter(e => this.fechaInicial === '' || e.fechaInicial >= this.fechaInicial)
-      .filter(e => this.fechaFinal === '' || e.fechaInicial <= this.fechaFinal)
-      .slice((this.paginaActual() - 1) * this.elementosPorPagina, this.paginaActual() * this.elementosPorPagina);
-  }
-  
-  getPaginas(): number[] {
-    return Array.from({ length: this.totalPaginas }, (_, i) => i + 1);
-  }
-
-  filtrar() {
-    this.paginaActual.set(1);
-  }
-  
-  cambiarPagina(pagina: number) {
-    if (pagina >= 1 && pagina <= this.totalPaginas) {
-      this.paginaActual.set(pagina);
-    }
-  }
-  
-  descargarTabla() {
-    console.log('Descargando datos...');
-  }
-
-  public doSendReprogramar() {
-    
+  get datosFiltrados() {
+    return this.tareasProgramadas.filter(solicitud => {
+      const nombreCompleto = `${solicitud.sp.nombres} ${solicitud.sp.apellidoPaterno} ${solicitud.sp.apellidoMaterno}`.toLowerCase();
+      const fechaSolicitudFormatted = solicitud.sp.fechaSolicitud
+        ? dayjs(solicitud.sp.fechaSolicitud).format('DD/MM/YYYY') : '';
+      // Convertir la fecha ingresada en el input a Dayjs
+      const fechaFiltro = this.filtro.fechaSolicitud ? dayjs(this.filtro.fechaSolicitud) : null;
+      return (
+        nombreCompleto.includes(this.filtro.nombre.toLowerCase()) &&
+        solicitud.sp.rfc?.toLowerCase().includes(this.filtro.rfc.toLowerCase()) &&
+        (!fechaFiltro || fechaFiltro.format('DD/MM/YYYY') === fechaSolicitudFormatted) &&
+        solicitud.sp.institucionSolicitante?.label.toLowerCase().includes(this.filtro.institucion.toLowerCase()) &&
+        solicitud.sp.motivoEvaluacion?.label.toLowerCase().includes(this.filtro.motivoEvaluacion.toLowerCase()) 
+      );
+    });
   }
 
   public ngOnDestroy(): void {
     // Destruir los tooltips para que desaparezcan
     this.tooltips.forEach(tooltip => tooltip.dispose());
     this.tooltips = [];
-    console.info('Cerrando....')
+  }
+
+  public exportarExcel() {
+
+  }
+
+
+// Muestra un diálogo de confirmación y devuelve un Observable<boolean>
+  private mostrarDialogoConfirmacion(): Observable<boolean> {
+    const msg = "¿Estás seguro de guardar la programación?";
+    return from(this.confirmDialog.confirm(msg))
+  }
+
+  public doReprogramarSolicitud(solicitud: FlujoSolicitudEvaluacion) {
+    this.mostrarDialogoConfirmacion().subscribe( confirmado => {
+          // si el usuario confirma que si decea guardar, entonces... 
+          if (confirmado == true) {
+            this.solicitudEvaluacionService.doReprogramarSolicitud(solicitud).subscribe({
+              next: (response) => {
+                console.log('Solicitud reprogramada:', response);
+                this.toastService.show('Se cambio estatus a Reprogramada.', 'success');
+                timer(1000).subscribe(() => {
+                  this.location.back();
+                });
+              },
+              error: (error) => {
+                console.error('Error en el proceso:', error);
+                this.toastService.show('Error en en guardado!', 'error');
+              }
+            });
+          }
+        })
   }
 
 }
