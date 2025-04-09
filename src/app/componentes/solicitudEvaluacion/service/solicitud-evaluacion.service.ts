@@ -126,6 +126,11 @@ export class SolicitudEvaluacionServiceService {
     return this.http.post<ResponseSolictudEvaluacion>(apiUrl, data, { observe: 'response' });
   }
 
+  public doUpdate(solicitudEvaluacion: ISolicitudEvaluacion, idProceso: string | null): Observable<EntityResponseType> {
+    const apiUrl = `${this.apiBackendUrl}/solicitudes/${idProceso}`;
+    return this.http.put<ResponseSolictudEvaluacion>(apiUrl, solicitudEvaluacion, { observe: 'response' });
+  }
+
   public getEstatusTask(id: string | undefined): Observable<EstatusTask[]> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza/${id}/tasks`;
     return this.http.get<EstatusTask[]>(apiUrl);
@@ -238,6 +243,50 @@ export class SolicitudEvaluacionServiceService {
         data.map(item => ({
           value: Number(item.id),
           label: item.sede
+        }))
+      )
+    );
+  }
+
+  public getGeneros(): Observable<ComboModel[]> {
+    return this.http.get<any[]>(`${this.apiUrlBase}/generos`).pipe(
+      map(data =>
+        data.map(item => ({
+          value: item.id,
+          label: item.genero
+        }))
+      )
+    );
+  }
+
+  public getEscolaridades(): Observable<ComboModel[]> {
+    return this.http.get<any[]>(`${this.apiUrlBase}/escolaridades`).pipe(
+      map(data =>
+        data.map(item => ({
+          value: item.id,
+          label: item.escolaridad
+        }))
+      )
+    );
+  }
+
+  public getMotivosEvaluacion(): Observable<ComboModel[]> {
+    return this.http.get<any[]>(`${this.apiUrlBase}/motivosEvaluacion`).pipe(
+      map(data =>
+        data.map(item => ({
+          value: item.id,
+          label: item.motivo
+        }))
+      )
+    );
+  }
+
+  public getUnidadesAdministrativas(): Observable<ComboModel[]> {
+    return this.http.get<any[]>(`${this.apiUrlBase}/unidadesAdministrativas`).pipe(
+      map(data =>
+        data.map(item => ({
+          value: item.id,
+          label: item.unidadAdministrativa
         }))
       )
     );

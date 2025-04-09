@@ -87,5 +87,10 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
     this.router.navigate(['/solicitud-evaluacion/programar-solicitud', idProceso]);
   }
 
+  public doEditaSolicitud(solicitud: FlujoSolicitudEvaluacion) {
+    let idProceso = solicitud.id;
+    this.router.navigate(['/solicitud-evaluacion/edita-solicitud', idProceso]);
+  }
+
 
 }
