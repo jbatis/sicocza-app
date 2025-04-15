@@ -18,6 +18,7 @@ export const solicitudEvaluacionRoutes: Routes = [
   },
   { path: 'nueva-solicitud', component: NuevaSolicitudComponent },
   { path: 'edita-solicitud/:idProceso', component: NuevaSolicitudComponent },
-  { path: 'programar-solicitud/:idProceso', component: ProgramarSolicitudComponent }
+  { path: 'programar-solicitud/:idProceso', component: ProgramarSolicitudComponent },
+  { path: 'programar-solicitud/:idProceso/:esConsulta', component: ProgramarSolicitudComponent }
 ];
 

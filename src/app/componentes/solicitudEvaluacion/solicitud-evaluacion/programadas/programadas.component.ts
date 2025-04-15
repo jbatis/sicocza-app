@@ -1,5 +1,5 @@
 import { CommonModule, Location } from '@angular/common';
-import { AfterViewInit, Component, inject, OnDestroy, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Tooltip } from 'bootstrap';
 import { Router } from '@angular/router';
@@ -33,7 +33,7 @@ interface Evaluacion {
   templateUrl: './programadas.component.html',
   styleUrl: './programadas.component.css'
 })
-export class ProgramadasComponent implements AfterViewInit, OnDestroy {
+export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
 
   private tooltips: Tooltip[] = [];
 
@@ -57,11 +57,17 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy {
 
   private tareasProgramadas: FlujoSolicitudEvaluacion[] = [];
 
-  constructor(private location: Location, private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
+  constructor(
+    private router: Router, 
+    private location: Location, 
+    private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
 
-  public ngAfterViewInit(): void {
+  public ngOnInit(): void {
     // solo obtenermos las solicides programadas.
     this.solicitudEvaluacionService.tareasProgramadas$.subscribe(tareas => this.tareasProgramadas = tareas);
+  }
+
+  public ngAfterViewInit(): void {
     const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
     tooltipTriggerList.forEach(tooltipEl => new Tooltip(tooltipEl));
     this.tooltips = Array.from(tooltipTriggerList).map(el => new Tooltip(el));
@@ -103,24 +109,29 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy {
   }
 
   public doReprogramarSolicitud(solicitud: FlujoSolicitudEvaluacion) {
-    this.mostrarDialogoConfirmacion().subscribe( confirmado => {
-          // si el usuario confirma que si decea guardar, entonces... 
-          if (confirmado == true) {
-            this.solicitudEvaluacionService.doReprogramarSolicitud(solicitud).subscribe({
-              next: (response) => {
-                console.log('Solicitud reprogramada:', response);
-                this.toastService.show('Se cambio estatus a Reprogramada.', 'success');
-                timer(1000).subscribe(() => {
-                  this.location.back();
-                });
-              },
-              error: (error) => {
-                console.error('Error en el proceso:', error);
-                this.toastService.show('Error en en guardado!', 'error');
-              }
-            });
-          }
-        })
+    this.mostrarDialogoConfirmacion().subscribe( 
+      confirmado => {
+        // si el usuario confirma que si decea guardar, entonces... 
+        if (confirmado == true) {
+          this.solicitudEvaluacionService.doReprogramarSolicitud(solicitud).subscribe({
+            next: (response) => {
+              this.toastService.show('Se cambio estatus a Reprogramada.', 'success');
+              timer(1000).subscribe(() => {
+                this.location.back();
+              });
+            },
+            error: (error) => {
+              console.error('Error en el proceso:', error);
+              this.toastService.show('Error en en guardado!', 'error');
+            }
+          });
+        }
+      })
+  }
+
+  public doConsultaSolicitud(solicitud: FlujoSolicitudEvaluacion) { 
+    let idProceso = solicitud.id;
+    this.router.navigate(['/solicitud-evaluacion/programar-solicitud', idProceso, true]);
   }
 
 }

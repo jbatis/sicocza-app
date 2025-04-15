@@ -31,6 +31,8 @@ export class ProgramarSolicitudComponent implements OnInit {
 
   public showFases = false;
 
+  public isConsultaView: boolean = false;
+
   public sections = [
     { id: 'one', title: '1099293-XEXX010101HNEXXXA4-2020', content: 
       [
@@ -97,6 +99,7 @@ export class ProgramarSolicitudComponent implements OnInit {
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
       const idProccess = params.get('idProceso');
+      this.isConsultaView = params.get('esConsulta') === 'true' ? true : false;
       forkJoin({
         solicitudEvaluacion: this.solicitudEvaluacionService.getSolicitudEvaluacion(idProccess),
         sedes: this.solicitudEvaluacionService.getSedes(),

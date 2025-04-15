@@ -114,17 +114,17 @@
             <span>{{eval.faseEvaluacion | uppercase}}</span>
           </td>
           <td>
-              <select class="form-select" (change)="doValidaRegistro(eval)" style="width: 100%;" [(ngModel)]="eval.sedeEvaluacion" name="sedeEvaluacion" required>
+              <select class="form-select" [disabled]="isConsultaView" (change)="doValidaRegistro(eval)" style="width: 100%;" [(ngModel)]="eval.sedeEvaluacion" name="sedeEvaluacion" required>
                 <option [ngValue]="null">--Seleccione --</option>
                 <option *ngFor="let sede of sedes" [ngValue]="sede">
                   {{ sede.label | uppercase }}
                 </option>
               </select>
           <td>
-            <input type="date" [min]="fechaApp" (change)="doValidaRegistro(eval)" (keydown)="disableTyping($event)" class="form-control" [(ngModel)]="eval.fechaEvaluacion">
+            <input type="date" [min]="fechaApp" [disabled]="isConsultaView" (change)="doValidaRegistro(eval)" (keydown)="disableTyping($event)" class="form-control" [(ngModel)]="eval.fechaEvaluacion">
           </td>
           <td>
-            <input type="time" (change)="doValidaRegistro(eval)" class="form-control" [(ngModel)]="eval.horarioEvaluacion" step="60">
+            <input type="time" [disabled]="isConsultaView" (change)="doValidaRegistro(eval)" class="form-control" [(ngModel)]="eval.horarioEvaluacion" step="60">
           </td>
           <td style="text-align: center;">
             <i class="bi " [ngClass]="{
@@ -138,26 +138,22 @@
   </div>
 
   <hr class="red">
-
   <div class="row  justify-content-end">
     <div class="col-auto">
       <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i>
         Regresar</button>
     </div>
-    <div class="col-auto">
+    <div class="col-auto" *ngIf="isConsultaView == false">
       <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma()"><i
           class="bi bi-check2"></i> Guardar Programación</button>
     </div>
-    <div class="col-auto">
+    <div class="col-auto" *ngIf="isConsultaView == false">
       <button style="width: auto;" type="button" class="btn btn-primary" (click)="doGuardaPrograma(true)"><i
           class="bi bi-card-checklist"></i> Programar</button>
     </div>
 
   </div>
 </div>
-
-
-
 <!-- Modal -->
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg">
@@ -175,8 +171,6 @@
     </div>
   </div>
 </div>
-
-
 <app-notificacion></app-notificacion>
 <app-confirmacion #confirmDialog></app-confirmacion>
 <app-confirmacion #confirmDialog1></app-confirmacion>
