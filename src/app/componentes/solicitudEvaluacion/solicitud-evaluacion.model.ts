@@ -68,3 +68,23 @@ export interface ResponseGenerico {
     mensaje: string;
     estatus: string;
 }
+
+export interface ISolicitudFaseEvaluacion {
+  id: number;
+  nombre: string;
+  rfc: string;
+  fechaEvaluacion?: Date | null;
+  horarioEvaluacion?: string | null;
+  puesto: string;
+  evaluador: string;
+}
+
+export interface IResumenSolicitudFaseEvaluacion {
+  porTurnar: number;
+  porReTurnar: number;
+}
+
+export interface IAsignadorEvaluador {
+  evaluador: ComboModel;
+  lstIdsFaseEvaluacion: number[];
+}

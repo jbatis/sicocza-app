@@ -71,7 +71,7 @@
             "unidadAdministrativa": "Dirección de Planeación"
         }
     ],
-    
+
     "sedes": [
         {
             "id": 1,
@@ -1430,7 +1430,7 @@
         {
             "id" : 3,
             "puesto" : "Puestos APF 3"
-        }, 
+        },
         {
             "id" : 4,
             "puesto" : "Puestos APF 4"
@@ -1442,7 +1442,7 @@
         {
             "id" : 6,
             "puesto" : "Puestos APF 6"
-        }, 
+        },
         {
             "id" : 7,
             "puesto" : "Puestos APF 7"
@@ -1567,5 +1567,62 @@
             "id":12,
             "unidadResponsable":"Unidad Responsable 12"
         }
+    ],
+    "evaluadores": [
+      {
+          "id" : 1,
+          "evaluador" : "Juan Pérez (PSICOLÓGICA)",
+          "faseEvaluacion" : "PSICOLÓGICA"
+      },
+      {
+          "id" : 2,
+          "evaluador" : "María González (PSICOLÓGICA)",
+          "faseEvaluacion" : "PSICOLÓGICA"
+      },
+      {
+          "id" : 3,
+          "evaluador" : "Carlos Ramírez (PSICOLÓGICA)",
+          "faseEvaluacion" : "PSICOLÓGICA"
+      },
+      {
+          "id" : 4,
+          "evaluador" : "Pedro Paramo (SOCIOECONÓMICA)",
+          "faseEvaluacion" : "SOCIOECONÓMICA"
+      },
+      {
+          "id" : 5,
+          "evaluador" : "Ana López (SOCIOECONÓMICA)",
+          "faseEvaluacion" : "SOCIOECONÓMICA"
+      },
+      {
+          "id" : 6,
+          "evaluador" : "Luis Hernández (SOCIOECONÓMICA)",
+          "faseEvaluacion" : "SOCIOECONÓMICA"
+      },
+      {
+          "id" : 7,
+          "evaluador" : "Laura Martínez (MÉDICA)",
+          "faseEvaluacion" : "MÉDICA"
+      },
+      {
+          "id" : 8,
+          "evaluador" : "Fernando Torres (MÉDICA)",
+          "faseEvaluacion" : "MÉDICA"
+      },
+      {
+        "id" : 9,
+        "evaluador" : "Laura Martínez (PSICOTÉCNICA)",
+        "faseEvaluacion" : "PSICOTÉCNICA"
+      },
+      {
+          "id" : 10,
+          "evaluador" : "Fernando Torres (PSICOTÉCNICA)",
+          "faseEvaluacion" : "PSICOTÉCNICA"
+      },
+      {
+        "id" : 10,
+        "evaluador" : "Fernando Torres (TOXICOLÓGICA)",
+        "faseEvaluacion" : "TOXICOLÓGICA"
+      }
     ]
 }

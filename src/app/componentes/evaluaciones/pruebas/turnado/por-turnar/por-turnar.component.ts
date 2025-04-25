@@ -1,75 +1,157 @@
+import { FaseEvaluacionService } from '../../../service/fase-evaluacion.service';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { AsignarEvaluadorComponent } from '../modals/asignar-evaluador/asignar-evaluador.component';
 import { TurnadoShareDataService } from '../turnado.share.data.service';
-
-export interface Evaluacion {
-  nombre: string;
-  rfc: string;
-  fechaEvaluacion: string;
-  horaEvaluacion: string;
-  puesto: string;
-}
-
-export const EVALUACIONES_EXAMPLE: Evaluacion[] = [
-  { nombre: 'Juan Pérez', rfc: 'JUPE900101ABC', fechaEvaluacion: '2024-02-10', horaEvaluacion: '10:00 AM', puesto: 'Analista de Datos' },
-  { nombre: 'María López', rfc: 'MALO920202DEF', fechaEvaluacion: '2024-02-11', horaEvaluacion: '11:00 AM', puesto: 'Desarrollador Frontend' },
-  { nombre: 'Carlos Ramírez', rfc: 'CARA930303GHI', fechaEvaluacion: '2024-02-12', horaEvaluacion: '12:00 PM', puesto: 'Gerente de Proyectos' },
-  { nombre: 'Ana Torres', rfc: 'ANTO940404JKL', fechaEvaluacion: '2024-02-13', horaEvaluacion: '01:00 PM', puesto: 'Diseñador UX' },
-  { nombre: 'Luis Fernández', rfc: 'LUFE950505MNO', fechaEvaluacion: '2024-02-14', horaEvaluacion: '02:00 PM', puesto: 'Ingeniero de Software' },
-  { nombre: 'Gabriela Soto', rfc: 'GASO960606PQR', fechaEvaluacion: '2024-02-15', horaEvaluacion: '03:00 PM', puesto: 'Scrum Master' },
-  { nombre: 'Pedro Herrera', rfc: 'PEHE970707STU', fechaEvaluacion: '2024-02-16', horaEvaluacion: '04:00 PM', puesto: 'QA Tester' },
-  { nombre: 'Verónica Castro', rfc: 'VECA980808VWX', fechaEvaluacion: '2024-02-17', horaEvaluacion: '05:00 PM', puesto: 'Especialista en Seguridad' },
-  { nombre: 'Héctor Gómez', rfc: 'HEGO990909YZA', fechaEvaluacion: '2024-02-18', horaEvaluacion: '06:00 PM', puesto: 'Administrador de Base de Datos' },
-  { nombre: 'Patricia Medina', rfc: 'PAME000101BCD', fechaEvaluacion: '2024-02-19', horaEvaluacion: '07:00 PM', puesto: 'Arquitecto de Software' },
-  { nombre: 'Roberto Núñez', rfc: 'RONU010202EFG', fechaEvaluacion: '2024-02-20', horaEvaluacion: '08:00 AM', puesto: 'Analista de Negocios' },
-  { nombre: 'Carmen Díaz', rfc: 'CADI020303HIJ', fechaEvaluacion: '2024-02-21', horaEvaluacion: '09:00 AM', puesto: 'Ingeniero DevOps' }
-];
+import { IAsignadorEvaluador, ISolicitudEvaluacion, ISolicitudFaseEvaluacion } from '../../../../solicitudEvaluacion/solicitud-evaluacion.model';
+import { ComboModel } from '../../../../commons/models/combo.model';
+import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
+import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
+import { AmPmPipe } from '../../../../pipes/ampm.pipe';
+import { saveAs } from 'file-saver';
+import { EstatusPruebaEvaluacion } from '../../../../commons/enums/estatus.prueba-evaluacion.enum';
 
 @Component({
   selector: 'app-por-turnar',
-  imports: [CommonModule, FormsModule, NgxPaginationModule, AsignarEvaluadorComponent],
+  imports: [CommonModule, FormsModule, NgxPaginationModule, AsignarEvaluadorComponent,
+    NotificacionComponent, AmPmPipe],
   templateUrl: './por-turnar.component.html',
   styleUrl: './por-turnar.component.css'
 })
 export class PorTurnarComponent {
 
+  public selectedIds = new Set<number>();
+
   // Filtros
-  public filtroRFC = '';
-  public filtroNombre = '';
-  public filtroFechaEvaluacion = '';
+  public filtroRFC: string = '';
+  public filtroNombre: string = '';
+  public filtroFechaEvaluacion: Date | null = null;
   public mostrarModal = false;
 
-  public evaluacionesFiltradas: Evaluacion[] = EVALUACIONES_EXAMPLE;
+  public lstPruebasEvaluacion: ISolicitudFaseEvaluacion[] = [];
   public page: number = 1;
   public pageSize: number = 10;
 
   public evaluacion: string | null = '';
 
-  constructor(private turnadoShareDataService: TurnadoShareDataService) {
-    this.evaluacion = turnadoShareDataService.prueba 
+  constructor(private turnadoShareDataService: TurnadoShareDataService,
+    private faseEvaluacionService: FaseEvaluacionService,
+    private toastService: NotificacionService
+  ) {
+    this.evaluacion = this.turnadoShareDataService.prueba;
+    this.recargarDatos();
+  }
+
+  public recargarDatos() {
+    if (this.evaluacion) {
+      this.faseEvaluacionService.getByEstatusFaseEvaluacion(
+        EstatusPruebaEvaluacion.POR_TURNAR, this.evaluacion.toUpperCase()).subscribe({
+        next: (result) => {
+          this.lstPruebasEvaluacion = result;
+        },
+        error: (e: any) => {
+          if (e.error && e.error.message) {
+            this.toastService.show(e.error.message, 'error');
+          } else {
+            this.toastService.show("Error al asignar el evaluador", 'error');
+          }
+        }
+      });
+    }
   }
 
   public exportarExcel() {
+    if (this.evaluacion) {
+      this.faseEvaluacionService.getByEstatusFaseEvaluacionCsv(
+        EstatusPruebaEvaluacion.POR_TURNAR, this.evaluacion.toUpperCase()).subscribe(
+          blob => saveAs(blob, 'evaluaciones.csv'));
+    }
   }
 
   public doAsignaEvaluador() {
     this.abrirModal();
   }
 
-
   public abrirModal() {
-    this.mostrarModal = true;
+    if (this.selectedIds.size === 0) {
+      this.toastService.show('Para poder Asignar Evaluador deberá de seleccionar al menos un servidor público', 'error');
+    } else {
+      this.mostrarModal = true;
+    }
   }
 
   public cerrarModal() {
     this.mostrarModal = false;
   }
 
-  public recibirDatos(datos: any) {
-    //this.datosFormulario = datos;
+  public recibirDatos(evaluador: ComboModel) {
+    const usuariasignadorEvaluador: IAsignadorEvaluador = {
+      evaluador: evaluador,
+      lstIdsFaseEvaluacion: Array.from(this.selectedIds)
+    };
+
+    this.faseEvaluacionService.postAsignarEvaluador(usuariasignadorEvaluador).subscribe({
+      next: (result) => {
+        this.toastService.show('Operación exitosa!', 'success');
+        this.recargarDatos();
+        this.faseEvaluacionService.notificarCambioCifras(true);
+      },
+      error: (e: any) => {
+        if (e.error && e.error.message) {
+          this.toastService.show(e.error.message, 'error');
+        } else {
+          this.toastService.show("Error al asignar el evaluador", 'error');
+        }
+      }
+    });
+  }
+
+
+  /** true cuando todas las filas visibles están marcadas */
+  get allChecked(): boolean {
+    const visibles = this.listaVisibleIds();
+    return visibles.length > 0 && visibles.every(id => this.selectedIds.has(id));
+  }
+
+  /** marcar / desmarcar un checkbox de fila */
+  public toggle(id: number, ev: Event): void {
+    const checked = (ev.target as HTMLInputElement).checked;
+    checked ? this.selectedIds.add(id) : this.selectedIds.delete(id);
+  }
+
+  /** marcar / desmarcar todos los visibles */
+  public toggleAll(ev: Event): void {
+    const checked = (ev.target as HTMLInputElement).checked;
+    this.listaVisibleIds().forEach(id =>
+      checked ? this.selectedIds.add(id) : this.selectedIds.delete(id)
+    );
+  }
+
+  /** saber si una fila está marcada */
+  public isSelected(id: number): boolean {
+    return this.selectedIds.has(id);
+  }
+
+  /** IDs de la página actual (útil para “select all”) */
+  private listaVisibleIds(): number[] {
+    const start = (this.page - 1) * this.pageSize;
+    return this.lstPruebasEvaluacion
+      .slice(start, start + this.pageSize)
+      .map(e => e.id);
+  }
+
+  /** trackBy para mejorar rendimiento */
+  public trackById(_: number, item: ISolicitudFaseEvaluacion): number {
+    return item.id;
+  }
+
+  get pruebasEvaluacionFiltradas(): ISolicitudFaseEvaluacion[] {
+    return this.lstPruebasEvaluacion
+      .filter(e => this.filtroRFC === '' || e.rfc.includes(this.filtroRFC))
+      .filter(e => this.filtroNombre === '' || e.nombre.includes(this.filtroNombre))
+      .filter(e => this.filtroFechaEvaluacion === null || e.fechaEvaluacion == this.filtroFechaEvaluacion);
   }
 
 }
