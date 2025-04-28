@@ -8,7 +8,7 @@
             <div class="card border-bottom-primary mb-3">
               <div class="card-header">📌 <a [routerLink]="['/evaluacion/turnado/por-turnar']" class="mx-2" routerLinkActive="active">Por Turnar</a></div>
               <div class="card-body text-center">
-                <h5 class="card-title">15 Solicitudes</h5>
+                <h5 class="card-title">{{numtTareasPorTurnar}} Solicitudes</h5>
                 <p class="card-text">Pendientes de ser turnadas.</p>
               </div>
             </div>
@@ -18,7 +18,7 @@
             <div class="card border-bottom-primary mb-3">
               <div class="card-header">📅 <a [routerLink]="['/evaluacion/turnado/reTurnar']" class="mx-2" routerLinkActive="active">Returnar</a></div>
               <div class="card-body text-center">
-                <h5 class="card-title">8 Solicitudes</h5>
+                <h5 class="card-title">{{numtTareasTurnadas}} Solicitudes</h5>
                 <p class="card-text">Turnadas.</p>
               </div>
             </div>

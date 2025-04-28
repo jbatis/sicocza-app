@@ -1,6 +1,9 @@
+import { ComboModel } from './../../../../../commons/models/combo.model';
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { FaseEvaluacionService } from '../../../../service/fase-evaluacion.service';
+import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
 
 @Component({
   selector: 'modal-asignar-evaluador',
@@ -10,18 +13,39 @@ import { FormsModule } from '@angular/forms';
 })
 export class AsignarEvaluadorComponent {
 
-  public evaluadores = ['Evaluador Núm. 1', 'Evaluador Núm. 2', 'Evaluador Núm. 3', 'Evaluador Núm. 4'];
+  public evaluadores: ComboModel[] = [];
 
-  public evaluador: any;
+  public evaluadorSelected: ComboModel | null = null;
 
-  @Output() 
+  public evaluacion: string | null = '';
+
+  @Output()
   public cerrar = new EventEmitter<void>();
-  
-  @Output() 
-  public enviarDatos = new EventEmitter<any>();
+
+  @Output()
+  public enviarDatos = new EventEmitter<ComboModel>();
+
+  public constructor(private faseEvaluacionService: FaseEvaluacionService,
+    private toastService: NotificacionService) {
+  }
+
+  @Input('evaluacion')
+  set setEvaluacion(evaluacion: string | null) {
+    this.evaluacion = evaluacion;
+    if (this.evaluacion) {
+      this.faseEvaluacionService.getEvaluadores(this.evaluacion).subscribe({
+        next: (value) => {
+          this.evaluadores = value;
+        },
+        error: (e: any) => {
+          console.error(e);
+        }
+      });
+    }
+  }
 
   public enviarFormulario() {
-    this.enviarDatos.emit({});
+    this.enviarDatos.emit(this.evaluadorSelected as ComboModel);
     this.cerrar.emit();
   }
 

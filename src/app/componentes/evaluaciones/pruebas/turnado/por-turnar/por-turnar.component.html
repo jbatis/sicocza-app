@@ -1,9 +1,10 @@
+<app-notificacion></app-notificacion>
 <div class="status-container">
     <h3 class="text-guin mb-0"><i class="bi bi-person-exclamation"></i> Evaluaciones para prueba {{evaluacion}} por turnar</h3>
     <hr class="red">
-    <p>Seleccione el registro de la persona que evaluaras.</p>
+    <p>Seleccione el registro de la persona que evaluarás</p>
   </div>
-  
+
   <!-- Filtros -->
   <div class="row mb-3">
     <div class="col-md-2">
@@ -16,7 +17,7 @@
     </div>
     <div class="col-md-2">
       <label for="fecha">Fecha Evaluación:</label>
-      <input type="date" id="fecha" [(ngModel)]="filtroFechaEvaluacion" class="form-control">
+      <input type="date" id="fecha" [(ngModel)]="filtroFechaEvaluacion"  (ngModelChange)="filtroFechaEvaluacion = $event || null" class="form-control">
     </div>
     <div class="col-md-6 d-flex justify-content-end align-items-end">
         <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i class="bi bi-cloud-download-fill"></i> Descargar</button>
@@ -24,7 +25,7 @@
     </div>
   </div>
 
-  
+
   <div class="scroll-container p-3">
     <!-- Tabla con paginación -->
     <div class="table-responsive">
@@ -33,7 +34,12 @@
           <tr>
             <th style="width: 5%;">
                 <div class="form-check d-flex justify-content-center">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckIndeterminate">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    [checked]="allChecked"
+                    (change)="toggleAll($event)"
+                  />
                 </div>
             </th>
             <th style="width: 25%;">Nombre</th>
@@ -44,16 +50,21 @@
           </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let evaluacion of evaluacionesFiltradas">
+            <tr *ngFor="let evaluacion of pruebasEvaluacionFiltradas | paginate: { itemsPerPage: pageSize, currentPage: page }; trackBy: trackById">
                 <td>
                     <div class="form-check d-flex justify-content-center">
-                        <input class="form-check-input" type="checkbox" value="" id="flexCheckIndeterminate">
+                      <input
+                      class="form-check-input"
+                      type="checkbox"
+                      [checked]="isSelected(evaluacion.id)"
+                      (change)="toggle(evaluacion.id, $event)"
+                    />
                     </div>
                 </td>
                 <td>{{ evaluacion.nombre }}</td>
                 <td>{{ evaluacion.rfc }}</td>
                 <td>{{ evaluacion.fechaEvaluacion }}</td>
-                <td>{{ evaluacion.horaEvaluacion }}</td>
+                <td>{{ evaluacion.horarioEvaluacion | ampm }}</td>
                 <td>{{ evaluacion.puesto }}</td>
             </tr>
         </tbody>
@@ -61,7 +72,14 @@
     </div>
     <!-- Paginación -->
     <div class="pagination-container">
-    <pagination-controls (pageChange)="page = $event"></pagination-controls>
+      <pagination-controls
+        (pageChange)="page = $event"
+        previousLabel="Anterior"
+        nextLabel="Siguiente"
+        screenReaderPaginationLabel="Paginación"
+        screenReaderPageLabel="página"
+        screenReaderCurrentLabel="Página actual">
+      </pagination-controls>
     </div>
   </div>
-    <modal-asignar-evaluador *ngIf="mostrarModal" (cerrar)="cerrarModal()" (enviarDatos)="recibirDatos($event)"></modal-asignar-evaluador>
+    <modal-asignar-evaluador *ngIf="mostrarModal" [evaluacion]="evaluacion" (cerrar)="cerrarModal()" (enviarDatos)="recibirDatos($event)"></modal-asignar-evaluador>

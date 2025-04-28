@@ -25,7 +25,7 @@ export class SolicitudEvaluacionServiceService {
 
   /**
    * Permite cambiar el estatus de la solicitud a reprogramar.
-   * @param solicitudEvaluacion 
+   * @param solicitudEvaluacion
    * @returns Observable<ResponseSolictudEvaluacion>
    */
   public doReprogramarSolicitud(solicitud: FlujoSolicitudEvaluacion): Observable<ResponseGenericoType> {
@@ -66,8 +66,8 @@ export class SolicitudEvaluacionServiceService {
   }
 
   /**
-   * Permite solicitud de evaluación 
-   * @param idProceso 
+   * Permite solicitud de evaluación
+   * @param idProceso
    * @returns FlujoSolicitudEvaluacion
    */
   public getSolicitudEvaluacion(idProceso: string | null): Observable<FlujoSolicitudEvaluacion> {
@@ -77,7 +77,7 @@ export class SolicitudEvaluacionServiceService {
 
   /**
    * Verifica si existe una solicitud por RFC
-   * @param rfc 
+   * @param rfc
    * @returns listado de solicitudes.
    */
   public validarSolicitudPorRfc(rfc: string): Observable<SolicitudExistente[]> {
@@ -121,6 +121,7 @@ export class SolicitudEvaluacionServiceService {
   public doCreate(solicitudEvaluacion: NewSolicitudEvaluacion): Observable<EntityResponseType> {
     const apiUrl = `${this.apiBackendUrl}/FlujoControlConfianza`;
     let data = {
+      "estatusEvaluacion": solicitudEvaluacion.estatusEvaluacion,
       "sp": solicitudEvaluacion
     }
     return this.http.post<ResponseSolictudEvaluacion>(apiUrl, data, { observe: 'response' });
@@ -160,7 +161,7 @@ export class SolicitudEvaluacionServiceService {
     );
   }
 
-  getViasSolicitud(): Observable<ComboModel[]> {  
+  getViasSolicitud(): Observable<ComboModel[]> {
     return this.http.get<any[]>(`${this.apiUrlBase}/viasSolicitud`).pipe(
       map(data =>
         data.map(item => ({
