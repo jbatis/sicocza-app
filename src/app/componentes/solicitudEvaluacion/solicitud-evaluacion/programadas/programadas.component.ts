@@ -24,10 +24,10 @@ interface Evaluacion {
 @Component({
   selector: 'app-programadas',
   imports: [
-    CommonModule, 
-    FormsModule, 
-    NgxPaginationModule, 
-    DayjsDatePipe, 
+    CommonModule,
+    FormsModule,
+    NgxPaginationModule,
+    DayjsDatePipe,
     ConfirmacionComponent,
     NotificacionComponent],
   templateUrl: './programadas.component.html',
@@ -37,13 +37,14 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
 
   private tooltips: Tooltip[] = [];
 
-  @ViewChild('confirmDialog') 
+  @ViewChild('confirmDialog')
   public confirmDialog!: ConfirmacionComponent;
 
   private toastService = inject(NotificacionService);
 
   // Paginación
   public page = 1;
+
   public pageSize = 10;
 
   // Filtro
@@ -58,8 +59,8 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
   private tareasProgramadas: FlujoSolicitudEvaluacion[] = [];
 
   constructor(
-    private router: Router, 
-    private location: Location, 
+    private router: Router,
+    private location: Location,
     private solicitudEvaluacionService: SolicitudEvaluacionServiceService) { }
 
   public ngOnInit(): void {
@@ -86,7 +87,7 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
         solicitud.sp.rfc?.toLowerCase().includes(this.filtro.rfc.toLowerCase()) &&
         (!fechaFiltro || fechaFiltro.format('DD/MM/YYYY') === fechaSolicitudFormatted) &&
         solicitud.sp.institucionSolicitante?.label.toLowerCase().includes(this.filtro.institucion.toLowerCase()) &&
-        solicitud.sp.motivoEvaluacion?.label.toLowerCase().includes(this.filtro.motivoEvaluacion.toLowerCase()) 
+        solicitud.sp.motivoEvaluacion?.label.toLowerCase().includes(this.filtro.motivoEvaluacion.toLowerCase())
       );
     });
   }
@@ -109,9 +110,9 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   public doReprogramarSolicitud(solicitud: FlujoSolicitudEvaluacion) {
-    this.mostrarDialogoConfirmacion().subscribe( 
+    this.mostrarDialogoConfirmacion().subscribe(
       confirmado => {
-        // si el usuario confirma que si decea guardar, entonces... 
+        // si el usuario confirma que si decea guardar, entonces...
         if (confirmado == true) {
           this.solicitudEvaluacionService.doReprogramarSolicitud(solicitud).subscribe({
             next: (response) => {
@@ -129,7 +130,7 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
       })
   }
 
-  public doConsultaSolicitud(solicitud: FlujoSolicitudEvaluacion) { 
+  public doConsultaSolicitud(solicitud: FlujoSolicitudEvaluacion) {
     let idProceso = solicitud.id;
     this.router.navigate(['/solicitud-evaluacion/programar-solicitud', idProceso, true]);
   }
