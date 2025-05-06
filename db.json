@@ -1568,6 +1568,20 @@
             "unidadResponsable":"Unidad Responsable 12"
         }
     ],
+    "motivosCancelacion": [
+      {
+          "id":1,
+          "motivo":"Motivo de cancelacion 1"
+      },
+      {
+          "id":2,
+          "motivo":"Motivo de cancelacion 2"
+      },
+      {
+          "id":3,
+          "motivo":"Motivo de cancelacion 3"
+      }
+  ],
     "evaluadores": [
       {
           "id" : 1,

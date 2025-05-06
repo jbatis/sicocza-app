@@ -4,6 +4,7 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { ComboModel, EstatusTask } from '../../commons/models/combo.model';
 import { EstatusFlujo } from '../../commons/enums/estatus.flujo.enum';
+import { ISolicitudEvaluacionCancelacion } from '../../control-asistencia/solicitud-control-asistencia.model';
 
 export type EntityResponseType = HttpResponse<ResponseSolictudEvaluacion>;
 export type EstatusTaskResponseType = HttpResponse<EstatusTask>;
@@ -55,6 +56,28 @@ export class SolicitudEvaluacionServiceService {
 
   public setTareasProgramadas(tareas: FlujoSolicitudEvaluacion[]): void {
     this.tareasProgramadasSubject.next(tareas);
+  }
+
+  /**
+   * Permite solicitud de evaluación
+   * @param idProceso
+   * @returns FlujoSolicitudEvaluacion
+   */
+  public getSolicitudById(idSolicitudEvaluacion: number): Observable<any> {
+    const apiUrl = `${this.apiBackendUrl}/solicitudes/${idSolicitudEvaluacion}`;
+    return this.http.get<any>(apiUrl);
+  }
+
+  /**
+   * Permite cancelar la solicitud de evaluación.
+   * @param idSolicitudEvaluacion Id de la solicitud de evaluación
+   * @param solicitudEvaluacion Solicitud de evaluación
+   * @returns
+   */
+  public postCancelarSolicitudEvaluacion(idSolicitudEvaluacion: number,
+    solicitudEvaluacion: ISolicitudEvaluacionCancelacion): Observable<EntityResponseType> {
+    const apiUrl = `${this.apiBackendUrl}/solicitudes/${idSolicitudEvaluacion}/cancelar`;
+    return this.http.post<ResponseSolictudEvaluacion>(apiUrl, solicitudEvaluacion, { observe: 'response' });
   }
 
   public doMoveToPhasePorProgramar(solicitudEvaluacion: FlujoSolicitudEvaluacion): Observable<EntityResponseType> {

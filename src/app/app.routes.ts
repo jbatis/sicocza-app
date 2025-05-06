@@ -4,6 +4,7 @@ import { solicitudEvaluacionRoutes } from './componentes/solicitudEvaluacion/sol
 import { ReprogramarSolicitudesComponent } from './componentes/solicitudEvaluacion/reprogramar-solicitudes/reprogramar-solicitudes.component';
 import { ReprogramarComponent } from './componentes/solicitudEvaluacion/reprogramar-solicitudes/reprogramar/reprogramar.component';
 import { pruebasEvaluacionRoutes } from './componentes/evaluaciones/pruebas-evaluacion.router';
+import { ControlAsistenciaRoutes } from './componentes/control-asistencia/control-asistencia.router';
 
 export const routes: Routes = [
     { path: '', component: WellcomeComponent }, // Ruta inicial ("/")
@@ -11,5 +12,6 @@ export const routes: Routes = [
     { path: 'reprogramar', component: ReprogramarSolicitudesComponent },
     { path: 'reprogramar/solicitud', component: ReprogramarComponent },
     { path: 'evaluacion', children: pruebasEvaluacionRoutes },
+    { path: 'control-asistencia', children: ControlAsistenciaRoutes },
     { path: '**', redirectTo: '' } // Redirige cualquier otra URL a la página principal
   ];

@@ -1,0 +1,32 @@
+<div class="container-body">
+  <h2 class="text-primary">Recepción</h2>
+  <hr class="red">
+
+  <div class="status-container">
+      <div class="row">
+        <div class="col-md-12">
+          <label for="fecha" class="fw-bold">Para poder iniciar las evaluaciones deberá registrar las asistencias a cada fase de la evaluación</label>
+        </div>
+      </div>
+  </div>
+  <br/>
+  <div class="container-body">
+    <app-recepcion-programada [solicitud]="solicitud"></app-recepcion-programada>
+  </div>
+  <div class="container-body">
+    <app-recepcion-realizadas-pendientes [solicitud]="solicitud"></app-recepcion-realizadas-pendientes>
+  </div>
+
+  <br/>
+
+  <div class="row">
+    <div class="col-md-10 mb-10">&nbsp;</div>
+    <div class="col-md-2 mb-2">
+      <button type="button" class="btn btn-primary" (click)="regresar()">
+        <i class="bi bi-arrow-left"></i> Regresar
+      </button>
+    </div>
+  </div>
+</div>
+
+

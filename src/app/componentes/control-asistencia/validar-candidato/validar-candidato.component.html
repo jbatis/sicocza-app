@@ -1,0 +1,154 @@
+<form [formGroup]="pagoForm">
+  <div class="container-body">
+    <h2 class="text-primary">Datos de Solicitud</h2>
+    <hr class="red">
+    <p style="font-size: small;"> * Los campos marcados con asterisco son obligatorios para poder evaluar.</p>
+    <div class="row">
+      <!-- Imagen ocupando dos renglones al inicio -->
+      <div class="col-md-4 mb-8 d-flex align-items-center">
+        <div class="container mt-4">
+          <div class="row justify-content-center">
+            <div class="col-md-6 text-center">
+              <!-- Vista previa -->
+              <div class="mb-3">
+                <img *ngIf="previewUrl; else noImage" [src]="previewUrl" class="img-thumbnail"
+                  style="max-height: 150px;">
+                <ng-template #noImage>
+                  <i class="bi bi-person-fill-up" style="font-size: 100px; color: #ccc;"></i>
+                </ng-template>
+              </div>
+              <!-- Input de archivo -->
+              <div class="mb-3">
+                <input type="file" (change)="generarPrevio($event)" class="form-control" accept="image/*">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-8 mb-8">
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <label class="form-label">Objeto de evaluación</label><span class="obligatorio"> *</span>
+            <input type="text" class="form-control form-control-sm" formControlName="nombres" name="nombre" required>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <label class="form-label">Motivo de Evaluación</label><span class="obligatorio"> *</span>
+            <input type="text" class="form-control form-control-sm" formControlName="motivoEvaluacion" name="nombre"
+              required>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <label class="form-label">RFC</label><span class="obligatorio"> *</span>
+            <input type="text" class="form-control form-control-sm" formControlName="rfc" name="nombre" required>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <label class="form-label">CURP</label><span class="obligatorio"> *</span>
+            <input type="text" class="form-control form-control-sm" formControlName="curp" name="nombre" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ahora filas normales de 3 elementos -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Apellido Paterno</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="apellidoPaterno" name="nombre"
+          required>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Apellido Materno</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="apellidoMaterno" name="nombre"
+          required>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Nombre(s)</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="nombres" name="nombre" required>
+      </div>
+
+      <!-- Ahora filas normales de 3 elementos -->
+      <div class="col-md-3 mb-3">
+        <label class="form-label">Edad</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="edad" name="nombre" required>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <label class="form-label">Estado Civil</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="estadoCivil" name="nombre" required>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <label class="form-label">Género</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="genero" name="nombre" required>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <label class="form-label">Escolaridad</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="escolaridad" name="nombre" required>
+      </div>
+
+
+      <!-- Ahora filas normales de 3 elementos -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Localidad</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="entidadFederativa" name="nombre"
+          required>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Puesto</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="puesto" name="nombre" required>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Nivel</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="nivel" name="nombre" required>
+      </div>
+
+      <!-- Ahora filas normales de 3 elementos -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Institución</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="institucion" name="nombre" required>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Unidad Responsable</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="unidadResponsable" name="nombre"
+          required>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Unidad Administativa</label><span class="obligatorio"> *</span>
+        <input type="text" class="form-control form-control-sm" formControlName="unidadAdministrativa" name="nombre"
+          required>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-2">&nbsp;</div>
+      <div class="col-md-2 mb-2">
+        <button type="button" class="btn btn-primary" (click)="regresar()">
+          <i class="bi bi-arrow-left"></i> Regresar
+        </button>
+      </div>
+      <div class="col-md-2 mb-2">
+        <button type="button" class="btn btn-primary" (click)="cancelar()">
+          <i class="bi bi-arrow-left"></i> Cancelar
+        </button>
+      </div>
+      <div class="col-md-2 mb-2">
+        <button type="button" class="btn btn-primary" (click)="validar()" [disabled]="!selectedFile">
+          <i class="bi bi-arrow-left"></i> Validar
+        </button>
+      </div>
+    </div>
+
+  </div>
+</form>
+<app-confirmacion #confirmDialog></app-confirmacion>
+
+<modal-cancelar-solicitud-evaluacion *ngIf="mostrarModal" (cerrar)="cerrarModal()"
+  (enviarDatos)="recibirDatos($event)"></modal-cancelar-solicitud-evaluacion>

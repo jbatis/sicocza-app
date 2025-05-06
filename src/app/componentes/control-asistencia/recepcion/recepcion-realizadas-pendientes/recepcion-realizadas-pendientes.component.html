@@ -1,0 +1,64 @@
+<app-notificacion></app-notificacion>
+<div class="status-container">
+  <h3 class="text-guin mb-0"><i class="bi bi-person-exclamation"></i> Fases de Evaluación Realizadas o Por Realizar /
+    Control de Asistencia</h3>
+  <hr class="red">
+
+  <div class="scroll-container p-3">
+    <!-- Tabla con paginación -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 20%;">FASE DE EVALUACIÓN</th>
+            <th style="width: 10%;">SEDE DE EVALUACIÓN</th>
+            <th style="width: 30%;">FECHA DE EVALUACIÓN</th>
+            <th style="width: 20%;">HORA DE EVALUACIÓN</th>
+            <th style="width: 20%;">ASISTENCIA</th>
+            <th style="width: 10%;">ACCIONES</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let faseEvaluacion of lstProgramaFaseEvaluacion | paginate: { itemsPerPage: pageSize, currentPage: page }">
+            <td>{{ faseEvaluacion.faseEvaluacion }}</td>
+            <td>{{ faseEvaluacion.sedeEvaluacion }}</td>
+            <td>{{ faseEvaluacion.fechaEvaluacion }}</td>
+            <td>{{ faseEvaluacion.horarioEvaluacion | ampm }}</td>
+            <td>
+              @if (faseEvaluacion.estatusAsistencia !== 'PENDIENTE') {
+              {{ faseEvaluacion.estatusAsistencia }}
+              }
+            </td>
+            <td class="text-center">
+
+              <div class="d-flex justify-content-center gap-2">
+                @if (faseEvaluacion.estatusAsistencia == 'ASISTENCIA') {
+                <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                  data-bs-placement="top"><i class="bi bi-check-circle-fill"></i></button>
+                }
+                @if (faseEvaluacion.estatusAsistencia == 'INASISTENCIA') {
+                <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                  data-bs-placement="top" (click)="verInasistencia(faseEvaluacion)"><i
+                    class="bi bi-eye-fill"></i></button>
+                }
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Paginación -->
+    <div class="pagination-container">
+      <pagination-controls (pageChange)="page = $event" previousLabel="Anterior" nextLabel="Siguiente"
+        screenReaderPaginationLabel="Paginación" screenReaderPageLabel="página"
+        screenReaderCurrentLabel="Página actual">
+      </pagination-controls>
+    </div>
+  </div>
+</div>
+
+<app-confirmacion #confirmDialog></app-confirmacion>
+
+<modal-inasistencia-fase-evaluacion *ngIf="mostrarModal" [programaFaseEvaluacion]="currentProgramaFaseEvaluacion"
+  [readonly]="true" (cerrar)="cerrarModal()"></modal-inasistencia-fase-evaluacion>

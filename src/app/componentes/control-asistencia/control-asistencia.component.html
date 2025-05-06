@@ -1,1 +1,97 @@
-<p>control-asistencia works!</p>
+<app-notificacion></app-notificacion>
+<div class="container-body">
+  <h2 class="text-primary">Control de Asistencia</h2>
+  <hr class="red">
+
+  <div class="status-container">
+
+      <!-- Filtros -->
+      <div class="row">
+        <div class="col-md-3">
+          <label for="fecha" class="fw-bold">Seleccionar periodo </label>
+        </div>
+        <div class="col-md-3 d-flex align-items-center">
+          <label for="fecha">Del </label>
+          <input type="date" id="fecha" [(ngModel)]="filtro.fechaEvaluacionInicial" class="form-control form-control-sm">
+        </div>
+        <div class="col-md-3 d-flex align-items-center">
+          <label for="fecha">al </label>
+          <input type="date" id="fecha" [(ngModel)]="filtro.fechaEvaluacionFinal" class="form-control form-control-sm">
+        </div>
+        <div class="col-md-3">
+          <button style="width: auto;" class="btn btn-primary me-2" (click)="buscar()"><i
+            ></i> Buscar</button>
+          </div>
+      </div>
+  </div>
+  <br/>
+  <div class="status-container">
+    <h3 class="text-guin mb-0"><i class="bi bi-person-exclamation"></i> Evaluaciones programadas para el periodo seleccionado</h3>
+    <hr class="red">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <p class="mb-0">Registra la asistencia o inasistencia del personal convocado a evaluación en el periodo seleccionado.</p>
+      </div>
+      @if (lstSolicitudFaseEvaluacionResumen && lstSolicitudFaseEvaluacionResumen.length > 0) {
+        <div class="col-md-4 d-flex justify-content-end">
+          <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i
+            class="bi bi-cloud-download-fill"></i> Descargar Lista de Asistencia</button>
+        </div>
+      }
+    </div>
+
+    <div class="scroll-container p-3">
+      <!-- Tabla con paginación -->
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 20%;">NOMBRE</th>
+              <th style="width: 10%;">RFC</th>
+              <th style="width: 10%;">MOTIVO DE EVALUACIÓN</th>
+              <th style="width: 30%;">FECHA DE EVALUACIÓN</th>
+              <th style="width: 20%;">HORA DE EVALUACIÓN</th>
+              <th style="width: 10%;">ACCIONES</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let solicitud of lstSolicitudFaseEvaluacionResumen | paginate: { itemsPerPage: pageSize, currentPage: page }">
+              <td>{{ solicitud.nombre }}</td>
+              <td style="text-align: center;">{{ solicitud.rfc }}</td>
+              <td>{{ solicitud.motivoEvaluacion }}</td>
+              <td>{{ solicitud.fechaEvaluacion }}</td>
+              <td>{{ solicitud.horarioEvaluacion | ampm }}</td>
+              <td class="text-center">
+                <div class="d-flex justify-content-center gap-2">
+                  @if (!solicitud.validadoRecepcion) {
+                    <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                    data-bs-placement="top" title="Re-programar" (click)="validarCandidato(solicitud)"><i
+                      class="bi bi-person-circle"></i></button>
+                  } @else {
+                    <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                    data-bs-placement="top" title="Consultar/Editar" (click)="capturarAsistencia(solicitud)"><i
+                    class="bi bi-compass"></i></button>
+                  }
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Paginación -->
+      <div class="pagination-container">
+        <pagination-controls
+        (pageChange)="page = $event"
+        previousLabel="Anterior"
+        nextLabel="Siguiente"
+        screenReaderPaginationLabel="Paginación"
+        screenReaderPageLabel="página"
+        screenReaderCurrentLabel="Página actual">
+      </pagination-controls>
+      </div>
+    </div>
+  </div>
+  <app-confirmacion #confirmDialog></app-confirmacion>
+</div>
+
+
