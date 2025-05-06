@@ -9,7 +9,6 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { AmPmPipe } from '../pipes/ampm.pipe';
 import { NotificacionComponent } from '../commons/notificacion/notificacion.component';
 import { NotificacionService } from '../commons/notificacion/notificacion.service';
-import { CalendarModule } from 'primeng/calendar'; // Importa el CalendarModule
 import { Router } from '@angular/router';
 
 @Component({
@@ -20,8 +19,7 @@ import { Router } from '@angular/router';
     ConfirmacionComponent,
     NotificacionComponent,
     NgxPaginationModule,
-    AmPmPipe,
-    CalendarModule
+    AmPmPipe
   ],
   templateUrl: './control-asistencia.component.html',
   styleUrl: './control-asistencia.component.css'
