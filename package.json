@@ -4,9 +4,20 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:local": "ng serve",
+    "start:dev": "ng serve --configuration development",
+    "start:qa": "ng serve --configuration qa",
+    "start:prod": "ng serve --configuration production",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "build:local": "ng build",
+    "build:dev": "ng build --configuration development",
+    "build:qa": "ng build --configuration qa",
+    "build:prod": "ng build --configuration production",
+    "zip:prod": "npm run build:prod && zip dist/sicocza-app.zip -r dist/sicocza-app",
+    "zip:qa": "npm run build:qa && zip dist/sicocza-app-qa.zip -r dist/sicocza-app",
+    "zip:dev": "npm run build:dev && zip dist/sicocza-app-dev.zip -r dist/sicocza-app",
+    "test": "ng test",
+    "lint": "ng lint"
   },
   "private": true,
   "dependencies": {

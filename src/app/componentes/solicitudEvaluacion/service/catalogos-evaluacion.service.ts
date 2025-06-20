@@ -3,6 +3,7 @@ import { ResponseGenerico } from '../solicitud-evaluacion.model';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { map, Observable, of } from 'rxjs';
 import { ComboModel } from '../../commons/models/combo.model';
+import { environment } from '../../../../environments/environment';
 
 export type ResponseGenericoType = HttpResponse<ResponseGenerico>;
 
@@ -11,11 +12,11 @@ export type ResponseGenericoType = HttpResponse<ResponseGenerico>;
 })
 export class CatalogoEvaluacionService {
 
-  private apiBackendUrl = 'http://localhost:8080';
-  private contextBackendUrl = 'siec-service';
+  /**
+   * Servicio para obtener los catálogos de la aplicación
+   */
   private pathService = 'api/v1/catalogos';
-  private apiUrlBase = `${this.apiBackendUrl}/${this.contextBackendUrl}/${this.pathService}`;
-
+  private apiUrlBase = `${environment.apiBackendUrl}/${environment.contextBackendUrl}/${this.pathService}`;
 
   protected readonly http = inject(HttpClient);
 

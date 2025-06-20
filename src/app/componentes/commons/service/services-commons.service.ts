@@ -1,16 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ServicesCommonsService {
-
-  private apiBackendUrl = 'http://localhost:8080';
-  private contextBackendUrl = 'siec-service';
+  /**
+   * Servicio para obtener información común de la aplicación
+   */
   private pathService = 'api/v1/commons-utils';
-  private apiUrlBase = `${this.apiBackendUrl}/${this.contextBackendUrl}/${this.pathService}`;
+  private apiUrlBase = `${environment.apiBackendUrl}/${environment.contextBackendUrl}/${this.pathService}`;
 
   protected readonly http = inject(HttpClient);
 

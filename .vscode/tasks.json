@@ -3,6 +3,17 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "start:dev",
+      "type": "shell",
+      "command": "/home/charly/.nvm/versions/node/v22.12.0/bin/npm",
+      "args": ["run", "start:dev"],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
       "type": "npm",
       "script": "start",
       "isBackground": true,

@@ -1,9 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { DetalleEvaluacionProgramada, ISolicitudEvaluacion, NewSolicitudEvaluacion, ResponseGenerico, SolicitudEvaluacionResumen, SolicitudExistente } from '../solicitud-evaluacion.model';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
-import { BehaviorSubject, map, Observable } from 'rxjs';
-import { ISolicitudEvaluacionCancelacion } from '../../control-asistencia/solicitud-control-asistencia.model';
-import { EstatusFlujoEnum } from '../../commons/enums/estatus.flujo.enum';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
 
 export type ResponseGenericoType = HttpResponse<ResponseGenerico>;
 export type ResponseDetalleEvaluacionProgramada = HttpResponse<DetalleEvaluacionProgramada>;
@@ -13,10 +12,8 @@ export type ResponseDetalleEvaluacionProgramada = HttpResponse<DetalleEvaluacion
 })
 export class SolicitudEvaluacionServiceService {
 
-  private apiBackendUrl = 'http://localhost:8080';
-  private contextBackendUrl = 'siec-service';
   private pathService = 'api/v1/gestion-solicitud-evaluacion';
-  private apiUrlBase = `${this.apiBackendUrl}/${this.contextBackendUrl}/${this.pathService}`;
+  private apiUrlBase = `${environment.apiBackendUrl}/${environment.contextBackendUrl}/${this.pathService}`;
 
   protected readonly http = inject(HttpClient);
 

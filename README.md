@@ -8,6 +8,9 @@ To start a local development server, run:
 
 ```bash
 ng serve
+ng serve --configuration development
+ng serve --configuration qa
+ng serve --configuration production
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
@@ -73,4 +76,39 @@ Para levantar el servidor, ejecuta el siguiente comando para iniciar el servidor
 
 ```bash
 json-server --watch db.json --port 3000
+```
+
+# Scripts para la ejecución y compilación del proyecto.
+
+```bash
+npm run start:local
+```
+
+## Para entorno de desarrollo
+
+```bash
+npm run start:dev
+npm run build:dev
+```
+
+## Para entorno de QA
+
+```bash
+npm run start:qa
+npm run build:qa
+```
+
+## Para entorno de producción
+
+```bash
+npm run start:prod
+npm run build:prod
+```
+
+## Para empaquetar y distribuir los proyectos.
+
+```bash
+npm run zip:prod     # Comprime el build de producción
+npm run zip:qa       # Comprime el build QA
+npm run zip:dev      # Comprime el build desarrollo
 ```
