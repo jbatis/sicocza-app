@@ -6,7 +6,7 @@
       <p class="mb-0">Solicitudes de evaluación pendientes de programar.</p>
     </div>
     <div class="col-md-3 d-flex justify-content-end">
-      <button style="width: auto;" class="btn btn-primary" (click)="doAgregaRegistro()"><i class="bi bi-bookmark-plus-fill"></i> Agrega Solicitud</button>
+      <button style="width: auto;" class="btn btn-primary" (click)="doAgregaRegistro()"><i class="bi bi-person-plus-fill"></i> Agrega Solicitud</button>
     </div>
   </div>  
 
@@ -58,11 +58,11 @@
         </thead>
         <tbody>
           <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
-            <td>{{ solicitud.sp.nombres }} {{solicitud.sp.apellidoPaterno}} {{solicitud.sp.apellidoPaterno}}</td>
-            <td style="text-align: center;">{{ solicitud.sp.rfc }}</td>
-            <td style="text-align: center;">{{ solicitud.sp.fechaSolicitud | dayjsDateFormat  }}</td>
-            <td>{{ solicitud.sp.institucionSolicitante?.label }}</td>
-            <td style="text-align: center;">{{ solicitud.sp.estatusEvaluacion | replaceUnderscore }}</td>
+            <td>{{ solicitud.nombre }} {{solicitud.apellidoPaterno}} {{solicitud.apellidoMaterno}}</td>
+            <td style="text-align: center;">{{ solicitud.rfc }}</td>
+            <td style="text-align: center;">{{ solicitud.fechaSolicitud | dayjsDateFormat  }}</td>
+            <td>{{ solicitud.institucion }}</td>
+            <td style="text-align: center;">{{ solicitud.estatus | replaceUnderscore }}</td>
             <td class="text-center">
               <div class="d-flex justify-content-center gap-2">
                 <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"

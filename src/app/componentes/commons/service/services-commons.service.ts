@@ -7,7 +7,10 @@ import { Observable } from 'rxjs';
 })
 export class ServicesCommonsService {
 
-  private apiBackendUrl = 'http://localhost:8081/api/commons-utils';
+  private apiBackendUrl = 'http://localhost:8080';
+  private contextBackendUrl = 'siec-service';
+  private pathService = 'api/v1/commons-utils';
+  private apiUrlBase = `${this.apiBackendUrl}/${this.contextBackendUrl}/${this.pathService}`;
 
   protected readonly http = inject(HttpClient);
 
@@ -18,7 +21,7 @@ export class ServicesCommonsService {
    * @returns Observable<{ fecha: string }>
    */
   public getFechaApp(): Observable<{ fecha: string }> {
-    return this.http.get<{ fecha: string }>(`${this.apiBackendUrl}/fecha-app`);
+    return this.http.get<{ fecha: string }>(`${this.apiUrlBase}/fecha-app`);
   }
 
 }

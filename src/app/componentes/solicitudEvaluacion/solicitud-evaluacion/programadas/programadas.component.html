@@ -53,11 +53,11 @@
           </thead>
           <tbody>
             <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
-              <td>{{ solicitud.sp.nombres }} {{solicitud.sp.apellidoPaterno}} {{solicitud.sp.apellidoPaterno}}</td>
-              <td style="text-align: center;">{{ solicitud.sp.rfc }}</td>
-              <td style="text-align: center;">{{ solicitud.sp.fechaSolicitud | dayjsDateFormat  }}</td>
-              <td>{{ solicitud.sp.institucionSolicitante?.label }}</td>
-              <td style="text-align: center;">{{ solicitud.sp.motivoEvaluacion?.label| uppercase }}</td>
+              <td>{{ solicitud.nombre }} {{solicitud.apellidoPaterno}} {{solicitud.apellidoMaterno}}</td>
+              <td style="text-align: center;">{{ solicitud.rfc }}</td>
+              <td style="text-align: center;">{{ solicitud.fechaSolicitud | dayjsDateFormat  }}</td>
+              <td>{{ solicitud.institucion }}</td>
+              <td style="text-align: center;">{{ solicitud.motivoEvaluacion | uppercase }}</td>
               <td class="text-center">
                 <div class="d-flex justify-content-center gap-2">
                   <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"

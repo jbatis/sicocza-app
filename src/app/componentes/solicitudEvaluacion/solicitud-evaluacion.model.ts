@@ -2,6 +2,7 @@ import dayjs from 'dayjs/esm';
 import { ComboModel } from "../commons/models/combo.model";
 
 export interface IProgramaFaseEvaluacion {
+    idFaseEvaluacion?: number | null;
     faseEvaluacion: string;
     sedeEvaluacion?: ComboModel | null;
     fechaEvaluacion?: dayjs.Dayjs | null;
@@ -11,7 +12,7 @@ export interface IProgramaFaseEvaluacion {
 
 // Permite realizar el llenado de la información de los datos que se recuperan del backend..
 export interface ISolicitudEvaluacion {
-    id: string;
+    idSolicitudEvaluacion: string;
     institucionSolicitante?: ComboModel | null;
     solicitante?: ComboModel | null;
     fechaSolicitud?: dayjs.Dayjs | null;
@@ -40,20 +41,7 @@ export interface ISolicitudEvaluacion {
 }
 
 // Permite realizar el llenado de la información de los datos que se van a persistir en el backend.
-export type NewSolicitudEvaluacion = Omit<ISolicitudEvaluacion, 'id' | 'fasesEvaluacion'> & { id: null };
-
-export type ResponseSolictudEvaluacion = {
-    id: string;
-    isValidSolicitud: boolean;
-    sp: NewSolicitudEvaluacion;
-}
-
-// Permite recuperar el registro del flujo de la solicitud de evaluación.
-export interface FlujoSolicitudEvaluacion {
-    id: string;
-    isValidSolicitud: boolean;
-    sp: ISolicitudEvaluacion;
-}
+export type NewSolicitudEvaluacion = Omit<ISolicitudEvaluacion, 'idSolicitudEvaluacion' | 'fasesEvaluacion' | 'estatusEvaluacion' > & { idSolicitudEvaluacion: null };
 
 // Detalla la información de la solicitud.
 export interface SolicitudExistente {
@@ -87,4 +75,31 @@ export interface IResumenSolicitudFaseEvaluacion {
 export interface IAsignadorEvaluador {
   evaluador: ComboModel;
   lstIdsFaseEvaluacion: number[];
+}
+
+
+// Ajustes al nuevo flujo.
+
+export interface SolicitudEvaluacionResumen {
+  id: number;
+  nombre: string;
+  apellidoPaterno: string,
+  apellidoMaterno: string,
+  rfc: string;
+  fechaSolicitud: any,
+  institucion: string;
+  motivoEvaluacion: string;
+  estatus: string;
+}
+
+export interface DetalleEvaluacionProgramada {
+  id: number;
+  nombreServidorPublicoCompleto: string;
+  rfc: string;
+  curp: string;
+  nombreSolicitanteCompleto: string;
+  institucion: string;
+  puesto: string;
+  motivoEvaluacion: string;
+  fasesEvaluacion: IProgramaFaseEvaluacion[];
 }

@@ -1,19 +1,14 @@
 import { inject, Injectable } from '@angular/core';
-import {
-  ResponseGenerico,
-  ResponseSolictudEvaluacion,
-} from '../../solicitudEvaluacion/solicitud-evaluacion.model';
+import { ResponseGenerico } from '../../solicitudEvaluacion/solicitud-evaluacion.model';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, map, Observable } from 'rxjs';
-import { ComboModel, EstatusTask } from '../../commons/models/combo.model';
+import { ComboModel } from '../../commons/models/combo.model';
 import {
   IFaseEvaluacionInasistencia,
   IProgramaFaseEvaluacion,
   ISolicitudControlAsistenciaResumen,
 } from '../solicitud-control-asistencia.model';
 
-export type EntityResponseType = HttpResponse<ResponseSolictudEvaluacion>;
-export type EstatusTaskResponseType = HttpResponse<EstatusTask>;
 export type ResponseGenericoType = HttpResponse<ResponseGenerico>;
 
 @Injectable({
@@ -70,9 +65,9 @@ export class SolicitudControlAsistenciaService {
   public postValidarCandidato(
     idSolicitudEvaluacion: number,
     formData: FormData
-  ): Observable<EntityResponseType> {
+  ): Observable<any> {
     const apiUrl = `${this.apiBackendUrl}/control-asistencia/${idSolicitudEvaluacion}/validar-candidato`;
-    return this.http.post<ResponseSolictudEvaluacion>(apiUrl, formData, {
+    return this.http.post<any>(apiUrl, formData, {
       observe: 'response',
     });
   }
@@ -80,7 +75,7 @@ export class SolicitudControlAsistenciaService {
   public postAsignarAsistencia(
     idSolicitudEvaluacion: number,
     idFaseEvaluacion: number
-  ): Observable<EntityResponseType> {
+  ): Observable<any> {
     const apiUrl = `${this.apiBackendUrl}/control-asistencia/${idSolicitudEvaluacion}/asignar-asistencia/${idFaseEvaluacion}`;
     return this.http.post<any>(apiUrl, { observe: 'response' });
   }
@@ -89,7 +84,7 @@ export class SolicitudControlAsistenciaService {
     idSolicitudEvaluacion: number,
     idFaseEvaluacion: number,
     faseEvaluacionInasistencia: IFaseEvaluacionInasistencia
-  ): Observable<EntityResponseType> {
+  ): Observable<any> {
     const apiUrl = `${this.apiBackendUrl}/control-asistencia/${idSolicitudEvaluacion}/asignar-inasistencia/${idFaseEvaluacion}`;
     return this.http.post<any>(apiUrl, faseEvaluacionInasistencia, {
       observe: 'response',

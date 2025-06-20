@@ -7,13 +7,14 @@ import { NotificacionService } from '../../commons/notificacion/notificacion.ser
 import { SolicitudFormService } from './nueva-solicitud-form.service';
 import { ComboModel } from '../../commons/models/combo.model';
 import { SolicitudEvaluacionServiceService } from '../service/solicitud-evaluacion.service';
-import { catchError, forkJoin, from, Observable, of, switchMap, tap } from 'rxjs';
+import { catchError, forkJoin, from, Observable, of, switchMap, tap, timer } from 'rxjs';
 import {
-  FlujoSolicitudEvaluacion,
   ISolicitudEvaluacion,
   NewSolicitudEvaluacion,
 } from '../solicitud-evaluacion.model';
 import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
+import { CatalogoEvaluacionService } from '../service/catalogos-evaluacion.service';
+import { EstatusFlujoEnum } from '../../commons/enums/estatus.flujo.enum';
 
 
 @Component({
@@ -29,20 +30,30 @@ import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.c
   styleUrl: './nueva-solicitud.component.css',
 })
 export class NuevaSolicitudComponent implements OnInit {
-  private toastService = inject(NotificacionService);
-  private solicitudFormService = inject(SolicitudFormService);
-  private solicitudEvaluacionServiceService = inject(SolicitudEvaluacionServiceService);
-
-  public mostrarModal = false;
-
+  
   @ViewChild('confirmDialog') 
   public confirmDialog!: ConfirmacionComponent;
 
   @ViewChild('confirmDialogValidate') 
   public confirmDialogValidate!: ConfirmacionComponent;
 
+  private toastService = inject(NotificacionService);
+  private solicitudFormService = inject(SolicitudFormService);
+  private solicitudEvaluacionServiceService = inject(SolicitudEvaluacionServiceService);
+  private catalogoEvaluacionService = inject(CatalogoEvaluacionService);
+  public mostrarModal = false;
+
   // Formulario de solicitud de evaluación
   public solicitudForm = this.solicitudFormService.createSolicitudEvaluacionFormGroup();
+
+  // Lista de las instituciones a buscar...
+  public institucionesFiltradas: ComboModel[] = [];
+
+  // Control de visibilidad del dropdown
+  public mostrarDropdown = false;
+
+  // por default la funcionalidad de la pantalla es un insert.
+  private tipoPantalla = 'INSERT';
 
   //public instituciones: ComboModel[] = [];
   public solicitantes: ComboModel[] = [];
@@ -64,9 +75,7 @@ export class NuevaSolicitudComponent implements OnInit {
    */
   constructor(private router: Router, private route: ActivatedRoute) { }
 
-  private tipoPantalla = 'INSERT';
-
-  private idProceso: string | null = null;
+  private idSolicitudEvaluacion: number = 0;
 
   /**
    * Se realiza la carga de los catálogos, al inicializar el componente de forma asincrona.
@@ -74,79 +83,84 @@ export class NuevaSolicitudComponent implements OnInit {
   public ngOnInit(): void {
     this.doLoadCatalogos();
     this.route.paramMap.subscribe(params => {
-      this.idProceso = params.get('idProceso');
-      if (this.idProceso) {
+      let idSolicitudEvaluacionParam = params.get('idSolicitudEvaluacion');
+      if (idSolicitudEvaluacionParam) {
+        this.idSolicitudEvaluacion = Number(idSolicitudEvaluacionParam);
+        if (isNaN(this.idSolicitudEvaluacion)) {
+          console.error('El ID de la solicitud de evaluación no es un número válido:', idSolicitudEvaluacionParam);
+          this.toastService.show('El ID de la solicitud de evaluación no es un número válido.', 'error');
+          this.regresar();
+          return;
+        }
         this.tipoPantalla = 'UPDATE';
-        this.solicitudEvaluacionServiceService.getSolicitudEvaluacion(this.idProceso).subscribe({
+        this.solicitudEvaluacionServiceService.getSolicitudCandidatos(this.idSolicitudEvaluacion).subscribe({
           next: (data) => {
-            this.setSolicitudForm(data);
-          },
-          error: (err) => {
+            this.setSolicitantes(data.institucionSolicitante?.value ?? 0);
+            timer(1000).subscribe(() => {
+              this.setSolicitudForm(data);
+            });
+          }, error: (err) => {
             console.error('Error al cargar la pantalla.', err);
             this.toastService.show('Error al cargar la pantalla.', 'error');
             this.regresar();
           }
         });
       }
-    });  
-
-    
+    });
   }
 
   /**
    * Carga la solicitud de evaluación en el formulario.
-   * @param data FlujoSolicitudEvaluacion
    */
-  private setSolicitudForm(data: FlujoSolicitudEvaluacion) {
-    console.info('Solicitud de evaluación cargada:', data);
-    this.solicitudForm = this.solicitudFormService.createSolicitudEvaluacionFormGroup(data.sp);
-    this.solicitudForm.get('institucionSolicitante')?.setValue(data.sp.institucionSolicitante);
-    let _solicitante = this.solicitantes.find(s => s.value == data.sp.solicitante?.value);
+  private setSolicitudForm(data: ISolicitudEvaluacion) {
+    this.solicitudForm = this.solicitudFormService.createSolicitudEvaluacionFormGroup(data);
+    this.solicitudForm.get('institucionSolicitante')?.setValue(data.institucionSolicitante);
+    let _solicitante = this.solicitantes.find(s => s.value == data.solicitante?.value);
     if (_solicitante) {
       this.solicitudForm.get('solicitante')?.setValue(_solicitante);
     }
-    let _viaSolicitud = this.viasSolicitud.find(v => v.value == data.sp.viaSolicitud?.value);
+    let _viaSolicitud = this.viasSolicitud.find(v => v.value == data.viaSolicitud?.value);
     if (_viaSolicitud) {
       console.info('Via de solicitud encontrada:', _viaSolicitud);
       this.solicitudForm.get('viaSolicitud')?.setValue(_viaSolicitud);
     }
-    let _objetivoEvaluacion = this.objetivosEvaluacion.find(o => o.value == data.sp.objetivoEvaluacion?.value);
+    let _objetivoEvaluacion = this.objetivosEvaluacion.find(o => o.value == data.objetivoEvaluacion?.value);
     if (_objetivoEvaluacion) {
       this.solicitudForm.get('objetivoEvaluacion')?.setValue(_objetivoEvaluacion);
     }
-    let _estadoCivil = this.estadosCiviles.find(e => e.value == data.sp.estadoCivil?.value);
+    let _estadoCivil = this.estadosCiviles.find(e => e.value == data.estadoCivil?.value);
     if (_estadoCivil) {
       this.solicitudForm.get('estadoCivil')?.setValue(_estadoCivil);
     }
-    let _genero = this.generos.find(g => g.value == data.sp.genero?.value);
+    let _genero = this.generos.find(g => g.value == data.genero?.value);
     if (_genero) {
       this.solicitudForm.get('genero')?.setValue(_genero);
     }
-    let _puesto = this.puestos.find(p => p.value == data.sp.puesto?.value);
+    let _puesto = this.puestos.find(p => p.value == data.puesto?.value);
     if (_puesto) {
       this.solicitudForm.get('puesto')?.setValue(_puesto);
     }
-    let _nivel = this.niveles.find(n => n.value == data.sp.nivel?.value);
+    let _nivel = this.niveles.find(n => n.value == data.nivel?.value);
     if (_nivel) {
       this.solicitudForm.get('nivel')?.setValue(_nivel);
     }
-    let _unidadResponsable = this.unidadesResponsables.find(u => u.value == data.sp.unidadResponsable?.value);
+    let _unidadResponsable = this.unidadesResponsables.find(u => u.value == data.unidadResponsable?.value);
     if (_unidadResponsable) {
       this.solicitudForm.get('unidadResponsable')?.setValue(_unidadResponsable);
     }
-    let _unidadAdministrativa = this.unidadesAdministrativas.find(u => u.value == data.sp.unidadAdministrativa?.value);
+    let _unidadAdministrativa = this.unidadesAdministrativas.find(u => u.value == data.unidadAdministrativa?.value);
     if (_unidadAdministrativa) {
       this.solicitudForm.get('unidadAdministrativa')?.setValue(_unidadAdministrativa);
     }
-    let _estado = this.estados.find(e => e.value == data.sp.localidad?.value);
+    let _estado = this.estados.find(e => e.value == data.localidad?.value);
     if (_estado) {
       this.solicitudForm.get('localidad')?.setValue(_estado);
     }
-    let _escolaridad = this.escolaridades.find(e => e.value == data.sp.escolaridad?.value);
+    let _escolaridad = this.escolaridades.find(e => e.value == data.escolaridad?.value);
     if (_escolaridad) {
       this.solicitudForm.get('escolaridad')?.setValue(_escolaridad);
     }
-    let _motivoEvaluacion = this.motivosEvaluacion.find(m => m.value == data.sp.motivoEvaluacion?.value);
+    let _motivoEvaluacion = this.motivosEvaluacion.find(m => m.value == data.motivoEvaluacion?.value);
     if (_motivoEvaluacion) {
       this.solicitudForm.get('motivoEvaluacion')?.setValue(_motivoEvaluacion);
     }
@@ -159,21 +173,19 @@ export class NuevaSolicitudComponent implements OnInit {
    */
   private doLoadCatalogos():void {
     forkJoin({
-      solicitantes: this.solicitudEvaluacionServiceService.getSolicitantes(),
-      viasSolicitud: this.solicitudEvaluacionServiceService.getViasSolicitud(),
-      objetivosEvaluacion: this.solicitudEvaluacionServiceService.getObjetivosEvaluacion(),
-      estadosCiviles: this.solicitudEvaluacionServiceService.getEstadosCiviles(),
-      estados: this.solicitudEvaluacionServiceService.getEstados(),
-      puestos: this.solicitudEvaluacionServiceService.getPuestos(),
-      niveles: this.solicitudEvaluacionServiceService.getNiveles(),
-      unidadesResponsables: this.solicitudEvaluacionServiceService.getUnidadesResponsables(),
-      generos: this.solicitudEvaluacionServiceService.getGeneros(),
-      escolaridades: this.solicitudEvaluacionServiceService.getEscolaridades(),
-      motivosEvaluacion: this.solicitudEvaluacionServiceService.getMotivosEvaluacion(),
-      unidadesAdministrativas: this.solicitudEvaluacionServiceService.getUnidadesAdministrativas()
+      unidadesResponsables: this.catalogoEvaluacionService.getUnidadesResponsables(),
+      unidadesAdministrativas: this.catalogoEvaluacionService.getUnidadesAdministrativas(),
+      puestos: this.catalogoEvaluacionService.getPuestos(),
+      niveles: this.catalogoEvaluacionService.getNiveles(),
+      viasSolicitud: this.catalogoEvaluacionService.getViasSolicitud(),
+      objetivosEvaluacion: this.catalogoEvaluacionService.getObjetivosEvaluacion(),
+      estadosCiviles: this.catalogoEvaluacionService.getEstadosCiviles(),
+      estados: this.catalogoEvaluacionService.getEstados(),
+      generos: this.catalogoEvaluacionService.getGeneros(),
+      escolaridades: this.catalogoEvaluacionService.getEscolaridades(),
+      motivosEvaluacion: this.catalogoEvaluacionService.getMotivosEvaluacion(),
     }).subscribe({
       next: (data) => {
-        this.solicitantes = data.solicitantes;
         this.viasSolicitud = data.viasSolicitud;
         this.objetivosEvaluacion = data.objetivosEvaluacion;
         this.estadosCiviles = data.estadosCiviles;
@@ -188,23 +200,17 @@ export class NuevaSolicitudComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error al cargar los catálogos', err);
+        this.toastService.show('Existe un error al tratar cargar los catálogos.', 'error');
       }
     });
   }
 
-  // Lista de las instituciones a buscar...
-  public institucionesFiltradas: ComboModel[] = [];
-
-  // Control de visibilidad del dropdown
-  public mostrarDropdown = false;
-
   public filtrarInstituciones(event: Event) {
     const texto = (event.target as HTMLInputElement).value;
     if (texto.length >=4 ) {
-      this.solicitudEvaluacionServiceService .getInstituciones().subscribe(
+      this.catalogoEvaluacionService.getInstituciones(texto).subscribe(
         data => {
-          this.institucionesFiltradas = data.filter(
-            institucion => institucion.label.toLowerCase().includes(texto.toString()));
+          this.institucionesFiltradas = data;
         });
       this.mostrarDropdown = true;
     } else {
@@ -213,13 +219,30 @@ export class NuevaSolicitudComponent implements OnInit {
   }
 
   // Selecciona una institución y cierra el dropdown
-  public seleccionarInstitucion(institucion: any) {
+  public seleccionarInstitucion(institucion: ComboModel) {
     const fieldInstitucion = document.getElementById('field_institucion');
     if (fieldInstitucion) {
       (fieldInstitucion as HTMLInputElement).value = institucion.label;
     }
     this.solicitudForm.get('institucionSolicitante')?.setValue(institucion);
     this.mostrarDropdown = false;
+    // llenamos el combo de solicitantes
+    this.setSolicitantes(institucion.value);
+  }
+
+  private setSolicitantes(idInstitucion: number) {
+    this.solicitantes 
+    this.catalogoEvaluacionService.getSolicitantes(idInstitucion).subscribe({
+      next: (data) => {
+        this.solicitantes = data;
+        if (this.solicitantes.length == 0) {
+          this.toastService.show('No existe solicitante en base a la institución seleccionada', 'warning');  
+        }
+      }, error: (error) => {
+        console.error(error)
+        this.toastService.show('Existe un error al tratar de obtener al solicitante', 'error');
+      }
+    });
   }
 
   // Oculta el dropdown con un retraso para evitar que desaparezca antes de hacer clic
@@ -245,20 +268,20 @@ export class NuevaSolicitudComponent implements OnInit {
 
   private doUpdate():void {
     const solicitudEvaluacion = this.solicitudFormService.getSolicitudEvaluacion(this.solicitudForm);
-    const solicitud: ISolicitudEvaluacion = { ...solicitudEvaluacion, id: solicitudEvaluacion.id ?? '' };
+    const solicitud: ISolicitudEvaluacion = { ...solicitudEvaluacion, idSolicitudEvaluacion: solicitudEvaluacion.idSolicitudEvaluacion ?? '' };
     const rfc = this.solicitudForm.get('rfc')?.value ?? '';
     this.mostrarDialogoConfirmacion().subscribe( confirmado => {
       // si el usuario confirma que si decea guardar, entonces...
       if (confirmado == true) {
         this.solicitudEvaluacionServiceService.validarSolicitudPorRfc(rfc).pipe(
-          switchMap(solicitudes => {
-            if (solicitudes.length > 0) {
+          switchMap(respuesta => {
+            if (respuesta == true) {
               // Si hay registros, preguntar al usuario si desea continuar
               const msgValidacionRFC = `El RFC ${rfc} ingresado ya existe, deseas continuar?`;
               return this.mostrarDialogoConfirmacionValidate(msgValidacionRFC).pipe(
                 switchMap(confirmado => {
                   if (confirmado == true) {
-                    return this.solicitudEvaluacionServiceService.doUpdate(solicitud, this.idProceso);
+                    return this.solicitudEvaluacionServiceService.doUpdateSolicitudEvaluacion(solicitud);
                   } else {
                     return of(null); // Se cancela la operación
                   }
@@ -266,7 +289,7 @@ export class NuevaSolicitudComponent implements OnInit {
               );
             } else {
               // Si no hay registros, se crea la solicitud de inmediato
-              return this.solicitudEvaluacionServiceService.doUpdate(solicitud, this.idProceso);
+              return this.solicitudEvaluacionServiceService.doUpdateSolicitudEvaluacion(solicitud);
             }
           }), catchError(error => {
             console.error('Error en el proceso:', error);
@@ -290,21 +313,21 @@ export class NuevaSolicitudComponent implements OnInit {
    */
   private doSave():void { 
     const solicitud = this.solicitudFormService.getSolicitudEvaluacion(this.solicitudForm);
-    // Asegurar que id sea null antes de llamar a doCreate
-    const nuevaSolicitud: NewSolicitudEvaluacion = { ...solicitud, id: null };
+    // Asegurar que idSolicitudEvaluacion sea null antes de llamar a doCreate
+    const nuevaSolicitud: NewSolicitudEvaluacion = { ...solicitud, idSolicitudEvaluacion: null };
     const rfc = this.solicitudForm.get('rfc')?.value ?? '';
     this.mostrarDialogoConfirmacion().subscribe( confirmado => {
       // si el usuario confirma que si decea guardar, entonces... 
       if (confirmado == true) {
         this.solicitudEvaluacionServiceService.validarSolicitudPorRfc(rfc).pipe(
-          switchMap(solicitudes => {
-            if (solicitudes.length > 0) {
+          switchMap(resultado => {
+            if (resultado == true) {
               // Si hay registros, preguntar al usuario si desea continuar
               const msgValidacionRFC = `El RFC ${rfc} ingresado ya existe, deseas continuar?`;
               return this.mostrarDialogoConfirmacionValidate(msgValidacionRFC).pipe(
                 switchMap(confirmado => {
                   if (confirmado == true) {
-                    return this.solicitudEvaluacionServiceService.doCreate(nuevaSolicitud);
+                    return this.solicitudEvaluacionServiceService.doCreateSolicitudEvaluacion(nuevaSolicitud);
                   } else {
                     return of(null); // Se cancela la operación
                   }
@@ -312,28 +335,34 @@ export class NuevaSolicitudComponent implements OnInit {
               );
             } else {
               // Si no hay registros, se crea la solicitud de inmediato
-              return this.solicitudEvaluacionServiceService.doCreate(nuevaSolicitud);
+              return this.solicitudEvaluacionServiceService.doCreateSolicitudEvaluacion(nuevaSolicitud);
             }
           }), catchError(error => {
             console.error('Error en el proceso:', error);
             this.toastService.show('Error en en guardado!', 'error');
             return of(null);
           })
-        ).subscribe(response => {
-          if (response) {
-            this.toastService.show('Operación exitosa!', 'success');
-            this.solicitudFormService.doResetPartialForm(this.solicitudForm);
-          } else {
-            console.log('Operación cancelada.');
+        ).subscribe({
+          next: (data) => {
+            if (data) {
+              this.toastService.show('Operación exitosa!', 'success');
+              this.solicitudFormService.doResetPartialForm(this.solicitudForm);
+            }
+          }, error: (error) => {
+            console.warn(error);
+            this.toastService.show(error.error.mensaje, 'error');
           }
         });
       }
     });
   }
 
-  // Muestra un diálogo de confirmación y devuelve un Observable<boolean>
-  private mostrarDialogoConfirmacion(): Observable<boolean> {
-    const msg = "¿Estás seguro de guardar la programación?";
+  /**
+   * Muestra un diálogo de confirmación con un mensaje personalizado.
+   * @param msg Mensaje a mostrar en el diálogo de confirmación.
+   * @returns Observable<boolean> que emite true si el usuario confirma, false si cancela.
+   */
+  private mostrarDialogoConfirmacion(msg: string = "¿Estás seguro de guardar la información?"): Observable<boolean> {
     return from(this.confirmDialog.confirm(msg))
   }
 
@@ -353,9 +382,31 @@ export class NuevaSolicitudComponent implements OnInit {
     this.router.navigate(['/solicitud-evaluacion']); // Redirige a una ruta específica
   }
 
-  public doCancelarSolicitudu() {
-    console.info('Cancelando solicitud...');
-    this.regresar();
+  /**
+   * Se realiza la cancelación de la solicitud de evaluación.
+   * Se muestra un diálogo de confirmación antes de proceder con la cancelación.
+   */
+  public doCancelarSolicitud() {
+    const msg = '¿Estás seguro de cancelar la solicitud?';
+    this.mostrarDialogoConfirmacion(msg).subscribe( confirmado => {
+      if (confirmado == true) {
+        this.doCancelarSolicitud();
+          let estatusReprogramada = EstatusFlujoEnum.CANCELADA;
+          this.solicitudEvaluacionServiceService.doCambiaEstatusSolicitudEvaluacion(this.idSolicitudEvaluacion, estatusReprogramada).
+          subscribe({
+            next: (response) => {
+              this.toastService.show('Se Cancelo la solicitud.', 'success');
+              timer(1000).subscribe(() => {
+                this.regresar();
+              });
+            },
+            error: (error) => {
+              console.error('Error en el proceso:', error);
+              this.toastService.show('Error en en guardado!', 'error');
+            }
+          });
+      }
+    })
   }
 
   public transformToUppercase(event: Event, controlName: string) {

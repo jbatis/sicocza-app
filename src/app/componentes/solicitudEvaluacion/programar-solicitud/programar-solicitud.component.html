@@ -4,31 +4,31 @@
   <div class="row">
     <div class="col-md-3 mb-2">
       <label class="form-label">Nombre</label>
-      <input type="text" class="form-control form-control-sm" value="{{flujoControlConfianza?.sp?.nombres}}" readonly>
+      <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.nombreServidorPublicoCompleto}}" readonly>
     </div>
     <div class="col-md-3 mb-2">
       <label class="form-label">RFC</label>
-      <input type="text" class="form-control form-control-sm" value="{{flujoControlConfianza?.sp?.rfc}}" readonly>
+      <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.rfc}}" readonly>
     </div>
     <div class="col-md-3 mb-2">
       <label class="form-label">CURP</label>
-      <input type="text" class="form-control form-control-sm" value="{{flujoControlConfianza?.sp?.curp}}" readonly>
+      <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.curp}}" readonly>
     </div>
     <div class="col-md-3 mb-2">
       <label class="form-label">Solicitante</label>
-      <input type="text" class="form-control form-control-sm" value="{{flujoControlConfianza?.sp?.solicitante?.label | uppercase}}" readonly>
+      <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.nombreSolicitanteCompleto | uppercase}}" readonly>
     </div>
     <div class="col-md-4 mb-2">
       <label class="form-label">Institución</label>
-      <input type="text" class="form-control form-control-sm" value="{{flujoControlConfianza?.sp?.institucionSolicitante?.label | uppercase}}" readonly>
+      <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.institucion| uppercase}}" readonly>
     </div>
     <div class="col-md-3 mb-2">
       <label class="form-label">Puesto</label>
-      <input type="text" class="form-control form-control-sm" value="{{flujoControlConfianza?.sp?.puesto?.label | uppercase}}" readonly>
+      <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.puesto | uppercase}}" readonly>
     </div>
     <div class="col-md-3 mb-2">
       <label class="form-label">Motivo de Evaluación</label>
-      <input type="text" class="form-control form-control-sm" value="{{flujoControlConfianza?.sp?.motivoEvaluacion?.label | uppercase}}" readonly>
+      <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.motivoEvaluacion | uppercase}}" readonly>
     </div>
     <div class="col-md-2 mb-2  d-flex  justify-content-center align-items-end">
       <button style="width: auto;" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
@@ -109,7 +109,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let eval of flujoControlConfianza?.sp?.fasesEvaluacion">
+      <tr *ngFor="let eval of solicitudEvaluacion?.fasesEvaluacion">
           <td style="text-align: center;">
             <span>{{eval.faseEvaluacion | uppercase}}</span>
           </td>
@@ -163,7 +163,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <textarea class="form-control" rows="20" readonly>{{flujoControlConfianza?.sp?.funciones}}</textarea>
+        <textarea class="form-control" rows="20" readonly>{{funciones}}</textarea>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

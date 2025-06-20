@@ -4,11 +4,11 @@ import { ISolicitudEvaluacion, NewSolicitudEvaluacion } from '../solicitud-evalu
 import dayjs from 'dayjs/esm';
 
 /**
- * Convierte todas las propiedades de T en opcionales, excepto id, que sigue siendo obligatorio;
- * así nos aseguramos de que el id esté siempre presente, evitando errores en la API, logrando 
- * mantener consistencia en operaciones CRUD donde el identificador (id) es obligatorio.
+ * Convierte todas las propiedades de T en opcionales, excepto idSolicitudEvaluacion, que sigue siendo obligatorio;
+ * así nos aseguramos de que el idSolicitudEvaluacion esté siempre presente, evitando errores en la API, logrando 
+ * mantener consistencia en operaciones CRUD donde el identificador (idSolicitudEvaluacion) es obligatorio.
  */
-type PartialWithRequiredKeyOf<T extends { id: unknown }> = Partial<Omit<T, 'id'>> & { id: T['id'] };
+type PartialWithRequiredKeyOf<T extends { idSolicitudEvaluacion: unknown }> = Partial<Omit<T, 'idSolicitudEvaluacion'>> & { idSolicitudEvaluacion: T['idSolicitudEvaluacion'] };
 
 /**
  * Tipo para createFormGroup y resetForm como argumentos. 
@@ -37,7 +37,7 @@ type NewSolicitudEvaluacionFormRawValue = FormValueOf<NewSolicitudEvaluacion>;
  * Valores por defecto para un formulario de solicitud de evaluación.
  */
 type SolicitudEvaluacionFormDefaults = Pick<NewSolicitudEvaluacion, 
-    'id' | 
+    'idSolicitudEvaluacion' | 
     'fechaIngresoInstitucion' | 
     'fechaSolicitud'>;
 
@@ -61,14 +61,13 @@ type SolicitudEvaluacionResetDefaults = Pick<NewSolicitudEvaluacion,
     'unidadAdministrativa' |
     'puesto' |
     'nivel' |
-    'funciones' |
-    'estatusEvaluacion'>;
+    'funciones'>;
 
 /**
  * Tipo para el contenido de un formulario de solicitud de evaluación.
  */
 type SolicitudEvaluacionFormGroupContent = {
-    id: FormControl<SolicitudEvaluacionFormRawValue['id'] | NewSolicitudEvaluacion['id']>;
+    idSolicitudEvaluacion: FormControl<SolicitudEvaluacionFormRawValue['idSolicitudEvaluacion'] | NewSolicitudEvaluacion['idSolicitudEvaluacion']>;
     institucionSolicitante: FormControl<SolicitudEvaluacionFormRawValue['institucionSolicitante']>;
     solicitante: FormControl<SolicitudEvaluacionFormRawValue['solicitante']>;
     fechaSolicitud: FormControl<SolicitudEvaluacionFormRawValue['fechaSolicitud']>;
@@ -119,7 +118,7 @@ export class SolicitudFormService {
      * @param solicitudEvaluacion Datos de la solicitud de evaluación.
      * @returns FormGroup asociado con la GUI y el contenido de un formulario de solicitud de evaluación.
      */
-    public createSolicitudEvaluacionFormGroup(solicitudEvaluacion: SolicitudEvaluacionFormGroupInput = { id: null }): SolicitudEvaluacionFormGroup {
+    public createSolicitudEvaluacionFormGroup(solicitudEvaluacion: SolicitudEvaluacionFormGroupInput = { idSolicitudEvaluacion: null }): SolicitudEvaluacionFormGroup {
         
         const solicitudEvaluacionRawValue = this.doParseSolicitudEvaluacionToSolicitudEvaluacionRawValue({
           ...this.getFormDefaults(),
@@ -127,8 +126,8 @@ export class SolicitudFormService {
         });
 
         return new FormGroup<SolicitudEvaluacionFormGroupContent>({
-            id: new FormControl(
-                { value: solicitudEvaluacionRawValue.id, disabled: true },
+            idSolicitudEvaluacion: new FormControl(
+                { value: solicitudEvaluacionRawValue.idSolicitudEvaluacion, disabled: true },
                 /* {
                     nonNullable: true,
                     validators: [Validators.required],
@@ -228,7 +227,7 @@ export class SolicitudFormService {
     private getFormDefaults(): SolicitudEvaluacionFormDefaults {
         const currentTime = dayjs();
         return {
-          id: null,
+          idSolicitudEvaluacion: null,
           fechaIngresoInstitucion: currentTime,
           fechaSolicitud: currentTime,
         };
@@ -253,7 +252,6 @@ export class SolicitudFormService {
             puesto: null,
             nivel: null,
             funciones: null,
-            estatusEvaluacion: null,
         }
     }
 

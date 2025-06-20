@@ -6,10 +6,11 @@ import { NotificacionService } from '../../commons/notificacion/notificacion.ser
 import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
 import { ActivatedRoute } from '@angular/router';
 import { SolicitudEvaluacionServiceService } from '../service/solicitud-evaluacion.service';
-import { FlujoSolicitudEvaluacion, IProgramaFaseEvaluacion } from '../solicitud-evaluacion.model';
+import { DetalleEvaluacionProgramada, IProgramaFaseEvaluacion } from '../solicitud-evaluacion.model';
 import { forkJoin, timer } from 'rxjs';
 import { ComboModel } from '../../commons/models/combo.model';
 import { ServicesCommonsService } from '../../commons/service/services-commons.service';
+import { CatalogoEvaluacionService } from '../service/catalogos-evaluacion.service';
 
 @Component({
   selector: 'app-programar-solicitud',
@@ -32,6 +33,8 @@ export class ProgramarSolicitudComponent implements OnInit {
   public showFases = false;
 
   public isConsultaView: boolean = false;
+
+  public funciones?: string;
 
   public sections = [
     { id: 'one', title: '1099293-XEXX010101HNEXXXA4-2020', content: 
@@ -86,32 +89,33 @@ export class ProgramarSolicitudComponent implements OnInit {
     this.activeSection = this.activeSection === sectionId ? null : sectionId;
   }
 
-  public flujoControlConfianza?: FlujoSolicitudEvaluacion;
+  public solicitudEvaluacion?: DetalleEvaluacionProgramada;
   public fechaApp: string = '';
-  public idProccess: string = '';
 
   constructor(
     private location: Location, 
     private route: ActivatedRoute, 
     private solicitudEvaluacionService: SolicitudEvaluacionServiceService,
+    private catalogoEvaluacionService: CatalogoEvaluacionService,
     private servicesCommonsService: ServicesCommonsService) { }
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
-      const idProccess = params.get('idProceso');
+      const idSolicitud = params.get('idSolicitudEvaluacion');
       this.isConsultaView = params.get('esConsulta') === 'true' ? true : false;
       forkJoin({
-        solicitudEvaluacion: this.solicitudEvaluacionService.getSolicitudEvaluacion(idProccess),
-        sedes: this.solicitudEvaluacionService.getSedes(),
-        fechaApp: this.servicesCommonsService.getFechaApp()
+        solicitudEvaluacion: this.solicitudEvaluacionService.getDetalleEvaluacionProgramada(idSolicitud),
+        fechaApp: this.servicesCommonsService.getFechaApp(),
+        sedesEvaluacion: this.catalogoEvaluacionService.getSedes(),
+        funcionesEvaluacion: this.solicitudEvaluacionService.getFuncionesEvaluacion(idSolicitud)
       }).subscribe({
         next: (data) => {
-          this.flujoControlConfianza = data.solicitudEvaluacion;
-          this.sedes = data.sedes;
+          this.solicitudEvaluacion = data.solicitudEvaluacion;
           this.fechaApp = data.fechaApp.fecha;
-          this.idProccess = idProccess ?? '';
+          this.sedes = data.sedesEvaluacion;
+          this.funciones = data.funcionesEvaluacion.body?.mensaje;
           // Esto se realiza con la finalidad de igualar el objeto de la sede de evaluación para el select.
-          this.flujoControlConfianza.sp.fasesEvaluacion?.forEach(fase => {
+          this.solicitudEvaluacion.fasesEvaluacion?.forEach(fase => {
             const sedeEncontrada = this.sedes.find(s => s.value === fase.sedeEvaluacion?.value);
             if (sedeEncontrada) {
               fase.sedeEvaluacion = sedeEncontrada;
@@ -123,16 +127,14 @@ export class ProgramarSolicitudComponent implements OnInit {
           this.regresar();
         }
       });
-    });  
+    });
   }
 
   async doGuardaPrograma(isProgramar: boolean = false) {
-
     if (!this.doValidaFasesEvaluacion()) {
       this.toastService.show('No se puede guardar la programación, existen fechas duplicadas para el mismo horario.', 'error');
       return;
     }
-
     if (isProgramar === true) {
       const confirmed = await this.confirmDialog.confirm('¿Estás seguro de guardar la programación?');
       if (confirmed) {
@@ -142,25 +144,37 @@ export class ProgramarSolicitudComponent implements OnInit {
           if (!continuar) { 
             return;
           } else {
-            this.doPorProgramarFaseEvaluacion();
+            this.doProgramaFasesEvaluacion();
           }
         } else {
-          this.doPorProgramarFaseEvaluacion();
+          this.doProgramaFasesEvaluacion();
         }
       }
     } else {
       this.doSaveSolictudEvaluacion();
-    }
+    } 
   }
 
+  /**
+   * Solo realiza el guardado de como este el registro.
+   */
   private doSaveSolictudEvaluacion() {
-    if (this.flujoControlConfianza) {
-      this.solicitudEvaluacionService.doSaveSolictudEvaluacion(this.flujoControlConfianza).subscribe({
+    if (this.solicitudEvaluacion) {
+      this.solicitudEvaluacionService.doSaveConfiguracionFasesEvaluacion(this.solicitudEvaluacion).
+      subscribe({
         next: (response) => {
           this.toastService.show('Se realizó el guardado correctamente!', 'success');
           console.info('Guardado correctamente!', response);
-        },
-        error: (err) => {
+          this.solicitudEvaluacion = response.body ?? undefined;
+          // Normalizar referencias de sedeEvaluacion
+          // Esto se realiza con la finalidad de igualar el objeto de la sede de evaluación para el select.
+          this.solicitudEvaluacion?.fasesEvaluacion.forEach(fase => {
+              if (fase.sedeEvaluacion) {
+                const encontrada = this.sedes.find(s => s.value === fase.sedeEvaluacion?.value);
+                fase.sedeEvaluacion = encontrada ?? null;
+              }
+            });
+        }, error: (err) => {
           this.toastService.show('Error al realizar el guardado.', 'error');
           console.error('Error al guardar la programación.', err);
         }
@@ -168,17 +182,20 @@ export class ProgramarSolicitudComponent implements OnInit {
     }
   }
 
-  private doPorProgramarFaseEvaluacion() {
-    if (this.flujoControlConfianza) {
-      this.solicitudEvaluacionService.doMoveToPhasePorProgramar(this.flujoControlConfianza).subscribe({
+  /**
+   * Permite realizar la programación de las fases de evaluación.
+   */
+  private doProgramaFasesEvaluacion() {
+    if (this.solicitudEvaluacion) {
+      this.solicitudEvaluacionService.doProgramaConfiguracionFasesEvaluacion(this.solicitudEvaluacion).
+      subscribe({
         next: (response) => {
           this.toastService.show('Se realizó la programación correctamente!', 'success');
           console.info('Programación guardada correctamente!', response);
           timer(1000).subscribe(() => {
             this.location.back();
           });
-        },
-        error: (err) => {
+        }, error: (err) => {
           this.toastService.show('Error al realizar la programación.', 'error');
           console.error('Error al guardar la programación.', err);
         }
@@ -216,7 +233,7 @@ export class ProgramarSolicitudComponent implements OnInit {
    * @returns boolean; si hay duplicados, retorna false; si no hay duplicados, retorna true.
    */
   private doValidaFasesEvaluacion() {
-    const fases = this.flujoControlConfianza?.sp.fasesEvaluacion ?? [];
+    const fases = this.solicitudEvaluacion?.fasesEvaluacion ?? [];
     // devuelve true si al menos un elemento cumple la condición; si ambos campos tienen valor, valida duplicados
     const existeDuplicado = fases.some((fase, index, arr) => 
       // Si algun campo: fechaEvaluacion y horarioEvaluacion es vacío, esa fase se ignora (no se valida duplicado).
@@ -229,9 +246,12 @@ export class ProgramarSolicitudComponent implements OnInit {
     return !existeDuplicado;
   }
   
-
-  private obtenerFasesNoConfiguradas() {
-    const fases = this.flujoControlConfianza?.sp.fasesEvaluacion ?? [];
+  /**
+   * Permite obtener el numero de fases no configuradas.
+   * @returns numero de fases no configuradas.
+   */
+  private obtenerFasesNoConfiguradas(): number {
+    const fases = this.solicitudEvaluacion?.fasesEvaluacion ?? [];
     return fases.filter(fase => fase.configurado === false).length;
   }
 

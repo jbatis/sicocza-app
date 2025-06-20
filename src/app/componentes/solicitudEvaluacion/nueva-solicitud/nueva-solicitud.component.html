@@ -279,11 +279,11 @@
 
     
     <div class="row" *ngIf="esEdicion == false">
-      <div class="col-md-8 mb-2">&nbsp;</div>
+      <div class="col-md-7 mb-2">&nbsp;</div>
       <div class="col-md-2 mb-2">
           <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
       </div>
-      <div class="col-md-2 mb-2">
+      <div class="col-md-3 mb-2">
           <!-- Botón de Enviar -->
           <div class="text-center">
               <button type="submit" id="save-entity" [disabled]="solicitudForm.invalid" class="btn btn-primary"><i class="bi bi-person-add"></i> Agregar Solicitud</button>
@@ -292,16 +292,16 @@
     </div>
 
     <div class="row" *ngIf="esEdicion == true">
-      <div class="col-md-6 mb-2">&nbsp;</div>
+      <div class="col-md-5 mb-2">&nbsp;</div>
       <div class="col-md-2 mb-2">
           <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
       </div>
-      <div class="col-md-2 mb-2">
-        <button type="button" class="btn btn-primary" (click)="doCancelarSolicitudu()"><i class="bi bi-arrow-left"></i> Cancelar Solicitud</button>
+      <div class="col-md-3 mb-2">
+        <button type="button" class="btn btn-primary" (click)="doCancelarSolicitud()"><i class="bi bi-x-circle"></i> Cancelar Solicitud</button>
     </div>
       <div class="col-md-2 mb-2">
           <div class="text-center">
-              <button type="submit" id="save-entity" [disabled]="solicitudForm.invalid" class="btn btn-primary"><i class="bi bi-person-add"></i> Editar Solicitud</button>
+              <button type="submit" id="save-entity" [disabled]="solicitudForm.invalid" class="btn btn-primary"><i class="bi bi-person-vcard"></i> Editar Solicitud</button>
           </div>
       </div>
     </div>

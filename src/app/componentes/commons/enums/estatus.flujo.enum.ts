@@ -1,17 +1,16 @@
-export enum EstatusFlujo {
-    POR_ATENDER = "POR ATENDER",
-    PROGRAMADA = "PROGRAMADA",
-    REPROGRAMADA = "REPROGRAMADA",
-    CANCELADA = "CANCELADA"
-}
-  
-// Función para obtener el estatus de flujo a partir de la descripción
-export function getEstatusFlujo(descripcion: string): EstatusFlujo | null {
-    return Object.values(EstatusFlujo).find((estatus) => estatus === descripcion) || null;
+export enum EstatusFlujoEnum {
+  POR_ATENDER = 1,
+  PROGRAMADA = 2,
+  RE_PROGRAMADA = 3,
+  ATENDIDA = 4,
+  CANCELADA = 5
 }
 
-// Función para obtener el nombre del enum a partir del valor
-export function getNombreEstatus(valor: string): string | null {
-    const entry = Object.entries(EstatusFlujo).find(([key, val]) => val === valor);
-    return entry ? entry[0] : null;
-}
+export const EstatusFlujoLabels: Record<EstatusFlujoEnum, string> = {
+  [EstatusFlujoEnum.POR_ATENDER]: "Por Atender",
+  [EstatusFlujoEnum.PROGRAMADA]: "Programada",
+  [EstatusFlujoEnum.RE_PROGRAMADA]: "Reprogramada",
+  [EstatusFlujoEnum.ATENDIDA]: "Atendida",
+  [EstatusFlujoEnum.CANCELADA]: "Cancelada"
+};
+

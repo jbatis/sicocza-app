@@ -106,10 +106,10 @@ export class ValidarCandidatoComponent {
           nivel: [null],
         });
 
-        this.solicitudEvaluacionService.getSolicitudById(idSolicitudEvaluacion).subscribe((result) => {
+        /* this.solicitudEvaluacionService.getSolicitudById(idSolicitudEvaluacion).subscribe((result) => {
           this.solicitud = result;
           this.pagoForm.patchValue(result);
-        });
+        }); */
       } else {
         this.router.navigate(['/control-asistencia']);
       }
@@ -196,7 +196,7 @@ export class ValidarCandidatoComponent {
    * @param solicitudEvaluacion Solicitud de evaluación a cancelar.
    */
   public recibirDatos(solicitudEvaluacion: ISolicitudEvaluacionCancelacion) {
-    this.solicitudEvaluacionService.postCancelarSolicitudEvaluacion(
+    /* this.solicitudEvaluacionService.postCancelarSolicitudEvaluacion(
       this.solicitud.id, solicitudEvaluacion).subscribe({
       next: (result) => {
         setTimeout(() => {
@@ -212,7 +212,7 @@ export class ValidarCandidatoComponent {
           this.toastService.show("Error al asignar el evaluador", 'error');
         }
       }
-    });
+    }); */
   }
 
 }

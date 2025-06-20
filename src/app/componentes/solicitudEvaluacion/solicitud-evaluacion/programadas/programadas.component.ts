@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { Tooltip } from 'bootstrap';
 import { Router } from '@angular/router';
 import { SolicitudEvaluacionServiceService } from '../../service/solicitud-evaluacion.service';
-import { FlujoSolicitudEvaluacion } from '../../solicitud-evaluacion.model';
 import dayjs from 'dayjs/esm';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { DayjsDatePipe } from '../../../pipes/dayjs-date.pipe';
@@ -12,6 +11,8 @@ import { from, Observable, timer } from 'rxjs';
 import { ConfirmacionComponent } from '../../../commons/confirmacion/confirmacion.component';
 import { NotificacionService } from '../../../commons/notificacion/notificacion.service';
 import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
+import { SolicitudEvaluacionResumen } from '../../solicitud-evaluacion.model';
+import { EstatusFlujoEnum } from '../../../commons/enums/estatus.flujo.enum';
 
 interface Evaluacion {
   nombre: string;
@@ -56,7 +57,7 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
     motivoEvaluacion: '',
   };
 
-  private tareasProgramadas: FlujoSolicitudEvaluacion[] = [];
+  private tareasProgramadas: SolicitudEvaluacionResumen[] = [];
 
   constructor(
     private router: Router,
@@ -77,17 +78,16 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
 
   get datosFiltrados() {
     return this.tareasProgramadas.filter(solicitud => {
-      const nombreCompleto = `${solicitud.sp.nombres} ${solicitud.sp.apellidoPaterno} ${solicitud.sp.apellidoMaterno}`.toLowerCase();
-      const fechaSolicitudFormatted = solicitud.sp.fechaSolicitud
-        ? dayjs(solicitud.sp.fechaSolicitud).format('DD/MM/YYYY') : '';
+      const nombreCompleto = `${solicitud.nombre} ${solicitud.apellidoPaterno} ${solicitud.apellidoMaterno}`.toLowerCase();
+      const fechaSolicitudFormatted = solicitud.fechaSolicitud ? dayjs(solicitud.fechaSolicitud).format('DD/MM/YYYY') : '';
       // Convertir la fecha ingresada en el input a Dayjs
       const fechaFiltro = this.filtro.fechaSolicitud ? dayjs(this.filtro.fechaSolicitud) : null;
       return (
         nombreCompleto.includes(this.filtro.nombre.toLowerCase()) &&
-        solicitud.sp.rfc?.toLowerCase().includes(this.filtro.rfc.toLowerCase()) &&
+        solicitud.rfc?.toLowerCase().includes(this.filtro.rfc.toLowerCase()) &&
         (!fechaFiltro || fechaFiltro.format('DD/MM/YYYY') === fechaSolicitudFormatted) &&
-        solicitud.sp.institucionSolicitante?.label.toLowerCase().includes(this.filtro.institucion.toLowerCase()) &&
-        solicitud.sp.motivoEvaluacion?.label.toLowerCase().includes(this.filtro.motivoEvaluacion.toLowerCase())
+        solicitud.institucion.toLowerCase().includes(this.filtro.institucion.toLowerCase()) &&
+        solicitud.motivoEvaluacion?.toLowerCase().includes(this.filtro.motivoEvaluacion.toLowerCase())
       );
     });
   }
@@ -103,18 +103,25 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
 
-// Muestra un diálogo de confirmación y devuelve un Observable<boolean>
-  private mostrarDialogoConfirmacion(): Observable<boolean> {
-    const msg = "¿Estás seguro de guardar la programación?";
+  // Muestra un diálogo de confirmación
+  private mostrarDialogoConfirmacionReprogramacion(): Observable<boolean> {
+    const msg = "¿Estás seguro de querer realizar la reprogramación?";
     return from(this.confirmDialog.confirm(msg))
   }
 
-  public doReprogramarSolicitud(solicitud: FlujoSolicitudEvaluacion) {
-    this.mostrarDialogoConfirmacion().subscribe(
+  /**
+   * Permite reprogramar una solicitud de evaluación.
+   * @param solicitud 
+   */
+  public doReprogramarSolicitud(solicitud: SolicitudEvaluacionResumen) {
+    this.mostrarDialogoConfirmacionReprogramacion().subscribe(
       confirmado => {
         // si el usuario confirma que si decea guardar, entonces...
         if (confirmado == true) {
-          this.solicitudEvaluacionService.doReprogramarSolicitud(solicitud).subscribe({
+          let idSolicitudEvaluacion = solicitud.id;
+          let estatusReprogramada = EstatusFlujoEnum.RE_PROGRAMADA
+          this.solicitudEvaluacionService.doCambiaEstatusSolicitudEvaluacion(idSolicitudEvaluacion, estatusReprogramada).
+          subscribe({
             next: (response) => {
               this.toastService.show('Se cambio estatus a Reprogramada.', 'success');
               timer(1000).subscribe(() => {
@@ -130,9 +137,9 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
       })
   }
 
-  public doConsultaSolicitud(solicitud: FlujoSolicitudEvaluacion) {
-    let idProceso = solicitud.id;
-    this.router.navigate(['/solicitud-evaluacion/programar-solicitud', idProceso, true]);
+  public doConsultaSolicitud(solicitud: any) {
+    let idSolicitudEvaluacion = solicitud.id;
+    this.router.navigate(['/solicitud-evaluacion/programar-solicitud', idSolicitudEvaluacion, true]);
   }
 
 }
