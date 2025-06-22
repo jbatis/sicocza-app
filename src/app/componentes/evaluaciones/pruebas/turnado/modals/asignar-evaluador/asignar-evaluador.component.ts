@@ -4,6 +4,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FaseEvaluacionService } from '../../../../service/fase-evaluacion.service';
 import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
+import { TurnadoShareDataService } from '../../turnado.share.data.service';
 
 @Component({
   selector: 'modal-asignar-evaluador',
@@ -25,7 +26,9 @@ export class AsignarEvaluadorComponent {
   @Output()
   public enviarDatos = new EventEmitter<ComboModel>();
 
-  public constructor(private faseEvaluacionService: FaseEvaluacionService,
+  public constructor(
+    private turnadoShareDataService: TurnadoShareDataService,
+    private faseEvaluacionService: FaseEvaluacionService,
     private toastService: NotificacionService) {
   }
 
@@ -33,9 +36,20 @@ export class AsignarEvaluadorComponent {
   set setEvaluacion(evaluacion: string | null) {
     this.evaluacion = evaluacion;
     if (this.evaluacion) {
-      this.faseEvaluacionService.getEvaluadores(this.evaluacion).subscribe({
+      const idTipoPrueba = this.turnadoShareDataService.idTipoPrueba;
+      this.faseEvaluacionService.getEvaluadoresPorPruebaTurnar(idTipoPrueba)
+      .subscribe({
         next: (value) => {
-          this.evaluadores = value;
+          if (value.body) {
+            this.evaluadores = value.body.map(e => {
+              return {
+                value: e.idEvaluadorPrueba,
+                label: `${e.nombreEvaluador} - [${e.curp}]`,
+              } as ComboModel;
+            });
+          } else {
+            this.toastService.show("No se encontraron evaluadores para la prueba seleccionada", 'warning');
+          }
         },
         error: (e: any) => {
           console.error(e);

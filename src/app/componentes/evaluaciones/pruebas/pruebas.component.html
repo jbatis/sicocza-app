@@ -1,5 +1,5 @@
 <div class="container-body">
-    <h2 class="text-primary">Prueba <span>{{tipoPrueba}}</span></h2>
+    <h2 class="text-primary">Prueba <span>{{tipoPrueba.prueba}}</span></h2>
     <hr class="red">
     <div class="solicitud-menu-container">
       <div class="row justify-content-center">
@@ -7,7 +7,7 @@
           <div class="card text-center border-bottom-primary fixed-card">
               <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}" (click)="doSend(menu)" [ngStyle]="{'cursor': 'pointer'}">
               <div class="card-body">
-              <h5 class="card-title">{{ menu.titulo }} para prueba {{tipoPrueba}}</h5>
+              <h5 class="card-title">{{ menu.titulo }} para prueba {{tipoPrueba.prueba}}</h5>
             </div>
           </div>
         </div>

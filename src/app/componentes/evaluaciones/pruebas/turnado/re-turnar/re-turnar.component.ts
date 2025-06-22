@@ -1,17 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AsignarEvaluadorComponent } from '../modals/asignar-evaluador/asignar-evaluador.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TurnadoShareDataService } from '../turnado.share.data.service';
 import { FaseEvaluacionService } from '../../../service/fase-evaluacion.service';
-import { IAsignadorEvaluador, ISolicitudFaseEvaluacion } from '../../../../solicitudEvaluacion/solicitud-evaluacion.model';
 import { ComboModel } from '../../../../commons/models/combo.model';
 import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
 import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
 import { AmPmPipe } from '../../../../pipes/ampm.pipe';
-import { saveAs } from 'file-saver';
-import { EstatusPruebaEvaluacion } from '../../../../commons/enums/estatus.prueba-evaluacion.enum';
+import { IAsignadorEvaluador, ISolicitudFaseEvaluacion } from '../../../evaluaciones.models';
+import dayjs from 'dayjs';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-re-turnar',
@@ -20,14 +20,14 @@ import { EstatusPruebaEvaluacion } from '../../../../commons/enums/estatus.prueb
   templateUrl: './re-turnar.component.html',
   styleUrl: './re-turnar.component.css'
 })
-export class ReTurnarComponent {
+export class ReTurnarComponent implements OnInit, OnDestroy {
 
   public selectedIds = new Set<number>();
 
   // Filtros
-  public filtroRFC = '';
-  public filtroNombre = '';
-  public filtroFechaEvaluacion = '';
+  public filtroRFC: string = '';
+  public filtroNombre: string = '';
+  public filtroFechaEvaluacion: Date | null = null;
   public mostrarModal = false;
 
   public lstPruebasEvaluacion: ISolicitudFaseEvaluacion[] = [];
@@ -36,33 +36,28 @@ export class ReTurnarComponent {
 
   public evaluacion: string | null = '';
 
-  constructor(private turnadoShareDataService: TurnadoShareDataService,
+  private turnadoEvaluacionesSubscription!: Subscription;
+
+  constructor(
+    private turnadoShareDataService: TurnadoShareDataService,
     private faseEvaluacionService: FaseEvaluacionService,
     private toastService: NotificacionService) {
-    this.evaluacion = this.turnadoShareDataService.prueba;
-    this.recargarDatos();
   }
 
-  public recargarDatos() {
-    if (this.evaluacion) {
-      this.faseEvaluacionService.getByEstatusFaseEvaluacion(
-        EstatusPruebaEvaluacion.TURNADO, this.evaluacion.toUpperCase()).subscribe({
-        next: (result) => {
-          this.lstPruebasEvaluacion = result;
-        },
-        error: (e: any) => {
-          this.toastService.show('Error al consultar las evaluaciones', 'error');
-        }
-      });
-    }
+  ngOnInit() {
+    this.evaluacion = this.turnadoShareDataService.prueba;
+    this.turnadoEvaluacionesSubscription = this.faseEvaluacionService.distribucionPruebasTurnadas$
+      .subscribe(item => {
+        this.lstPruebasEvaluacion = item.pruebasEvaluacionAsignadas ?? [];
+      })
   }
 
   public exportarExcel() {
-    if (this.evaluacion) {
+    /* if (this.evaluacion) {
       this.faseEvaluacionService.getByEstatusFaseEvaluacionCsv(
         EstatusPruebaEvaluacion.TURNADO, this.evaluacion.toUpperCase()).subscribe(
           blob => saveAs(blob, 'evaluaciones.csv'));
-    }
+    } */
   }
 
   public doAsignaEvaluador() {
@@ -81,20 +76,23 @@ export class ReTurnarComponent {
     this.mostrarModal = false;
   }
 
-  public recibirDatos(evaluador: ComboModel) {
+  /** Asignar evaluador a las solicitudes seleccionadas */
+  public asignaEvaluadorPrueba(evaluador: ComboModel) {
     const usuariasignadorEvaluador: IAsignadorEvaluador = {
       evaluador: evaluador,
-      lstIdsFaseEvaluacion: Array.from(this.selectedIds)
+      idsFaseEvaluacion: Array.from(this.selectedIds)
     };
-
-    this.faseEvaluacionService.postReasignarEvaluador(usuariasignadorEvaluador).subscribe({
+    this.faseEvaluacionService.doAsignaEvaluadorPrueba(usuariasignadorEvaluador).subscribe({
       next: (result) => {
         this.toastService.show('Operación exitosa!', 'success');
-        this.recargarDatos();
         this.faseEvaluacionService.notificarCambioCifras(true);
       },
       error: (e: any) => {
-        this.toastService.show('Error al asignar evaluador', 'error');
+        if (e.error && e.error.message) {
+          this.toastService.show(e.error.message, 'error');
+        } else {
+          this.toastService.show('Error al asignar el evaluador', 'error');
+        }
       }
     });
   }
@@ -130,11 +128,30 @@ export class ReTurnarComponent {
     const start = (this.page - 1) * this.pageSize;
     return this.lstPruebasEvaluacion
       .slice(start, start + this.pageSize)
-      .map(e => e.id);
+      .map(e => e.idFaseEvaluacion);
   }
 
   /** trackBy para mejorar rendimiento */
   public trackById(_: number, item: ISolicitudFaseEvaluacion): number {
-    return item.id;
+    return item.idFaseEvaluacion;
   }
+
+  get pruebasEvaluacionFiltradas(): ISolicitudFaseEvaluacion[] {
+    return this.lstPruebasEvaluacion.filter(prueba => {
+      const nombreCompleto = `${prueba.nombres} ${prueba.apellidoPaterno} ${prueba.apellidoMaterno}`.toLowerCase();
+      const filtroFechaEvaluacion = prueba.fechaEvaluacion ? dayjs(prueba.fechaEvaluacion).format('DD/MM/YYYY') : '';
+      return (
+        nombreCompleto.includes(this.filtroNombre.toLowerCase()) &&
+        prueba.rfc?.toLowerCase().includes(this.filtroRFC.toLowerCase()) &&
+        this.filtroFechaEvaluacion === null || prueba.fechaEvaluacion == this.filtroFechaEvaluacion
+      );
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.turnadoEvaluacionesSubscription) {
+      this.turnadoEvaluacionesSubscription.unsubscribe();
+    }
+  }
+
 }

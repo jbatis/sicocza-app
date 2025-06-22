@@ -1,5 +1,5 @@
 import { CommonModule, Location } from '@angular/common';
-import { Component, inject, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
+import { Component, inject, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
 import { ConfirmacionComponent } from '../../../commons/confirmacion/confirmacion.component';
