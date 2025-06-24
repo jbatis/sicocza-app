@@ -1,0 +1,12 @@
+
+<div class="row justify-content-center">
+    <div class="col-md-4 mb-4" *ngFor="let itemInvestigacion of itemsInvestigaciones">
+    <div class="card text-center border-bottom-primary fixed-card">
+        <img [src]="itemInvestigacion.imagen" class="card-img-top" alt="Imagen de {{ itemInvestigacion.titulo }}" (click)="doSend(itemInvestigacion)">
+        <div class="card-body">
+        <h5 class="card-title">{{ itemInvestigacion.titulo }}</h5>
+        <p class="card-text">{{ itemInvestigacion.subtitulo }}</p>
+        </div>
+    </div>
+    </div>
+</div>
