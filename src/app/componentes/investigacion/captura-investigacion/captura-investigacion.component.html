@@ -1,0 +1,66 @@
+<div class="container-body">
+    <h2 class="text-primary">Investigaciones por Capturar</h2>
+    <hr class="red">
+
+    <div class="status-container">  
+
+    <!-- Filtros -->
+    <div class="row">
+        <div class="col-md-2">
+        <label for="rfc">Nombre:</label>
+        <input type="text" id="nombre" [(ngModel)]="filtro.nombre" class="form-control" placeholder="Buscar por Nombre">
+        </div>
+        <div class="col-md-2">
+        <label for="rfc">RFC:</label>
+        <input type="text" id="rfc" [(ngModel)]="filtro.rfc" class="form-control" placeholder="Buscar por RFC">
+        </div>
+    </div>
+
+    <div class="scroll-container p-3">
+        <!-- Tabla con paginación -->
+        <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+            <tr>
+                <th style="width: 25%;">Nombre</th>
+                <th style="width: 10%;">RFC</th>
+                <th style="width: 10%;">Puesto</th>
+                <th style="width: 10%;">Primera Fecha Evaluación</th>
+                <th style="width: 25%;">Motivo Evaluación</th>
+                <th style="width: 10%;">Estatus</th>
+                <th style="width: 10%;">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
+                <td>{{ item.nombre }} {{item.apellidoPaterno}} {{item.apellidoMaterno}}</td>
+                <td style="text-align: center;">{{ item.rfc }}</td>
+                <td>{{ item.puesto }}</td>
+                <td style="text-align: center;">{{ item.fechaEvaluacion  }}</td>
+                <td style="text-align: center;">{{ item.dsMotivoEvaluacion }}</td>
+                <td style="text-align: center;">{{ item.dsEstatusInvestigacion }}</td>
+                <td class="text-center">
+                <div class="d-flex justify-content-center gap-2">
+                    <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                    data-bs-placement="top" title="Consultar/Editar" (click)="doConsultaRegistro(item)"><i class="bi bi-eye"></i></button>
+                </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+        <!-- Paginación -->
+        <div class="pagination-container">
+        <pagination-controls 
+        (pageChange)="page = $event"
+        previousLabel="Anterior"
+        nextLabel="Siguiente"
+        screenReaderPaginationLabel="Paginación"
+        screenReaderPageLabel="página"
+        screenReaderCurrentLabel="Página actual">
+        </pagination-controls>
+        </div>
+    </div>
+    </div>
+</div>
+<app-notificacion></app-notificacion>
