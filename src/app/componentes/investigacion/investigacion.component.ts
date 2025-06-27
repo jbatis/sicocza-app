@@ -20,8 +20,17 @@ export class InvestigacionComponent {
   constructor(private router: Router) { }
   
   public doSend(evaluacion: any) {
+    if (evaluacion.tipo === 'captura') {
+    let ruta = `investigacion-antecedentes/antecedentes-detail`;
+    this.router.navigate([ruta]);
+    } else if (evaluacion.tipo === 'turnado') {
     let ruta = `investigacion-antecedentes/turnado`;
     this.router.navigate([ruta]);
+    } else if (evaluacion.tipo === 'impresion') {
+      // Implementar lógica para impresión si es necesario
+      console.log('Impresión seleccionada');
+    }
+
   }
 
 }
