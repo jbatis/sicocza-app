@@ -1,0 +1,137 @@
+<div class="container-body">
+  <h2 class="text-primary">Informe de Investigación de Antecedentes</h2>
+  <hr class="red">
+  <p style="font-size: small;"> * Para concluir la evaluación es necesario que registre todos los campos marcados como obligatorios.</p> 
+
+    <div class="row">
+      <!-- Apellido Paterno -->
+      <div class="col-md-4 mb-2">
+        <label for="field_apellidoPaterno">Apellido Paterno</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.apellidoPaterno}}" id="field_apellidoPaterno" name="apellidoPaterno" readonly>
+      </div>
+      <!-- Apellido Materno -->
+      <div class="col-md-4 mb-2">
+        <label>Apellido Materno</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.apellidoMaterno}}" name="apellidoMaterno" readonly>
+      </div>
+      <!-- Nombre -->
+      <div class="col-md-4 mb-2">
+        <label>Nombre</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.nombre}}" name="nombre" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- RFC -->
+      <div class="col-md-4 mb-2">
+        <label for="field_rfc">RFC</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.rfc}}" id="field_rfc" name="rfc" readonly>
+      </div>
+      <!-- CURP -->
+      <div class="col-md-4 mb-2">
+        <label for="field_curp">CURP</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.curp}}" id="field_curp" name="curp" readonly>
+      </div>
+      <!-- Edad -->
+      <div class="col-md-2 mb-2">
+        <label>Edad</label>
+        <input type="number" class="form-control form-control-sm" value="{{candidatoDetail?.edad}}" name="edad" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Estado Civil -->
+      <div class="col-md-3 mb-2">
+        <label>Estado Civil</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.estadoCivil}}" name="estadoCivil" readonly>
+      </div>
+      <!-- Institución -->
+      <div class="col-md-6 mb-2">
+        <label>Institución</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.intitucion}}" name="institucion" readonly>
+      </div>
+      <!-- Objeto de Evaluación -->
+      <div class="col-md-3 mb-2">
+        <label for="field_objetoEvaluacion">Objeto de Evaluación</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.objetivoEvaluacion}}" name="objetoEvaluacion" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Puesto -->
+      <div class="col-md-5 mb-2">
+        <label for="field_puesto">Puesto</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.puesto}}" name="puesto" readonly>
+      </div>
+      <!-- Fecha de Evaluacion -->
+      <div class="col-md-2 mb-2">
+        <label for="field_fechaEvaluacion">Fecha de Evaluación</label>
+        <input type="date" class="form-control form-control-sm" value="{{candidatoDetail?.fechaEvaluacion}}" id="field_fechaEvaluacion" name="fechaEvaluacion" readonly>
+      </div>
+      <!-- Motivo de Evaluación -->
+      <div class="col-md-5 mb-2">
+        <label for="field_motivoEvaluacion">Motivo de Evaluación</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.motivoEvaluacion}}" name="motivoEvaluacion" readonly>
+      </div>
+    </div>
+
+   <form name="solicitudForm" [formGroup]="solicitudForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+ 
+    <h3 class="text-primary">Registro de Observaciones de Investigación de Antecedentes</h3>
+    <hr class="red">
+    <div class="row">
+      <div class="col-md-12 mb-2">
+        <label for="field_conclusiones">Conclusiones y Observaciones</label><span class="obligatorio"> *</span>
+        <textarea class="form-control form-control-sm" id="field_conclusiones"
+                  formControlName="conclusiones"
+                  name="conclusiones"
+                  rows="15"
+                  required
+                  (input)="transformToUppercase($event, 'conclusiones')"
+                  [ngClass]="{'is-invalid': solicitudForm.get('conclusiones')?.invalid && solicitudForm.get('conclusiones')?.touched}"
+                  maxlength="4000">
+        </textarea>
+        <div *ngIf="solicitudForm.get('conclusiones')?.invalid && solicitudForm.get('conclusiones')?.touched" class="invalid-feedback">
+          <span *ngIf="solicitudForm.get('conclusiones')?.hasError('required')">El campo conclusiones y observaciones es obligatorio.</span>
+        </div>
+      </div>
+      <!-- Visualización o descarga del archivo existente -->
+      <div class="col-md-2 mb-2" *ngIf="documentoExistente">
+        <button type="button" class="btn btn-outline-primary btn-sm ms-2" (click)="verDocumento()"><i class="bi bi-file-pdf-fill"></i> Ver Documento</button>
+      </div>
+      <!-- Input para reemplazar archivo -->
+      <input *ngIf="!documentoExistente" type="file" class="form-control" id="documento" (change)="onFileSelected($event)" accept=".pdf" required>
+      <div *ngIf="fileError" class="invalid-feedback d-block">
+        {{ fileError }}
+      </div>
+      <!-- Indicador si se reemplazará -->
+      <div *ngIf="selectedFile" class="obligatorio">
+        <span style="font-size: small;">Se reemplazará el documento con: {{ selectedFile?.name }}</span>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <div class="col-md-7 mb-2">
+        <button type="button" style="width: 20%;" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
+      </div>
+      <div class="col-md-2 mb-2">
+          &nbsp;
+      </div>
+      <!--       
+      <div class="col-md-2 mb-2">
+        <div class="text-center">
+          <button class="btn btn-primary" type="submit" [disabled]="solicitudForm.invalid || !selectedFile" (click)="botonPresionado = 'guardar'"><i class="bi bi-person-add"></i> Guardar</button>
+        </div>
+      </div> -->
+      <div class="col-md-3 mb-2" *ngIf="!documentoExistente">
+          <div class="text-center">
+              <button class="btn btn-primary" type="submit" [disabled]="solicitudForm.invalid || !selectedFile" (click)="botonPresionado = 'concluir'"><i class="bi bi-person-vcard"></i> Concluir Investigación</button>
+          </div>
+      </div>
+    </div>
+  </form>
+  <app-notificacion></app-notificacion>
+</div>
+<app-confirmacion #confirmDialog></app-confirmacion>
+
