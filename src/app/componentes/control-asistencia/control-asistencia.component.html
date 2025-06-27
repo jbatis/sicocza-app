@@ -26,6 +26,7 @@
   </div>
   <br/>
   <div class="status-container">
+    <!-- Titulo y boton de Descarga a Excel -->
     <h3 class="text-guin mb-0"><i class="bi bi-person-exclamation"></i> Evaluaciones programadas para el periodo seleccionado</h3>
     <hr class="red">
     <div class="row align-items-center">
@@ -41,7 +42,7 @@
     </div>
 
     <div class="scroll-container p-3">
-      <!-- Tabla con paginación -->
+      <!-- tabla Evaluaciones Programadas para el periodo seleccionado (aplica RN-03) con paginado -->
       <div class="table-responsive">
         <table class="table table-bordered table-hover">
           <thead class="table-light">
@@ -56,20 +57,20 @@
           </thead>
           <tbody>
             <tr *ngFor="let solicitud of lstSolicitudFaseEvaluacionResumen | paginate: { itemsPerPage: pageSize, currentPage: page }">
-              <td>{{ solicitud.nombre }}</td>
-              <td style="text-align: center;">{{ solicitud.rfc }}</td>
-              <td>{{ solicitud.motivoEvaluacion }}</td>
+              <td>{{ solicitud.nombreServidorPublico }}</td>
+              <td style="text-align: center;">{{ solicitud.rfcServidorPublico }}</td>
+              <td>{{ solicitud.dsMotivoEvaluacion }}</td>
               <td>{{ solicitud.fechaEvaluacion }}</td>
-              <td>{{ solicitud.horarioEvaluacion | ampm }}</td>
+              <td>{{ solicitud.horaEvaluacion| ampm }}</td>
               <td class="text-center">
                 <div class="d-flex justify-content-center gap-2">
-                  @if (!solicitud.validadoRecepcion) {
+                  @if (!solicitud.isValidado) {
                     <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                    data-bs-placement="top" title="Re-programar" (click)="validarCandidato(solicitud)"><i
+                    data-bs-placement="top" title="Validar Candidato" (click)="validarCandidato(solicitud)"><i
                       class="bi bi-person-circle"></i></button>
                   } @else {
                     <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                    data-bs-placement="top" title="Consultar/Editar" (click)="capturarAsistencia(solicitud)"><i
+                    data-bs-placement="top" title="Recepción de Asistencia" (click)="capturarAsistencia(solicitud)"><i
                     class="bi bi-compass"></i></button>
                   }
                 </div>

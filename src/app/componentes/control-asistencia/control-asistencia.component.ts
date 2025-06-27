@@ -1,7 +1,7 @@
 import { saveAs } from 'file-saver';
 import { SolicitudControlAsistenciaService } from './service/solicitud-control-asistencia.service';
 import { AfterViewInit, Component } from '@angular/core';
-import { ISolicitudControlAsistenciaResumen } from './solicitud-control-asistencia.model';
+import { ISolicitudControlAsistenciaResumenV2,ISolicitudControlAsistenciaResumen } from './solicitud-control-asistencia.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ConfirmacionComponent } from '../commons/confirmacion/confirmacion.component';
@@ -43,12 +43,12 @@ export class ControlAsistenciaComponent {
   /**
    * Indica el número de elementos por página para la paginación.
    */
-  public pageSize = 10;
+  public pageSize = 100;
 
   /**
    * Lista de solicitudes de evaluación.
    */
-  public lstSolicitudFaseEvaluacionResumen: ISolicitudControlAsistenciaResumen[] = [];
+  public lstSolicitudFaseEvaluacionResumen: ISolicitudControlAsistenciaResumenV2[] = [];
 
   /**
    * Constructor de la clase ControlAsistenciaComponent.
@@ -69,6 +69,7 @@ export class ControlAsistenciaComponent {
       this.solicitudControlAsistenciaService.getAllByFechaInicialFinal(
         this.filtro.fechaEvaluacionInicial, this.filtro.fechaEvaluacionFinal).subscribe({
         next: (result) => {
+          //console.log("result: " + JSON.stringify(result));
           this.lstSolicitudFaseEvaluacionResumen = result;
         },
         error: (e: any) => {
@@ -93,13 +94,14 @@ export class ControlAsistenciaComponent {
     }
   }
 
-  public validarCandidato(solicitud: ISolicitudControlAsistenciaResumen) {
+  public validarCandidato(solicitud: ISolicitudControlAsistenciaResumenV2) {
+    console.log("solicitud a validar: " + JSON.stringify(solicitud));
     this.router.navigate(['/control-asistencia/validar-candidato'], {
-      state: { idSolicitudEvaluacion: solicitud.id }
+      state: { idSolicitudEvaluacion: solicitud.idSolicitudEvaluacion }
     });
   }
 
-  public capturarAsistencia(solicitud: ISolicitudControlAsistenciaResumen) {
+  public capturarAsistencia(solicitud: ISolicitudControlAsistenciaResumenV2) {
     this.router.navigate(['/control-asistencia/recepcion-asistencia'], {
       state: { solicitud: solicitud }
     });

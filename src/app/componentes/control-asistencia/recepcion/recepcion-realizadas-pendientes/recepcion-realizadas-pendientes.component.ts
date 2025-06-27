@@ -5,7 +5,7 @@ import { ConfirmacionComponent } from '../../../commons/confirmacion/confirmacio
 import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { AmPmPipe } from '../../../pipes/ampm.pipe';
-import { IProgramaFaseEvaluacion, ISolicitudControlAsistenciaResumen } from '../../solicitud-control-asistencia.model';
+import { IProgramaFaseEvaluacion, ISolicitudControlAsistenciaResumen,ISolicitudControlAsistenciaResumenV2 } from '../../solicitud-control-asistencia.model';
 import { SolicitudControlAsistenciaService } from '../../service/solicitud-control-asistencia.service';
 import { NotificacionService } from '../../../commons/notificacion/notificacion.service';
 import { InasistenciaFaseEvaluacionComponent } from '../../modals/inasistencia-fase-evaluacion/inasistencia-fase-evaluacion.component';
@@ -44,7 +44,8 @@ export class RecepcionRealizadasPendientesComponent {
   /**
    * Indica el id de la solicitud de evaluación.
    */
-  public solicitud !: ISolicitudControlAsistenciaResumen;
+  /* public solicitud !: ISolicitudControlAsistenciaResumen; */
+  public solicitud !: ISolicitudControlAsistenciaResumenV2;
 
   /**
    * Indica el actual programa de fase de evaluación.
@@ -73,7 +74,8 @@ export class RecepcionRealizadasPendientesComponent {
 
 
   @Input('solicitud')
-  set setEvaluacion(solicitud: ISolicitudControlAsistenciaResumen) {
+  /* set setEvaluacion(solicitud: ISolicitudControlAsistenciaResumen) { */
+  set setEvaluacion(solicitud: ISolicitudControlAsistenciaResumenV2) {
     this.solicitud = solicitud;
     this.recargarDatos();
   }
@@ -84,7 +86,7 @@ export class RecepcionRealizadasPendientesComponent {
   private recargarDatos() {
     if (this.solicitud) {
       this.solicitudControlAsistenciaService.getAllPruebasEvaluacionByIdSolicitudEstatus(
-        this.solicitud.id, "REALIZADAS_POR_REALIZAR").subscribe({
+        this.solicitud.idSolicitudEvaluacion, "REALIZADAS_POR_REALIZAR").subscribe({
         next: (value) => {
           this.lstProgramaFaseEvaluacion = value;
         },
