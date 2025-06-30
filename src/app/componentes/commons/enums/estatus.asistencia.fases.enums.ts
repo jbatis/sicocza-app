@@ -1,0 +1,12 @@
+export enum AsistenciaFasesEnum {
+    PENDIENTE = 1,
+    ASISTENCIA = 2,
+    INASISTENCIA = 3
+}
+
+export enum TiposInasistencia {
+    ID_JUSTIFICADA = 1,
+    DS_JUSTIFICADA_INASISTENCIA = 'JUSTIFICADA',
+    ID_INJUSTIFICADA = 2,
+    DS_INJUSTIFICADA_INASISTENCIA = 'INJUSTIFICADA'
+}

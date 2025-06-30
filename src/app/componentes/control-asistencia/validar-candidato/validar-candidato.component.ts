@@ -129,34 +129,13 @@ export class ValidarCandidatoComponent {
    */
   public validar() {
     if (!this.selectedFile) return;
-
     const formData = new FormData();
-    formData.append('file', this.selectedFile);
-    formData.append('fileName', this.selectedFile.name);
-    formData.append('fileSize', this.selectedFile.size.toString());
-
-    /* this.iTrValidarCandidato.idValidarCandidato = 0;
-    this.iTrValidarCandidato.idSolicitudEvaluacion = this.solicitud.idSolicitudEvaluacion;
-    this.iTrValidarCandidato.tipoDocumento = this.selectedFile.type;
-    this.iTrValidarCandidato.sizeDocumento = this.selectedFile.size;
-    this.iTrValidarCandidato.nombreImagen = this.selectedFile.name;
-    this.iTrValidarCandidato.documento = this.selectedFile; */
-
-    let iTrValidarCandidato: ITrValidarCandidato = {
-      idValidarCandidato: null,
-      idSolicitudEvaluacion: this.solicitud.idSolicitudEvaluacion,
-      tipoDocumento: this.selectedFile.type,
-      sizeDocumento: this.selectedFile.size,
-      nombreImagen: this.selectedFile.name,
-      documento: ""
-    };
-
-
+    formData.append('archivo', this.selectedFile);
+    formData.append('idSolicitudEvaluacion', this.solicitud.idSolicitudEvaluacion);
     const msgValidacionRFC = `Está seguro de validar la información del servidor público convocado a evaluar con RFC ${this.solicitud.rfcServidorPublico}?`;
     from(this.confirmDialog.confirm(msgValidacionRFC)).subscribe(confirmado => {
       if (confirmado == true) {
-        /* this.solicitudControlAsistenciaService.postValidarCandidato(this.solicitud.id, formData).subscribe({ */
-        this.solicitudControlAsistenciaService.postValidarCandidatoV2(iTrValidarCandidato).subscribe({
+        this.solicitudControlAsistenciaService.postValidarCandidato(formData).subscribe({
           next: (result) => {
             setTimeout(() => {
               const message = `Se ha validado la información del servidor público convocado a evaluar con ${this.solicitud.rfcServidorPublico}`;

@@ -1,14 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, Input, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule } from '@angular/forms';
 import { ConfirmacionComponent } from '../../../commons/confirmacion/confirmacion.component';
 import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { AmPmPipe } from '../../../pipes/ampm.pipe';
-import { IProgramaFaseEvaluacion, ISolicitudControlAsistenciaResumen,ISolicitudControlAsistenciaResumenV2 } from '../../solicitud-control-asistencia.model';
+import { IFaseEvaluacionInasistenciaV2, IProgramaFaseEvaluacion, ISolicitudControlAsistenciaResumen,ISolicitudControlAsistenciaResumenV2, ITablaRecepcionAsistencia } from '../../solicitud-control-asistencia.model';
 import { SolicitudControlAsistenciaService } from '../../service/solicitud-control-asistencia.service';
 import { NotificacionService } from '../../../commons/notificacion/notificacion.service';
 import { InasistenciaFaseEvaluacionComponent } from '../../modals/inasistencia-fase-evaluacion/inasistencia-fase-evaluacion.component';
+import { from, of } from 'rxjs';
 
 @Component({
   selector: 'app-recepcion-realizadas-pendientes',
@@ -34,12 +35,14 @@ export class RecepcionRealizadasPendientesComponent {
   /**
    * Indica el número de elementos por página para la paginación.
    */
-  public pageSize = 10;
+  public pageSize = 100;
 
   /**
    * Lista de pruebas de evaluacion.
    */
   public lstProgramaFaseEvaluacion: IProgramaFaseEvaluacion[] = [];
+
+  public ListiTablaRecepcionAsistencia: ITablaRecepcionAsistencia[] =[];
 
   /**
    * Indica el id de la solicitud de evaluación.
@@ -50,12 +53,22 @@ export class RecepcionRealizadasPendientesComponent {
   /**
    * Indica el actual programa de fase de evaluación.
    */
-  public currentProgramaFaseEvaluacion !: IProgramaFaseEvaluacion
+  public currentProgramaFaseEvaluacion !: ITablaRecepcionAsistencia
+  public currentProgramaFaseEvaluacion2 !: IFaseEvaluacionInasistenciaV2
+
+    /**
+     * Referencia al componente de confirmación.
+     */
+    @ViewChild('confirmDialog')
+    public confirmDialog!: ConfirmacionComponent;
+
 
   /**
    * Bandera para mostrar el modal.
    */
   public mostrarModal = false;
+
+  public myFormulario !: FormGroup;
 
   /**
    * Constructor de la clase.
@@ -63,11 +76,13 @@ export class RecepcionRealizadasPendientesComponent {
    * @param toastService Servicio de notificaciones.
    */
   constructor(
+    private fb: FormBuilder,
     private solicitudControlAsistenciaService: SolicitudControlAsistenciaService,
     private toastService: NotificacionService) {
     this.solicitudControlAsistenciaService.cambioPruebas$.subscribe(cambio => {
       if (cambio) {
-        this.recargarDatos();
+        /* this.recargarDatos(); */
+        this.cargarInformacionTablasRecepcion();
       }
     });
   }
@@ -77,7 +92,19 @@ export class RecepcionRealizadasPendientesComponent {
   /* set setEvaluacion(solicitud: ISolicitudControlAsistenciaResumen) { */
   set setEvaluacion(solicitud: ISolicitudControlAsistenciaResumenV2) {
     this.solicitud = solicitud;
-    this.recargarDatos();
+    /* this.recargarDatos(); */
+    this.cargarInformacionTablasRecepcion();
+  }
+
+  /**
+   * Funcion para que se recarguen las tablas 
+   */
+  public cargarInformacionTablasRecepcion(){
+    this.solicitudControlAsistenciaService.getTablasRecepcionAsistencia(this.solicitud.idSolicitudEvaluacion).subscribe({
+      next: (resp) => {
+        this.ListiTablaRecepcionAsistencia = resp;
+      }
+    });
   }
 
   /**
@@ -105,9 +132,38 @@ export class RecepcionRealizadasPendientesComponent {
    * Maneja el evento de clic en el botón de asistencia.
    * @param solicitud Solicitud de control de asistencia.
    */
-  public verInasistencia(programaFaseEvaluacion: IProgramaFaseEvaluacion) {
-    this.currentProgramaFaseEvaluacion = programaFaseEvaluacion;
-    this.mostrarModal = true;
+  /* public verInasistencia(programaFaseEvaluacion: IProgramaFaseEvaluacion) { */
+  public verInasistencia(programaFaseEvaluacion: ITablaRecepcionAsistencia) {
+
+    const messageConfirm = `Deseas ver la inasistencia de la prueba de evaluación ${programaFaseEvaluacion.dsFaseEvaluacion} del servidor público con RFC ${this.solicitud.rfcServidorPublico}?`;
+          from(this.confirmDialog.confirm(messageConfirm)).subscribe(confirmado => {
+            if (confirmado == true) {
+              this.mostrarModal = true;
+              this.solicitudControlAsistenciaService.getInasistenciaById(programaFaseEvaluacion.idFaseEvaluacion).subscribe(
+                (result: IFaseEvaluacionInasistenciaV2) => {
+                  this.currentProgramaFaseEvaluacion2 = result;
+                  console.log("currentProgramaFaseEvaluacion2: " + JSON.stringify(this.currentProgramaFaseEvaluacion2));
+                /*this.pagoForm.patchValue(result);
+                this.pagoForm.disable(); */
+                this.llenaFormulario(this.currentProgramaFaseEvaluacion2);
+                });
+              return of(null);
+            } else {
+              return of(null);
+            }
+          });
+    };
+
+  public llenaFormulario(valores: IFaseEvaluacionInasistenciaV2){
+    this.myFormulario = this.fb.group({
+      idJustifcacionInasistencia: [null],
+      idFaseEvaluacion: [null],
+      dsJustificacion: [null],
+      idTipoInasistencia: [null],
+      dsTipoInasistencia: [null]
+    });
+    this.myFormulario.patchValue(valores);
+    this.myFormulario.disable();
   }
 
   /**

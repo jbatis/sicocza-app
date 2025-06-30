@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RecepcionProgramadaComponent } from './recepcion-programada/recepcion-programada.component';
 import { Router } from '@angular/router';
 import { NotificacionService } from '../../commons/notificacion/notificacion.service';
-import { ISolicitudControlAsistenciaResumen,ISolicitudControlAsistenciaResumenV2 } from '../solicitud-control-asistencia.model';
+import { ISolicitudControlAsistenciaResumenV2 } from '../solicitud-control-asistencia.model';
 import { RecepcionRealizadasPendientesComponent } from './recepcion-realizadas-pendientes/recepcion-realizadas-pendientes.component';
 
 @Component({
@@ -43,7 +43,6 @@ export class RecepcionComponent {
       }
 
       this.solicitud = state['solicitud'];
-      console.log(this.solicitud);
     }
 
   /**

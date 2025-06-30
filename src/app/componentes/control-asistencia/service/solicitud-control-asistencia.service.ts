@@ -3,9 +3,10 @@ import { ResponseGenerico } from '../../solicitudEvaluacion/solicitud-evaluacion
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { ComboModel } from '../../commons/models/combo.model';
-import { IFaseEvaluacionInasistencia, IProgramaFaseEvaluacion, ISolicitudControlAsistenciaResumenV2, ITrValidarCandidato, IValidarCandidato
+import { IFaseEvaluacionInasistencia, IFaseEvaluacionInasistenciaV2, IProgramaFaseEvaluacion, ISolicitudControlAsistenciaResumenV2, ITablaRecepcionAsistencia, ITrValidarCandidato, IValidarCandidato
 } from '../solicitud-control-asistencia.model';
 import { environment } from '../../../../environments/environment';
+import { AsistenciaFasesEnum, TiposInasistencia } from '../../commons/enums/estatus.asistencia.fases.enums';
 
 export type ResponseGenericoType = HttpResponse<ResponseGenerico>;
 
@@ -60,18 +61,69 @@ export class SolicitudControlAsistenciaService {
   }
 
   /**
-   * Funcion para guardar la información al momento de validar al candidato
-   * @param iTrValidarCandidato 
+   * 
+   * @param formData 
    * @returns 
    */
-  public postValidarCandidatoV2(iTrValidarCandidato: ITrValidarCandidato): Observable<any> {
+  public postValidarCandidato(formData: FormData): Observable<any> {
     const apiUrl = `${this.apiUrlBase}/guardarValidaCandidato`;
-    /* const apiUrl = `${this.apiBackendUrl}/control-asistencia/${idSolicitudEvaluacion}/validar-candidato`; */
-    console.log(apiUrl)
-    return this.http.post<any>(apiUrl, iTrValidarCandidato, {
-      observe: 'response',
-    });
+    return this.http.post<any>(apiUrl,formData,{ observe: 'response' });
   }
+
+  /**
+   * Funcion para cargar la informacion de las tablas de recepcion
+   * @param idSolicitudEvaluacion 
+   * @returns 
+   */
+  public getTablasRecepcionAsistencia(idSolicitudEvaluacion: number): Observable <ITablaRecepcionAsistencia[]>{
+    const apiUrl = `${this.apiUrlBase}/poblarTablasRecepcionAsistencia`;
+    const params = new HttpParams()
+      .set('idSolicitudEvaluacion', idSolicitudEvaluacion);
+    return this.http.get<ITablaRecepcionAsistencia[]>(apiUrl,{ params });
+  }
+
+    /**
+   * Funcion para actualizar el estatus de la fase de evaluacion a Asistencia
+   * @param idSolicitudEvaluacion 
+   * @param idFaseEvaluacion 
+   * @returns 
+   */
+    public postAsignarAsistenciaV2(
+      idSolicitudEvaluacion: number,
+      idFaseEvaluacion: number
+    ): Observable<any> {
+      const apiUrl = `${this.apiUrlBase}/asignarAsistencia`;
+      /* const apiUrl = `${this.apiBackendUrl}/control-asistencia/${idSolicitudEvaluacion}/asignar-asistencia/${idFaseEvaluacion}`; */
+      const params = new HttpParams()
+        .set('idSolicitudEvaluacion', idSolicitudEvaluacion)
+        .set('idFaseEvaluacion', idFaseEvaluacion)
+        .set('idRegistroAsistencia', AsistenciaFasesEnum.ASISTENCIA);
+      return this.http.post<any>(apiUrl,params, { observe: 'response' });
+    }
+  
+
+    public postAsignarInasistenciaV2(
+      iFaseEvaluacionInasistencia: IFaseEvaluacionInasistenciaV2
+    ): Observable<any> {
+      const apiUrl = `${this.apiUrlBase}/guardarInasistenciaFaseEvaluacion`;
+      return this.http.post<any>(apiUrl,iFaseEvaluacionInasistencia, {
+        observe: 'response',
+      });
+    }
+
+    /**
+     * Consultar inasistencia
+     * @param idFaseEvaluacion 
+     * @returns 
+     */
+    public getInasistenciaById(
+      idFaseEvaluacion: number,
+    ): Observable<IFaseEvaluacionInasistenciaV2> {
+      const apiUrl = `${this.apiUrlBase}/consultarInasistencia`;
+      const params = new HttpParams()
+      .set('idFaseEvaluacion', idFaseEvaluacion);
+      return this.http.get<IFaseEvaluacionInasistenciaV2>(apiUrl,{params});
+    }
 
   public getAllPruebasEvaluacionByIdSolicitudEstatus(
     idSolicitudEvaluacion: number,
@@ -93,17 +145,6 @@ export class SolicitudControlAsistenciaService {
       .set('fechaEvaluacionFinal', fechaEvaluacionFinal);
 
     return this.http.get(apiUrl, { params, responseType: 'blob' });
-  }
-
-  public postValidarCandidato(
-    idSolicitudEvaluacion: number,
-    formData: FormData
-  ): Observable<any> {
-    const apiUrl = `${this.apiUrlBase}/control-asistencia/${idSolicitudEvaluacion}/validar-candidato`;
-    /* const apiUrl = `${this.apiBackendUrl}/control-asistencia/${idSolicitudEvaluacion}/validar-candidato`; */
-    return this.http.post<any>(apiUrl, formData, {
-      observe: 'response',
-    });
   }
 
   public postAsignarAsistencia(

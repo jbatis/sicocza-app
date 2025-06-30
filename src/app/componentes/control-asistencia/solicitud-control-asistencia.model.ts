@@ -56,12 +56,32 @@ export interface IValidarCandidato {
 }
 
 export interface ITrValidarCandidato {
-  idValidarCandidato: number | any;
   idSolicitudEvaluacion: number;
-  tipoDocumento: String;
-  sizeDocumento: number;
-  nombreImagen: String;
-  documento: String;
+  documento: FormData;
+}
+
+
+export interface ITablaRecepcionAsistencia {
+  idFaseEvaluacion: number;
+  dsFaseEvaluacion: string;
+  idSedeEvaluacion: number;
+  dsSedeEvaluacion: string;
+  fechaEvaluacion: string;
+  horaEvaluacion: string;
+  idSolicitudEvaluacion: number;
+  idEstatusProceso: number;
+  dsEstatusProceso: string;
+  isValidado: Boolean;
+  idRegistroAsistencia: number;
+  dsRegistroAsistencia: string;
+}
+
+export interface IFaseEvaluacionInasistenciaV2 {
+  idJustifcacionInasistencia: number;
+  idFaseEvaluacion: number;
+  dsJustificacion: string;
+  idTipoInasistencia: number;
+  dsTipoInasistencia: string;
 }
 
 export interface IProgramaFaseEvaluacion {

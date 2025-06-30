@@ -5,7 +5,7 @@ import { ConfirmacionComponent } from '../../../commons/confirmacion/confirmacio
 import { NotificacionComponent } from '../../../commons/notificacion/notificacion.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { AmPmPipe } from '../../../pipes/ampm.pipe';
-import { IFaseEvaluacionInasistencia, IProgramaFaseEvaluacion, ISolicitudControlAsistenciaResumen, ISolicitudControlAsistenciaResumenV2} from '../../solicitud-control-asistencia.model';
+import { IFaseEvaluacionInasistencia, IFaseEvaluacionInasistenciaV2, IProgramaFaseEvaluacion, ISolicitudControlAsistenciaResumen, ISolicitudControlAsistenciaResumenV2, ITablaRecepcionAsistencia} from '../../solicitud-control-asistencia.model';
 import { SolicitudControlAsistenciaService } from '../../service/solicitud-control-asistencia.service';
 import { NotificacionService } from '../../../commons/notificacion/notificacion.service';
 import { from, of } from 'rxjs';
@@ -41,12 +41,14 @@ export class RecepcionProgramadaComponent {
   /**
    * Indica el número de elementos por página para la paginación.
    */
-  public pageSize = 10;
+  public pageSize = 100;
 
   /**
    * Lista de pruebas de evaluacion.
    */
   public lstProgramaFaseEvaluacion: IProgramaFaseEvaluacion[] = [];
+
+  public ListiTablaRecepcionAsistencia: ITablaRecepcionAsistencia[] = [];
 
   /**
    * Indica el id de la solicitud de evaluación.
@@ -57,7 +59,8 @@ export class RecepcionProgramadaComponent {
   /**
    * Indica el actual programa de fase de evaluación.
    */
-  public currentProgramaFaseEvaluacion !: IProgramaFaseEvaluacion
+  /* public currentProgramaFaseEvaluacion !: IProgramaFaseEvaluacion */
+  public currentProgramaFaseEvaluacion !: ITablaRecepcionAsistencia
 
   /**
    * Bandera para mostrar el modal.
@@ -78,8 +81,19 @@ export class RecepcionProgramadaComponent {
   /* set setEvaluacion(solicitud: ISolicitudControlAsistenciaResumen) { */
   set setEvaluacion(solicitud: ISolicitudControlAsistenciaResumenV2) {
     this.solicitud = solicitud;
-    this.recargarDatos();
+   /*  this.recargarDatos(); */
+   this.cargarInformacionTablasRecepcion();
   }
+
+
+  public cargarInformacionTablasRecepcion(){
+    this.solicitudControlAsistenciaService.getTablasRecepcionAsistencia(this.solicitud.idSolicitudEvaluacion).subscribe({
+      next: (resp) => {
+        this.ListiTablaRecepcionAsistencia = resp;
+      }
+    });
+  }
+
 
   /**
    * Recarga los datos de la lista de pruebas del control de asistencia.
@@ -106,17 +120,20 @@ export class RecepcionProgramadaComponent {
    * Maneja el evento confirmar la asistencia.
    * @param programaFaseEvaluacion Fase de evaluación.
    */
-  public confirmarAsistencia(programaFaseEvaluacion: IProgramaFaseEvaluacion) {
+  /* public confirmarAsistencia(programaFaseEvaluacion: IProgramaFaseEvaluacion) { */
+  public confirmarAsistencia(programaFaseEvaluacion: ITablaRecepcionAsistencia) {
     if (this.solicitud != null && this.solicitud.idSolicitudEvaluacion != null) {
-      const messageConfirm = `Está seguro de registrar la asistencia de la prueba de evaluación ${programaFaseEvaluacion.faseEvaluacion} del servidor público con RFC ${this.solicitud.rfcServidorPublico}?`;
+      const messageConfirm = `Está seguro de registrar la asistencia de la prueba de evaluación ${programaFaseEvaluacion.dsFaseEvaluacion} del servidor público con RFC ${this.solicitud.rfcServidorPublico}?`;
       from(this.confirmDialog.confirm(messageConfirm)).subscribe(confirmado => {
         if (confirmado == true) {
-          this.solicitudControlAsistenciaService.postAsignarAsistencia(
-            this.solicitud.idSolicitudEvaluacion, programaFaseEvaluacion.id).subscribe({
+          /* this.solicitudControlAsistenciaService.postAsignarAsistencia( */
+          this.solicitudControlAsistenciaService.postAsignarAsistenciaV2(
+            this.solicitud.idSolicitudEvaluacion, programaFaseEvaluacion.idFaseEvaluacion).subscribe({
             next: (result) => {
               const message = `Se ha registrado correctamente la asistencia`;
               this.toastService.show(message, 'success');
-              this.recargarDatos();
+              /* this.recargarDatos(); */
+              this.cargarInformacionTablasRecepcion();
               this.solicitudControlAsistenciaService.notificarCambioPruebas(true);
             },
             error: (e: any) => {
@@ -139,9 +156,10 @@ export class RecepcionProgramadaComponent {
    * Maneja el evento confirmar la inasistencia.
    * @param programaFaseEvaluacion Fase de evaluación.
    */
-  public confirmarInasistencia(programaFaseEvaluacion: IProgramaFaseEvaluacion) {
+  /* public confirmarInasistencia(programaFaseEvaluacion: IProgramaFaseEvaluacion) { */
+  public confirmarInasistencia(programaFaseEvaluacion: ITablaRecepcionAsistencia) {
     if (this.solicitud != null && this.solicitud.idSolicitudEvaluacion != null) {
-      const messageConfirm = `Está seguro de registrar la inasistencia de la prueba de evaluación ${programaFaseEvaluacion.faseEvaluacion} del servidor público con RFC ${this.solicitud.rfcServidorPublico}?`;
+      const messageConfirm = `Está seguro de registrar la inasistencia de la prueba de evaluación ${programaFaseEvaluacion.dsFaseEvaluacion} del servidor público con RFC ${this.solicitud.rfcServidorPublico}?`;
       from(this.confirmDialog.confirm(messageConfirm)).subscribe(confirmado => {
         if (confirmado == true) {
           this.mostrarModal = true;
@@ -163,15 +181,17 @@ export class RecepcionProgramadaComponent {
 
   /**
    * Maneja el evento de asignar la inasistencia.
-   * @param faseEvaluacionInasistencia Inasistencia de la fase de evaluación.
-   */
-  public recibirDatos(faseEvaluacionInasistencia: IFaseEvaluacionInasistencia) {
-    this.solicitudControlAsistenciaService.postAsignarInasistencia(
-      this.solicitud.idSolicitudEvaluacion, this.currentProgramaFaseEvaluacion.id, faseEvaluacionInasistencia).subscribe({
+  */
+  /* public recibirDatos(faseEvaluacionInasistencia: IFaseEvaluacionInasistencia) { */
+  public recibirDatos(faseEvaluacionInasistencia: IFaseEvaluacionInasistenciaV2) {
+    console.log("faseEvaluacionInasistencia:" + JSON.stringify(faseEvaluacionInasistencia));
+    /* this.solicitudControlAsistenciaService.postAsignarInasistencia( */
+    this.solicitudControlAsistenciaService.postAsignarInasistenciaV2(faseEvaluacionInasistencia).subscribe({
       next: (result) => {
         const message = `Se ha registrado correctamente la inasistencia`;
         this.toastService.show(message, 'success');
-        this.recargarDatos();
+        /* this.recargarDatos(); */
+        this.cargarInformacionTablasRecepcion();
         this.solicitudControlAsistenciaService.notificarCambioPruebas(true);
       },
       error: (e: any) => {
