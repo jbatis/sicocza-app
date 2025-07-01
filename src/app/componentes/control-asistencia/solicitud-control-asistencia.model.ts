@@ -1,18 +1,6 @@
 import { ComboModel } from "../commons/models/combo.model";
 
 export interface ISolicitudControlAsistenciaResumen {
-  id: number;
-  nombre: string;
-  rfc: string;
-  motivoEvaluacion: string;
-  fechaEvaluacion?: Date | null;
-  horarioEvaluacion?: string | null;
-  estatusAsistencia?: string | null;
-  validadoRecepcion?: boolean;
-}
-
-
-export interface ISolicitudControlAsistenciaResumenV2 {
   idSolicitudEvaluacion: number;
   nombreServidorPublico: string;
   rfcServidorPublico: string;
@@ -76,7 +64,7 @@ export interface ITablaRecepcionAsistencia {
   dsRegistroAsistencia: string;
 }
 
-export interface IFaseEvaluacionInasistenciaV2 {
+export interface IFaseEvaluacionInasistencia {
   idJustifcacionInasistencia: number;
   idFaseEvaluacion: number;
   dsJustificacion: string;
@@ -84,7 +72,7 @@ export interface IFaseEvaluacionInasistenciaV2 {
   dsTipoInasistencia: string;
 }
 
-export interface IProgramaFaseEvaluacion {
+/* export interface IProgramaFaseEvaluacion {
   id: number;
   nombre: string;
   rfc: string;
@@ -97,12 +85,7 @@ export interface IProgramaFaseEvaluacion {
   estatusAsistencia?: string | null;
   tipoInasistencia?: string | null;
   detalleInasistencia?: string | null;
-}
-
-export interface IFaseEvaluacionInasistencia {
-  tipoInasistencia?: string | null;
-  detalleInasistencia?: string | null;
-}
+} */
 
 export interface ISolicitudEvaluacionCancelacion {
   motivoCancelacion?: ComboModel | null;

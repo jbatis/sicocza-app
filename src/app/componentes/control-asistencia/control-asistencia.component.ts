@@ -1,7 +1,7 @@
 import { saveAs } from 'file-saver';
 import { SolicitudControlAsistenciaService } from './service/solicitud-control-asistencia.service';
 import { AfterViewInit, Component } from '@angular/core';
-import { ISolicitudControlAsistenciaResumenV2,ISolicitudControlAsistenciaResumen } from './solicitud-control-asistencia.model';
+import { ISolicitudControlAsistenciaResumen } from './solicitud-control-asistencia.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ConfirmacionComponent } from '../commons/confirmacion/confirmacion.component';
@@ -48,7 +48,7 @@ export class ControlAsistenciaComponent {
   /**
    * Lista de solicitudes de evaluación.
    */
-  public lstSolicitudFaseEvaluacionResumen: ISolicitudControlAsistenciaResumenV2[] = [];
+  public lstSolicitudFaseEvaluacionResumen: ISolicitudControlAsistenciaResumen[] = [];
 
   /**
    * Constructor de la clase ControlAsistenciaComponent.
@@ -94,14 +94,14 @@ export class ControlAsistenciaComponent {
     }
   }
 
-  public validarCandidato(solicitud: ISolicitudControlAsistenciaResumenV2) {
+  public validarCandidato(solicitud: ISolicitudControlAsistenciaResumen) {
     console.log("solicitud a validar: " + JSON.stringify(solicitud));
     this.router.navigate(['/control-asistencia/validar-candidato'], {
       state: { idSolicitudEvaluacion: solicitud.idSolicitudEvaluacion }
     });
   }
 
-  public capturarAsistencia(solicitud: ISolicitudControlAsistenciaResumenV2) {
+  public capturarAsistencia(solicitud: ISolicitudControlAsistenciaResumen) {
     this.router.navigate(['/control-asistencia/recepcion-asistencia'], {
       state: { solicitud: solicitud }
     });

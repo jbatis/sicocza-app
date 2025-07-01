@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RecepcionProgramadaComponent } from './recepcion-programada/recepcion-programada.component';
 import { Router } from '@angular/router';
 import { NotificacionService } from '../../commons/notificacion/notificacion.service';
-import { ISolicitudControlAsistenciaResumenV2 } from '../solicitud-control-asistencia.model';
+import { ISolicitudControlAsistenciaResumen } from '../solicitud-control-asistencia.model';
 import { RecepcionRealizadasPendientesComponent } from './recepcion-realizadas-pendientes/recepcion-realizadas-pendientes.component';
 
 @Component({
@@ -19,8 +19,7 @@ export class RecepcionComponent {
   /**
    * Indica la solicitud de control de asistencia.
    */
-  /* public solicitud !: ISolicitudControlAsistenciaResumen; */
-  public solicitud !: ISolicitudControlAsistenciaResumenV2;
+  public solicitud !: ISolicitudControlAsistenciaResumen;
 
   /**
    * Constructor de la clase ControlAsistenciaComponent.

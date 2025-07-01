@@ -1,5 +1,4 @@
-@if (programaFaseEvaluacion) {
-  <form #myForm="ngForm" class="modal-overlay">
+<form [formGroup]="myForm" class="modal-overlay" (ngSubmit)="enviarFormulario()">
     <div class="modal-content">
       <h3 class="text-primary">Motivo de la inasistencia</h3>
       <hr class="red">
@@ -7,28 +6,34 @@
         <div class="col-md-12">
           <div class="form-check">
             <div *ngFor="let opcion of tipoInasistencia">
-              <input type="radio" name="opcionSeleccionada" [value]="opcion.label" [(ngModel)]="dsTipoAsistencia" (change)="onCambio()" required>
-              <label> {{ opcion.label }}</label>
+              <input type="radio"
+                     formControlName="dsTipoInasistencia"
+                     [value]="opcion.label"
+                     (change)="onCambio()"
+                     required>
+              <label>{{ opcion.label }}</label>
             </div>
           </div>
         </div>
       </div>
-      <p>Explique brevemente el motivo de la inasistencia *.</p>
-      <div class="row mb-3">
-        <div class="col-md-12">
-          <textarea class="form-control form-control-sm" id="field_funciones"
-            [(ngModel)]="detalleInasistencia" name="detalle" rows="5" required maxlength="200"
-            [disabled]="readonly">
-            </textarea>
-        </div>
-      </div>
-      <div  class="row mb-3">
-        <div class="col-md-3 d-flex align-items-end">
-          <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()"> Cancelar</button>
-          <!-- <button type="submit" class="btn btn-primary">Aceptar</button> -->
-          <button type="submit" class="btn btn-primary" [disabled]="valid()" (click)="enviarFormulario()">Aceptar</button>
-        </div>
+  <p>Explique brevemente el motivo de la inasistencia *.</p>
+  <div class="row mb-3">
+    <div class="col-md-12">
+      <textarea class="form-control form-control-sm"
+                id="field_funciones"
+                formControlName="dsJustificacion"
+                rows="5"
+                maxlength="200"
+                required>
+      </textarea>
+    </div>
+  </div>
+  <!-- condicion para que se muestre uno o dos botones --> 
+    <div class="row mb-3">
+      <div class="col-md-3 d-flex align-items-end">
+        <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()">Cancelar {{myForm.get('idJustifcacionInasistencia')?.value}}</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!valid()">Aceptar</button>
       </div>
     </div>
-  </form>
-}
+    </div>
+</form>

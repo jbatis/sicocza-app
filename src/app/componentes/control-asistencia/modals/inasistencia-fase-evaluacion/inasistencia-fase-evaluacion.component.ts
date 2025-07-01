@@ -1,38 +1,34 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { IFaseEvaluacionInasistencia, IFaseEvaluacionInasistenciaV2, IProgramaFaseEvaluacion, ITablaRecepcionAsistencia } from '../../solicitud-control-asistencia.model';
-import { TiposInasistencia } from '../../../commons/enums/estatus.asistencia.fases.enums';
+import { Component, EventEmitter,Input, OnInit, Output } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, Validators,ReactiveFormsModule } from '@angular/forms';
+import { IFaseEvaluacionInasistencia, ITablaRecepcionAsistencia } from '../../solicitud-control-asistencia.model';
 import { ComboModel } from '../../../commons/models/combo.model';
 
 @Component({
   selector: 'modal-inasistencia-fase-evaluacion',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './inasistencia-fase-evaluacion.component.html',
   styleUrl: './inasistencia-fase-evaluacion.component.css'
 })
 
 export class InasistenciaFaseEvaluacionComponent implements OnInit {
 
+  /** formulario para cuando se consulta la Inasistencia */
+  @Input('myForm')
+  public myForm!: FormGroup;
+
   /**
    * Indica el actual programa de fase de evaluación.
    */
-/*   @Input('programaFaseEvaluacion')
-  public programaFaseEvaluacion !: IProgramaFaseEvaluacion; */
   @Input('programaFaseEvaluacion')
   public programaFaseEvaluacion !: ITablaRecepcionAsistencia;
-
-  public inasistencia !: IFaseEvaluacionInasistenciaV2;
 
   public tipoInasistencia: ComboModel[]= [
     { value: 1 , label: 'JUSTIFICADA' },
     { value: 2 , label: 'INJUSTIFICADA' }
   ];
-  public detalleInasistencia:  string = '';
+
   public idTipoAsistencia: number = 0;
-  public dsTipoAsistencia: string = '';
-
-
 
   /**
    * Indica el actual programa de fase de evaluación.
@@ -50,29 +46,36 @@ export class InasistenciaFaseEvaluacionComponent implements OnInit {
    * Emitter para enviar los datos.
    */
   @Output()
-  /* public enviarDatos = new EventEmitter<IFaseEvaluacionInasistencia>(); */
-  public enviarDatos = new EventEmitter<IFaseEvaluacionInasistenciaV2>();
+  public enviarDatos = new EventEmitter<IFaseEvaluacionInasistencia>();
 
   /**
    * Constructor de la clase.
    */
-  public constructor()  {
+  public constructor(private fb: FormBuilder)  {
   }
 
   /**
    * Método para enviar la información capturada.
    */
   public enviarFormulario() {
-    const faseEvaluacionInasistencia: IFaseEvaluacionInasistenciaV2 = {
+    console.log("this.myForm." + JSON.stringify(this.myForm.value));
+    const faseEvaluacionInasistencia: IFaseEvaluacionInasistencia = {
       idJustifcacionInasistencia: 0,
       idFaseEvaluacion: this.programaFaseEvaluacion.idFaseEvaluacion,
-      dsJustificacion: this.detalleInasistencia,
+      dsJustificacion: this.myForm.get('dsJustificacion')?.value,
       idTipoInasistencia: this.idTipoAsistencia,
-      dsTipoInasistencia: this.dsTipoAsistencia
+      dsTipoInasistencia: this.myForm.get('dsTipoInasistencia')?.value
     };
-    this.inasistencia = faseEvaluacionInasistencia;
     this.enviarDatos.emit(faseEvaluacionInasistencia);
     this.cerrar.emit();
+  }
+  
+  // Cambia el valor del idTipoAsistencia para poder guardarlo en base de datos
+  onCambio() {
+    const encontrado = this.tipoInasistencia.find(item => item.label === this.myForm.get('dsTipoInasistencia')?.value);
+    if(encontrado?.value){
+      this.idTipoAsistencia = encontrado.value;
+    }
   }
 
   /**
@@ -80,28 +83,20 @@ export class InasistenciaFaseEvaluacionComponent implements OnInit {
    * @returns true si el formulario es válido, false en caso contrario.
    */
   public valid() {    
-    return this.inasistencia
-        && this.inasistencia.idTipoInasistencia
-        /* && this.programaFaseEvaluacion.dsTipoInasistencia.trim() !== '' */
-        && this.inasistencia.dsTipoInasistencia
-        && this.inasistencia.dsJustificacion
-        && this.inasistencia.dsJustificacion.trim() !== '';
+      return this.myForm.valid;
   }
 
-  /**
-   * Cambia el valor del idTipoAsistencia para poder guardarlo en base de datos
-   */
-  onCambio() {
-    const encontrado = this.tipoInasistencia.find(item => item.label === this.dsTipoAsistencia);
-    if(encontrado?.value){
-      this.idTipoAsistencia = encontrado.value;
-    }
-  }
   
-
   ngOnInit() {
-    console.log("programaFaseEvaluacion: " + JSON.stringify(this.programaFaseEvaluacion));
-    console.log("this.inasistencia: " + JSON.stringify(this.inasistencia));
+    this.myForm = this.fb.group({
+      idJustifcacionInasistencia: [null],
+      dsJustificacion: [{ value: '', disabled: this.readonly },[
+        Validators.required,Validators.maxLength(500)
+      ]],
+      idFaseEvaluacion: [''],
+      idTipoInasistencia: [''],
+      dsTipoInasistencia: ['', Validators.required],
+    });
   }
 
 }
