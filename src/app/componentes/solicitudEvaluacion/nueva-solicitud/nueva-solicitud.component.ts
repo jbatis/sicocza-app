@@ -300,7 +300,7 @@ export class NuevaSolicitudComponent implements OnInit {
           if (response) {
             this.toastService.show('Operación exitosa!', 'success');
           } else {
-            console.log('Operación cancelada.');
+            console.debug('Operación cancelada.');
           }
         });
       }

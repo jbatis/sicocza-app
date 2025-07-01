@@ -28,7 +28,6 @@ export class PruebasComponent implements OnInit {
       private faseEvaluacionService: FaseEvaluacionService) { }
 
   ngOnInit(): void {
-    console.log('PruebasComponent - ngOnInit');
     // Aquí puedes realizar cualquier inicialización adicional si es necesario
     this.route.paramMap.subscribe(params => {
       this.tipoPrueba = this.doParseTipoPrueba(params.get('tipoPrueba'));

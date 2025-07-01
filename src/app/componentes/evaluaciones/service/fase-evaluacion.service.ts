@@ -41,7 +41,7 @@ export class FaseEvaluacionService {
   }
 
   public getEvaluacionesPorPruebaTurnar(idTipoPrueba: number): Observable<ResponseListSolicitudFaseEvaluacion> {
-    const apiUrl = `${this.apiUrlBase}`;
+    const apiUrl = `${this.apiUrlBase}/`;
     return this.http.get<ISolicitudFaseEvaluacion[]>(apiUrl, {
       params: { idTipoPrueba: idTipoPrueba.toString() }, observe: 'response'
     });
