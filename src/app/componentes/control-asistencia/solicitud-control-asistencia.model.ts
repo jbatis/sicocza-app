@@ -72,6 +72,14 @@ export interface IFaseEvaluacionInasistencia {
   dsTipoInasistencia: string;
 }
 
+export interface ICsvProgramadasPorPeriodo {
+  nombreServidorPublico: String;
+  rfcServidorPublico: String;
+  dsMotivoEvaluacion: String;
+  fechaEvaluacion: String;
+  horaEvaluacion: String;
+}
+
 /* export interface IProgramaFaseEvaluacion {
   id: number;
   nombre: string;

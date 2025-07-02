@@ -3,7 +3,7 @@ import { ResponseGenerico } from '../../solicitudEvaluacion/solicitud-evaluacion
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { ComboModel } from '../../commons/models/combo.model';
-import { IFaseEvaluacionInasistencia, ISolicitudControlAsistenciaResumen, ITablaRecepcionAsistencia, ITrValidarCandidato, IValidarCandidato
+import { ICsvProgramadasPorPeriodo, IFaseEvaluacionInasistencia, ISolicitudControlAsistenciaResumen, ITablaRecepcionAsistencia, ITrValidarCandidato, IValidarCandidato
 } from '../solicitud-control-asistencia.model';
 import { environment } from '../../../../environments/environment';
 import { AsistenciaFasesEnum, TiposInasistencia } from '../../commons/enums/estatus.asistencia.fases.enums';
@@ -129,14 +129,14 @@ export class SolicitudControlAsistenciaService {
   public getAllByFechaInicialFinalCsv(
     fechaEvaluacionInicial: string,
     fechaEvaluacionFinal: string
-  ) {
-    const apiUrl = `${this.apiUrlBase}/control-asistencia/csv`;
+  ): Observable<ICsvProgramadasPorPeriodo[]> {
+    const apiUrl = `${this.apiUrlBase}/csv`;
     /* const apiUrl = `${this.apiBackendUrl}/control-asistencia/csv`; */
     const params = new HttpParams()
       .set('fechaEvaluacionInicial', fechaEvaluacionInicial)
       .set('fechaEvaluacionFinal', fechaEvaluacionFinal);
-
-    return this.http.get(apiUrl, { params, responseType: 'blob' });
+    return this.http.get<ICsvProgramadasPorPeriodo[]>(apiUrl, { params });
+    /* return this.http.get<ICsvProgramadasPorPeriodo[]>(apiUrl, { params, responseType: 'blob' }); */
   }
 
   public getMotivosCancelacion(): Observable<ComboModel[]> {
