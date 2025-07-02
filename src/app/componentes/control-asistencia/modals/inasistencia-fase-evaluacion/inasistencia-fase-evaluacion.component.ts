@@ -58,7 +58,6 @@ export class InasistenciaFaseEvaluacionComponent implements OnInit {
    * Método para enviar la información capturada.
    */
   public enviarFormulario() {
-    console.log("this.myForm." + JSON.stringify(this.myForm.value));
     const faseEvaluacionInasistencia: IFaseEvaluacionInasistencia = {
       idJustifcacionInasistencia: 0,
       idFaseEvaluacion: this.programaFaseEvaluacion.idFaseEvaluacion,

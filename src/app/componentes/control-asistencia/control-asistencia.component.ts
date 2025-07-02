@@ -72,7 +72,6 @@ export class ControlAsistenciaComponent {
       this.solicitudControlAsistenciaService.getAllByFechaInicialFinal(
         this.filtro.fechaEvaluacionInicial, this.filtro.fechaEvaluacionFinal).subscribe({
         next: (result) => {
-          //console.log("result: " + JSON.stringify(result));
           this.lstSolicitudFaseEvaluacionResumen = result;
         },
         error: (e: any) => {
@@ -119,7 +118,8 @@ export class ControlAsistenciaComponent {
        headers,
        lstCsvResul.map(item => [item.nombreServidorPublico, item.rfcServidorPublico, item.dsMotivoEvaluacion, item.fechaEvaluacion, item.horaEvaluacion,';'])
      ];
-    const csvString = csvData.map(row => row.join(',')).join('\n').replace(';,',"\n");
+    const csvString = csvData.map(row => row.join(',')).join('\n').replaceAll(';,',"\n");
+    console.log("csvString: " + csvString);
     const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
     saveAs(blob, 'solicitud-control-asistencia.csv');
   }  
@@ -129,7 +129,6 @@ export class ControlAsistenciaComponent {
    * @param solicitud 
    */
   public validarCandidato(solicitud: ISolicitudControlAsistenciaResumen) {
-    console.log("solicitud a validar: " + JSON.stringify(solicitud));
     this.router.navigate(['/control-asistencia/validar-candidato'], {
       state: { idSolicitudEvaluacion: solicitud.idSolicitudEvaluacion }
     });

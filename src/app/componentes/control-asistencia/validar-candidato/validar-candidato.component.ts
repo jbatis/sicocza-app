@@ -170,7 +170,6 @@ export class ValidarCandidatoComponent {
       const reader = new FileReader();
       reader.onload = (e) => {
         this.previewUrl = reader.result;
-        // console.log(this.previewUrl);
       };
       reader.readAsDataURL(this.selectedFile);
     }

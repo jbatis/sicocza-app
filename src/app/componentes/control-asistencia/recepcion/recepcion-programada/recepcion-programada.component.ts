@@ -41,7 +41,7 @@ export class RecepcionProgramadaComponent {
   /**
    * Indica el número de elementos por página para la paginación.
    */
-  public pageSize = 100;
+  public pageSize = 5;
 
   /**
    * Lista de pruebas de evaluacion.
@@ -159,7 +159,6 @@ export class RecepcionProgramadaComponent {
    * Maneja el evento de asignar la inasistencia.
   */
   public recibirDatos(faseEvaluacionInasistencia: IFaseEvaluacionInasistencia) {
-    console.log("faseEvaluacionInasistencia:" + JSON.stringify(faseEvaluacionInasistencia));
     this.solicitudControlAsistenciaService.postAsignarInasistencia(faseEvaluacionInasistencia).subscribe({
       next: (result) => {
         const message = `Se ha registrado correctamente la inasistencia`;
