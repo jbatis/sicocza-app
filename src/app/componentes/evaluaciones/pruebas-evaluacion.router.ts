@@ -4,6 +4,7 @@ import { EvaluacionesComponent } from "./evaluaciones.component";
 import { TurnadoComponent } from "./pruebas/turnado/turnado.component";
 import { PorTurnarComponent } from "./pruebas/turnado/por-turnar/por-turnar.component";
 import { ReTurnarComponent } from "./pruebas/turnado/re-turnar/re-turnar.component";
+import { EvaluacionResultadosComponent } from "./pruebas/evaluacion-resultados/evaluacion-resultados.component";
 
 export const pruebasEvaluacionRoutes: Routes = [
     { path: '', component: EvaluacionesComponent }, 
@@ -15,5 +16,6 @@ export const pruebasEvaluacionRoutes: Routes = [
             { path: '', redirectTo: 'por-turnar', pathMatch: 'full' }
         ]
     },
+    { path: 'resultados', component: EvaluacionResultadosComponent }, 
     { path: 'prueba/:tipoPrueba', component: PruebasComponent }
 ]

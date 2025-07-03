@@ -28,9 +28,8 @@ export class RecepcionComponent {
    * @param toastService Servicio de notificaciones.
    */
   constructor(private router: Router,
-    private toastService: NotificacionService) {
+      private toastService: NotificacionService) {
       const state = this.router.getCurrentNavigation()?.extras.state;
-
       if (!state) {
         this.router.navigate(['/control-asistencia']);
         return;

@@ -3,6 +3,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TurnadoShareDataService } from './turnado/turnado.share.data.service';
 import { FaseEvaluacionService } from '../service/fase-evaluacion.service';
+import { EvaluacionResultadosService } from '../service/evaluacion-resultados.service';
 
 @Component({
   selector: 'app-pruebas-evaluacion',
@@ -24,15 +25,19 @@ export class PruebasComponent implements OnInit {
   ];
 
     constructor(
+      private evaluacionResultadosService: EvaluacionResultadosService,
       private turnadoShareDataService: TurnadoShareDataService,
       private faseEvaluacionService: FaseEvaluacionService) { }
 
   ngOnInit(): void {
-    console.log('PruebasComponent - ngOnInit');
     // Aquí puedes realizar cualquier inicialización adicional si es necesario
     this.route.paramMap.subscribe(params => {
       this.tipoPrueba = this.doParseTipoPrueba(params.get('tipoPrueba'));
       this.turnadoShareDataService.prueba = this.tipoPrueba.prueba;
+      this.evaluacionResultadosService.setDatosEvaluacionResultados({
+        idTipoPrueba: this.tipoPrueba.idTipoPrueba,
+        prueba: this.tipoPrueba.prueba
+      });
       this.turnadoShareDataService.idTipoPrueba = this.tipoPrueba.idTipoPrueba;
       this.faseEvaluacionService.doNotificaDistribucionPruebasTurnadas({
             pruebasEvaluacionAsignadas: [],
@@ -78,9 +83,18 @@ export class PruebasComponent implements OnInit {
     return prueba;
   }
 
-  public doSend(evaluacion: any) {
-    let path = `/evaluacion/turnado`;
-    this.router.navigate([path]);
+  public doSend(menu: any) {
+    console.log('doSend', menu);
+    if (menu.tipo === 'turnar') {
+      let path = `/evaluacion/turnado`;
+      this.router.navigate([path]);
+    } else if (menu.tipo === 'evaluacion') {
+      let path = `/evaluacion/resultados/`;
+      this.router.navigate([path]);
+    } else if (menu.tipo === 'impresionCedulas') {
+      let path = ``;
+      this.router.navigate([path]);
+    }
   }
 
 }
