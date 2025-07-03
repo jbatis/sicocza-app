@@ -27,6 +27,10 @@ export class UserService {
     return localStorage.getItem('access_token');
   }
 
+  public getTransaction(): string | null {
+    return localStorage.getItem('transaction');
+  }
+
   public getToken(): string | null {
     return this.rawToken();
   }

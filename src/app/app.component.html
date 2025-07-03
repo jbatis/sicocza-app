@@ -107,12 +107,10 @@
             </ul>
           </div>
         </li>
-
-
       </ul>
     </nav>
     <!-- Contenido Principal con efecto de expansión -->
-    <main style="text-align: center;" [ngClass]="{'content-expanded': isMenuHidden}" class="workspace">
+    <main [ngClass]="{'content-expanded': isMenuHidden}" class="workspace">
       <app-breadcrumb></app-breadcrumb>
       <router-outlet></router-outlet>
     </main>
