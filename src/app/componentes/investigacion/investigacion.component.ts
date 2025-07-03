@@ -28,7 +28,7 @@ export class InvestigacionComponent {
     this.router.navigate([ruta]);
     } else if (evaluacion.tipo === 'impresion') {
       // Implementar lógica para impresión si es necesario
-      console.log('Impresión seleccionada');
+      console.debug('Impresión seleccionada');
     }
 
   }

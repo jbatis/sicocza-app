@@ -33,7 +33,6 @@ export class TurnadoComponent implements OnInit  {
   }
 
   public actualizarValores(): void {
-    console.log('TurnadoComponent - actualizarValores para');
     if (this.evaluacion) {
       const idTipoPrueba = this.turnadoShareDataService.idTipoPrueba;
       this.faseEvaluacionService.getEvaluacionesPorPruebaTurnar(idTipoPrueba)
