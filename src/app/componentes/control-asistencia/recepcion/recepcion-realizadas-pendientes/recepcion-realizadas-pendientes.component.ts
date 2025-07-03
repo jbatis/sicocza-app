@@ -97,20 +97,12 @@ export class RecepcionRealizadasPendientesComponent {
    * @param solicitud Solicitud de control de asistencia.
    */
   public verInasistencia(programaFaseEvaluacion: ITablaRecepcionAsistencia) {
-    const messageConfirm = `Ver la inasistencia a la prueba de evaluación ${programaFaseEvaluacion.dsFaseEvaluacion} del servidor público con RFC ${this.solicitud.rfcServidorPublico}?`;
-          from(this.confirmDialog.confirm(messageConfirm)).subscribe(confirmado => {
-            if (confirmado == true) {
               this.mostrarModal = true;
               this.solicitudControlAsistenciaService.getInasistenciaById(programaFaseEvaluacion.idFaseEvaluacion).subscribe(
                 (result: IFaseEvaluacionInasistencia) => {
                   this.currentProgramaFaseEvaluacion = result;
                   this.llenaFormulario(this.currentProgramaFaseEvaluacion);
                 });
-              return of(null);
-            } else {
-              return of(null);
-            }
-          });
     };
 
   public llenaFormulario(valores: IFaseEvaluacionInasistencia){

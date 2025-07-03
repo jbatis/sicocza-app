@@ -143,12 +143,10 @@ export class SolicitudControlAsistenciaService {
     fechaEvaluacionFinal: string
   ): Observable<ICsvProgramadasPorPeriodo[]> {
     const apiUrl = `${this.apiUrlBase}/csv`;
-    /* const apiUrl = `${this.apiBackendUrl}/control-asistencia/csv`; */
     const params = new HttpParams()
       .set('fechaEvaluacionInicial', fechaEvaluacionInicial)
       .set('fechaEvaluacionFinal', fechaEvaluacionFinal);
     return this.http.get<ICsvProgramadasPorPeriodo[]>(apiUrl, { params });
-    /* return this.http.get<ICsvProgramadasPorPeriodo[]>(apiUrl, { params, responseType: 'blob' }); */
   }
 
   public getMotivosCancelacion(): Observable<ComboModel[]> {

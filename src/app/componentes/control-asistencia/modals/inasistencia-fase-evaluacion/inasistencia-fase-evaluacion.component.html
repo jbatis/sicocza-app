@@ -1,7 +1,12 @@
 <form [formGroup]="myForm" class="modal-overlay" (ngSubmit)="enviarFormulario()">
-    <div class="modal-content">
-      <h3 class="text-primary">Motivo de la inasistencia</h3>
-      <hr class="red">
+  <div class="modal-content">
+    <div *ngIf="myForm.get('idTipoInasistencia')?.value != ''" class="modal-header d-flex justify-content-between">
+      <!-- <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()">Cerrar</button> -->
+        <h5 class="modal-title"></h5>
+        <button type="button" class="btn-close" (click)="cerrar.emit()" aria-label="Close"></button>
+    </div>
+    <h3 class="text-primary">Motivo de la inasistencia</h3>
+    <hr class="red">
       <div class="row mb-3">
         <div class="col-md-12">
           <div class="form-check">
@@ -28,9 +33,8 @@
       </textarea>
     </div>
   </div>
-  <!-- condicion para que se muestre uno o dos botones --> 
-   <div *ngIf="myForm.get('idTipoInasistencia')?.value != '' else elseBlock">
-    <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()">Cerrar</button>
+  <!-- condicion para que se muestre o no los botones --> 
+  <div *ngIf="myForm.get('idTipoInasistencia')?.value != '' else elseBlock">
    </div>
    <ng-template #elseBlock>
     <div class="row mb-3">
@@ -40,5 +44,5 @@
       </div>
     </div>
    </ng-template>
-    </div>
+  </div>
 </form>
