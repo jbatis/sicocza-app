@@ -113,13 +113,12 @@ export class ControlAsistenciaComponent {
    * @param lstCsvResul 
    */
   public descargaExcel(lstCsvResul: ICsvProgramadasPorPeriodo[]){
-    const headers = ['NOMBRE', 'RFC', 'MOTIVO_EVALUACION','FECHA_EVALUACION','HORA_EVALUACION'];
+    const headers = ['NOMBRE', 'RFC', 'MOTIVO_EVALUACION','FASE_EVALUACION','SEDE_EVALUACION','FECHA_EVALUACION','HORA_EVALUACION','ASISTENCIA'];
     const csvData = [
        headers,
-       lstCsvResul.map(item => [item.nombreServidorPublico, item.rfcServidorPublico, item.dsMotivoEvaluacion, item.fechaEvaluacion, item.horaEvaluacion,';'])
+       lstCsvResul.map(item => [item.nombreServidorPublico, item.rfcServidorPublico, item.dsMotivoEvaluacion, item.dsFaseEvaluacion, item.dsSedeEvaluacion, item.fechaEvaluacion, item.horaEvaluacion, item.dsRegistroAsistencia,';'])
      ];
     const csvString = csvData.map(row => row.join(',')).join('\n').replaceAll(';,',"\n");
-    console.log("csvString: " + csvString);
     const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
     saveAs(blob, 'solicitud-control-asistencia.csv');
   }  

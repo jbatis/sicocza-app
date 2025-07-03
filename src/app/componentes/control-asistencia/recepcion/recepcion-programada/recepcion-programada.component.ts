@@ -41,7 +41,7 @@ export class RecepcionProgramadaComponent {
   /**
    * Indica el número de elementos por página para la paginación.
    */
-  public pageSize = 5;
+  public pageSize = 6;
 
   /**
    * Lista de pruebas de evaluacion.

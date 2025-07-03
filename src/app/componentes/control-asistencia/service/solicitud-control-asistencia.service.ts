@@ -79,6 +79,18 @@ export class SolicitudControlAsistenciaService {
       .set('idSolicitudEvaluacion', idSolicitudEvaluacion);
     return this.http.get<ITablaRecepcionAsistencia[]>(apiUrl,{ params });
   }
+ 
+  /**
+   * Funcion para cargar la informacion de las tablas de recepcion
+   * @param idSolicitudEvaluacion 
+   * @returns 
+   */
+  public getTablasRecepcionPorRealizarAsistencia(idSolicitudEvaluacion: number): Observable <ITablaRecepcionAsistencia[]>{
+    const apiUrl = `${this.apiUrlBase}/poblarTablasRecepcionAsistenciaPorRealizar`;
+    const params = new HttpParams()
+      .set('idSolicitudEvaluacion', idSolicitudEvaluacion);
+    return this.http.get<ITablaRecepcionAsistencia[]>(apiUrl,{ params });
+  }
 
     /**
    * Funcion para actualizar el estatus de la fase de evaluacion a Asistencia

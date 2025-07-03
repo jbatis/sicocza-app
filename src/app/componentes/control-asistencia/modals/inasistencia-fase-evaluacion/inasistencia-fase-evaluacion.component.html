@@ -29,11 +29,16 @@
     </div>
   </div>
   <!-- condicion para que se muestre uno o dos botones --> 
+   <div *ngIf="myForm.get('idTipoInasistencia')?.value != '' else elseBlock">
+    <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()">Cerrar</button>
+   </div>
+   <ng-template #elseBlock>
     <div class="row mb-3">
       <div class="col-md-3 d-flex align-items-end">
-        <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()">Cancelar {{myForm.get('idJustifcacionInasistencia')?.value}}</button>
+        <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()">Cancelar</button>
         <button type="submit" class="btn btn-primary" [disabled]="!valid()">Aceptar</button>
       </div>
     </div>
+   </ng-template>
     </div>
 </form>

@@ -31,7 +31,7 @@ export class RecepcionRealizadasPendientesComponent {
   public page = 1;
 
   /** Indica el número de elementos por página para la paginación. */
-  public pageSize = 5;
+  public pageSize = 6;
 
   /** Lista de pruebas de evaluacion. */
   public ListiTablaRecepcionAsistencia: ITablaRecepcionAsistencia[] =[];
@@ -85,7 +85,7 @@ export class RecepcionRealizadasPendientesComponent {
    * Funcion para que se recarguen las tablas 
    */
   public cargarInformacionTablasRecepcion(){
-    this.solicitudControlAsistenciaService.getTablasRecepcionAsistencia(this.solicitud.idSolicitudEvaluacion).subscribe({
+    this.solicitudControlAsistenciaService.getTablasRecepcionPorRealizarAsistencia(this.solicitud.idSolicitudEvaluacion).subscribe({
       next: (resp) => {
         this.ListiTablaRecepcionAsistencia = resp;
       }
