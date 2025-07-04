@@ -33,7 +33,9 @@ export interface IAntecedentesDatosCandidatoDetail {
     objetivoEvaluacion: string,
     idInvestigacion: number,
     conclusionInvestigacion: string,
-    estatusInvestigacion: string
+    estatusInvestigacion: string,
+    dsUnidadAdministrativa: string,
+    dsUnidadResponsable: string
 }
 
 export interface IInvestigacionAntecedentes {

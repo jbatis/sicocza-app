@@ -74,6 +74,16 @@
         <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.motivoEvaluacion}}" name="motivoEvaluacion" readonly>
       </div>
     </div>
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <label for="field_motivoEvaluacion">Unidad Administrativa</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.dsUnidadAdministrativa}}" name="motivoEvaluacion" readonly>
+      </div>
+      <div class="col-md-6 mb-2">
+        <label for="field_motivoEvaluacion">Unidad Responsable</label>
+        <input type="text" class="form-control form-control-sm" value="{{candidatoDetail?.dsUnidadResponsable}}" name="motivoEvaluacion" readonly>
+      </div>
+    </div>
 
    <form name="solicitudForm" [formGroup]="solicitudForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
  

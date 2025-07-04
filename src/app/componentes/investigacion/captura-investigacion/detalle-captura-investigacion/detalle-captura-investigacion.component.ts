@@ -55,6 +55,7 @@ ngOnInit(): void {
 
       // Procesamos los datos y hacemos siguiente llamada si hay idInvestigacion
       tap((data: IAntecedentesDatosCandidatoDetail) => {
+        console.log("data:" + JSON.stringify(data));
         this.candidatoDetail = {
           ...data,
           estadoCivil: data.estadoCivil?.toUpperCase() ?? '',
