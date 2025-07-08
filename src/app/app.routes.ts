@@ -12,7 +12,6 @@ import { authGuard } from './login/componentes/auth-guard';
 export const routes: Routes = [
     { path: '', component: WellcomeComponent, canActivate: [authGuard] },
     { path: 'login', component: LoginComponent},
-
     { path: 'solicitud-evaluacion', children: solicitudEvaluacionRoutes, canActivate: [authGuard] },
     { path: 'reprogramar', component: ReprogramarSolicitudesComponent, canActivate: [authGuard] },
     { path: 'reprogramar/solicitud', component: ReprogramarComponent, canActivate: [authGuard] },

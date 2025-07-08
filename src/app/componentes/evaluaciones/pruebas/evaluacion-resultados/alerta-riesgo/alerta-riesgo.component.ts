@@ -1,8 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
+import { Router } from '@angular/router';
+import { CapturarAlertasRiesgoComponent } from "../capturar-alertas-riesgo/capturar-alertas-riesgo.component";
 
 @Component({
   selector: 'app-alerta-riesgo',
@@ -10,7 +12,9 @@ import { NotificacionComponent } from '../../../../commons/notificacion/notifica
   templateUrl: './alerta-riesgo.component.html',
   styleUrl: './alerta-riesgo.component.css'
 })
-export class AlertaRiesgoComponent {
+export class AlertaRiesgoComponent implements OnInit {
+
+  constructor(private router: Router,) {}
 
   // Filtros
   public filtroRFC: string = '';
@@ -23,7 +27,10 @@ export class AlertaRiesgoComponent {
 
   public evaluacion: string | null = '';
 
-
+  public buscar() {
+    // Implementar la lógica para exportar a Excel si es necesario
+    console.log('Busqueda no implementado');
+  }
 
   public exportarExcel() {
     // Implementar la lógica para exportar a Excel si es necesario
@@ -39,5 +46,20 @@ export class AlertaRiesgoComponent {
   public trackById(_: number, item: any): number {
     return item.idFaseEvaluacion;
   }
+
+  public alertasRiesgo() {
+    this.router.navigate(['/evaluacion/resultados/capturar-alertas']);
+  }
+
+    public setDatosMokup(){
+      this.lstPruebasEvaluacion = [
+        {nombres: 'NOMBRES', rfc: 'RFC', fechaEvaluacion: '07-07-2025', horarioEvaluacion: '11:25', asistencia: 'ASISTENCIA'},
+        {nombres: 'NOMBRES', rfc: 'RFC', fechaEvaluacion: '07-07-2025', horarioEvaluacion: '11:25', asistencia: 'ASISTENCIA'}
+      ];
+    }
+
+    ngOnInit(): void {
+      this.setDatosMokup();
+    }
 
 }

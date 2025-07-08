@@ -1,0 +1,18 @@
+<div> <!-- style="border: solid sienna;"> -->
+    <ul class="nav nav-tabs justify-content-around col-md-12">
+        <li class="nav-item" *ngFor="let item of listaDeTabs">
+            <a class="nav-link" [class.active]="activeTab == item.identificador"
+                (click)="setActiveTab(item.identificador)">
+                <i class="me-2"></i> {{item.etiqueta}}
+            </a>
+        </li>
+    </ul>
+</div>
+<div class="tab-content bg-white rounded p-4">
+    <div *ngIf="activeTab == 'riesgo'">
+        Contenido de alerta de riesgo...
+    </div>
+    <div *ngIf="activeTab === 'cedula'">Contenido de Captura de Cédula...</div>
+    <div *ngIf="activeTab === 'revision'">Contenido de Revisión...</div>
+    <div *ngIf="activeTab === 'supervision'">Contenido de Supervisión...</div>
+</div>

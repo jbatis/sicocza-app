@@ -1,0 +1,164 @@
+<div class="">
+    <div class=""> <!-- style="border: solid blueviolet;"> -->
+        <h3 class="text-guin mb-0"> Alertas de Riesgo para la Evaluación {{datosEvaluacionResultados?.prueba}}</h3>
+        <hr class="red">
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facere in quidem excepturi, eum debitis incidunt reiciendis est amet? Consectetur </p>
+    </div>
+    <!-- boton para mostrar y ocultar el formulario con los datos del candidato -->
+    <div> <!-- style="border: solid red;" > -->
+        <div class="row d-flex justify-content-start">
+          <a class="col-md-12 btn d-flex justify-content-start" (click)="mostrarOcultar()">
+            <h3 class="text-guin mb-0"> Datos del Candidato <i class="bi bi-chevron-down"></i> </h3>
+          </a>
+          <hr class="red">
+        </div>
+        <!-- formulario generico con los datos del candidato-->
+        <div id="formDatosCandidato" class="" style="display: block;">
+          <app-form-datos-candidato></app-form-datos-candidato>
+          <!-- nivel fecha y hora -->
+          <div id="nivelFechaHora"> <!-- style="border: solid orange;"> -->
+              <app-nivel-fecha-hora></app-nivel-fecha-hora>
+          </div>
+        </div>
+    </div>
+    <div> <!-- style="border: solid sienna;"> -->
+        <ul class="nav nav-tabs justify-content-around col-md-12">
+            <li class="nav-item" *ngFor="let item of listaDeTabs">
+                <a class="nav-link" [class.active]="activeTab == item.identificador"
+                    (click)="setActiveTab(item.identificador)">
+                    <i class="me-2"></i> {{item.etiqueta}}
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="tab-content bg-white rounded p-4">
+      <!-- alertas de riesgos -->
+        <div *ngIf="activeTab == 'riesgo'">
+          <div class="row">
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Psicológica</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>Detalle de hallazgos encontrados
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Socioeconómica</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>Detalle de hallazgos encontrados
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Toxicológica</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>Detalle de hallazgos encontrados
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Resultado de la prueba rápida</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>Detalle de hallazgos encontrados
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Sustancia</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>Detalle de hallazgos encontrados
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Médica</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>Detalle de hallazgos encontrados
+              </textarea>
+            </div>
+          </div>
+          <br>
+          <div class="col-md-12" [formGroup]="textAreaForm">
+            <h3 class="text-guin mb-0"> Alerta {{datosEvaluacionResultados?.prueba}}</h3>
+            <textarea class="form-control form-control-sm" id="capturaAlertas" 
+              name="textArea"
+              formControlName="textArea"
+              rows="10" 
+              [ngClass]="{'is-invalid': textAreaForm.get('textArea')?.invalid && textAreaForm.get('textArea')?.touched}"
+              maxlength="2000" required>
+            </textarea>
+          </div>
+        </div>
+        <!-- observaciones de investigacion -->
+        <div *ngIf="activeTab === 'investigacion'">
+          <div class="col-md-12">
+            <h3 class="text-guin mb-0"> Observaciones de investigación de antecedentes </h3>
+            <br>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Actividades</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Conductas</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Adicciones</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Actos ilícitos</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Situacion Económica</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Fuentes Internas</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>
+              </textarea>
+            </div>
+            <div class="col-md-12">
+              <h4 class="text-guin mb-0">Concluciones y Observaciones</h4>
+              <hr class="red">
+              <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+                rows="5" required maxlength="5000" disabled>
+              </textarea>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="activeTab === 'antecedentes'">Contenido de antecedentes</div>
+    </div>
+    <div class="row d-flex justify-content-end align-items-end">
+      <div class="col-md-4 d-flex justify-content-around align-items-center">
+        <button type="button" class="btn btn-primary" (click)="regresar()">
+          <i class="bi bi-arrow-left"></i> Regresar
+        </button>
+        <button type="submit" class="btn btn-primary" (click)="guardarInfo()">
+          Guardar y Continuar
+        </button>
+      </div>
+    </div>
+  </div>
+  <app-confirmacion #confirmDialog></app-confirmacion>

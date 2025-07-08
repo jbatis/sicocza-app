@@ -1,0 +1,94 @@
+<form [formGroup]="datosCandidatoFromGroup">
+    <!-- fila -->
+    <div class="row">
+        <!-- Apellido Paterno -->
+        <div class="col-md-4 mb-2">
+            <label for="field_apellidoPaterno">Primer Apellido</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('apPaterno')?.value}}" id="field_apellidoPaterno"
+                name="apellidoPaterno" fromControlName="apPaterno" readonly disabled>
+        </div>
+        <!-- Apellido Materno -->
+        <div class="col-md-4 mb-2">
+            <label>Segundo Apellido</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('apMaterno')?.value}}" name="apellidoMaterno" fromControlName="apMaterno" readonly disabled>
+        </div>
+        <!-- Nombre -->
+        <div class="col-md-4 mb-2">
+            <label>Nombre</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('nombreServidorPublico')?.value}}" name="nombre" fromControlName="nombreServidorPublico" readonly disabled>
+        </div>
+    </div>
+    <!-- fila -->
+    <div class="row">
+        <!-- RFC -->
+        <div class="col-md-4 mb-2">
+            <label for="field_rfc">RFC</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('rfcServidorPublico')?.value}}" id="field_rfc" name="rfc" fromControlName="rfcServidorPublico" readonly disabled>
+        </div>
+        <!-- CURP -->
+        <div class="col-md-4 mb-2">
+            <label for="field_curp">CURP</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('curpServidorPublico')?.value}}" id="field_curp" name="curp" fromControlName="curpServidorPublico"
+                readonly disabled>
+        </div>
+        <!-- Edad -->
+        <div class="col-md-4 mb-2">
+            <label>Edad</label>
+            <input type="number" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('edadServidorPublico')?.value}}" name="edad" fromControlName="edadServidorPublico" readonly disabled>
+        </div>
+    </div>
+    <!-- fila -->
+    <div class="row">
+        <!-- Estado Civil -->
+        <div class="col-md-2 mb-2">
+            <label>Estado Civil</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('dsEstadoCivil')?.value}}" name="estadoCivil" fromControlName="dsEstadoCivil" readonly disabled>
+        </div>
+        <!-- Institución -->
+        <div class="col-md-4 mb-2">
+            <label>Institución</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('dsInstitucionSolicitante')?.value}}" name="institucion" fromControlName="dsInstitucionSolicitante" readonly disabled>
+        </div>
+        <!-- Puesto -->
+        <div class="col-md-2 mb-2">
+            <label for="field_puesto">Puesto</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('dsPuesto')?.value}}" name="puesto" fromControlName="dsPuesto" readonly disabled>
+        </div>
+        <!-- Motivo de Evaluación -->
+        <div class="col-md-4 mb-2">
+            <label for="field_motivoEvaluacion">Motivo de Evaluación</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('dsMotivoEvaluacion')?.value}}" name="motivoEvaluacion" fromControlName="dsMotivoEvaluacion" readonly disabled>
+        </div>
+    </div>
+    <!-- fila -->
+    <div class="row">
+        <!-- Objeto de Evaluación -->
+        <div class="col-md-4 mb-2">
+            <label for="field_objetoEvaluacion">Objeto de Evaluación</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('dsObjetoEvaluacion')?.value}}" name="objetoEvaluacion" fromControlName="dsObjetoEvaluacion" readonly disabled>
+        </div>
+        <div class="col-md-4 mb-2">
+            <label for="field_motivoEvaluacion">Unidad Administativa</label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('dsUnidadAdministrativa')?.value}}" name="dsUnidadAdministrativa" fromControlName="dsUnidadAdministrativa"
+                readonly disabled>
+        </div>
+        <div class="col-md-4 mb-2">
+            <label for="field_motivoEvaluacion">Unidad Responsable </label>
+            <input type="text" class="form-control form-control-sm"
+                value="{{datosCandidatoFromGroup.get('dsUnidadResponsable')?.value}}" name="dsUnidadResponsable" fromControlName="dsUnidadResponsable"
+                readonly disabled>
+        </div>
+    </div>
+</form>

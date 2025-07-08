@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { TabsGenericoModel } from '../models/combo.model';
+import { TabsHorizontalesComponent } from '../generic-components/tabs-horizontales/tabs-horizontales.component';
 
 @Injectable({
   providedIn: 'root'

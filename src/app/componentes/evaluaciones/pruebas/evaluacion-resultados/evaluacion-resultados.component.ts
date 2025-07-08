@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { EvaluacionResultadosService } from '../../service/evaluacion-resultados.service';
 import { IDatosEvaluacionResultados } from './models/evaluacion-resultados.model';
 import { AlertaRiesgoComponent } from './alerta-riesgo/alerta-riesgo.component';
@@ -10,7 +10,7 @@ import { AlertaRiesgoComponent } from './alerta-riesgo/alerta-riesgo.component';
   templateUrl: './evaluacion-resultados.component.html',
   styleUrl: './evaluacion-resultados.component.css'
 })
-export class EvaluacionResultadosComponent implements OnInit {
+export class EvaluacionResultadosComponent implements OnInit,OnDestroy {
 
   public activeTab = 'riesgo';
   public datosEvaluacionResultados: IDatosEvaluacionResultados | null = null;
@@ -32,6 +32,11 @@ export class EvaluacionResultadosComponent implements OnInit {
         }
       }
     );
+  }
+
+  ngOnDestroy(): void {
+    //Called once, before the instance is destroyed.
+    //Add 'implements OnDestroy' to the class.
   }
 
 }
