@@ -4,10 +4,39 @@
     <div class="solicitud-menu-container">
       <div class="row justify-content-center">
         <div class="col-md-4 mb-4" *ngFor="let menu of tipoMenu">
-          <div class="card text-center border-bottom-primary fixed-card">
+          <div *ngIf="menu.tipo == 'turnar'" >
+            <div *tieneAccion="[
+              { componente: 'TURNADO', acciones: ['turnar', 'returnar'] }
+              ]" class="card text-center border-bottom-primary fixed-card">
               <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}" (click)="doSend(menu)" [ngStyle]="{'cursor': 'pointer'}">
               <div class="card-body">
-              <h5 class="card-title">{{ menu.titulo }} para prueba {{tipoPrueba.prueba}}</h5>
+                <h5 class="card-title">{{ menu.titulo }} para prueba {{tipoPrueba.prueba}}</h5>
+                <p class="card-text">Turna la solicitud a un evaluador.</p>
+              </div>    
+            </div>
+          </div>
+
+          <div *ngIf="menu.titulo == 'evaluacion'" >
+            <div *tieneAccion="[
+              { componente: 'AJUSTA', acciones: ['turnar', 'returnar'] }
+              ]" class="card text-center border-bottom-primary fixed-card">
+              <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}" (click)="doSend(menu)" [ngStyle]="{'cursor': 'pointer'}">
+              <div class="card-body">
+                <h5 class="card-title">{{ menu.titulo }} para prueba {{tipoPrueba.prueba}}</h5>
+                <p class="card-text">Turna la solicitud a un evaluador.</p>
+              </div>    
+            </div>
+          </div>
+
+          <div *ngIf="menu.titulo == 'impresionCedulas'" >
+            <div *tieneAccion="[
+              { componente: 'AJUSTA', acciones: ['turnar', 'returnar'] }
+              ]" class="card text-center border-bottom-primary fixed-card">
+              <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}" (click)="doSend(menu)" [ngStyle]="{'cursor': 'pointer'}">
+              <div class="card-body">
+                <h5 class="card-title">{{ menu.titulo }} para prueba {{tipoPrueba.prueba}}</h5>
+                <p class="card-text">Turna la solicitud a un evaluador.</p>
+              </div>    
             </div>
           </div>
         </div>

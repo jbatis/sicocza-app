@@ -1,0 +1,16 @@
+<ul class="nav flex-column">
+  <li *ngFor="let modulo of menuAdaptado" class="nav-item">
+    <a class="nav-link menu-title" data-bs-toggle="collapse" [attr.href]="'#' + modulo.id">
+      <i class="bi" [ngClass]="modulo.icono"></i> {{ modulo.titulo }}
+    </a>
+    <div class="collapse show" [id]="modulo.id">
+      <ul class="nav flex-column submenu">
+        <li *ngFor="let item of modulo.subModulos" class="nav-item">
+          <a class="nav-link" [routerLink]="item.ruta">
+            <i class="bi" [ngClass]="item.icono"></i> {{ item.nombre }}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </li>
+</ul>
