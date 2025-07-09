@@ -10,10 +10,11 @@ import dayjs from 'dayjs/esm';
 import { DayjsDatePipe } from '../../../pipes/dayjs-date.pipe';
 import { SolicitudEvaluacionResumen } from '../../solicitud-evaluacion.model';
 import { EstatusFlujoEnum, EstatusFlujoLabels } from '../../../commons/enums/estatus.flujo.enum';
+import { TieneAccesoDirective } from '../../../commons/directives/tiene-acceso.directive';
 
 @Component({
   selector: 'app-por-atender',
-  imports: [CommonModule, RouterModule, NgxPaginationModule, FormsModule, ReplaceUnderscorePipe, DayjsDatePipe],
+  imports: [CommonModule, RouterModule, NgxPaginationModule, FormsModule, ReplaceUnderscorePipe, DayjsDatePipe, TieneAccesoDirective],
   templateUrl: './por-atender.component.html',
   styleUrl: './por-atender.component.css'
 })

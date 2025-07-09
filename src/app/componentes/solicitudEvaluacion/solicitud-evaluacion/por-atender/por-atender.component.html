@@ -6,7 +6,9 @@
       <p class="mb-0">Solicitudes de evaluación pendientes de programar.</p>
     </div>
     <div class="col-md-3 d-flex justify-content-end">
-      <button style="width: auto;" class="btn btn-primary" (click)="doAgregaRegistro()"><i class="bi bi-person-plus-fill"></i> Agrega Solicitud</button>
+      <button *tieneAccion="[
+        { componente: 'SOLICITUD_EVALUACION', acciones: ['agregar'] }
+      ]" style="width: auto;" class="btn btn-primary" (click)="doAgregaRegistro()"><i class="bi bi-person-plus-fill"></i> Agrega Solicitud</button>
     </div>
   </div>  
 
