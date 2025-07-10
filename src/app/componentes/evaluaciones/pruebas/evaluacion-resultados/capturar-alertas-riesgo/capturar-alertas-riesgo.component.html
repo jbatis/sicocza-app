@@ -29,10 +29,10 @@
     <!-- contenido de los tabs -->
     <div class="tab-content bg-white rounded p-4">
       <div *ngFor="let tabActive of tabActivo">
-        <div *ngIf="tabActive.activo == true && tabActive.identificador == 'riesgo'">
+        <div *ngIf="tabActive.activo == true"><!-- && tabActive.identificador == 'riesgo'" -->
             <div class="row" *ngFor="let ev of hallazgos">
               <div class="col-md-12">
-                <ng-container *ngIf="datosEvaluacionResultados?.prueba != ev.dsFaseEvaluacion ; else otroBloque">
+                <ng-container *ngIf="datosEvaluacionResultados?.prueba !== ev.dsFaseEvaluacion && ev.dsHallazgo != null; else otroBloque">
                   <h4 class="text-guin mb-0">{{ev.dsFaseEvaluacion}}</h4>
                   <hr class="red">
                   <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
@@ -40,7 +40,6 @@
                   </textarea>
                 </ng-container>
               </div>
-
               <div class="row d-flex justify-content-end align-items-end">
                 <ng-template #otroBloque >
                   <ng-container *ngIf="ev.dsHallazgo == '' || ev.dsHallazgo == null">

@@ -53,23 +53,38 @@ export class ControlAsistenciaComponent implements OnInit{
    * Realiza la búsqueda de solicitudes control de asistencia.
    * @param filtro 
    */
-  public buscar(filtro:filtrado) {
-    if (filtro.fechaInicial && filtro.fechaFinal) {
+  public buscar(filtro: filtrado): void {
+    if (!filtro?.fechaInicial || !filtro?.fechaFinal) {
+      this.toastService.show("Selecciona el perido de busqueda.", 'success');
+      return;
+    }
+
+    try {
       this.solicitudControlAsistenciaService.getAllByFechaInicialFinal(
-        filtro.fechaInicial, filtro.fechaFinal).subscribe({
-          next: (result) => {
+        filtro.fechaInicial,
+        filtro.fechaFinal
+      ).subscribe({
+        next: (result) => {
+          if (Array.isArray(result) && result.length > 0) {
             this.lstSolicitudFaseEvaluacionResumen = result;
-          },
-          error: (e: any) => {
-            if (e.error && e.error.message) {
-              this.toastService.show(e.error.message, 'error');
-            } else {
-              this.toastService.show("Error al listas la solicitudes del control de asistencia", 'error');
-            }
+          } else {
+            this.lstSolicitudFaseEvaluacionResumen = [];
+            this.toastService.show("No se encontraron solicitudes en el rango de fechas seleccionado.",'warning');
           }
-        });
-    this.filtro = filtro;
-    this.solicitudControlAsistenciaService.setPeriodoDeBusqueda(filtro);
+        },
+        error: (e: any) => {
+          const msg = e?.error?.message 
+            ? e.error.message 
+            : "Error al listar las solicitudes del control de asistencia.";
+          this.toastService.show(msg, 'error');
+          console.error('Error en la llamada al servicio:', e);
+        }
+      });
+      this.filtro = filtro;
+      this.solicitudControlAsistenciaService.setPeriodoDeBusqueda(filtro);
+    } catch (err) {
+      console.error('Error inesperado en buscar()', err);
+      this.toastService.show("Ocurrió un error inesperado al realizar la búsqueda.", 'error');
     }
   }
 
@@ -113,16 +128,45 @@ export class ControlAsistenciaComponent implements OnInit{
    * Revibe una lista de tipo ICsvProgramadasPorPeriodo
    * @param lstCsvResul 
    */
-  public descargaExcel(lstCsvResul: ICsvProgramadasPorPeriodo[]){
-    const headers = ['NOMBRE', 'RFC', 'MOTIVO_EVALUACION','FASE_EVALUACION','SEDE_EVALUACION','FECHA_EVALUACION','HORA_EVALUACION','ASISTENCIA'];
-    const csvData = [
-       headers,
-       lstCsvResul.map(item => [item.nombreServidorPublico, item.rfcServidorPublico, item.dsMotivoEvaluacion, item.dsFaseEvaluacion, item.dsSedeEvaluacion, item.fechaEvaluacion, item.horaEvaluacion, item.dsRegistroAsistencia,';'])
-     ];
-    const csvString = csvData.map(row => row.join(',')).join('\n').replaceAll(';,',"\n");
-    const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
-    saveAs(blob, 'solicitud-control-asistencia.csv');
-  }  
+  public descargaExcel(lstCsvResul: ICsvProgramadasPorPeriodo[]): void {
+    try {
+      const headers = ['NOMBRE', 'RFC', 'MOTIVO_EVALUACION','FASE_EVALUACION','SEDE_EVALUACION','FECHA_EVALUACION','HORA_EVALUACION','ASISTENCIA'];
+  
+      if (!lstCsvResul || !Array.isArray(lstCsvResul)) {
+        throw new Error('La lista de resultados CSV no es válida.');
+      }
+  
+      const csvData = [
+        headers,
+        lstCsvResul.map(item => {
+          if (!item) throw new Error('Elemento nulo o indefinido en la lista.');
+          return [
+            item.nombreServidorPublico || '',
+            item.rfcServidorPublico || '',
+            item.dsMotivoEvaluacion || '',
+            item.dsFaseEvaluacion || '',
+            item.dsSedeEvaluacion || '',
+            item.fechaEvaluacion || '',
+            item.horaEvaluacion || '',
+            item.dsRegistroAsistencia || '',
+            ';'
+          ];
+        })
+      ];
+  
+      const csvString = csvData
+        .map(row => row.join(','))
+        .join('\n')
+        .replaceAll(';,', "\n");
+  
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+  
+      saveAs(blob, 'solicitud-control-asistencia.csv');
+    } catch (error) {
+      console.error('Error al generar y descargar el archivo CSV:', error);
+      alert('Ocurrió un error al intentar descargar el archivo. Verifica los datos e intenta nuevamente.');
+    }
+  }
 
   /**
    * Pasan en el estado del componente la solicitud
