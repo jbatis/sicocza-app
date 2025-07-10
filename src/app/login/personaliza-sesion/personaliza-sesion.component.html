@@ -1,0 +1,23 @@
+
+<div class="modal-overlay">
+    <div class="modal-content">
+        <h3 class="text-primary">Selecciona el perfil del usuario</h3>
+        <hr class="red">
+        <p>Se ha detectado los siguientes perfiles para el usuario.</p>
+       <div class="row mb-3">
+        <div class="col-md-12">
+            <select class="form-select" size="10" style="width: 100%;" [(ngModel)]="perfilSelected" name="perfilSelected" required placeholder="Seleccione" >
+                <option [ngValue]="null" disabled>Seleccione un perfil...</option>
+                <option *ngFor="let perfil of perfiles" [ngValue]="perfil">{{ perfil.perfil | uppercase | replaceUnderscore }}</option>
+            </select>
+        </div>
+       </div>
+       <div class="row mb-3">
+            <div class="col-md-9"></div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary" [disabled]="!perfilSelected" (click)="enviarFormulario()"> Seleccionar Perfil</button>
+            </div>
+        </div>
+    </div>
+</div>
+

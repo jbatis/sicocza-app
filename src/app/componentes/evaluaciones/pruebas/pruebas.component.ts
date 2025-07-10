@@ -4,10 +4,11 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TurnadoShareDataService } from './turnado/turnado.share.data.service';
 import { FaseEvaluacionService } from '../service/fase-evaluacion.service';
 import { EvaluacionResultadosService } from '../service/evaluacion-resultados.service';
+import { TieneAccesoDirective } from '../../commons/directives/tiene-acceso.directive';
 
 @Component({
   selector: 'app-pruebas-evaluacion',
-  imports: [RouterModule, CommonModule],
+  imports: [RouterModule, CommonModule, TieneAccesoDirective],
   templateUrl: './pruebas.component.html',
   styleUrl: './pruebas.component.css'
 })

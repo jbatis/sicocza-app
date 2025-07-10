@@ -17,6 +17,9 @@
   <div class="d-flex flex-grow-1">
     <!--  Menú de navegación lateral -->
     <nav *ngIf="isVisibleMenu==true" [ngClass]="{'menu-hidden': isMenuHidden, 'menu-visible': !isMenuHidden}" class="sidebar">
+      <app-menu-principal *ngIf="perfilUsuario!=''" [perfil]="perfilUsuario"></app-menu-principal>
+      <modal-personaliza-sesion *ngIf="mostrarModal" (cerrar)="cerrarModal()" (enviarDatos)="doAjustaMenu($event)"></modal-personaliza-sesion>
+<!--       
       <ul class="nav flex-column">
         <li class="nav-item">
           <a class="nav-link menu-title" data-bs-toggle="collapse" href="#adminMenu1">
@@ -39,7 +42,6 @@
 
         </li>
 
-        <!--  Turnado -->
         <li class="nav-item">
           <a class="nav-link menu-title" data-bs-toggle="collapse" href="#turnadoMain">
             <i class="bi bi-card-checklist"></i> Evaluaciones
@@ -94,7 +96,6 @@
 
         </li>
 
-        <!--  Administrador -->
         <li class="nav-item">
           <a class="nav-link menu-title" data-bs-toggle="collapse" href="#adminMenu">
             <i class="bi bi-gear"></i> Gestión
@@ -107,7 +108,9 @@
             </ul>
           </div>
         </li>
-      </ul>
+      </ul> -->
+
+
     </nav>
     <!-- Contenido Principal con efecto de expansión -->
     <main [ngClass]="{'content-expanded': isMenuHidden}" class="workspace">
