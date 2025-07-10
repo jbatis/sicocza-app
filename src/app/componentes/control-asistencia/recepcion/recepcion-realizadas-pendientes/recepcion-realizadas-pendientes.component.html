@@ -21,15 +21,12 @@
         <tbody>
           <tr
             *ngFor="let faseEvaluacion of ListiTablaRecepcionAsistencia | paginate: { itemsPerPage: pageSize, currentPage: page }">
+            @if (faseEvaluacion.dsRegistroAsistencia !== 'Pendiente' || faseEvaluacion.fechaEvaluacion != this.currentFecha) {
             <td>{{ faseEvaluacion.dsFaseEvaluacion }}</td>
             <td>{{ faseEvaluacion.dsSedeEvaluacion }}</td>
             <td>{{ faseEvaluacion.fechaEvaluacion }}</td>
             <td>{{ faseEvaluacion.horaEvaluacion | ampm }}</td>
-            <td>
-              @if (faseEvaluacion.dsRegistroAsistencia !== 'Pendiente') {
-              {{ faseEvaluacion.dsRegistroAsistencia }}
-              }
-            </td>
+            <td> {{ faseEvaluacion.dsRegistroAsistencia }} </td>
             <td class="text-center">
               <div class="d-flex justify-content-center gap-2">
                 @if (faseEvaluacion.dsRegistroAsistencia == 'Asistencia') {
@@ -43,6 +40,7 @@
                 }
               </div>
             </td>
+          }
           </tr>
         </tbody>
       </table>

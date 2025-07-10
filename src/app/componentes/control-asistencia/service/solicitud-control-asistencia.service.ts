@@ -3,10 +3,10 @@ import { ResponseGenerico } from '../../solicitudEvaluacion/solicitud-evaluacion
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { ComboModel } from '../../commons/models/combo.model';
-import { ICsvProgramadasPorPeriodo, IFaseEvaluacionInasistencia, ISolicitudControlAsistenciaResumen, ITablaRecepcionAsistencia, ITrValidarCandidato, IValidarCandidato
+import { filtrado, ICsvProgramadasPorPeriodo, IFaseEvaluacionInasistencia, ISolicitudControlAsistenciaResumen, ITablaRecepcionAsistencia, ITrValidarCandidato, IValidarCandidato
 } from '../solicitud-control-asistencia.model';
 import { environment } from '../../../../environments/environment';
-import { AsistenciaFasesEnum, TiposInasistencia } from '../../commons/enums/estatus.asistencia.fases.enums';
+import { AsistenciaFasesEnum } from '../../commons/enums/estatus.asistencia.fases.enums';
 
 export type ResponseGenericoType = HttpResponse<ResponseGenerico>;
 
@@ -17,14 +17,30 @@ export class SolicitudControlAsistenciaService {
 
   private pathService = 'api/v1/control-asistencia';
   private apiUrlBase = `${environment.apiBackendUrl}/${environment.contextBackendUrl}/${this.pathService}`;
+  
   private cambioPruebasSubject = new BehaviorSubject<boolean>(false);
-
   public cambioPruebas$: Observable<boolean> = this.cambioPruebasSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  /* public peridoBusquedaSubject!: filtrado ; */
+  private peridoBusquedaSubject = new BehaviorSubject<filtrado>({fechaInicial:null, fechaFinal:null});
+  public periodoBusqueda$: Observable<filtrado> = this.peridoBusquedaSubject.asObservable();
+
+  constructor(
+    private http: HttpClient,
+  ) {}
 
   public notificarCambioPruebas(cambio: boolean): void {
     this.cambioPruebasSubject.next(cambio);
+  }
+
+  // se guarda el periodo de filtrado de busqueda
+  public setPeriodoDeBusqueda(periodoBusqueda: filtrado){
+    this.peridoBusquedaSubject.next(periodoBusqueda);
+  }
+
+  // se expone el periodo de busqueda
+  public getPeriodoBusqueda(){
+    return this.periodoBusqueda$
   }
 
   /**

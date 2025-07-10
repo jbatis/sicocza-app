@@ -1,16 +1,15 @@
-import { Component, OnInit } from '@angular/core';
-import { NivelFechaHoraModel } from '../../models/combo.model';
-import { FormBuilder, FormGroup , ReactiveFormsModule} from '@angular/forms';
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NivelFechaHoraModel } from '../../models/evaluacion-resultados.model';
 
 @Component({
-  selector: 'app-nivel-fecha-hora',
-  imports: [ReactiveFormsModule],
-  templateUrl: './nivel-fecha-hora.component.html',
-  styleUrl: './nivel-fecha-hora.component.css'
+  selector: 'app-fecha-hora-nivel',
+  imports: [FormsModule,ReactiveFormsModule],
+  templateUrl: './fecha-hora-nivel.component.html',
+  styleUrl: './fecha-hora-nivel.component.css'
 })
-export class NivelFechaHoraComponent implements OnInit {
-
-  // formGroup a llenar con la informacion
+export class FechaHoraNivelComponent {
+// formGroup a llenar con la informacion
   public datosNivelFechaHora !: FormGroup;
 
   // variable con el modelo de los datos que puede recibir el formulario
@@ -35,7 +34,7 @@ export class NivelFechaHoraComponent implements OnInit {
       idSolicitudEvaluacion: null,
       idFaseEvaluacion: null,
       dsNivel: 'NIVEL',
-      dsFechaEvaluacion: '22-06-1989',
+      dsFechaEvaluacion: '22-06-2025',
       dsHoraEvaluacion: '09:50'
     }
     this.datosNivelFechaHora.patchValue(this.mokup);

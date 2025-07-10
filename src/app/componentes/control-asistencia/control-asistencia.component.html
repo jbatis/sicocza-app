@@ -12,14 +12,14 @@
         </div>
         <div class="col-md-3 d-flex align-items-center">
           <label for="fecha">Del </label>
-          <input type="date" id="fecha" [(ngModel)]="filtro.fechaEvaluacionInicial" class="form-control form-control-sm">
+          <input type="date" id="fecha" [(ngModel)]="filtro.fechaInicial" class="form-control form-control-sm">
         </div>
         <div class="col-md-3 d-flex align-items-center">
           <label for="fecha">al </label>
-          <input type="date" id="fecha" [(ngModel)]="filtro.fechaEvaluacionFinal" class="form-control form-control-sm">
+          <input type="date" id="fecha" [(ngModel)]="filtro.fechaFinal" class="form-control form-control-sm">
         </div>
         <div class="col-md-3">
-          <button style="width: auto;" class="btn btn-primary me-2" (click)="buscar()"><i
+          <button style="width: auto;" class="btn btn-primary me-2" (click)="buscar(filtro)"><i
             ></i> Buscar</button>
           </div>
       </div>

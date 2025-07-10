@@ -103,3 +103,8 @@ export interface ISolicitudEvaluacionCancelacion {
   motivoCancelacion?: ComboModel | null;
   detalleCancelacion: string;
 }
+
+export interface filtrado {
+  fechaInicial: string | null;
+  fechaFinal: string | null;
+}
