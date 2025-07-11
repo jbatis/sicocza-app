@@ -4,5 +4,5 @@ export const environment = {
   contextBackendUrl: '',
   dneetToolID: '0',
   dneetToolKey: '',
-  dneetToolUrl: 'https://identidad-test.stgcd.buengobierno.gob.mx/'
+  dneetToolUrl: ''
 };
