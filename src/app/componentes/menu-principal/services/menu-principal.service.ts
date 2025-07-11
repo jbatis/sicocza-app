@@ -542,6 +542,55 @@ export class MenuPrincipalService {
         ]
       }
     ]
+  },
+  {
+    "id": "9",
+    "perfil": "SUPERVISOR_PROGRAMACION",
+    "nombre": "Supervisor de Programación",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "PROGRAMACION",
+            "alias": "Programación",
+            "subModulos": [
+              {
+                "nombre": "Solicitud de Evaluación",
+                "ruta": "/solicitud-evaluacion",
+                "icono": "bi bi-file-earmark-person",
+                "opciones": [
+                  {
+                    "nombreOpcion": "SOLICITUD_EVALUACION",
+                    "rutaOpcion": "/solicitud-evaluacion/nueva-solicitud",
+                    "acciones": [
+                      { "accion": "agregar" },
+                      { "accion": "programar" },
+                      { "accion": "reprogramar" },
+                      { "accion": "consultar" }
+                    ]
+                  }
+                ]
+              },
+              { 
+                "nombre": "Control de Asistencia",
+                "ruta": "/control-asistencia",
+                "icono": "bi bi-clipboard2-check",
+                "opciones": [
+                  {
+                    "nombreOpcion": "CONTROL_ASISTENCIA",
+                    "rutaOpcion": "/control-asistencia",
+                    "acciones": [
+                      { "accion": "registro" },
+                      { "accion": "validacion" }
+                    ]
+                  }                  
+                 ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 
 ]
