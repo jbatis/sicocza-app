@@ -1,10 +1,10 @@
-# SicoczaApp
+# 🌐 SIEC Frontend - Angular 19 + Docker + NGINX
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.4.
+Este directorio permite contenerizar el frontend Angular 19 del proyecto SIEC usando NGINX como servidor web.
 
 ## Development server
 
-To start a local development server, run:
+Para ejecutar el servidor, ejecuta:
 
 ```bash
 ng serve
@@ -13,71 +13,78 @@ ng serve --configuration qa
 ng serve --configuration production
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🏗️ Construcción por ambiente
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Angular tiene múltiples entornos configurados en `src/environments/`, por ejemplo:
 
-```bash
-ng generate component component-name
+```
+├── environments
+│   ├── environment.ts
+│   ├── environment.dev.ts
+│   ├── environment.prod.ts
+│   └── environment.qa.ts
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Asegúrate de que tu `angular.json` tenga correctamente definidos los `fileReplacements` para cada configuración (`dev`, `qa`, `production`, etc.).
+
+---
+
+## 🐳 Construir imagen Docker
 
 ```bash
-ng generate --help
+docker build --build-arg ENV=development -t siec-frontend:dev .
 ```
 
-## Building
-
-To build the project run:
+Otro ejemplo para `qa`:
 
 ```bash
-ng build
+docker build --build-arg ENV=qa -t siec-frontend:qa .
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Por defecto, si no defines `ENV`, se usará `production`.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## ▶️ Ejecutar contenedor
 
 ```bash
-ng test
+docker run -d -p 4200:80 --network siec-net --name siec-frontend siec-frontend:dev
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## 🧱 docker-compose.yml (opcional)
 
-```bash
-ng e2e
+```yaml
+version: '3.9'
+
+services:
+  siec-frontend:
+    container_name: siec-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ENV: dev
+    ports:
+      - "4200:80"
+    networks:
+      - siec-net
+
+networks:
+  siec-net:
+    external: true
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## 🌐 Acceder
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Visita: [http://localhost:4200](http://localhost:4200)
 
-## Para pruebas locales orientadas solo al front se implementa ocupando *json-server*
-
-Para instalarlo:
-
-```bash
-npm install -g json-server
-```
-
-La base de datos temporal, se almacena en el archivo: db.json en la raíz de tu proyecto, la cual almacena los datos de ejemplo.
-
-
-Para levantar el servidor, ejecuta el siguiente comando para iniciar el servidor en el puerto 3000:
-
-```bash
-json-server --watch db.json --port 3000
-```
-
+---
 # Scripts para la ejecución y compilación del proyecto.
 
 ```bash
