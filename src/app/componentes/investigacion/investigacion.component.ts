@@ -2,10 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { TieneAccesoDirective } from '../commons/directives/tiene-acceso.directive';
 
 @Component({
   selector: 'app-investigacion',
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, TieneAccesoDirective],
   templateUrl: './investigacion.component.html',
   styleUrl: './investigacion.component.css'
 })
