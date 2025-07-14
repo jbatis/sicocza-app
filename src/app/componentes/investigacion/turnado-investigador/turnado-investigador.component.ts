@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { TurnadoIvestigadorService } from '../service/turnado-ivestigador.service';
+import { TieneAccesoDirective } from '../../commons/directives/tiene-acceso.directive';
 
 @Component({
   selector: 'app-turnado-investigador',
-  imports: [RouterOutlet, RouterModule],
+  imports: [RouterOutlet, RouterModule, TieneAccesoDirective],
   templateUrl: './turnado-investigador.component.html',
   styleUrl: './turnado-investigador.component.css'
 })

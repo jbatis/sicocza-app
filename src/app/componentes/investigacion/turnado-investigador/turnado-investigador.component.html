@@ -4,7 +4,9 @@
     <div class="solicitud-evaluacion-container">
         <div class="row justify-content-center">
           <!-- Tarjeta: Por Atender -->
-          <div class="col-md-4">
+          <div class="col-md-4" *tieneAccion="[
+              { componente: 'TURNADO_INVESTIGACION', acciones: ['turnar'] }
+              ]">
             <div class="card border-bottom-primary mb-3">
               <div class="card-header">📌 <a [routerLink]="['/investigacion-antecedentes/turnado/por-turnar']" class="mx-2" routerLinkActive="active">Por Turnar</a></div>
               <div class="card-body text-center">
@@ -14,7 +16,9 @@
             </div>
           </div>
           <!-- Tarjeta: Programadas -->
-          <div class="col-md-4">
+          <div class="col-md-4" *tieneAccion="[
+              { componente: 'TURNADO_INVESTIGACION', acciones: ['returnar'] }
+              ]">
             <div class="card border-bottom-primary mb-3">
               <div class="card-header">📅 <a [routerLink]="['/investigacion-antecedentes/turnado/reTurnar']" class="mx-2" routerLinkActive="active">Returnar</a></div>
               <div class="card-body text-center">

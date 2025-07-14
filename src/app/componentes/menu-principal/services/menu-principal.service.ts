@@ -338,7 +338,6 @@ export class MenuPrincipalService {
                   }                  
                  ]
               }
-
             ]
           },
           {
@@ -346,9 +345,9 @@ export class MenuPrincipalService {
             "alias": "Investigación de Antecedentes",
             "subModulos": [
               {
-                "nombre": "Investigación de Antecedentes",
+                "nombre": "Turnado para Investigación",
                 "ruta": "/investigacion-antecedentes/turnado",
-                "icono": "bi bi-puzzle",
+                "icono": "bi bi-person-rolodex",
                 "opciones": [
                   {
                     "nombreOpcion": "TURNADO_INVESTIGACION",
@@ -361,15 +360,15 @@ export class MenuPrincipalService {
                 ]
               },
               {
-                "nombre": "Investigación",
-                "ruta": "/investigacion-antecedentes/investigacion",
-                "icono": "bi bi-file-earmark-pdf",
+                "nombre": "Captura Investigación",
+                "ruta": "/investigacion-antecedentes/antecedentes-detail",
+                "icono": "bi bi-pencil-square",
                 "opciones": [
                   {
-                    "nombreOpcion": "INVESTIGACION_ANTECEDENTES",
-                    "rutaOpcion": "/investigacion-antecedentes/investigacion",
+                    "nombreOpcion": "CAPTURA_INVESTIGACION",
+                    "rutaOpcion": "/investigacion-antecedentes/antecedentes-detail",
                     "acciones": [
-                      { "accion": "elaboracion" }
+                      { "accion": "captura" }
                     ]
                   }
                 ]
@@ -392,9 +391,9 @@ export class MenuPrincipalService {
             "alias": "Investigación de Antecedentes",
             "subModulos": [
               {
-                "nombre": "Investigación de Antecedentes",
+                "nombre": "Turnado para Investigación",
                 "ruta": "/investigacion-antecedentes/turnado",
-                "icono": "bi bi-puzzle",
+                "icono": "bi bi-person-rolodex",
                 "opciones": [
                   {
                     "nombreOpcion": "TURNADO_INVESTIGACION",
@@ -406,15 +405,15 @@ export class MenuPrincipalService {
                 ]
               },
               {
-                "nombre": "Investigación",
-                "ruta": "/investigacion-antecedentes/investigacion",
-                "icono": "bi bi-file-earmark-pdf",
+                "nombre": "Captura Investigación",
+                "ruta": "/investigacion-antecedentes/antecedentes-detail",
+                "icono": "bi bi-pencil-square",
                 "opciones": [
                   {
-                    "nombreOpcion": "INVESTIGACION_ANTECEDENTES",
-                    "rutaOpcion": "/investigacion-antecedentes/investigacion",
+                    "nombreOpcion": "CAPTURA_INVESTIGACION",
+                    "rutaOpcion": "/investigacion-antecedentes/antecedentes-detail",
                     "acciones": [
-                      { "accion": "elaboracion" }
+                      { "accion": "captura" }
                     ]
                   }
                 ]
@@ -437,15 +436,15 @@ export class MenuPrincipalService {
             "alias": "Investigación de Antecedentes",
             "subModulos": [
               {
-                "nombre": "Investigación",
-                "ruta": "/investigacion-antecedentes/investigacion",
-                "icono": "bi bi-file-earmark-pdf",
+                "nombre": "Captura Investigación",
+                "ruta": "/investigacion-antecedentes/antecedentes-detail",
+                "icono": "bi bi-pencil-square",
                 "opciones": [
                   {
-                    "nombreOpcion": "INVESTIGACION_ANTECEDENTES",
-                    "rutaOpcion": "/investigacion-antecedentes/investigacion",
+                    "nombreOpcion": "CAPTURA_INVESTIGACION",
+                    "rutaOpcion": "/investigacion-antecedentes/antecedentes-detail",
                     "acciones": [
-                      { "accion": "elaboracion" }
+                      { "accion": "captura" }
                     ]
                   }
                 ]
