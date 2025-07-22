@@ -90,7 +90,7 @@
             </div>
         </div>
         <div *ngIf="activeTab === 'investigacion'">
-          Contenido de investigacion
+          <app-detalle-captura-investigacion [idSolicitudEvaluacion]="faseEvaluacionDetalle?.idSolicitudEvaluacion"></app-detalle-captura-investigacion>
         </div>
         <div *ngIf="activeTab === 'antecedentes'">
           Contenido de antecedentes

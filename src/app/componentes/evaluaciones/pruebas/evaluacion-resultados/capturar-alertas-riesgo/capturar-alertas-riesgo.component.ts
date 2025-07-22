@@ -12,10 +12,19 @@ import { FechaHoraNivelComponent } from "../genericos-component/fecha-hora-nivel
 import { AlertaRiesgoPruebaService } from '../../../../investigacion/service/alerta-riesgo-prueba.service';
 import { AlertaRiesgoPruebaRecord, FaseEvaluacionDetalleRecord, IAlertaRiesgoPrueba } from '../../../../commons/models/alerta-riesgo.model';
 import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
+import { DetalleCapturaInvestigacionComponent } from '../../../../investigacion/detalle-captura-investigacion/detalle-captura-investigacion.component';
 
 @Component({
   selector: 'app-capturar-alertas-riesgo',
-  imports: [DatosCandidatoFormComponent, CommonModule, ReactiveFormsModule, ConfirmacionComponent, FechaHoraNivelComponent, NotificacionComponent],
+  imports: [
+    DatosCandidatoFormComponent, 
+    CommonModule, 
+    ReactiveFormsModule, 
+    ConfirmacionComponent, 
+    FechaHoraNivelComponent, 
+    NotificacionComponent,
+    DetalleCapturaInvestigacionComponent
+  ],
   templateUrl: './capturar-alertas-riesgo.component.html',
   styleUrl: './capturar-alertas-riesgo.component.css'
 })
