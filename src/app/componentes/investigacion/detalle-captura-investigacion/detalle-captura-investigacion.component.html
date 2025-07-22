@@ -1,0 +1,23 @@
+<div class="container-body">
+  <h2 class="text-primary">Informe de Investigación de Antecedentes</h2>
+  <hr class="red">
+    <div class="row">
+      <div class="col-md-12 mb-2">
+        <label for="field_conclusiones">Conclusiones y Observaciones</label><span class="obligatorio"> *</span>
+        <textarea class="form-control form-control-sm" 
+            id="field_conclusiones"
+            [value]="conclusionInvestigacion"
+            name="conclusiones"
+            rows="15"
+            required
+            readonly
+            maxlength="4000">
+        </textarea>
+      </div>
+      <!-- Visualización o descarga del archivo existente -->
+      <div class="col-md-2 mb-2">
+        <button type="button" class="btn btn-outline-primary btn-sm ms-2" (click)="verDocumento()"><i class="bi bi-file-pdf-fill"></i> Ver Documento</button>
+      </div>
+    </div>
+</div>
+<app-notificacion></app-notificacion>

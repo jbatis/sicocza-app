@@ -42,6 +42,12 @@ export class CapturaInvestigacionService {
     return this.http.get<IInvestigacionAntecedentes>(apiUrl, { params });
   }
 
+  public getInvestigacionAntecedentes(idSolicitudEvaluacion: number): Observable<IInvestigacionAntecedentes> {
+    const apiUrl = `${this.apiUrlBase}/getInvestigacionAntecedentes`;
+    const params = new HttpParams().set('idSolicitudEvaluacion', idSolicitudEvaluacion);
+    return this.http.get<IInvestigacionAntecedentes>(apiUrl, { params });
+  }
+
   public verDocumento(idDocumento: number): Observable<HttpResponse<Blob>> {
       return this.http.get(`${this.apiUrlBase}/documentos/${idDocumento}/ver`, {
         responseType: 'blob',

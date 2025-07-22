@@ -11,11 +11,12 @@ import { catchError, of, switchMap, tap, timer } from 'rxjs';
 
 @Component({
   selector: 'app-detalle-captura-investigacion',
-  imports: [CommonModule,
-      FormsModule,
-      NotificacionComponent,
-      ReactiveFormsModule,
-      ConfirmacionComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    NotificacionComponent,
+    ReactiveFormsModule,
+    ConfirmacionComponent],
   templateUrl: './detalle-captura-investigacion.component.html'
 })
 export class DetalleCapturaInvestigacionComponent implements OnInit {

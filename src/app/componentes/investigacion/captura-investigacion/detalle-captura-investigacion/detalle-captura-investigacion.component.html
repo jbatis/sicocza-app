@@ -128,12 +128,6 @@
       <div class="col-md-2 mb-2">
           &nbsp;
       </div>
-      <!--       
-      <div class="col-md-2 mb-2">
-        <div class="text-center">
-          <button class="btn btn-primary" type="submit" [disabled]="solicitudForm.invalid || !selectedFile" (click)="botonPresionado = 'guardar'"><i class="bi bi-person-add"></i> Guardar</button>
-        </div>
-      </div> -->
       <div class="col-md-3 mb-2" *ngIf="!documentoExistente">
           <div class="text-center">
               <button class="btn btn-primary" type="submit" [disabled]="solicitudForm.invalid || !selectedFile" (click)="botonPresionado = 'concluir'"><i class="bi bi-person-vcard"></i> Concluir Investigación</button>
