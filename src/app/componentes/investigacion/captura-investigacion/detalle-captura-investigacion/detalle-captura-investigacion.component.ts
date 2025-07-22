@@ -55,7 +55,6 @@ ngOnInit(): void {
 
       // Procesamos los datos y hacemos siguiente llamada si hay idInvestigacion
       tap((data: IAntecedentesDatosCandidatoDetail) => {
-        console.log("data:" + JSON.stringify(data));
         this.candidatoDetail = {
           ...data,
           estadoCivil: data.estadoCivil?.toUpperCase() ?? '',
@@ -142,7 +141,6 @@ ngOnInit(): void {
     if (confirmed) {
       this.capturaInvestigacionService.doSaveInvestigacionAntecedentes(formData).subscribe({
         next: (result) => {
-          console.info(result.body?.mensaje);
           this.toastService.show(result.body?.mensaje ?? '', 'success');
           timer(1000).subscribe(() => this.location.back());
         }, error: (error) => {
@@ -157,14 +155,38 @@ ngOnInit(): void {
     this.location.back();
   }
 
+  // Ver documento de investigación
   public verDocumento() {
-    console.info('Ver documento no implementado aún.');
-    console.info(this.candidatoDetail);
     if (!this.idDocumentoInvestigacion) {
       this.toastService.show('No hay documento para mostrar.', 'warning');
       return;
     }
-    this.capturaInvestigacionService.verDocumento(this.idDocumentoInvestigacion ?? 0);
+    this.capturaInvestigacionService.verDocumento(this.idDocumentoInvestigacion ?? 0).
+      subscribe({
+        next: (response) => {
+          const filename = this.getFileNameFromDisposition(response.headers.get('content-disposition'));
+          const blob = new Blob([response.body!], { type: 'application/pdf' });
+          const link = document.createElement('a');
+          link.href = window.URL.createObjectURL(blob);
+          link.download = filename || 'documento.pdf';
+          link.click();
+          window.URL.revokeObjectURL(link.href);
+        }, error: () => {
+          console.error('No se pudo cargar el documento');
+        }
+      });
+  }
+
+  /**
+   * Extrae el nombre del archivo del encabezado Content-Disposition.
+   * @param disposition El valor del encabezado Content-Disposition.
+   * @returns El nombre del archivo o null si no se encuentra.
+   */
+  private getFileNameFromDisposition(disposition: string | null): string | null {
+    if (!disposition) return null;
+    const filenameRegex = /filename="(.+?)"/;
+    const matches = filenameRegex.exec(disposition);
+    return matches?.[1] || null;
   }
 
 }

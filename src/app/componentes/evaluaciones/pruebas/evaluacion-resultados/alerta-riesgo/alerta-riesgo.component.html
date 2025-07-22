@@ -1,10 +1,8 @@
 <app-notificacion></app-notificacion>
 <div class="status-container">
-    <h3 class="text-guin mb-0"><i class="bi bi-person-exclamation"></i> Evaluaciones para prueba {{evaluacion}} por turnar</h3>
     <hr class="red">
-    <p>Seleccione el registro de la persona que evaluarás</p>
+    <p>Seleccione el registro de la persona que evaluarás para prueba {{evaluacion}}</p>
   </div>
-
   <!-- Filtros -->
   <div class="row mb-3 d-flex justify-content-start align-items-end">
     <div class="col-md-6 ">
@@ -28,11 +26,6 @@
       <table class="table table-bordered table-hover">
         <thead class="table-light">
           <tr>
-<!--             <th style="width: 5%;">
-                <div class="form-check d-flex justify-content-center">
-                  da
-                </div>
-            </th> -->
             <th style="width: 25%;">Nombre</th>
             <th style="width: 20%;">RFC</th>
             <th style="width: 10%;">Fecha de Evaluación</th>
@@ -43,18 +36,14 @@
         </thead>
         <tbody>
             <tr *ngFor="let evaluacion of lstPruebasEvaluacion | paginate: { itemsPerPage: pageSize, currentPage: page }; trackBy: trackById">
-<!--                 <td>
-                    da
-                </td> -->
-                <td>{{ evaluacion.nombres }} {{evaluacion.apellidoPaterno}} {{evaluacion.apellidoMaterno}}</td>
+                <td>{{ evaluacion.nombreCompleto }}</td>
                 <td>{{ evaluacion.rfc }}</td>
                 <td>{{ evaluacion.fechaEvaluacion }}</td>
                 <td>{{ evaluacion.horarioEvaluacion }}</td>
-                <!-- <td>{{ evaluacion.puesto }}</td> -->
-                <td>{{ evaluacion.asistencia }}</td>
+                <td>{{ evaluacion.dsRegistroAsistencia }}</td>
                 <td>
                   <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                  data-bs-placement="top" title="Evaluar" (click)="alertasRiesgo()"><i
+                  data-bs-placement="top" title="Evaluar" (click)="alertasRiesgo(evaluacion)"><i
                     class="bi bi-person-circle"></i></button>
                 </td>
             </tr>

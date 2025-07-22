@@ -10,8 +10,6 @@ export const authGuard: CanActivateFn = () => {
   const transaction = userService.getTransaction();
   
   const isExpired = userService.isExpired;
-  console.info('Token:', token);
-  console.info('Transaction:', transaction);
   if (!token || isExpired) {
     // Limpiar token y transaction si está expirado o ausente
     userService.clear();

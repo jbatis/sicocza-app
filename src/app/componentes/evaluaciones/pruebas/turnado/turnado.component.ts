@@ -2,10 +2,11 @@ import { Component, inject, OnChanges, OnInit } from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { TurnadoShareDataService } from './turnado.share.data.service';
 import { FaseEvaluacionService } from '../../service/fase-evaluacion.service';
+import { TieneAccesoDirective } from '../../../commons/directives/tiene-acceso.directive';
 
 @Component({
   selector: 'app-turnado',
-  imports: [RouterOutlet, RouterModule],
+  imports: [RouterOutlet, RouterModule, TieneAccesoDirective],
   templateUrl: './turnado.component.html',
   styleUrl: './turnado.component.css'
 })

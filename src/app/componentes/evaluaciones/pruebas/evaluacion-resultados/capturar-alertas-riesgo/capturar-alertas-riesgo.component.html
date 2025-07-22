@@ -1,4 +1,5 @@
-<div class="">
+<form [formGroup]="textAreaForm" novalidate>
+  <div class="">
   <!-- style="border: solid blueviolet;"> -->
     <div class=""> 
         <h3 class="text-guin mb-0"> Alertas de Riesgo para la Evaluación {{datosEvaluacionResultados?.prueba}}</h3>
@@ -15,7 +16,7 @@
         </div>
         <!-- formulario generico con los datos del candidato-->
         <div id="formDatosCandidato" class="" style="display: block;">
-          <app-datos-candidato-form></app-datos-candidato-form>
+          <app-datos-candidato-form [idSolicitudEvaluacion]="faseEvaluacionDetalle?.idSolicitudEvaluacion ?? 0"></app-datos-candidato-form>
           <!-- nivel fecha y hora style="border: solid orange;" -->
           <div id="nivelFechaHora"> 
               <app-fecha-hora-nivel></app-fecha-hora-nivel>
@@ -24,15 +25,25 @@
     </div>
     <!-- componente de las tabs -->
     <div>
-      <app-tabs-horizontales [listaDeTabsDestino]="listaDeTabsOrigen"></app-tabs-horizontales>
+      <ul class="nav nav-tabs justify-content-around">
+          <ng-container *ngFor="let tab of tabs">
+              <li class="nav-item">
+                  <a class="nav-link"
+                      [class.active]="activeTab === tab.id"
+                      (click)="setActiveTab(tab.id)">
+                      <i class="bi {{ tab.icon }} me-1"></i> {{ tab.label }}
+                  </a>
+              </li>
+          </ng-container>
+      </ul>
     </div>
     <!-- contenido de los tabs -->
     <div class="tab-content bg-white rounded p-4">
-      <div *ngFor="let tabActive of tabActivo">
-        <div *ngIf="tabActive.activo == true"><!-- && tabActive.identificador == 'riesgo'" -->
+      <div>
+        <div *ngIf="activeTab === 'riesgo'"><!-- && tabActive.identificador == 'riesgo'" -->
             <div class="row" *ngFor="let ev of hallazgos">
-              <div class="col-md-12">
-                <ng-container *ngIf="datosEvaluacionResultados?.prueba !== ev.dsFaseEvaluacion && ev.dsHallazgo != null; else otroBloque">
+              <div class="col-md-12 mt-3">
+                <ng-container *ngIf="datosEvaluacionResultados?.prueba !== ev.dsFaseEvaluacion; else otroBloque">
                   <h4 class="text-guin mb-0">{{ev.dsFaseEvaluacion}}</h4>
                   <hr class="red">
                   <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
@@ -42,45 +53,65 @@
               </div>
               <div class="row d-flex justify-content-end align-items-end">
                 <ng-template #otroBloque >
-                  <ng-container *ngIf="ev.dsHallazgo == '' || ev.dsHallazgo == null">
+                  <ng-container *ngIf="datosEvaluacionResultados?.prueba === ev.dsFaseEvaluacion">
                     <div class="col-md-12" [formGroup]="textAreaForm">
                       <h3 class="text-guin mb-0"> Alerta {{datosEvaluacionResultados?.prueba}} *</h3>
-                      <textarea class="form-control form-control-sm" id="capturaAlertas" 
+                      <input type="hidden" formControlName="id">
+                      <textarea 
+                        [readOnly]="isConfiguradaAlerta"
+                        id="dsHallazgo" 
                         name="dsHallazgo"
                         formControlName="dsHallazgo"
+                        class="form-control form-control-sm" 
+                        [class.is-invalid]="textAreaForm.get('dsHallazgo')?.invalid && (textAreaForm.get('dsHallazgo')?.dirty || textAreaForm.get('dsHallazgo')?.touched)"
+                        [class.is-valid]="textAreaForm.get('dsHallazgo')?.valid && (textAreaForm.get('dsHallazgo')?.dirty || textAreaForm.get('dsHallazgo')?.touched)"
                         rows="10" 
-                        [ngClass]="{'is-invalid': textAreaForm.get('dsHallazgo')?.invalid && textAreaForm.get('dsHallazgo')?.touched}"
-                        maxlength="2000">
+                        maxlength="4000">
                       </textarea>
+
+                      <!-- Mensajes de error -->
+                      <div class="invalid-feedback" 
+                          *ngIf="textAreaForm.get('dsHallazgo')?.invalid && (textAreaForm.get('dsHallazgo')?.dirty || textAreaForm.get('dsHallazgo')?.touched)">
+                        <small *ngIf="textAreaForm.get('dsHallazgo')?.errors?.['required']">
+                          La descripción del hallazgo es requerida
+                        </small>
+                        <small *ngIf="textAreaForm.get('dsHallazgo')?.errors?.['maxlength']">
+                          La descripción no puede exceder 4000 caracteres
+                        </small>
+                      </div>
+                      <!-- Contador de caracteres -->
+                      <div class="form-text">
+                        Caracteres: {{ textAreaForm.get('dsHallazgo')?.value?.length || 0 }}/4000
+                      </div>
                     </div>
                   </ng-container>
-                  
                 </ng-template>
               </div>
             </div>
-          </div>
-        <div *ngIf="tabActive.activo == true && tabActive.identificador == 'investigacion'">
+        </div>
+        <div *ngIf="activeTab === 'investigacion'">
           Contenido de investigacion
         </div>
-        <div *ngIf="tabActive.activo == true && tabActive.identificador == 'antecedentes'">
+        <div *ngIf="activeTab === 'antecedentes'">
           Contenido de antecedentes
         </div>
       </div>
-                <!-- botones -->
-      <div class="row d-flex justify-content-end align-items-end p-4">
-        <div class="col-md-3 d-flex justify-content-around align-items-center">
-          <button type="button" class="btn md-2 btn-primary" (click)="regresar()">
-            <i class="bi bi-arrow-left"></i> Regresar
-          </button>
-        </div>
-        <div class="col-md-3 d-flex justify-content-around align-items-center">
-          <button type="submit" class="btn btn-primary" (click)="guardarInfo()">
-            Guardar y Continuar
-          </button>
-        </div>
+      <!-- botones -->
+      <div class="d-flex justify-content-between align-items-center p-4 gap-5">
+        <button type="button" class="btn btn-secondary" (click)="regresar()">
+          <i class="bi bi-arrow-left"></i> Regresar
+        </button>
+
+        <button *ngIf="isConfiguradaAlerta == false" type="submit" class="btn btn-primary"
+                [disabled]="textAreaForm.invalid"
+                (click)="guardarInfo()">
+          <i class="bi bi-check-circle"></i> Guardar y Continuar
+        </button>
       </div>
     </div>
 
     <!-- modal de confirmacion -->
-<app-confirmacion #confirmDialog></app-confirmacion>
-</div>
+  <app-confirmacion #confirmDialog></app-confirmacion>
+  </div>
+</form>
+<app-notificacion></app-notificacion>

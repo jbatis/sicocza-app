@@ -73,8 +73,6 @@ export class CapturaInvestigacionComponent implements OnInit {
   public doConsultaRegistro(item: IInvestigacionesEvaluacionResumen) {
     let idSolicitudEvaluacion = item.idSolicitudEvaluacion;
     this.router.navigate(['/investigacion-antecedentes/antecedente-detail', idSolicitudEvaluacion]);
-
-
   }
 
 }

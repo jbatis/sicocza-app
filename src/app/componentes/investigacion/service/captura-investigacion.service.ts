@@ -42,9 +42,11 @@ export class CapturaInvestigacionService {
     return this.http.get<IInvestigacionAntecedentes>(apiUrl, { params });
   }
 
-  public verDocumento(idDocumento: number): void {
-    const url = `${this.apiUrlBase}/documentos/${idDocumento}/ver`;
-    window.open(url, '_blank');
+  public verDocumento(idDocumento: number): Observable<HttpResponse<Blob>> {
+      return this.http.get(`${this.apiUrlBase}/documentos/${idDocumento}/ver`, {
+        responseType: 'blob',
+        observe: 'response'
+      });
   }
 
 }

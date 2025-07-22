@@ -85,7 +85,6 @@ export class PruebasComponent implements OnInit {
   }
 
   public doSend(menu: any) {
-    console.log('doSend', menu);
     if (menu.tipo === 'turnar') {
       let path = `/evaluacion/turnado`;
       this.router.navigate([path]);
