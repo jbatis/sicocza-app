@@ -1,14 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { EvaluacionResultadosService } from '../../service/evaluacion-resultados.service';
-import { IDatosEvaluacionResultados } from './models/evaluacion-resultados.model';
+import { IDatosEvaluacionResultados, TipoCedulaProcesar } from './models/evaluacion-resultados.model';
 import { AlertaRiesgoComponent } from './alerta-riesgo/alerta-riesgo.component';
 import { TieneAccesoDirective } from '../../../commons/directives/tiene-acceso.directive';
 import { PerfilService } from '../../../../login/componentes/perfil.service';
+import { BusquedaCedulasComponent } from './capturaCedula/busqueda-cedulas/busqueda-cedulas.component';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-evaluacion-resultados',
-  imports: [CommonModule, AlertaRiesgoComponent, TieneAccesoDirective],
+  imports: [
+    CommonModule,
+    AlertaRiesgoComponent,
+    TieneAccesoDirective,
+    BusquedaCedulasComponent
+  ],
   templateUrl: './evaluacion-resultados.component.html',
   styleUrl: './evaluacion-resultados.component.css'
 })
@@ -17,7 +24,13 @@ export class EvaluacionResultadosComponent implements OnInit, OnDestroy {
   public activeTab = '';
   public datosEvaluacionResultados: IDatosEvaluacionResultados | null = null;
 
+  public capturaCedula: TipoCedulaProcesar = TipoCedulaProcesar.CAPTURA_CEDULA;
+  public cedulaSupervision: TipoCedulaProcesar = TipoCedulaProcesar.CEDULA_SUPERVISION;
+  public cedulaRevision: TipoCedulaProcesar = TipoCedulaProcesar.CEDULA_REVISION;
+
   private evaluacionResultadosService: EvaluacionResultadosService = inject(EvaluacionResultadosService);
+  private destroy$ = new Subject<void>();
+
 
   constructor(private perfilService: PerfilService) { }
 
@@ -26,8 +39,9 @@ export class EvaluacionResultadosComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.evaluacionResultadosService.notificaDatosEvaluacionResultados$.
-    subscribe(
+    this.evaluacionResultadosService.notificaDatosEvaluacionResultados$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(
       datos => {
         if (datos) { 
           this.datosEvaluacionResultados = datos;
@@ -44,8 +58,8 @@ export class EvaluacionResultadosComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    //Called once, before the instance is destroyed.
-    //Add 'implements OnDestroy' to the class.
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   public tabs = [
@@ -63,13 +77,13 @@ export class EvaluacionResultadosComponent implements OnInit, OnDestroy {
     },
     {
       id: 'revision',
-      label: 'Revisión',
+      label: 'Revisión de Cédula',
       icon: 'bi-search',
       accion: { componente: 'ALERTA_RIESGO', acciones: ['revision_cedula'] },
     },
     {
       id: 'supervision',
-      label: 'Supervisión',
+      label: 'Supervisión de Cédula',
       icon: 'bi-eye-fill',
       accion: { componente: 'ALERTA_RIESGO', acciones: ['supervision_cedula'] },
     },

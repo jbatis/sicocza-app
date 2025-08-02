@@ -17,6 +17,33 @@
                   </div>
               </div>
           </ng-container>
+
+          <!-- TURNAR A REVISIÓN DE EVALUACIÓN -->
+          <ng-container *ngSwitchCase="'turnar-revision-evaluacion'">
+              <div *tieneAccion="[{ componente: 'TURNADO_REVISION_EVALUACION', acciones: ['turnar', 'returnar'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }} para prueba {{ tipoPrueba.prueba }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
+
+          <!-- TURNAR A SUPERVISIÓN DE EVALUACIÓN -->
+          <ng-container *ngSwitchCase="'turnar-supervision-evaluacion'">
+              <div *tieneAccion="[{ componente: 'TURNADO_SUPERVISION_EVALUACION', acciones: ['turnar', 'returnar'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }} para prueba {{ tipoPrueba.prueba }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
+
           <!-- EVALUACIÓN -->
           <ng-container *ngSwitchCase="'evaluacion'">
               <div *tieneAccion="[{ componente: 'ALERTA_RIESGO', acciones: ['captura_alerta', 'captura_cedula', 'revision_cedula', 'supervision_cedula'] }]" class="col-md-4 mb-4">

@@ -1,0 +1,10 @@
+<div class="row d-flex justify-content-end align-items-end" *ngFor="let ev of hallazgos">
+    <div class="col-md-12 mt-3">
+        <h4 class="text-guin mb-0">{{ev.dsFaseEvaluacion}}</h4>
+        <hr class="red">
+        <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
+        rows="10" required maxlength="5000" disabled>{{ev.dsHallazgo}}
+        </textarea>
+    </div>
+</div>
+<app-notificacion></app-notificacion>

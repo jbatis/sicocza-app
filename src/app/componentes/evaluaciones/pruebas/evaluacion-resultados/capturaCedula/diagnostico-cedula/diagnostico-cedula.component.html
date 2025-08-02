@@ -1,0 +1,167 @@
+<div class="container-fluid">
+  <!-- Sección 1: Criterios y Hallazgos -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">
+        <i class="bi bi-clipboard-check me-2"></i>
+        Criterios y Hallazgos
+      </h5>
+    </div>
+    <div class="card-body">
+      <!-- Encabezados de columnas -->
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <span>Criterio General <span class="text-danger">*</span></span>
+        </div>
+        <div class="col-md-4">
+          <span>Criterio Específico <span class="text-danger">*</span></span>
+        </div>
+        <div class="col-md-3">
+          <span>Minuto de Hallazgo <span class="text-danger">*</span></span>
+        </div>
+        <div class="col-md-1">
+            <!-- Botón agregar criterio -->
+            <button 
+                type="button" 
+                class="btn btn-success"
+                (click)="agregarCriterio()">
+                <i class="bi bi-plus-circle me-1"></i>
+            </button>
+        </div>
+      </div>
+
+      <!-- Lista dinámica de criterios -->
+      <div *ngFor="let criterio of listaCriterios; let i = index" class="row mb-2 border-bottom pb-2">
+        <div class="col-md-4">
+          <select class="form-select" [(ngModel)]="criterio.criterioGeneral" required>
+            <option value="">Seleccione un criterio general</option>
+            <option *ngFor="let opcion of criteriosGenerales" [value]="opcion.value">
+              {{ opcion.label }}
+            </option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <select class="form-select" [(ngModel)]="criterio.criterioEspecifico" required>
+            <option value="">Seleccione un criterio específico</option>
+            <option *ngFor="let opcion of criteriosEspecificos" [value]="opcion.value">
+              {{ opcion.label }}
+            </option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <input 
+            type="text" 
+            class="form-control" 
+            placeholder="MM:SS"
+            pattern="^[0-5]?[0-9]:[0-5][0-9]$"
+            maxlength="5"
+            [(ngModel)]="criterio.minutoHallazgo"
+            (input)="formatearMinutos($event, i)"
+            required>
+        </div>
+        <div class="col-md-1">
+          <button 
+            type="button" 
+            class="btn btn-danger btn-sm"
+            (click)="eliminarCriterio(i)"
+            title="Eliminar criterio">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección 2: Recomendaciones -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">
+        <i class="bi bi-lightbulb me-2"></i>
+        Recomendaciones
+      </h5>
+    </div>
+    <div class="card-body">
+      <!-- Encabezado de columna -->
+      <div class="row mb-3">
+        <div class="col-md-11">
+          <span>Recomendación <span class="text-danger">*</span></span>
+        </div>
+        <div class="col-md-1">
+          <button 
+            type="button" 
+            class="btn btn-success"
+            (click)="agregarRecomendacion()">
+            <i class="bi bi-plus-circle me-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista dinámica de recomendaciones -->
+      <div *ngFor="let recomendacion of listaRecomendaciones; let i = index" class="row mb-2 border-bottom pb-2">
+        <div class="col-md-11">
+          <select class="form-select" [(ngModel)]="recomendacion.recomendacion" required>
+            <option value="">Seleccione una recomendación</option>
+            <option *ngFor="let opcion of recomendaciones" [value]="opcion.value">
+              {{ opcion.label }}
+            </option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <button 
+            type="button" 
+            class="btn btn-danger btn-sm"
+            (click)="eliminarRecomendacion(i)"
+            title="Eliminar recomendación">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección 3: Riesgo -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Riesgo
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <label for="riesgo">
+            <strong>Nivel de Riesgo <span class="text-danger">*</span></strong>
+          </label>
+          <select id="riesgo" class="form-select" [(ngModel)]="riesgoSeleccionado" required>
+            <option value="">Seleccione un nivel de riesgo</option>
+            <option *ngFor="let opcion of opcionesRiesgo" [value]="opcion.value">
+              {{ opcion.label }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones de acción -->
+  <div class="row">
+    <div class="col-12 d-flex justify-content-end gap-2">
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="limpiarFormulario()">
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Limpiar
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-primary"
+        (click)="guardarDiagnostico()"
+        [disabled]="!formularioValido()">
+        <i class="bi bi-save me-1"></i>
+        Guardar Diagnóstico
+      </button>
+    </div>
+  </div>
+</div>

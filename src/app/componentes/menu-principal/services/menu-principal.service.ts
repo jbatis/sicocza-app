@@ -14,8 +14,134 @@ export class MenuPrincipalService {
   private readonly perfilMenus = [
   {
     "id": "1",
-    "perfil": "AUTORIZADOR_EVALUACION",
-    "nombre": "Autorizador de Evaluación",
+    "perfil": "AUTORIZADOR_EVALUACION_MEDICA",
+    "nombre": "Autorizador de Evaluación Médica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
+              {
+                "nombre": "Médica",
+                "ruta": "/evaluacion/prueba/medica",
+                "icono": "bi bi-heart",
+                "opciones": [
+                  {
+                    "nombreOpcion": "TURNADO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "turnar"},
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_REVISION_EVALUACION",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_SUPERVISION_EVALUACION",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"},
+                      { "accion": "revision_cedula"},
+                      { "accion": "supervision_cedula" }
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "perfil": "AUTORIZADOR_EVALUACION_PSICOLOGICA",
+    "nombre": "Autorizador de Evaluación Psicológica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
+             {
+                "nombre": "Psicológica",
+                "ruta": "/evaluacion/prueba/psicologica",
+                "icono": "bi bi-pen",
+                "opciones": [
+                  {
+                    "nombreOpcion": "TURNADO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "turnar"},
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_REVISION_EVALUACION",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_SUPERVISION_EVALUACION",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"},
+                      { "accion": "revision_cedula"},
+                      { "accion": "supervision_cedula" }
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "perfil": "AUTORIZADOR_EVALUACION_PSICOTECNICA",
+    "nombre": "Autorizador de Evaluación Psicotécnica",
     "permisos": [
       {
         "modulos": [
@@ -35,24 +161,57 @@ export class MenuPrincipalService {
                       { "accion": "turnar"},
                       { "accion": "returnar"}
                     ]
-                  }
-                ]
-              },
-             {
-                "nombre": "Psicológica",
-                "ruta": "/evaluacion/prueba/psicologica",
-                "icono": "bi bi-pen",
-                "opciones": [
+                  },
                   {
-                    "nombreOpcion": "TURNADO",
+                    "nombreOpcion": "TURNADO_REVISION_EVALUACION",
                     "rutaOpcion": "/evaluaciones/turnado/turnar",
                     "acciones": [
-                      { "accion": "turnar"},
                       { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_SUPERVISION_EVALUACION",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"},
+                      { "accion": "revision_cedula"},
+                      { "accion": "supervision_cedula" }
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "perfil": "AUTORIZADOR_EVALUACION_SOCIOECONOMICA",
+    "nombre": "Autorizador de Evaluación Socioeconómica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
               {
                 "nombre": "Socioeconómica",
                 "ruta": "/evaluacion/prueba/socioeconomica",
@@ -65,9 +224,57 @@ export class MenuPrincipalService {
                       { "accion": "turnar"},
                       { "accion": "returnar"}
                     ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_REVISION_EVALUACION",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_SUPERVISION_EVALUACION",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"},
+                      { "accion": "revision_cedula"},
+                      { "accion": "supervision_cedula" }
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
+                    ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "perfil": "AUTORIZADOR_EVALUACION_TOXICOLOGICA",
+    "nombre": "Autorizador de Evaluación Toxicológica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
               {
                 "nombre": "Toxicológica",
                 "ruta": "/evaluacion/prueba/toxicologica",
@@ -80,20 +287,36 @@ export class MenuPrincipalService {
                       { "accion": "turnar"},
                       { "accion": "returnar"}
                     ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Médica",
-                "ruta": "/evaluacion/prueba/medica",
-                "icono": "bi bi-heart",
-                "opciones": [
+                  },
                   {
-                    "nombreOpcion": "TURNADO",
+                    "nombreOpcion": "TURNADO_REVISION_EVALUACION",
                     "rutaOpcion": "/evaluaciones/turnado/turnar",
                     "acciones": [
-                      { "accion": "turnar"},
                       { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_SUPERVISION_EVALUACION",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "returnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"},
+                      { "accion": "revision_cedula"},
+                      { "accion": "supervision_cedula" }
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
                     ]
                   }
                 ]
@@ -105,7 +328,7 @@ export class MenuPrincipalService {
     ]
   },
   {
-    "id": "2",
+    "id": "6",
     "perfil": "PROGRAMADOR",
     "nombre": "Programador",
     "permisos": [
@@ -155,7 +378,7 @@ export class MenuPrincipalService {
     ]
   },
   {
-    "id": "3",
+    "id": "7",
     "perfil": "VALIDADOR_PROCESO",
     "nombre": "Validador del Proceso",
     "permisos": [
@@ -226,7 +449,7 @@ export class MenuPrincipalService {
     ]
   },
   {
-    "id": "4",
+    "id": "8",
     "perfil": "COORDINADOR",
     "nombre": "Coordinador",
     "permisos": [
@@ -392,22 +615,6 @@ export class MenuPrincipalService {
                     ]
                   }
                 ]
-              },
-              {
-                "nombre": "Reimpresión de cédulas",
-                "ruta": "/integracion/reimpresion-cedulas",
-                "icono": "bi bi-file-earmark-pdf",
-                "opciones": [
-                  {
-                    "nombreOpcion": "VALIDACION_INTEGRACION",
-                    "rutaOpcion": "/integracion/validacion",
-                    "acciones": [
-                      { "accion": "elaboracion" },
-                      { "accion": "revision" },
-                      { "accion": "autorizacion" }
-                    ]
-                  }
-                ]
               }
             ]
           }
@@ -416,7 +623,7 @@ export class MenuPrincipalService {
     ]
   },
   {
-    "id": "5",
+    "id": "9",
     "perfil": "AUTORIZADOR_PROGRAMACION",
     "nombre": "Administrador de Programación",
     "permisos": [
@@ -500,7 +707,7 @@ export class MenuPrincipalService {
     ]
   },
   {
-    "id": "6",
+    "id": "10",
     "perfil": "SUPERVISOR_INVESTIGACION",
     "nombre": "Supervisor de Investigación",
     "permisos": [
@@ -545,7 +752,7 @@ export class MenuPrincipalService {
     ]
   },
   {
-    "id": "7",
+    "id": "11",
     "perfil": "INVESTIGADOR",
     "nombre": "Investigador",
     "permisos": [
@@ -576,94 +783,7 @@ export class MenuPrincipalService {
     ]
   },
   {
-    "id": "8",
-    "perfil": "SUPERVISOR_EVALUACION",
-    "nombre": "Supervisor de Evaluación",
-    "permisos": [
-      {
-        "modulos": [
-          {
-            "modulo": "EVALUACIONES",
-            "alias": "Evaluaciones",
-            "subModulos": [
-              {
-                "nombre": "Psicotécnica",
-                "ruta": "/evaluacion/prueba/psicotecnica",
-                "icono": "bi bi-chat-dots",
-                "opciones": [
-                  {
-                    "nombreOpcion": "TURNADO",
-                    "rutaOpcion": "/evaluacion/turnado",
-                    "acciones": [
-                      { "accion": "turnar"}
-                    ]
-                  }
-                ]
-              },
-             {
-                "nombre": "Psicológica",
-                "ruta": "/evaluacion/prueba/psicologica",
-                "icono": "bi bi-pen",
-                "opciones": [
-                  {
-                    "nombreOpcion": "TURNADO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "turnar"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Socioeconómica",
-                "ruta": "/evaluacion/prueba/socioeconomica",
-                "icono": "bi bi-clipboard2-check",
-                "opciones": [
-                  {
-                    "nombreOpcion": "TURNADO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "turnar"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Toxicológica",
-                "ruta": "/evaluacion/prueba/toxicologica",
-                "icono": "bi bi-capsule",
-                "opciones": [
-                  {
-                    "nombreOpcion": "TURNADO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "turnar"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Médica",
-                "ruta": "/evaluacion/prueba/medica",
-                "icono": "bi bi-heart",
-                "opciones": [
-                  {
-                    "nombreOpcion": "TURNADO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "turnar"}
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "9",
+    "id": "12",
     "perfil": "SUPERVISOR_PROGRAMACION",
     "nombre": "Supervisor de Programación",
     "permisos": [
@@ -712,8 +832,47 @@ export class MenuPrincipalService {
     ]
   },
   {
-    "id": "10",
-    "perfil": "EVALUADOR_PRUEBA_EVALUACION",
+    "id": "13",
+    "perfil": "EVALUADOR_MEDICO",
+    "nombre": "Evaluador de Prueba Médica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
+              {
+                "nombre": "Médica",
+                "ruta": "/evaluacion/prueba/medica",
+                "icono": "bi bi-heart",
+                "opciones": [
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "perfil": "EVALUADOR_PSICOLOGICO",
     "nombre": "Evaluador de Prueba de Evaluación",
     "permisos": [
       {
@@ -722,98 +881,10 @@ export class MenuPrincipalService {
             "modulo": "EVALUACIONES",
             "alias": "Evaluaciones",
             "subModulos": [
-              {
-                "nombre": "Psicotécnica",
-                "ruta": "/evaluacion/prueba/psicotecnica",
-                "icono": "bi bi-chat-dots",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluacion/turnado",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
              {
                 "nombre": "Psicológica",
                 "ruta": "/evaluacion/prueba/psicologica",
                 "icono": "bi bi-pen",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Socioeconómica",
-                "ruta": "/evaluacion/prueba/socioeconomica",
-                "icono": "bi bi-clipboard2-check",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Toxicológica",
-                "ruta": "/evaluacion/prueba/toxicologica",
-                "icono": "bi bi-capsule",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Médica",
-                "ruta": "/evaluacion/prueba/medica",
-                "icono": "bi bi-heart",
                 "opciones": [
                   {
                     "nombreOpcion": "ALERTA_RIESGO",
@@ -839,9 +910,9 @@ export class MenuPrincipalService {
     ]
   },
   {
-    "id": "11",
-    "perfil": "REVISOR_PRUEBA_EVALUACION",
-    "nombre": "Revisor de Prueba de Evaluación",
+    "id": "15",
+    "perfil": "EVALUADOR_PSICOTECNICO",
+    "nombre": "Evaluador de Prueba Psicotécnica",
     "permisos": [
       {
         "modulos": [
@@ -859,100 +930,7 @@ export class MenuPrincipalService {
                     "rutaOpcion": "/evaluacion/turnado",
                     "acciones": [
                       { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"},
-                      { "accion": "revision_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
-             {
-                "nombre": "Psicológica",
-                "ruta": "/evaluacion/prueba/psicologica",
-                "icono": "bi bi-pen",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"},
-                      { "accion": "revision_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Socioeconómica",
-                "ruta": "/evaluacion/prueba/socioeconomica",
-                "icono": "bi bi-clipboard2-check",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"},
-                      { "accion": "revision_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Toxicológica",
-                "ruta": "/evaluacion/prueba/toxicologica",
-                "icono": "bi bi-capsule",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"},
-                      { "accion": "revision_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Médica",
-                "ruta": "/evaluacion/prueba/medica",
-                "icono": "bi bi-heart",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"},
-                      { "accion": "revision_cedula"}
+                      { "accion": "captura_cedula"}
                     ]
                   },
                   {
@@ -970,11 +948,232 @@ export class MenuPrincipalService {
       }
     ]
   },
-
   {
-    "id": "12",
-    "perfil": "AUTORIZADOR_PRUEBA_EVALUACION",
-    "nombre": "Autorizador de Prueba de Evaluación",
+    "id": "16",
+    "perfil": "EVALUADOR_SOCIOECONOMICO",
+    "nombre": "Evaluador de Prueba Socioeconómica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
+              {
+                "nombre": "Socioeconómica",
+                "ruta": "/evaluacion/prueba/socioeconomica",
+                "icono": "bi bi-clipboard2-check",
+                "opciones": [
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "perfil": "EVALUADOR_TOXICOLOGICO",
+    "nombre": "Evaluador de Prueba Toxicológica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
+              {
+                "nombre": "Toxicológica",
+                "ruta": "/evaluacion/prueba/toxicologica",
+                "icono": "bi bi-capsule",
+                "opciones": [
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "perfil": "REVISOR_EVALUACION_TOXICOLOGICA",
+    "nombre": "Revisor de Prueba Toxicológica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
+              {
+                "nombre": "Toxicológica",
+                "ruta": "/evaluacion/prueba/toxicologica",
+                "icono": "bi bi-capsule",
+                "opciones": [
+                  {
+                    "nombreOpcion": "TURNADO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "turnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"},
+                      { "accion": "revision_cedula"},
+                      { "accion": "supervision_cedula"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "perfil": "REVISOR_EVALUACION_MEDICA",
+    "nombre": "Revisor de Prueba Médica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
+              {
+                "nombre": "Médica",
+                "ruta": "/evaluacion/prueba/medica",
+                "icono": "bi bi-heart",
+                "opciones": [
+                  {
+                    "nombreOpcion": "TURNADO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "turnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"},
+                      { "accion": "revision_cedula"},
+                      { "accion": "supervision_cedula"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "perfil": "REVISOR_EVALUACION_PSICOLOGICA",
+    "nombre": "Revisor de Prueba Psicológica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
+              {
+                "nombre": "Psicológica",
+                "ruta": "/evaluacion/prueba/psicologica",
+                "icono": "bi bi-pen",
+                "opciones": [
+                  {
+                    "nombreOpcion": "TURNADO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "turnar"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "ALERTA_RIESGO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "captura_alerta"},
+                      { "accion": "captura_cedula"},
+                      { "accion": "revision_cedula"},
+                      { "accion": "supervision_cedula"}
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "CONSULTAR_CEDULAS",
+                    "rutaOpcion": "/",
+                    "acciones": [
+                      { "accion": "consultar_cedulas"}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "perfil": "REVISOR_EVALUACION_PSICOTECNICA",
+    "nombre": "Revisor de Prueba Psicotécnica",
     "permisos": [
       {
         "modulos": [
@@ -987,6 +1186,13 @@ export class MenuPrincipalService {
                 "ruta": "/evaluacion/prueba/psicotecnica",
                 "icono": "bi bi-chat-dots",
                 "opciones": [
+                  {
+                    "nombreOpcion": "TURNADO",
+                    "rutaOpcion": "/evaluaciones/turnado/turnar",
+                    "acciones": [
+                      { "accion": "turnar"}
+                    ]
+                  },
                   {
                     "nombreOpcion": "ALERTA_RIESGO",
                     "rutaOpcion": "/evaluacion/turnado",
@@ -1005,84 +1211,36 @@ export class MenuPrincipalService {
                     ]
                   }
                 ]
-              },
-             {
-                "nombre": "Psicológica",
-                "ruta": "/evaluacion/prueba/psicologica",
-                "icono": "bi bi-pen",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"},
-                      { "accion": "revision_cedula"},
-                      { "accion": "supervision_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "perfil": "REVISOR_EVALUACION_SOCIOECONOMICA",
+    "nombre": "Revisor de Prueba Socioeconómica",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "EVALUACIONES",
+            "alias": "Evaluaciones",
+            "subModulos": [
               {
                 "nombre": "Socioeconómica",
                 "ruta": "/evaluacion/prueba/socioeconomica",
                 "icono": "bi bi-clipboard2-check",
                 "opciones": [
                   {
-                    "nombreOpcion": "ALERTA_RIESGO",
+                    "nombreOpcion": "TURNADO",
                     "rutaOpcion": "/evaluaciones/turnado/turnar",
                     "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"},
-                      { "accion": "revision_cedula"},
-                      { "accion": "supervision_cedula"}
+                      { "accion": "turnar"}
                     ]
                   },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Toxicológica",
-                "ruta": "/evaluacion/prueba/toxicologica",
-                "icono": "bi bi-capsule",
-                "opciones": [
-                  {
-                    "nombreOpcion": "ALERTA_RIESGO",
-                    "rutaOpcion": "/evaluaciones/turnado/turnar",
-                    "acciones": [
-                      { "accion": "captura_alerta"},
-                      { "accion": "captura_cedula"},
-                      { "accion": "revision_cedula"},
-                      { "accion": "supervision_cedula"}
-                    ]
-                  },
-                  {
-                    "nombreOpcion": "CONSULTAR_CEDULAS",
-                    "rutaOpcion": "/",
-                    "acciones": [
-                      { "accion": "consultar_cedulas"}
-                    ]
-                  }
-                ]
-              },
-              {
-                "nombre": "Médica",
-                "ruta": "/evaluacion/prueba/medica",
-                "icono": "bi bi-heart",
-                "opciones": [
                   {
                     "nombreOpcion": "ALERTA_RIESGO",
                     "rutaOpcion": "/evaluaciones/turnado/turnar",
@@ -1108,7 +1266,6 @@ export class MenuPrincipalService {
       }
     ]
   }
-
 ]
 
   protected readonly http = inject(HttpClient);

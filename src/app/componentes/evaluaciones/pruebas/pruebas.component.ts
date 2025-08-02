@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TurnadoShareDataService } from './turnado/turnado.share.data.service';
 import { FaseEvaluacionService } from '../service/fase-evaluacion.service';
 import { EvaluacionResultadosService } from '../service/evaluacion-resultados.service';
 import { TieneAccesoDirective } from '../../commons/directives/tiene-acceso.directive';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-pruebas-evaluacion',
@@ -12,10 +13,11 @@ import { TieneAccesoDirective } from '../../commons/directives/tiene-acceso.dire
   templateUrl: './pruebas.component.html',
   styleUrl: './pruebas.component.css'
 })
-export class PruebasComponent implements OnInit {
+export class PruebasComponent implements OnInit, OnDestroy {
 
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private destroy$ = new Subject<void>();
 
   public tipoPrueba: any | null = '';
 
@@ -23,6 +25,8 @@ export class PruebasComponent implements OnInit {
     { tipo:'turnar', titulo: 'Turnado', subtitulo: 'Módulo que permite turnar.', imagen: '/turnar.jpg' },
     { tipo:'evaluacion', titulo: 'Evaluación de Resultados', subtitulo: 'Módulo que permite realizar la evaluación de Resultados.', imagen: '/prueba-socioeconomica.jpg' },
     { tipo:'impresionCedulas', titulo: 'Impresión de Cedulas', subtitulo: 'Módulo que permite realizar la impresión de Cedulas.', imagen: '/impresionCedulas.jpg' },
+    { tipo:'turnar-revision-evaluacion', titulo: 'Returnar a Revisión de Evaluación', subtitulo: 'Módulo que permite turnar a revisión de evaluación.', imagen: '/turnado-revision.jpg' },
+    { tipo:'turnar-supervision-evaluacion', titulo: 'Returnar a Supervisión de Evaluación', subtitulo: 'Módulo que permite turnar a supervisión de evaluación.', imagen: '/turnado-supervision.jpg' },
   ];
 
     constructor(
@@ -32,7 +36,9 @@ export class PruebasComponent implements OnInit {
 
   ngOnInit(): void {
     // Aquí puedes realizar cualquier inicialización adicional si es necesario
-    this.route.paramMap.subscribe(params => {
+    this.route.paramMap
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(params => {
       this.tipoPrueba = this.doParseTipoPrueba(params.get('tipoPrueba'));
       this.turnadoShareDataService.prueba = this.tipoPrueba.prueba;
       this.evaluacionResultadosService.setDatosEvaluacionResultados({
@@ -94,7 +100,19 @@ export class PruebasComponent implements OnInit {
     } else if (menu.tipo === 'impresionCedulas') {
       let path = ``;
       this.router.navigate([path]);
+    } else if (menu.tipo === 'turnar-revision-evaluacion') {
+      let path = `/evaluacion/turnado-revision-evaluacion`;
+      this.router.navigate([path]);
+    } else if (menu.tipo === 'turnar-supervision-evaluacion') {
+      let path = `/evaluacion/turnado-supervision-evaluacion`;
+      this.router.navigate([path]);
     }
+
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
 }

@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 import { DatosCandidatoFormComponent } from '../genericos-component/datos-candidato-form/datos-candidato-form.component';
 import { FechaHoraNivelComponent } from "../genericos-component/fecha-hora-nivel/fecha-hora-nivel.component";
 import { AlertaRiesgoPruebaService } from '../../../../investigacion/service/alerta-riesgo-prueba.service';
-import { AlertaRiesgoPruebaRecord, FaseEvaluacionDetalleRecord, IAlertaRiesgoPrueba } from '../../../../commons/models/alerta-riesgo.model';
+import { FaseEvaluacionDetalleRecord, IAlertaRiesgoPrueba } from '../../../../commons/models/alerta-riesgo.model';
 import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
 import { DetalleCapturaInvestigacionComponent } from '../../../../investigacion/detalle-captura-investigacion/detalle-captura-investigacion.component';
 
@@ -227,7 +227,7 @@ export class CapturarAlertasRiesgoComponent implements OnInit, OnDestroy {
         isConfigurado: alerta.isConfigurado || false
       }));
       // Permite identificar la alerta actual en el formulario, con la finalidad de editarla si es necesario.
-      const hallazgoActual = this.hallazgos.find(h => h.dsFaseEvaluacion === this.datosEvaluacionResultados?.prueba);
+      const hallazgoActual = this.hallazgos.find(h => h.id === this.datosEvaluacionResultados?.idTipoPrueba);
       if (hallazgoActual) {
         this.textAreaForm.patchValue({
           id: hallazgoActual.id,

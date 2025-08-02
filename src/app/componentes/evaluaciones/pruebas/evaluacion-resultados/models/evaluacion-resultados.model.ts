@@ -17,3 +17,9 @@ export interface HallazgosAreasModel {
   dsHallazgo: string | null;
   isConfigurado?: boolean;
 }
+
+export enum TipoCedulaProcesar {
+  CAPTURA_CEDULA = 'CAPTURA_CEDULA',
+  CEDULA_SUPERVISION = 'CEDULA_SUPERVISION',
+  CEDULA_REVISION = 'CEDULA_REVISION'
+}

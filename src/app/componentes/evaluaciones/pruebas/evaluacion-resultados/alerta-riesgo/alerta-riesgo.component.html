@@ -10,16 +10,10 @@
         <input type="text" id="nombre" [(ngModel)]="filtroNombre" class="form-control" placeholder="Buscar por Nombre">
       </div>
     <div class="col-md-3">
-      <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i class=""></i> Buscar</button>
+      <button style="width: auto; text-align: right;" class="btn btn-primary me-2" (click)="exportarExcel()"><i class=""></i> Buscar</button>
     </div>
   </div>
 
-<div class="row d-flex justify-content-end align-items-end">
-  <div class="col-md-6 d-flex justify-content-end align-items-end">
-    <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i class="bi bi-cloud-download-fill"></i> Descargar</button>
-    <button style="width: auto;" class="btn btn-primary" (click)="doAsignaEvaluador()"><i class="bi bi-person-lines-fill"></i> Asignar Evaluador</button>
-  </div>
-</div>
   <div class="scroll-container p-3">
     <!-- Tabla con paginación -->
     <div class="table-responsive">

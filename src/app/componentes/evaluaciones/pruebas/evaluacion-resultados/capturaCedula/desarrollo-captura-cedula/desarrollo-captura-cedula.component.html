@@ -1,0 +1,71 @@
+<!-- Acordeón con 4 elementos -->
+<div class="accordion" id="accordionDesarrolloCaptura">
+  <!-- 1. Alerta de Riesgo -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingAlerta">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#collapseAlerta" aria-expanded="true" aria-controls="collapseAlerta">
+        <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+        Alerta de Riesgo
+      </button>
+    </h2>
+    <div id="collapseAlerta" class="accordion-collapse collapse show" 
+         aria-labelledby="headingAlerta" data-bs-parent="#accordionDesarrolloCaptura">
+      <div class="accordion-body">
+        <app-consulta-alerta-riesgo></app-consulta-alerta-riesgo>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Datos Obtenidos en la Evaluación -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingDatos">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#collapseDatos" aria-expanded="false" aria-controls="collapseDatos">
+        <i class="bi bi-clipboard-data text-info me-2"></i>
+        Datos Obtenidos en la Evaluación
+      </button>
+    </h2>
+    <div id="collapseDatos" class="accordion-collapse collapse" 
+         aria-labelledby="headingDatos" data-bs-parent="#accordionDesarrolloCaptura">
+      <div class="accordion-body">
+        <p class="text-muted">Contenido para la sección de Datos Obtenidos en la Evaluación.</p>
+        <!-- Aquí agregar el contenido específico para Datos Obtenidos -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Informe Prueba -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingInforme">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#collapseInforme" aria-expanded="false" aria-controls="collapseInforme">
+        <i class="bi bi-file-earmark-text text-primary me-2"></i>
+        Informe Prueba
+      </button>
+    </h2>
+    <div id="collapseInforme" class="accordion-collapse collapse" 
+         aria-labelledby="headingInforme" data-bs-parent="#accordionDesarrolloCaptura">
+      <div class="accordion-body">
+        <app-informe-prueba></app-informe-prueba>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Diagnóstico -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingDiagnostico">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#collapseDiagnostico" aria-expanded="false" aria-controls="collapseDiagnostico">
+        <i class="bi bi bi-bookmark-star-fill me-2"></i>
+        Diagnóstico
+      </button>
+    </h2>
+    <div id="collapseDiagnostico" class="accordion-collapse collapse" 
+         aria-labelledby="headingDiagnostico" data-bs-parent="#accordionDesarrolloCaptura">
+      <div class="accordion-body">
+        <app-diagnostico-cedula></app-diagnostico-cedula>
+      </div>
+    </div>
+  </div>
+</div>

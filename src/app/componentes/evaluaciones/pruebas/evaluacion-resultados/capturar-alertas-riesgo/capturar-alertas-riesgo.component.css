@@ -1,6 +1,5 @@
 .nav-tabs {
-    border-bottom: none;
-    background-color: #ffffff;
+    background-color: #e9e6e6;
 }
   
 .nav-tabs .nav-link {
@@ -10,7 +9,6 @@
   border-bottom: 3px solid transparent;
   font-weight: 500;
   transition: all 0.3s ease;
-  padding: 0.75rem 1rem;
   border-radius: 0.5rem 0.5rem 0 0;
 }
   
@@ -23,6 +21,5 @@
   background-color: #611232;
   color: #ffffff;
   font-weight: 700;
-  border-bottom: 3px solid #611232;
+  border-bottom: 2px solid #611232;
 }
-  

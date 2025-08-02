@@ -43,7 +43,7 @@
         <div *ngIf="activeTab === 'riesgo'"><!-- && tabActive.identificador == 'riesgo'" -->
             <div class="row" *ngFor="let ev of hallazgos">
               <div class="col-md-12 mt-3">
-                <ng-container *ngIf="datosEvaluacionResultados?.prueba !== ev.dsFaseEvaluacion; else otroBloque">
+                <ng-container *ngIf="datosEvaluacionResultados?.idTipoPrueba !== ev.id; else otroBloque">
                   <h4 class="text-guin mb-0">{{ev.dsFaseEvaluacion}}</h4>
                   <hr class="red">
                   <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
@@ -53,7 +53,7 @@
               </div>
               <div class="row d-flex justify-content-end align-items-end">
                 <ng-template #otroBloque >
-                  <ng-container *ngIf="datosEvaluacionResultados?.prueba === ev.dsFaseEvaluacion">
+                  <ng-container *ngIf="datosEvaluacionResultados?.idTipoPrueba === ev.id">
                     <div class="col-md-12" [formGroup]="textAreaForm">
                       <h3 class="text-guin mb-0"> Alerta {{datosEvaluacionResultados?.prueba}} *</h3>
                       <input type="hidden" formControlName="id">
