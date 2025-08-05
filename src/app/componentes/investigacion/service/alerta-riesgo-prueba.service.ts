@@ -46,8 +46,8 @@ export class AlertaRiesgoPruebaService {
   }
 
   // GET /detalle-fases?faseEvaluacion=...
-  public getFasesEvaluacionDetallePorFaseYEvaluador(faseEvaluacion: string): Observable<FaseEvaluacionDetalleRecord[]> {
-    const params = new HttpParams().set('faseEvaluacion', faseEvaluacion);
+  public getFasesEvaluacionDetallePorFaseYEvaluador(idTipoPrueba: number): Observable<FaseEvaluacionDetalleRecord[]> {
+    const params = new HttpParams().set('idTipoPrueba', idTipoPrueba);
     return this.http.get<FaseEvaluacionDetalleRecord[]>(`${this.apiUrlBase}/detalle-fases`, { params });
   }
 

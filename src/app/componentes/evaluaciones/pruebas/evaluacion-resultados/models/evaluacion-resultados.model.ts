@@ -1,6 +1,9 @@
+import { FaseEvaluacionEnum } from "../../../../commons/enums/fase-evaluacion.enum";
+
 export interface IDatosEvaluacionResultados {
   idTipoPrueba: number,
-  prueba: string
+  aliasPrueba: string,
+  faseEvaluacion: FaseEvaluacionEnum
 }
 
 export interface NivelFechaHoraModel {

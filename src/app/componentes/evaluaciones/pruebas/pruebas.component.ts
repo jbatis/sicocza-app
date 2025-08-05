@@ -6,6 +6,8 @@ import { FaseEvaluacionService } from '../service/fase-evaluacion.service';
 import { EvaluacionResultadosService } from '../service/evaluacion-resultados.service';
 import { TieneAccesoDirective } from '../../commons/directives/tiene-acceso.directive';
 import { Subject, takeUntil } from 'rxjs';
+import { IDatosEvaluacionResultados } from './evaluacion-resultados/models/evaluacion-resultados.model';
+import { FaseEvaluacionEnum } from '../../commons/enums/fase-evaluacion.enum';
 
 @Component({
   selector: 'app-pruebas-evaluacion',
@@ -19,7 +21,7 @@ export class PruebasComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private destroy$ = new Subject<void>();
 
-  public tipoPrueba: any | null = '';
+  public tipoPrueba: IDatosEvaluacionResultados | null = null;
 
   public tipoMenu = [
     { tipo:'turnar', titulo: 'Turnado', subtitulo: 'Módulo que permite turnar.', imagen: '/turnar.jpg' },
@@ -40,10 +42,11 @@ export class PruebasComponent implements OnInit, OnDestroy {
     .pipe(takeUntil(this.destroy$))
     .subscribe(params => {
       this.tipoPrueba = this.doParseTipoPrueba(params.get('tipoPrueba'));
-      this.turnadoShareDataService.prueba = this.tipoPrueba.prueba;
+      this.turnadoShareDataService.prueba = this.tipoPrueba.aliasPrueba;
       this.evaluacionResultadosService.setDatosEvaluacionResultados({
         idTipoPrueba: this.tipoPrueba.idTipoPrueba,
-        prueba: this.tipoPrueba.prueba
+        aliasPrueba: this.tipoPrueba.aliasPrueba,
+        faseEvaluacion: this.tipoPrueba.faseEvaluacion
       });
       this.turnadoShareDataService.idTipoPrueba = this.tipoPrueba.idTipoPrueba;
       this.faseEvaluacionService.doNotificaDistribucionPruebasTurnadas({
@@ -62,30 +65,36 @@ export class PruebasComponent implements OnInit, OnDestroy {
    * @param tipoPrueba Tipo de prueba a parsear.
    * @returns Objeto con id y nombre de la prueba.
    */
-  private doParseTipoPrueba(tipoPrueba: string | null): ({} & { idTipoPrueba: number, prueba: string }) {
-    let prueba = {
+  private doParseTipoPrueba(tipoPrueba: string | null): IDatosEvaluacionResultados {
+    let prueba: IDatosEvaluacionResultados = {
       idTipoPrueba: 0,
-      prueba: ''
+      aliasPrueba: '',
+      faseEvaluacion: null as any
     }
     if (tipoPrueba === 'psicotecnica') {
-      prueba.prueba = 'Psicotécnica';
+      prueba.aliasPrueba = 'Psicotécnica';
       prueba.idTipoPrueba = 1;
+      prueba.faseEvaluacion = FaseEvaluacionEnum.PSICOTECNICA;
     }
     if (tipoPrueba === 'psicologica') {
-      prueba.prueba = 'Psicológica';
+      prueba.aliasPrueba = 'Psicológica';
       prueba.idTipoPrueba = 2;
+      prueba.faseEvaluacion = FaseEvaluacionEnum.PSICOLOGICA;
     }
     if (tipoPrueba === 'socioeconomica') {
-      prueba.prueba = 'Socioeconómica';
+      prueba.aliasPrueba = 'Socioeconómica';
       prueba.idTipoPrueba = 3;
+      prueba.faseEvaluacion = FaseEvaluacionEnum.SOCIOECONOMICA;
     }
     if (tipoPrueba === 'toxicologica') {
-      prueba.prueba = 'Toxicológica';
+      prueba.aliasPrueba = 'Toxicológica';
       prueba.idTipoPrueba = 4;
+      prueba.faseEvaluacion = FaseEvaluacionEnum.TOXICOLOGICA;
     }
     if (tipoPrueba === 'medica') {
-      prueba.prueba = 'Médica';
+      prueba.aliasPrueba = 'Médica';
       prueba.idTipoPrueba = 5;
+      prueba.faseEvaluacion = FaseEvaluacionEnum.MEDICA;
     }
     return prueba;
   }

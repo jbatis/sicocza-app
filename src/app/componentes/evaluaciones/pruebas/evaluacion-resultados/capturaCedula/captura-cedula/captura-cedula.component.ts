@@ -89,7 +89,7 @@ export class CapturaCedulaComponent implements OnInit, OnDestroy {
     if (datos) {
       this.datosEvaluacionResultados = datos;
       if (this.datosEvaluacionResultados) {
-        this.datosEvaluacionResultados.prueba = this.datosEvaluacionResultados.prueba?.toUpperCase() || '';
+        this.datosEvaluacionResultados.aliasPrueba = this.datosEvaluacionResultados.aliasPrueba?.toUpperCase() || '';
       }
     }
   }

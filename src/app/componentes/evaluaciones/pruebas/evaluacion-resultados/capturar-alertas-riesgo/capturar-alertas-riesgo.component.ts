@@ -206,7 +206,7 @@ export class CapturarAlertasRiesgoComponent implements OnInit, OnDestroy {
     if (datos) {
       this.datosEvaluacionResultados = datos;
       if (this.datosEvaluacionResultados) {
-        this.datosEvaluacionResultados.prueba = this.datosEvaluacionResultados.prueba?.toUpperCase() || '';
+        this.datosEvaluacionResultados.aliasPrueba = this.datosEvaluacionResultados.aliasPrueba?.toUpperCase() || '';
       }
     }
   }
@@ -227,7 +227,7 @@ export class CapturarAlertasRiesgoComponent implements OnInit, OnDestroy {
         isConfigurado: alerta.isConfigurado || false
       }));
       // Permite identificar la alerta actual en el formulario, con la finalidad de editarla si es necesario.
-      const hallazgoActual = this.hallazgos.find(h => h.id === this.datosEvaluacionResultados?.idTipoPrueba);
+      const hallazgoActual = this.hallazgos.find(h => h.dsFaseEvaluacion === this.datosEvaluacionResultados?.faseEvaluacion);
       if (hallazgoActual) {
         this.textAreaForm.patchValue({
           id: hallazgoActual.id,

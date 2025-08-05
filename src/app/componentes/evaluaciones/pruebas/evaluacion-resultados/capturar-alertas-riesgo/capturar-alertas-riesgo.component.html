@@ -2,7 +2,7 @@
   <div class="">
   <!-- style="border: solid blueviolet;"> -->
     <div class=""> 
-        <h3 class="text-guin mb-0"> Alertas de Riesgo para la Evaluación {{datosEvaluacionResultados?.prueba}}</h3>
+        <h3 class="text-guin mb-0"> Alertas de Riesgo para la Evaluación {{datosEvaluacionResultados?.aliasPrueba}}</h3>
         <hr class="red">
         <p>Para concluir la asignación del evaluado, es necesario que proporcione la alerta de riesgo de la evaluación </p>
     </div>
@@ -43,7 +43,7 @@
         <div *ngIf="activeTab === 'riesgo'"><!-- && tabActive.identificador == 'riesgo'" -->
             <div class="row" *ngFor="let ev of hallazgos">
               <div class="col-md-12 mt-3">
-                <ng-container *ngIf="datosEvaluacionResultados?.idTipoPrueba !== ev.id; else otroBloque">
+                <ng-container *ngIf="datosEvaluacionResultados?.faseEvaluacion !== ev.dsFaseEvaluacion; else otroBloque">
                   <h4 class="text-guin mb-0">{{ev.dsFaseEvaluacion}}</h4>
                   <hr class="red">
                   <textarea class="form-control form-control-sm" id="detalleHallazgos" name="detalleHallazgosTextArea"
@@ -53,9 +53,9 @@
               </div>
               <div class="row d-flex justify-content-end align-items-end">
                 <ng-template #otroBloque >
-                  <ng-container *ngIf="datosEvaluacionResultados?.idTipoPrueba === ev.id">
+                  <ng-container *ngIf="datosEvaluacionResultados?.faseEvaluacion === ev.dsFaseEvaluacion">
                     <div class="col-md-12" [formGroup]="textAreaForm">
-                      <h3 class="text-guin mb-0"> Alerta {{datosEvaluacionResultados?.prueba}} *</h3>
+                      <h3 class="text-guin mb-0"> Alerta {{datosEvaluacionResultados?.aliasPrueba}} *</h3>
                       <input type="hidden" formControlName="id">
                       <textarea 
                         [readOnly]="isConfiguradaAlerta"

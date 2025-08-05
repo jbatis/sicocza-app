@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { FaseEvaluacionDetalleRecord } from '../../../../commons/models/alerta-riesgo.model';
 import { AlertaRiesgoPruebaService } from '../../../../investigacion/service/alerta-riesgo-prueba.service';
 import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
+import { IDatosEvaluacionResultados } from '../models/evaluacion-resultados.model';
 
 @Component({
   selector: 'app-alerta-riesgo',
@@ -25,8 +26,8 @@ export class AlertaRiesgoComponent implements OnChanges {
   public page: number = 1;
   public pageSize: number = 10;
 
-  @Input('evaluacion')
-  public evaluacion: string  = '';
+  @Input({ required: true, alias: 'evaluacion' })
+  public evaluacion: IDatosEvaluacionResultados | null = null;
 
   constructor(
     private router: Router, 
@@ -39,15 +40,16 @@ export class AlertaRiesgoComponent implements OnChanges {
     }
   }
 
-  private cargarAlertas(faseEvaluacion: string): void {
-    this.alertaRiesgoPruebaService.getFasesEvaluacionDetallePorFaseYEvaluador(faseEvaluacion)
+  private cargarAlertas(evaluacion: IDatosEvaluacionResultados): void {
+    let idTipoPrueba = evaluacion.idTipoPrueba;
+    this.alertaRiesgoPruebaService.getFasesEvaluacionDetallePorFaseYEvaluador(idTipoPrueba)
       .subscribe({
         next: (data) => {
           this.lstPruebasEvaluacion = data
           if (this.lstPruebasEvaluacion.length === 0) {
             // Aquí puedes mostrar una notificación si no hay datos
-            console.warn('No se encontraron alertas de riesgo para la evaluación:', faseEvaluacion);
-            this.toastService.show(`No se encontraron alertas de riesgo para la evaluación: ${faseEvaluacion}`, 'warning');
+            console.warn('No se encontraron alertas de riesgo para la evaluación:', idTipoPrueba);
+            this.toastService.show(`No se encontraron alertas de riesgo para la evaluación.`, 'warning');
           }
         }, error: (err) => {
           this.lstPruebasEvaluacion = [];

@@ -1,5 +1,5 @@
 <div class="container-body">
-    <h2 class="text-primary">Evaluaciones para {{datosEvaluacionResultados?.prueba}} </h2>
+    <h2 class="text-primary">Evaluaciones para {{datosEvaluacionResultados?.aliasPrueba}} </h2>
     <hr class="red">
     <div class="solicitud-evaluacion-container">
         <div class="row justify-content-center">
@@ -17,7 +17,7 @@
                 </ul>
                 <div class="tab-content bg-white rounded p-4">
                     <div *ngIf="activeTab === 'riesgo'">
-                        <app-alerta-riesgo [evaluacion]="datosEvaluacionResultados?.prueba || ''"></app-alerta-riesgo>
+                        <app-alerta-riesgo [evaluacion]="datosEvaluacionResultados"></app-alerta-riesgo>
                     </div>
                     <div *ngIf="activeTab === 'cedula'">
                         <app-busqueda-cedulas [tipoCedulaProcesar]="capturaCedula"></app-busqueda-cedulas>
