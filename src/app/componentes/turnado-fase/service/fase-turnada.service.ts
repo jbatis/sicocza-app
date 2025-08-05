@@ -9,7 +9,7 @@ import { FaseTurnadaForm } from '../models/fase-turnada-model';
 })
 export class FaseTurnadaService {
 
-  private readonly pathService = '/api/fase-turnada';
+  private readonly pathService = 'api/v1/turnado-fases';
   private readonly apiUrlBase = `${environment.apiBackendUrl}/${environment.contextBackendUrl}/${this.pathService}`;
 
 
@@ -17,9 +17,14 @@ export class FaseTurnadaService {
 
   constructor() {}
 
-  public getEvaluadoresPorTipoYPrueba(tipoFase: string, prueba: string): Observable<FaseTurnadaForm[]> {
-    const url = `${this.apiUrlBase}/tipo/${tipoFase}/prueba/${prueba}`;
+  public getEvaluadoresPorTipoYPrueba(tipoFase: string, idTipoPrueba: number): Observable<FaseTurnadaForm[]> {
+    const url = `${this.apiUrlBase}/tipo/${tipoFase}/prueba/${idTipoPrueba}`;
     return this.http.get<FaseTurnadaForm[]>(url);
+  }
+
+  public doAsignaEvaluadorPrueba(asignadorEvaluador: any): Observable<any> {
+    const url = `${this.apiUrlBase}/asigna-evaluador-prueba`;
+    return this.http.put(url, asignadorEvaluador);
   }
 
 }

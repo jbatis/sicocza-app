@@ -23,3 +23,15 @@ export enum TipoCedulaProcesar {
   CEDULA_SUPERVISION = 'CEDULA_SUPERVISION',
   CEDULA_REVISION = 'CEDULA_REVISION'
 }
+
+export interface CapturaCedulaDetalleRecord {
+    idCapturaCedula: number;
+    nombre: string;
+    apellidoPaterno: string;
+    apellidoMaterno: string;
+    rfc: string;
+    fechaEvaluacion: Date;
+    horarioEvaluacion: string;
+    puesto: string;
+    nombreCompleto: string;
+}

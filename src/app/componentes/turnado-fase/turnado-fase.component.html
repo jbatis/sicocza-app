@@ -16,6 +16,9 @@
       <label for="fecha">Fecha Evaluación:</label>
       <input type="date" id="fecha" [(ngModel)]="filtroFechaEvaluacion" (ngModelChange)="filtroFechaEvaluacion = $event || null" class="form-control">
     </div>
+    <div class="col-md-6 d-flex justify-content-end align-items-end">
+        <button style="width: auto;" class="btn btn-primary" (click)="doAsignaEvaluador()"><i class="bi bi-person-lines-fill"></i> Asignar Evaluador</button>
+    </div>
   </div>
 
   <div class="scroll-container p-3">
@@ -39,7 +42,7 @@
             <th style="width: 5%;">Fecha de Evaluación</th>
             <th style="width: 5%;">Hora de Evaluación</th>
             <th style="width: 30%;">Puesto</th>
-            <th style="width: 30%;">Evaluador</th>
+            <th style="width: 30%;">{{tipoTurnado}}</th>
           </tr>
         </thead>
         <tbody>
@@ -54,12 +57,12 @@
                     />
                     </div>
                 </td>
-                <td>{{ evaluacion.nombres }} {{evaluacion.apellidoPaterno}} {{evaluacion.apellidoMaterno}}</td>
+                <td>{{ evaluacion.nombre }} {{ evaluacion.apellidoPaterno }} {{ evaluacion.apellidoMaterno }}</td>
                 <td>{{ evaluacion.rfc }}</td>
                 <td>{{ evaluacion.fechaEvaluacion }}</td>
                 <td>{{ evaluacion.horarioEvaluacion | ampm }}</td>
                 <td>{{ evaluacion.puesto }}</td>
-                <td>{{ evaluacion.nombreEvaluador }}</td>
+                <td>{{ evaluacion.nombreCompleto }}</td>  <!-- Nombre del evaluador -->
             </tr>
         </tbody>
       </table>
@@ -77,5 +80,5 @@
     </div>
   </div>
 </div>
-
+<modal-evaluador-fase *ngIf="mostrarModal" [evaluadores]="evaluadores" (cerrar)="cerrarModal()" (enviarDatos)="asignaEvaluadorPrueba($event)"></modal-evaluador-fase>
 
