@@ -36,21 +36,21 @@
           <!-- Ejemplo de fila de datos - reemplazar con datos reales -->
           <tr *ngFor="let evaluacion of lstPruebasEvaluacionFiltradas | paginate: { itemsPerPage: pageSize, currentPage: page }; trackBy: trackById">
             <!-- Columnas comunes para todos los tipos -->
-            <td *ngIf="hasColumn('nombre')">{{ evaluacion.nombreCompleto }}</td>
-            <td *ngIf="hasColumn('rfc')">{{ evaluacion.rfc }}</td>
-            <td *ngIf="hasColumn('fechaEvaluacion')">{{ evaluacion.fechaEvaluacion }}</td>
-            <td *ngIf="hasColumn('horaEvaluacion')">{{ evaluacion.horarioEvaluacion }}</td>
-            
+            <td *ngIf="hasColumn('nombre')" style="text-align: center;">{{ evaluacion.nombre }} {{ evaluacion.apellidoPaterno }} {{ evaluacion.apellidoMaterno }}</td>
+            <td *ngIf="hasColumn('rfc')" style="text-align: center;">{{ evaluacion.rfc }}</td>
+            <td *ngIf="hasColumn('fechaEvaluacion')" style="text-align: center;">{{ evaluacion.fechaEvaluacion }}</td>
+            <td *ngIf="hasColumn('horaEvaluacion')" style="text-align: center;">{{ evaluacion.horarioEvaluacion | ampm }}</td>
+
             <!-- Columnas específicas para CAPTURA_CEDULA -->
-            <td *ngIf="hasColumn('evaluador')">{{ evaluacion.evaluador }}</td>
-            <td *ngIf="hasColumn('estatus')">{{ evaluacion.estatus }}</td>
-            
+            <td *ngIf="hasColumn('evaluador')" style="text-align: center;">{{ evaluacion.nombreEvaluador }}</td>
+            <td *ngIf="hasColumn('estatus')" style="text-align: center;">{{ evaluacion.estatusCedula }}</td>
+
             <!-- Columnas específicas para CEDULA_REVISION -->
-            <td *ngIf="hasColumn('revisor')">{{ evaluacion.revisor }}</td>
-            
+            <td *ngIf="hasColumn('revisor')" style="text-align: center;">{{ evaluacion.revisor }}</td>
+
             <!-- Columnas específicas para CEDULA_SUPERVISION -->
-            <td *ngIf="hasColumn('autorizador')">{{ evaluacion.autorizador }}</td>
-            
+            <td *ngIf="hasColumn('autorizador')" style="text-align: center;">{{ evaluacion.autorizador }}</td>
+
             <!-- Columna de acciones -->
             <td *ngIf="hasColumn('acciones')" class="text-center">
               <div class="d-flex gap-1 justify-content-center">

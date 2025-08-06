@@ -38,3 +38,41 @@ export interface CapturaCedulaDetalleRecord {
     puesto: string;
     nombreCompleto: string;
 }
+
+export interface CapturaCedulaRecord {
+    idCapturaCedula: number;
+    idSolicitudEvaluacion: number;
+    nombre: string;
+    apellidoPaterno: string;
+    apellidoMaterno: string;
+    rfc: string;
+    fechaEvaluacion: Date;
+    horarioEvaluacion: string;
+    nombreEvaluador: string;
+    estatusCedula: string;
+}
+
+export interface CapturaCedulaRevisorRecord {
+    idCapturaCedula: number;
+    idSolicitudEvaluacion: number;
+    nombre: string;
+    apellidoPaterno: string;
+    apellidoMaterno: string;
+    rfc: string;
+    fechaEvaluacion: Date;
+    horarioEvaluacion: string;
+    nombreEvaluador: string;
+    revisor: string;
+}
+
+export interface CapturaCedulaAutorizadorRecord {
+    idCapturaCedula: number;
+    idSolicitudEvaluacion: number;
+    nombre: string;
+    apellidoPaterno: string;
+    apellidoMaterno: string;
+    rfc: string;
+    fechaEvaluacion: Date;
+    horarioEvaluacion: string;
+    autorizador: string;
+}

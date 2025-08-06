@@ -20,13 +20,13 @@
                         <app-alerta-riesgo [evaluacion]="datosEvaluacionResultados"></app-alerta-riesgo>
                     </div>
                     <div *ngIf="activeTab === 'cedula'">
-                        <app-busqueda-cedulas [tipoCedulaProcesar]="capturaCedula"></app-busqueda-cedulas>
+                        <app-busqueda-cedulas [tipoCedulaProcesar]="capturaCedula" [datosEvaluacion]="datosEvaluacionResultados"></app-busqueda-cedulas>
                     </div>
                     <div *ngIf="activeTab === 'revision'">
-                        <app-busqueda-cedulas [tipoCedulaProcesar]="cedulaRevision"></app-busqueda-cedulas>
+                        <app-busqueda-cedulas [tipoCedulaProcesar]="cedulaRevision" [datosEvaluacion]="datosEvaluacionResultados"></app-busqueda-cedulas>
                     </div>
                     <div *ngIf="activeTab === 'supervision'">
-                        <app-busqueda-cedulas [tipoCedulaProcesar]="cedulaSupervision"></app-busqueda-cedulas>
+                        <app-busqueda-cedulas [tipoCedulaProcesar]="cedulaSupervision" [datosEvaluacion]="datosEvaluacionResultados"></app-busqueda-cedulas>
                     </div>
                 </div>
           </div>

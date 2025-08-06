@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../../../environments/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { CapturaCedulaDetalleRecord } from '../models/evaluacion-resultados.model';
+import { CapturaCedulaAutorizadorRecord, CapturaCedulaDetalleRecord, CapturaCedulaRecord, CapturaCedulaRevisorRecord } from '../models/evaluacion-resultados.model';
 import { Observable } from 'rxjs';
 import { TipoFaseTurnadoEnum } from '../../../../commons/enums/tipo-fase-turnado.enum';
 
@@ -34,5 +34,43 @@ export class CapturaCedulaService {
     );
   }
 
+  /**
+   * Obtiene el listado de captura de cédula por prueba
+   * @param idTipoPrueba - ID del tipo de prueba
+   * @returns Observable con la lista de registros de captura de cédula
+   */
+  public getCapturaCedulaListadoPorPrueba(idTipoPrueba: number): Observable<CapturaCedulaRecord[]> {
+    const params = new HttpParams().set('idTipoPrueba', idTipoPrueba);
+    return this.http.get<CapturaCedulaRecord[]>(
+      `${this.apiUrlBase}/listado-captura-cedula`,
+      { params }
+    );
+  }
+
+  /**
+   * Obtiene el listado de captura de cédula por revisor para una prueba específica
+   * @param idTipoPrueba - ID del tipo de prueba
+   * @returns Observable con la lista de registros de captura de cédula por revisor
+   */
+  public getCapturaCedulaListadoRevisorPorPrueba(idTipoPrueba: number): Observable<CapturaCedulaRevisorRecord[]> {
+    const params = new HttpParams().set('idTipoPrueba', idTipoPrueba);
+    return this.http.get<CapturaCedulaRevisorRecord[]>(
+      `${this.apiUrlBase}/listado-revisor-cedula`,
+      { params }
+    );
+  }
+
+  /**
+   * Obtiene el listado de captura de cédula por autorizador para una prueba específica
+   * @param idTipoPrueba - ID del tipo de prueba
+   * @returns Observable con la lista de registros de captura de cédula por autorizador
+   */
+  public getCapturaCedulaListadoAutorizadorPorPrueba(idTipoPrueba: number): Observable<CapturaCedulaAutorizadorRecord[]> {
+    const params = new HttpParams().set('idTipoPrueba', idTipoPrueba);
+    return this.http.get<CapturaCedulaAutorizadorRecord[]>(
+      `${this.apiUrlBase}/listado-autorizador-cedula`,
+      { params }
+    );
+  }
 
 }

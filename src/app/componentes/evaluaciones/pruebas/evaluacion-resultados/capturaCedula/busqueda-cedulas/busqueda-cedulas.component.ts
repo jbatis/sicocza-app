@@ -3,8 +3,11 @@ import { NotificacionComponent } from '../../../../../commons/notificacion/notif
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { TipoCedulaProcesar } from '../../models/evaluacion-resultados.model';
+import { CapturaCedulaAutorizadorRecord, CapturaCedulaRecord, CapturaCedulaRevisorRecord, IDatosEvaluacionResultados, TipoCedulaProcesar } from '../../models/evaluacion-resultados.model';
 import { Router } from '@angular/router';
+import { CapturaCedulaService } from '../../services/captura-cedula.service';
+import { AmPmPipe } from '../../../../../pipes/ampm.pipe';
+import dayjs from 'dayjs';
 
 interface ColumnConfig {
   key: string;
@@ -18,7 +21,9 @@ interface ColumnConfig {
     CommonModule,
     FormsModule,
     NgxPaginationModule,
-    NotificacionComponent],
+    NotificacionComponent,
+    AmPmPipe
+  ],
   templateUrl: './busqueda-cedulas.component.html',
   styleUrl: './busqueda-cedulas.component.css'
 })
@@ -26,6 +31,9 @@ export class BusquedaCedulasComponent implements OnChanges{
 
   @Input({required: true}) 
   public tipoCedulaProcesar: TipoCedulaProcesar | null = null;
+
+  @Input({ required: true, alias: 'datosEvaluacion' })
+  public datosEvaluacion: IDatosEvaluacionResultados | null = null;
 
   // Filtros
   public filtroNombre: string = '';
@@ -39,26 +47,73 @@ export class BusquedaCedulasComponent implements OnChanges{
   public TipoCedulaProcesar = TipoCedulaProcesar;
 
   // Datos de ejemplo y paginación
-  public lstPruebasEvaluacion: any[] = [];
+  public lstPruebasEvaluacion: (CapturaCedulaRecord | CapturaCedulaRevisorRecord | CapturaCedulaAutorizadorRecord)[] = [];
   public lstPruebasEvaluacionFiltradas: any[] = [];
   public pageSize: number = 5;
   public page: number = 1;
 
-  public constructor(private router: Router) {
+  public constructor(
+    private capturaCedulaService: CapturaCedulaService,
+    private router: Router) {
     
   }
 
   public ngOnChanges() {
-    console.log('Cambios detectados en BusquedaCedulasComponent');
     this.configureColumns();
-    this.loadSampleData(); // Cargar datos de ejemplo para demostración
+    this.doCargaListadoCapturaCedula();
     this.aplicarFiltros(); // Aplicar filtros iniciales
   }
 
-  private configureColumns() {
-    console.log('Configurando columnas para tipo de cédula:', this.tipoCedulaProcesar);
-    if (!this.tipoCedulaProcesar) return;
+  private doCargaListadoCapturaCedula() {
+    switch (this.tipoCedulaProcesar) {
+      case TipoCedulaProcesar.CAPTURA_CEDULA:
+        this.capturaCedulaService.getCapturaCedulaListadoPorPrueba(this.datosEvaluacion?.idTipoPrueba || 0)
+          .subscribe({
+            next: (data) => {
+              this.lstPruebasEvaluacion = data;
+              this.lstPruebasEvaluacionFiltradas = [...this.lstPruebasEvaluacion];
+            },
+            error: (err) => {
+              console.error('Error al cargar listado de captura de cédula:', err);
+            }
+          });
+        break;
 
+        case TipoCedulaProcesar.CEDULA_REVISION:
+        this.capturaCedulaService.getCapturaCedulaListadoRevisorPorPrueba(this.datosEvaluacion?.idTipoPrueba || 0)
+          .subscribe({
+            next: (data) => {
+              this.lstPruebasEvaluacion = data;
+              this.lstPruebasEvaluacionFiltradas = [...this.lstPruebasEvaluacion];
+            },
+            error: (err) => {
+              console.error('Error al cargar listado de captura de cédula:', err);
+            }
+          });
+          break;
+
+      case TipoCedulaProcesar.CEDULA_SUPERVISION:
+        this.capturaCedulaService.getCapturaCedulaListadoAutorizadorPorPrueba(this.datosEvaluacion?.idTipoPrueba || 0)
+          .subscribe({
+            next: (data) => {
+              this.lstPruebasEvaluacion = data;
+              this.lstPruebasEvaluacionFiltradas = [...this.lstPruebasEvaluacion];
+            },
+            error: (err) => {
+              console.error('Error al cargar listado de captura de cédula:', err);
+            }
+          });
+        break;
+
+      default:
+        console.warn('Tipo de cédula no reconocido:', this.tipoCedulaProcesar);
+        this.lstPruebasEvaluacion = [];
+        this.lstPruebasEvaluacionFiltradas = [];
+    }      
+  }
+
+  private configureColumns() {
+    if (!this.tipoCedulaProcesar) return;
     switch (this.tipoCedulaProcesar) {
       case TipoCedulaProcesar.CAPTURA_CEDULA:
         this.columns = [
@@ -100,147 +155,6 @@ export class BusquedaCedulasComponent implements OnChanges{
     }
   }
 
-  private loadSampleData() {
-    // Datos de ejemplo para demostrar el funcionamiento
-    this.lstPruebasEvaluacion = [
-      {
-        id: 1,
-        nombreCompleto: 'Juan Pérez García',
-        rfc: 'PEGJ850101ABC',
-        fechaEvaluacion: '2025-07-25',
-        horarioEvaluacion: '09:00',
-        evaluador: 'Dr. María López',
-        estatus: 'Pendiente',
-        revisor: 'Lic. Carlos Ruiz',
-        autorizador: 'Dir. Ana Sánchez'
-      },
-      {
-        id: 2,
-        nombreCompleto: 'María González Fernández',
-        rfc: 'GOFM900215XYZ',
-        fechaEvaluacion: '2025-07-25',
-        horarioEvaluacion: '10:30',
-        evaluador: 'Psic. Roberto Torres',
-        estatus: 'En proceso',
-        revisor: 'Lic. Laura Méndez',
-        autorizador: 'Dir. José Ramírez'
-      },
-      {
-        id: 3,
-        nombreCompleto: 'Carlos Rodríguez Morales',
-        rfc: 'ROMC780812DEF',
-        fechaEvaluacion: '2025-07-26',
-        horarioEvaluacion: '14:00',
-        evaluador: 'Dr. Patricia Vega',
-        estatus: 'Completado',
-        revisor: 'Lic. Fernando Castro',
-        autorizador: 'Dir. Carmen Luna'
-      },
-      {
-        id: 4,
-        nombreCompleto: 'Ana Martínez Silva',
-        rfc: 'MASA920315HIJ',
-        fechaEvaluacion: '2025-07-27',
-        horarioEvaluacion: '11:15',
-        evaluador: 'Dr. Luis Hernández',
-        estatus: 'Pendiente',
-        revisor: 'Lic. Rosa Jiménez',
-        autorizador: 'Dir. Miguel Torres'
-      },
-      {
-        id: 5,
-        nombreCompleto: 'Pedro López Gutiérrez',
-        rfc: 'LOGP870525KLM',
-        fechaEvaluacion: '2025-07-28',
-        horarioEvaluacion: '15:45',
-        evaluador: 'Psic. Carmen Vásquez',
-        estatus: 'En proceso',
-        revisor: 'Lic. Andrés Morales',
-        autorizador: 'Dir. Silvia Ramos'
-      },
-      {
-        id: 6,
-        nombreCompleto: 'Sofía Hernández Ramos',
-        rfc: 'HERS931110NOP',
-        fechaEvaluacion: '2025-07-29',
-        horarioEvaluacion: '08:30',
-        evaluador: 'Dr. Eduardo Flores',
-        estatus: 'Completado',
-        revisor: 'Lic. Isabel García',
-        autorizador: 'Dir. Ricardo Peña'
-      },
-      {
-        id: 7,
-        nombreCompleto: 'Roberto Sánchez Cruz',
-        rfc: 'SACR880405QRS',
-        fechaEvaluacion: '2025-07-30',
-        horarioEvaluacion: '13:20',
-        evaluador: 'Psic. Monica Díaz',
-        estatus: 'Pendiente',
-        revisor: 'Lic. Daniel Vargas',
-        autorizador: 'Dir. Elena Castillo'
-      },
-      {
-        id: 8,
-        nombreCompleto: 'Laura Fernández Mendoza',
-        rfc: 'FEML850725TUV',
-        fechaEvaluacion: '2025-07-31',
-        horarioEvaluacion: '16:00',
-        evaluador: 'Dr. Alejandro Ruiz',
-        estatus: 'En proceso',
-        revisor: 'Lic. Patricia León',
-        autorizador: 'Dir. Gabriel Herrera'
-      },
-      {
-        id: 9,
-        nombreCompleto: 'Miguel Torres Aguilar',
-        rfc: 'TOAM901230WXY',
-        fechaEvaluacion: '2025-08-01',
-        horarioEvaluacion: '09:45',
-        evaluador: 'Psic. Verónica Soto',
-        estatus: 'Completado',
-        revisor: 'Lic. Jorge Medina',
-        autorizador: 'Dir. Claudia Espinoza'
-      },
-      {
-        id: 10,
-        nombreCompleto: 'Gabriela Morales Vega',
-        rfc: 'MOVG860618ZAB',
-        fechaEvaluacion: '2025-08-02',
-        horarioEvaluacion: '12:10',
-        evaluador: 'Dr. Francisco Romero',
-        estatus: 'Pendiente',
-        revisor: 'Lic. Adriana Campos',
-        autorizador: 'Dir. Héctor Delgado'
-      },
-      {
-        id: 11,
-        nombreCompleto: 'Diego Castro Reyes',
-        rfc: 'CARD940820CDE',
-        fechaEvaluacion: '2025-08-03',
-        horarioEvaluacion: '14:30',
-        evaluador: 'Psic. Leticia Navarro',
-        estatus: 'En proceso',
-        revisor: 'Lic. Sergio Ortega',
-        autorizador: 'Dir. Mariana Salinas'
-      },
-      {
-        id: 12,
-        nombreCompleto: 'Valeria Jiménez Paredes',
-        rfc: 'JIPV891205FGH',
-        fechaEvaluacion: '2025-08-04',
-        horarioEvaluacion: '10:00',
-        evaluador: 'Dr. Raúl Guerrero',
-        estatus: 'Completado',
-        revisor: 'Lic. Mónica Sandoval',
-        autorizador: 'Dir. Arturo Mendoza'
-      }
-    ];
-    
-    // Inicializar los datos filtrados con todos los datos
-    this.lstPruebasEvaluacionFiltradas = [...this.lstPruebasEvaluacion];
-  }
-
   public doBuscar() {
     // Implementar la lógica de búsqueda aquí
     console.log('Buscar con filtros:', {
@@ -260,39 +174,17 @@ export class BusquedaCedulasComponent implements OnChanges{
   // Método para aplicar filtros a los datos
   public aplicarFiltros(): void {
     this.lstPruebasEvaluacionFiltradas = this.lstPruebasEvaluacion.filter(evaluacion => {
+      const nombreCompleto = `${evaluacion.nombre} ${evaluacion.apellidoPaterno} ${evaluacion.apellidoMaterno}`.toLowerCase();
       // Filtro por nombre (búsqueda parcial, insensible a mayúsculas)
-      const coincideNombre = !this.filtroNombre || 
-        evaluacion.nombreCompleto.toLowerCase().includes(this.filtroNombre.toLowerCase());
-      
+      const coincideNombre = !this.filtroNombre || nombreCompleto.includes(this.filtroNombre.toLowerCase());
       // Filtro por RFC (búsqueda parcial, insensible a mayúsculas)
-      const coincideRFC = !this.filtroRFC || 
-        evaluacion.rfc.toLowerCase().includes(this.filtroRFC.toLowerCase());
-      
+      const coincideRFC = !this.filtroRFC || evaluacion.rfc.toLowerCase().includes(this.filtroRFC.toLowerCase());
+      // Formatear la fecha de evaluación para comparación
+      const filtroFechaEvaluacion = evaluacion.fechaEvaluacion ? dayjs(evaluacion.fechaEvaluacion).format('DD/MM/YYYY') : '';
       // Filtro por fecha de evaluación (coincidencia exacta)
-      const coincideFecha = !this.filtroFechaEvaluacion || 
-        evaluacion.fechaEvaluacion === this.formatearFecha(this.filtroFechaEvaluacion);
-      
+      const coincideFecha = (this.filtroFechaEvaluacion === null || filtroFechaEvaluacion === dayjs(this.filtroFechaEvaluacion).format('DD/MM/YYYY'));
       return coincideNombre && coincideRFC && coincideFecha;
     });
-    
-    console.log(`Filtros aplicados: ${this.lstPruebasEvaluacion.length} total, ${this.lstPruebasEvaluacionFiltradas.length} filtrados`);
-  }
-
-  // Método auxiliar para formatear fecha
-  private formatearFecha(fecha: Date | string): string {
-    if (!fecha) return '';
-    
-    // Si ya es string (como viene del input type="date"), lo devolvemos directamente
-    if (typeof fecha === 'string') {
-      return fecha;
-    }
-    
-    // Si es un objeto Date, lo formateamos
-    const year = fecha.getFullYear();
-    const month = String(fecha.getMonth() + 1).padStart(2, '0');
-    const day = String(fecha.getDate()).padStart(2, '0');
-    
-    return `${year}-${month}-${day}`;
   }
 
   // Método para limpiar filtros
