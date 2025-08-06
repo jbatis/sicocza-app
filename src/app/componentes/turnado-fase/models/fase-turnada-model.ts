@@ -9,3 +9,10 @@ export interface FaseTurnadaForm {
   prueba: FaseEvaluacionEnum;
   isDefault: boolean;
 }
+
+export interface FaseEvaluacionAsistenciaRecord {
+  faseEvaluacion: string;
+  fechaEvaluacion: string; // En Angular manejamos fechas como string desde la API
+  horarioEvaluacion: string; // En Angular manejamos tiempo como string desde la API
+  dsRegistroAsistencia: string;
+}

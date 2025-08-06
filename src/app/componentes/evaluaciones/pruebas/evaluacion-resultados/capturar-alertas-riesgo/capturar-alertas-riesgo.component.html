@@ -19,7 +19,7 @@
           <app-datos-candidato-form [idSolicitudEvaluacion]="faseEvaluacionDetalle?.idSolicitudEvaluacion ?? 0"></app-datos-candidato-form>
           <!-- nivel fecha y hora style="border: solid orange;" -->
           <div id="nivelFechaHora"> 
-              <app-fecha-hora-nivel></app-fecha-hora-nivel>
+              <app-fecha-hora-nivel [idSolicitudEvaluacion]="faseEvaluacionDetalle?.idSolicitudEvaluacion ?? 0" [faseEvaluacion]="datosEvaluacionResultados?.faseEvaluacion ?? null"></app-fecha-hora-nivel>
           </div>
         </div>
     </div>

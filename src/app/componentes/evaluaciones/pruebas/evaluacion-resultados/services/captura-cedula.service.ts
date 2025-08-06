@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../../../environments/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { CapturaCedulaAutorizadorRecord, CapturaCedulaDetalleRecord, CapturaCedulaRecord, CapturaCedulaRevisorRecord } from '../models/evaluacion-resultados.model';
-import { Observable } from 'rxjs';
+import { CapturaCedulaAutorizadorRecord, CapturaCedulaDetalleRecord, CapturaCedulaRecord, CapturaCedulaRevisorRecord, CedulaData } from '../models/evaluacion-resultados.model';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { TipoFaseTurnadoEnum } from '../../../../commons/enums/tipo-fase-turnado.enum';
 
 @Injectable({
@@ -16,6 +16,13 @@ export class CapturaCedulaService {
   protected readonly http = inject(HttpClient);
 
   constructor() { }
+
+  private cedulaDataSubject = new BehaviorSubject<CedulaData | null>(null);
+  public cedulaData$: Observable<CedulaData | null> = this.cedulaDataSubject.asObservable();
+
+  public setCedulaData(data: CedulaData): void {
+    this.cedulaDataSubject.next(data);
+  }
 
   /**
    * Obtiene el detalle de captura de cédula por revisor

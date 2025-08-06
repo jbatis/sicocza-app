@@ -1,49 +1,88 @@
-import { Component } from '@angular/core';
+import { Component, inject, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NivelFechaHoraModel } from '../../models/evaluacion-resultados.model';
+import { FaseTurnadaService } from '../../../../../turnado-fase/service/fase-turnada.service';
+import { FaseEvaluacionEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
+import { Subject, takeUntil } from 'rxjs';
+import { AmPmPipe } from '../../../../../pipes/ampm.pipe';
 
 @Component({
   selector: 'app-fecha-hora-nivel',
-  imports: [FormsModule,ReactiveFormsModule],
+  imports: [FormsModule, ReactiveFormsModule, AmPmPipe],
   templateUrl: './fecha-hora-nivel.component.html',
   styleUrl: './fecha-hora-nivel.component.css'
 })
-export class FechaHoraNivelComponent {
-// formGroup a llenar con la informacion
-  public datosNivelFechaHora !: FormGroup;
+export class FechaHoraNivelComponent implements OnInit, OnDestroy, OnChanges {
 
+  @Input({required: true, alias: 'faseEvaluacion'})
+  public faseEvaluacion: FaseEvaluacionEnum | null = null;
+
+  @Input({required: true, alias: 'idSolicitudEvaluacion'})
+  public idSolicitudEvaluacion: number | null = null;
+
+  // Subject para manejar la destrucción del componente
+  private destroy$ = new Subject<void>();
+
+  // formGroup a llenar con la informacion
+  public datosNivelFechaHora !: FormGroup;
   // variable con el modelo de los datos que puede recibir el formulario
-  public mokup?: NivelFechaHoraModel;
+  private dataComponent?: NivelFechaHoraModel;
+
+  private faseTurnadaService = inject(FaseTurnadaService);
 
   constructor(private formBuilder: FormBuilder){}
+
+  // Método para obtener los datos de la evaluación y llenar el formulario
+  public obtenerDatosEvaluacionAsistencia(): void {
+    const faseEvaluacion = this.faseEvaluacion?.toString() ?? '';
+    const idSolicitudEvaluacion = this.idSolicitudEvaluacion ?? 0;
+    this.faseTurnadaService.getFaseEvaluacionAsistenciaPorFaseYSolicitud(
+      faseEvaluacion, 
+      idSolicitudEvaluacion
+    )
+    .pipe(takeUntil(this.destroy$))
+    .subscribe({
+      next: (datosAsistencia) => {
+        this.dataComponent = {
+          idSolicitudEvaluacion: this.idSolicitudEvaluacion,
+          faseEvaluacion: datosAsistencia.faseEvaluacion,
+          dsFechaEvaluacion: datosAsistencia.fechaEvaluacion,
+          dsHoraEvaluacion: datosAsistencia.horarioEvaluacion,
+          registroAsistencia: datosAsistencia.dsRegistroAsistencia
+        };
+        this.datosNivelFechaHora.patchValue(this.dataComponent);
+      },
+      error: (error) => {
+        console.error('Error al obtener datos de asistencia:', error);
+      }
+    });
+  }
 
   // construir el formulario con valores iniciales
   private constructorFormNivelFechaHora(){
     return this.datosNivelFechaHora = this.formBuilder.group({
       idSolicitudEvaluacion:[null],
-      idFaseEvaluacion:[null],
-      dsNivel:[''],
+      faseEvaluacion:[null],
       dsFechaEvaluacion:[''],
-      dsHoraEvaluacion:['']
+      dsHoraEvaluacion:[''],
+      registroAsistencia:['']
     });
   }
 
-  // llenar el formulario con datos
-  public getNivelFechaHora(){
-    this.mokup = {
-      idSolicitudEvaluacion: null,
-      idFaseEvaluacion: null,
-      dsNivel: 'NIVEL',
-      dsFechaEvaluacion: '22-06-2025',
-      dsHoraEvaluacion: '09:50'
-    }
-    this.datosNivelFechaHora.patchValue(this.mokup);
-  }
 
   ngOnInit(): void {
-    //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
-    //Add 'implements OnInit' to the class.
     this.constructorFormNivelFechaHora();
-    this.getNivelFechaHora();
   }
+
+  ngOnChanges(): void {
+    if (this.faseEvaluacion && this.idSolicitudEvaluacion) {
+      this.obtenerDatosEvaluacionAsistencia();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
 }

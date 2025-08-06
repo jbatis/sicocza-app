@@ -209,9 +209,11 @@ export class BusquedaCedulasComponent implements OnChanges{
   // Métodos de acciones específicas
   public evaluar(evaluacion: any): void {
     console.log('Evaluar:', evaluacion);
+    this.capturaCedulaService.setCedulaData({
+      idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
+      idCapturaCedula: evaluacion.idCapturaCedula
+    });
     this.router.navigate(['/evaluacion/resultados/capturar-cedula']);
-
-    // Implementar lógica de evaluación
   }
 
   public revisar(evaluacion: any): void {

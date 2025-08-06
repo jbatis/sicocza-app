@@ -8,10 +8,10 @@
         </div>
         <!-- formulario generico con los datos del candidato-->
         <div id="formDatosCandidato" class="" style="display: block;">
-          <app-datos-candidato-form [idSolicitudEvaluacion]="faseEvaluacionDetalle?.idSolicitudEvaluacion ?? 0"></app-datos-candidato-form>
+          <app-datos-candidato-form [idSolicitudEvaluacion]="cedulaData?.idSolicitudEvaluacion ?? 0"></app-datos-candidato-form>
           <!-- nivel fecha y hora style="border: solid orange;" -->
           <div id="nivelFechaHora"> 
-              <app-fecha-hora-nivel></app-fecha-hora-nivel>
+              <app-fecha-hora-nivel [faseEvaluacion]="datosEvaluacionResultados?.faseEvaluacion ?? null" [idSolicitudEvaluacion]="cedulaData?.idSolicitudEvaluacion ?? null"></app-fecha-hora-nivel>
           </div>
         </div>
     </div>

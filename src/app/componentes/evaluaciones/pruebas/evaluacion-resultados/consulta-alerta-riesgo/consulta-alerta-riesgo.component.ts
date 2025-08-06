@@ -1,9 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy } from '@angular/core';
 import { HallazgosAreasModel } from '../models/evaluacion-resultados.model';
 import { AlertaRiesgoPruebaService } from '../../../../investigacion/service/alerta-riesgo-prueba.service';
-import { combineLatest, EMPTY, Subject, switchMap, takeUntil } from 'rxjs';
-import { FaseEvaluacionDetalleRecord } from '../../../../commons/models/alerta-riesgo.model';
+import { Subject, takeUntil } from 'rxjs';
 import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
 import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
 
@@ -16,41 +15,35 @@ import { NotificacionComponent } from '../../../../commons/notificacion/notifica
   templateUrl: './consulta-alerta-riesgo.component.html',
   styleUrl: './consulta-alerta-riesgo.component.css'
 })
-export class ConsultaAlertaRiesgoComponent implements OnInit, OnDestroy {
+export class ConsultaAlertaRiesgoComponent implements OnDestroy, OnChanges {
 
   private destroy$ = new Subject<void>();
-  public faseEvaluacionDetalle: FaseEvaluacionDetalleRecord | null = null;
   public hallazgos: HallazgosAreasModel[] = [];
+
+  @Input({required: true, alias: 'idSolicitudEvaluacion'})
+  public idSolicitudEvaluacion: number | null = null;
 
   constructor(
     private alertaRiesgoPruebaService: AlertaRiesgoPruebaService,
     public toastService: NotificacionService) {}
 
-  ngOnInit(): void {
+  ngOnChanges(): void {
     this.doInitApp();
   }
-
 
   // permite cargar los datos iniciales del componente
   // y subscribirse a los cambios de datos de evaluación y detalle de evaluación.
   private doInitApp(): void {
-    // Combinar los primeros dos observables
-    combineLatest([
-      this.alertaRiesgoPruebaService.evaluacionDetalleSubscriber$
-    ]).pipe(
-      switchMap(([detalle]) => {
-        // Procesar datos de evaluación
-        this.procesarDetalleEvaluacion(detalle);
-        // Si hay detalle, cargar alertas; si no, retornar observable vacío
-        return detalle?.idSolicitudEvaluacion 
-          ? this.alertaRiesgoPruebaService.getAllByIdSolicitudEvaluacion(detalle.idSolicitudEvaluacion)
-          : EMPTY;
-      }),
-      takeUntil(this.destroy$)
-    ).subscribe({
-      next: (alertas) => this.procesarAlertas(alertas),
-      error: (err) => this.handleError('Alertas de riesgo', err)
-    });
+    if (!this.idSolicitudEvaluacion) {
+      this.toastService.show('ID de solicitud de evaluación no proporcionado.', 'error');
+      return;
+    }
+    this.alertaRiesgoPruebaService.getAllByIdSolicitudEvaluacion(this.idSolicitudEvaluacion)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (alertas) => this.procesarAlertas(alertas),
+        error: (err) => this.handleError('Alertas de riesgo', err)
+      });
   }
 
   private procesarAlertas(alertas: any[]): void {
@@ -64,12 +57,6 @@ export class ConsultaAlertaRiesgoComponent implements OnInit, OnDestroy {
       }));
     } else {
       this.toastService.show('No se encontraron alertas de riesgo.', 'warning');
-    }
-  }
-
-  private procesarDetalleEvaluacion(detalle: FaseEvaluacionDetalleRecord | null): void {
-    if (detalle) {
-      this.faseEvaluacionDetalle = detalle;
     }
   }
 

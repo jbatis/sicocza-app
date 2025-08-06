@@ -12,7 +12,7 @@
     <div id="collapseAlerta" class="accordion-collapse collapse show" 
          aria-labelledby="headingAlerta" data-bs-parent="#accordionDesarrolloCaptura">
       <div class="accordion-body">
-        <app-consulta-alerta-riesgo></app-consulta-alerta-riesgo>
+        <app-consulta-alerta-riesgo [idSolicitudEvaluacion]="cedulaData?.idSolicitudEvaluacion ?? null"></app-consulta-alerta-riesgo>
       </div>
     </div>
   </div>

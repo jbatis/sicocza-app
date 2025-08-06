@@ -8,10 +8,10 @@ export interface IDatosEvaluacionResultados {
 
 export interface NivelFechaHoraModel {
   idSolicitudEvaluacion: number | null;
-  idFaseEvaluacion: number | null;
-  dsNivel: string | null;
+  faseEvaluacion: string | null;
   dsFechaEvaluacion: string | null;
   dsHoraEvaluacion: string | null;
+  registroAsistencia: string | null;
 }
 
 export interface HallazgosAreasModel {
@@ -75,4 +75,9 @@ export interface CapturaCedulaAutorizadorRecord {
     fechaEvaluacion: Date;
     horarioEvaluacion: string;
     autorizador: string;
+}
+
+export interface CedulaData {
+  idSolicitudEvaluacion: number;
+  idCapturaCedula: number;
 }

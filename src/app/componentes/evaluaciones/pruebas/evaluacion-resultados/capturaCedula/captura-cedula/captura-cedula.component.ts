@@ -1,11 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { combineLatest, delay, EMPTY, from, of, Subject, switchMap, takeUntil } from 'rxjs';
-import { IDatosEvaluacionResultados } from '../../models/evaluacion-resultados.model';
+import { combineLatest, EMPTY, Subject, switchMap, takeUntil } from 'rxjs';
+import { CedulaData, IDatosEvaluacionResultados } from '../../models/evaluacion-resultados.model';
 import { DatosCandidatoFormComponent } from '../../genericos-component/datos-candidato-form/datos-candidato-form.component';
-import { FaseEvaluacionDetalleRecord } from '../../../../../commons/models/alerta-riesgo.model';
-import { AlertaRiesgoPruebaService } from '../../../../../investigacion/service/alerta-riesgo-prueba.service';
 import { EvaluacionResultadosService } from '../../../../service/evaluacion-resultados.service';
 import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
 import { FechaHoraNivelComponent } from '../../genericos-component/fecha-hora-nivel/fecha-hora-nivel.component';
@@ -13,6 +11,7 @@ import { NotificacionComponent } from '../../../../../commons/notificacion/notif
 import { ConfirmacionComponent } from '../../../../../commons/confirmacion/confirmacion.component';
 import { EstatusEvaluacionComponent } from '../estatus-evaluacion/estatus-evaluacion.component';
 import { DesarrolloCapturaCedulaComponent } from '../desarrollo-captura-cedula/desarrollo-captura-cedula.component';
+import { CapturaCedulaService } from '../../services/captura-cedula.service';
 
 @Component({
   selector: 'app-captura-cedula',
@@ -31,8 +30,8 @@ import { DesarrolloCapturaCedulaComponent } from '../desarrollo-captura-cedula/d
 export class CapturaCedulaComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
+  public cedulaData: CedulaData | null = null;
   public datosEvaluacionResultados: IDatosEvaluacionResultados | null = null;
-  public faseEvaluacionDetalle: FaseEvaluacionDetalleRecord | null = null;
 
   public activeTab: string = 'captura';
   public tabs = [
@@ -55,7 +54,7 @@ export class CapturaCedulaComponent implements OnInit, OnDestroy {
 
   public constructor(
     private router: Router,
-    private alertaRiesgoPruebaService: AlertaRiesgoPruebaService,
+    private capturaCedulaService: CapturaCedulaService,
     private evaluacionResultadosService: EvaluacionResultadosService,
     public toastService: NotificacionService) {}
 
@@ -69,7 +68,7 @@ export class CapturaCedulaComponent implements OnInit, OnDestroy {
     // Combinar los primeros dos observables
     combineLatest([
       this.evaluacionResultadosService.notificaDatosEvaluacionResultados$,
-      this.alertaRiesgoPruebaService.evaluacionDetalleSubscriber$
+      this.capturaCedulaService.cedulaData$
     ]).pipe(
       switchMap(([datos, detalle]) => {
         // Procesar datos de evaluación
@@ -94,9 +93,9 @@ export class CapturaCedulaComponent implements OnInit, OnDestroy {
     }
   }
 
-  private procesarDetalleEvaluacion(detalle: FaseEvaluacionDetalleRecord | null): void {
+  private procesarDetalleEvaluacion(detalle: CedulaData | null): void {
     if (detalle) {
-      this.faseEvaluacionDetalle = detalle;
+      this.cedulaData = detalle;
     }
   }
 

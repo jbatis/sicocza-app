@@ -1,7 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ConsultaAlertaRiesgoComponent } from '../../consulta-alerta-riesgo/consulta-alerta-riesgo.component';
 import { InformePruebaComponent } from '../informe-prueba/informe-prueba.component';
 import { DiagnosticoCedulaComponent } from '../diagnostico-cedula/diagnostico-cedula.component';
+import { Subject, takeUntil } from 'rxjs';
+import { CedulaData } from '../../models/evaluacion-resultados.model';
+import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
+import { CapturaCedulaService } from '../../services/captura-cedula.service';
 
 @Component({
   selector: 'app-desarrollo-captura-cedula',
@@ -13,6 +17,35 @@ import { DiagnosticoCedulaComponent } from '../diagnostico-cedula/diagnostico-ce
   templateUrl: './desarrollo-captura-cedula.component.html',
   styleUrl: './desarrollo-captura-cedula.component.css'
 })
-export class DesarrolloCapturaCedulaComponent {
+export class DesarrolloCapturaCedulaComponent implements OnInit, OnDestroy {
+
+  private destroy$ = new Subject<void>();
+  public cedulaData: CedulaData | null = null;
+
+  public constructor(
+    private capturaCedulaService: CapturaCedulaService,
+    public toastService: NotificacionService) {}
+
+  ngOnInit(): void {
+    this.doInitApp();
+  }
+
+  private doInitApp(): void {
+    this.capturaCedulaService.cedulaData$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) => {
+          this.cedulaData = data;
+        },
+        error: (err) => {
+          this.toastService.show('Error al cargar datos de cédula: ' + err, 'error');
+        }
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
 }
