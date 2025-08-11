@@ -29,8 +29,7 @@
     <div id="collapseDatos" class="accordion-collapse collapse" 
          aria-labelledby="headingDatos" data-bs-parent="#accordionDesarrolloCaptura">
       <div class="accordion-body">
-        <p class="text-muted">Contenido para la sección de Datos Obtenidos en la Evaluación.</p>
-        <!-- Aquí agregar el contenido específico para Datos Obtenidos -->
+        <app-evaluacion-psicologica *ngIf="faseEvaluacion === 'PSICOLOGICA'" [cedulaData]="cedulaData"></app-evaluacion-psicologica>
       </div>
     </div>
   </div>

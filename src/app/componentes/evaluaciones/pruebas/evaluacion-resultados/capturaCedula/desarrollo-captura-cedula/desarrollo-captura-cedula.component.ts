@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ConsultaAlertaRiesgoComponent } from '../../consulta-alerta-riesgo/consulta-alerta-riesgo.component';
 import { InformePruebaComponent } from '../informe-prueba/informe-prueba.component';
 import { DiagnosticoCedulaComponent } from '../diagnostico-cedula/diagnostico-cedula.component';
@@ -6,18 +6,26 @@ import { Subject, takeUntil } from 'rxjs';
 import { CedulaData } from '../../models/evaluacion-resultados.model';
 import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
 import { CapturaCedulaService } from '../../services/captura-cedula.service';
+import { EvaluacionPsicologicaComponent } from '../evaluaciones/evaluacion-psicologica/evaluacion-psicologica.component';
+import { FaseEvaluacionEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-desarrollo-captura-cedula',
   imports: [
+    CommonModule,
     ConsultaAlertaRiesgoComponent,
     InformePruebaComponent,
-    DiagnosticoCedulaComponent
+    DiagnosticoCedulaComponent,
+    EvaluacionPsicologicaComponent
   ],
   templateUrl: './desarrollo-captura-cedula.component.html',
   styleUrl: './desarrollo-captura-cedula.component.css'
 })
 export class DesarrolloCapturaCedulaComponent implements OnInit, OnDestroy {
+
+  @Input({ required: true, alias: 'faseEvaluacion' })
+  public faseEvaluacion: FaseEvaluacionEnum | undefined;
 
   private destroy$ = new Subject<void>();
   public cedulaData: CedulaData | null = null;

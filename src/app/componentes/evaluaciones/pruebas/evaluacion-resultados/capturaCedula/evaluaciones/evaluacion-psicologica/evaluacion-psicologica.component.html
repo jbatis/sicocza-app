@@ -1,0 +1,145 @@
+<!-- prueba-psicologica.component.html -->
+<div class="container">
+  <!-- Fila 1: Coeficiente Intelectual -->
+  <div class="mb-4">
+    <h5>Coeficiente Intelectual</h5>
+    <div class="row g-2">
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="coeficienteIntelectualSelected" name="coeficienteIntelectualSelected" required>
+          <option [ngValue]="null" disabled>Seleccione...</option>
+          <option *ngFor="let item of coeficienteIntelectualOptions" [ngValue]="item">{{ item.label }}</option>
+        </select>
+        <div *ngIf="submitted && !coeficienteIntelectualSelected" class="text-danger">Campo requerido</div>
+      </div>
+      <div class="col-md-7">
+        <input type="text" maxlength="200" class="form-control" [(ngModel)]="coeficienteTexto" name="coeficienteTexto" required />
+        <div *ngIf="submitted && !coeficienteTexto" class="text-danger">Campo requerido</div>
+      </div>
+      <div class="col-md-2 d-flex justify-content-between gap-1">
+        <app-carga-archivos
+          [idArchivo]="idDocumentoCoeficiente"
+          [tiposPermitidos]="['image/jpeg', 'image/png']"
+          (archivoCargadoEvent)="onFileChange($event, 'coeficienteArchivo')"
+          (descargarArchivo)="descargarArchivoExistente($event)"
+          (eliminarArchivoEvent)="doDeleteFile($event, 'coeficiente')">
+        </app-carga-archivos>
+         <button *ngIf="esEdicion" class="btn btn-sm" (click)="doUpdateDataPruebaByTipo('coeficiente')">
+            <i class="bi bi-check-circle-fill text-success"></i>
+          </button>
+        <div *ngIf="submitted && !coeficienteArchivo" class="text-danger">Archivo requerido</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 2: Prueba de Personalidad / Proyectiva -->
+  <div class="mb-4">
+    <h5>Prueba de Personalidad / Proyectiva</h5>
+    <div class="row g-2">
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="proyectivaSelected" name="proyectivaSelected" required>
+          <option [ngValue]="null" disabled>Seleccione...</option>
+          <option *ngFor="let item of proyectivaOptions" [ngValue]="item">{{ item.label }}</option>
+        </select>
+        <div *ngIf="submitted && !proyectivaSelected" class="text-danger">Campo requerido</div>
+      </div>
+      <div class="col-md-7">
+        <input type="text" maxlength="200" class="form-control" [(ngModel)]="proyectivaTexto" name="proyectivaTexto" required />
+        <div *ngIf="submitted && !proyectivaTexto" class="text-danger">Campo requerido</div>
+      </div>
+      <div class="col-md-2 d-flex justify-content-between gap-1">
+        <app-carga-archivos
+          [idArchivo]="idDocumentoProyectiva"
+          [tiposPermitidos]="['image/jpeg', 'image/png']"
+          (archivoCargadoEvent)="onFileChange($event, 'proyectivaArchivo')"
+          (descargarArchivo)="descargarArchivoExistente($event)"
+          (eliminarArchivoEvent)="doDeleteFile($event, 'proyectiva')">
+        </app-carga-archivos>
+         <button *ngIf="esEdicion" class="btn btn-sm" (click)="doUpdateDataPruebaByTipo('proyectiva')">
+            <i class="bi bi-check-circle-fill text-success"></i>
+          </button>
+        <div *ngIf="submitted && !proyectivaArchivo" class="text-danger">Archivo requerido</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 3: Prueba de Personalidad / Estructurada -->
+  <div class="mb-4">
+    <h5>Prueba de Personalidad / Estructurada</h5>
+    <div class="row g-2">
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="estructuradaSelected" name="estructuradaSelected" required>
+          <option [ngValue]="null" disabled>Seleccione...</option>
+          <option *ngFor="let item of estructuradaOptions" [ngValue]="item">{{ item.label }}</option>
+        </select>
+        <div *ngIf="submitted && !estructuradaSelected" class="text-danger">Campo requerido</div>
+      </div>
+      <div class="col-md-7">
+        <input type="text" maxlength="200" class="form-control" [(ngModel)]="estructuradaTexto" name="estructuradaTexto" required />
+        <div *ngIf="submitted && !estructuradaTexto" class="text-danger">Campo requerido</div>
+      </div>
+      <div class="col-md-2 d-flex justify-content-between gap-1">
+        <app-carga-archivos
+          [idArchivo]="idDocumentoEstructurada"
+          [tiposPermitidos]="['image/jpeg', 'image/png']"
+          (archivoCargadoEvent)="onFileChange($event, 'estructuradaArchivo')"
+          (descargarArchivo)="descargarArchivoExistente($event)"
+          (eliminarArchivoEvent)="doDeleteFile($event, 'estructurada')">
+        </app-carga-archivos>
+         <button *ngIf="esEdicion" class="btn btn-sm" (click)="doUpdateDataPruebaByTipo('estructurada')">
+            <i class="bi bi-check-circle-fill text-success"></i>
+          </button>
+        <div *ngIf="submitted && !estructuradaArchivo" class="text-danger">Archivo requerido</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 4: Otras -->
+  <div class="mb-4">
+    <h5>Otras</h5>
+    <div *ngFor="let fila of otrasFilas; let i = index" class="row g-2 align-items-center mb-2">
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="fila.selected" name="otrasSelected{{i}}" required>
+          <option [ngValue]="null" disabled>Seleccione...</option>
+          <option *ngFor="let item of otrasOptions" [ngValue]="item">{{ item.label }}</option>
+        </select>
+        <div *ngIf="submitted && !fila.selected" class="text-danger">Campo requerido</div>
+      </div>
+      <div class="col-md-6">
+        <input type="text" maxlength="200" class="form-control" [(ngModel)]="fila.texto" name="otrasTexto{{i}}" required />
+        <div *ngIf="submitted && !fila.texto" class="text-danger">Campo requerido</div>
+      </div>
+      <div class="col-md-2">
+        <app-carga-archivos
+          [idArchivo]="fila.idDocumento ? fila.idDocumento : null"
+          [showBtonDelete]="false"
+          [tiposPermitidos]="['image/jpeg', 'image/png']"
+          (archivoCargadoEvent)="onFileChange($event, 'otrasArchivo', i)"
+          (descargarArchivo)="descargarArchivoExistente($event)">
+        </app-carga-archivos>
+        <div *ngIf="submitted && !fila.archivo" class="text-danger">Archivo requerido</div>
+      </div>
+
+      <div class="col-md-1" *ngIf="otrasFilas.length > 1">
+        <div class="d-flex justify-content-between gap-1">
+          <button class="btn btn-sm" (click)="confirmarYEliminarDetalle(fila.id, i)">
+            <i class="bi bi-trash-fill text-primary"></i>
+          </button>
+           <button class="btn btn-sm" (click)="doUpdateFila(i)">
+            <i class="bi bi-check-circle-fill text-success"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-4">
+    <div class="d-flex justify-content-between gap-1">
+      <button *ngIf="esEdicion===false" class="btn btn-success" (click)="guardar()">
+        <i class="bi bi-save"></i> Guardar
+      </button>
+      <button class="btn btn-outline-primary" (click)="agregarFila()"><i class="bi bi-plus-circle"></i> Agregar otra prueba</button>
+    </div>
+  </div>
+</div>
+<app-notificacion></app-notificacion>
+<app-confirmacion #confirmDialog></app-confirmacion>
