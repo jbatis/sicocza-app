@@ -1,7 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ComboModel } from '../../../../../commons/models/combo.model';
+import { DiagnosticoPruebaService } from '../../services/diagnostico-prueba.service';
+import { PruebaEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
+import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
+import { NotificacionComponent } from '../../../../../commons/notificacion/notificacion.component';
+import { Subject, takeUntil } from 'rxjs';
+import { PruebaPsicologicaService } from '../../services/prueba-psicologica.service';
+import { DiagnosticoResponse } from '../../models/diagnostico.models';
 
 // Interface para Criterios
 interface CriterioItem {
@@ -17,11 +24,21 @@ interface RecomendacionItem {
 
 @Component({
   selector: 'app-diagnostico-cedula',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, NotificacionComponent],
   templateUrl: './diagnostico-cedula.component.html',
   styleUrl: './diagnostico-cedula.component.css'
 })
-export class DiagnosticoCedulaComponent implements OnInit {
+export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
+
+  // services
+  private readonly diagnosticoSrv = inject(DiagnosticoPruebaService);
+  private readonly toastService = inject (NotificacionService);
+  private readonly pruebaPsicologicaService= inject (PruebaPsicologicaService);
+
+  private readonly pruebaConst: PruebaEnum = 'PSICOLOGICA';
+
+  // Si ya tuvieras un diagnóstico existente:
+  public diagnosticoId?: number | null = null;
 
   // Listas dinámicas
   public listaCriterios: CriterioItem[] = [];
@@ -55,10 +72,62 @@ export class DiagnosticoCedulaComponent implements OnInit {
     { value: 3, label: 'Alto' }
   ];
 
+  private destroy$ = new Subject<void>();
+
+  // ID de la prueba psicológica actual
+  public idPruebaPsicologica: number | null = null;
+
+  /**
+   * Inicializa el componente y carga el diagnóstico si existe 
+   */
   ngOnInit(): void {
     // Inicializar con un elemento por defecto en cada lista
     this.agregarCriterio();
     this.agregarRecomendacion();
+    this.pruebaPsicologicaService.doCambioPruebaPsicologica$.pipe(
+      takeUntil(this.destroy$)
+    ).subscribe({
+      next: (data) => {
+        this.idPruebaPsicologica = data.idPruebaPsicologica;
+        if (this.idPruebaPsicologica) {
+          this.diagnosticoSrv.getDiagnosticoByPruebaId(this.idPruebaPsicologica)
+            .pipe(takeUntil(this.destroy$))
+            .subscribe({
+              next: (diagnostico: DiagnosticoResponse) => {
+                this.doCargarDiagnostico(diagnostico);
+              },
+              error: (error) => {
+                console.error('Error al obtener diagnóstico por ID de prueba psicológica:', error);
+                this.toastService.show('Error al cargar diagnóstico. ' + (error?.message || ''), 'error');
+              }
+            });
+        }
+      },
+      error: (error) => {
+        console.debug('No existe el ID de la prueba psicológica:', error);
+      }
+    });
+  }
+
+  /**
+   * Carga el diagnóstico si existe
+   * @param diagnostico Diagnóstico obtenido de la API
+   */
+  private doCargarDiagnostico(diagnostico: DiagnosticoResponse): void {
+    if (diagnostico) {
+      this.diagnosticoId = diagnostico.id;
+      this.riesgoSeleccionado = diagnostico.nivelRiesgoId;
+      this.listaCriterios = diagnostico.criterios.map(criterio => ({
+        criterioGeneral: this.encontrarOpcionPorValue(this.criteriosGenerales, criterio.criterioGeneralId)?.value || '',
+        criterioEspecifico: this.encontrarOpcionPorValue(this.criteriosEspecificos, criterio.criterioEspecificoId)?.value || '',
+        minutoHallazgo: criterio.minutoHallazgo
+      }));
+      this.listaRecomendaciones = diagnostico.recomendaciones.map(recomendacion => ({
+        recomendacion: this.encontrarOpcionPorValue(this.recomendaciones, recomendacion.recomendacionId)?.value || ''
+      }));
+    } else {
+      console.debug('No se encontró diagnóstico para la prueba psicológica con ID:', this.idPruebaPsicologica);
+    }
   }
 
   /**
@@ -180,20 +249,55 @@ export class DiagnosticoCedulaComponent implements OnInit {
    * Guarda el diagnóstico
    */
   public guardarDiagnostico(): void {
-    if (this.formularioValido()) {
-      const datosParaGuardar = {
-        criterios: this.listaCriterios,
-        recomendaciones: this.listaRecomendaciones,
-        riesgo: this.riesgoSeleccionado,
-        fechaCreacion: new Date().toISOString()
-      };
+    if (this.idPruebaPsicologica && this.idPruebaPsicologica != null) {
+      if (this.formularioValido()) {
+      // persistimos la prueba.
+      this.diagnosticoSrv.saveFromUI({
+          id: this.diagnosticoId ?? null,
+          idPruebaPsicologica: this.idPruebaPsicologica,
+          riesgoSeleccionado: this.riesgoSeleccionado,
+          listaCriterios: this.listaCriterios,
+          listaRecomendaciones: this.listaRecomendaciones,
+          prueba: this.pruebaConst
+        })
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (resp) => {
+            this.doCargarDiagnostico(resp);
+            console.log('Diagnóstico guardado:', resp);
+            this.diagnosticoId = resp.id; // guarda el id para futuras actualizaciones
+            this.toastService.show('Diagnóstico guardado exitosamente', 'success');
+          },
+          error: (e) => {
+            console.error('Error al guardar diagnóstico', e);
+            this.toastService.show('Ocurrió un error al guardar. ' + (e?.message || ''), 'error');
+          }
+        });
 
-      console.log('Guardando diagnóstico:', datosParaGuardar);
-      
-      // Aquí implementar la lógica de guardado con el servicio
-      alert('Diagnóstico guardado exitosamente');
-    } else {
-      alert('Por favor complete todos los campos obligatorios y verifique el formato de los minutos (MM:SS)');
+      } else {
+        this.toastService.show("Por favor complete todos los campos obligatorios y verifique el formato de los minutos (MM:SS)", "warning");
+      }
     }
   }
+
+  /**
+   * Encuentra una opción en un array de ComboModel por su value
+   */
+  private encontrarOpcionPorValue(opciones: ComboModel[], value: any): ComboModel | null {
+    return opciones.find(opcion => opcion.value === value) || null;
+  }
+
+  /**
+   * Limpia los criterios y recomendaciones
+   */
+  public ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+    this.idPruebaPsicologica = null;
+    this.diagnosticoId = null;
+    this.listaCriterios = [];
+    this.listaRecomendaciones = [];
+    this.riesgoSeleccionado = '';
+  }
+
 }

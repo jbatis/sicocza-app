@@ -5,3 +5,10 @@ export enum FaseEvaluacionEnum {
   TOXICOLOGICA = 'TOXICOLOGICA',
   MEDICA = 'MEDICA'
 }
+
+export type PruebaEnum =
+  | 'PSICOTECNICA'
+  | 'PSICOLOGICA'
+  | 'SOCIOECONOMICA'
+  | 'TOXICOLOGICA'
+  | 'MEDICA';

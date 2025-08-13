@@ -52,15 +52,16 @@
   <!-- Botones de acción -->
   <div class="row mt-12">
     <div class="col-12 d-flex justify-content-end gap-2">
-      <button type="button" class="btn btn-secondary" (click)="limpiarCampos()">
+      <button *ngIf="isEdicion==false" type="button" class="btn btn-secondary" (click)="limpiarCampos()">
         <i class="bi bi-arrow-clockwise me-1"></i>
         Limpiar
       </button>
       <button type="button" class="btn btn-primary" (click)="guardarInforme()" 
               [disabled]="!formularioValido()">
         <i class="bi bi-save me-1"></i>
-        Guardar
+        Guardar Informe
       </button>
     </div>
   </div>
 </div>
+<app-notificacion></app-notificacion>

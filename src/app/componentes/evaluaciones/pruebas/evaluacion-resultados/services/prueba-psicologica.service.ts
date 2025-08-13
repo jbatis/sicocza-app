@@ -1,13 +1,14 @@
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../../../environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
-import { Observable } from "rxjs";
+import { BehaviorSubject, Observable } from "rxjs";
 import { PruebaPsicologica, PruebaPsicologicaDetalleDTO, PruebaPsicologicaDTO, PruebaPsicologicaSimpleDTO } from "../models/evaluacion-pruebas.models";
 import { ResponseGenerico } from "../../../../solicitudEvaluacion/solicitud-evaluacion.model";
 
 export type ResponseGenericoType = HttpResponse<ResponseGenerico>;
 export type PruebaPsicologicaSimpleType = HttpResponse<PruebaPsicologicaSimpleDTO>;
 export type PruebaPsicologicaDetalleType = HttpResponse<PruebaPsicologicaDetalleDTO>;
+export type PruebaPsicologicaDTOType = HttpResponse<PruebaPsicologicaDTO>;
 
 @Injectable({
   providedIn: 'root'
@@ -18,6 +19,16 @@ export class PruebaPsicologicaService {
     private readonly apiUrlBase = `${environment.apiBackendUrl}/${environment.contextBackendUrl}/${this.pathService}`;
 
     protected readonly http = inject(HttpClient);
+
+    private dataPruebaPsicologicaSubject = new BehaviorSubject<{ idPruebaPsicologica: number | null }>({ idPruebaPsicologica: null });
+    public doCambioPruebaPsicologica$: Observable<{ idPruebaPsicologica: number | null }> = this.dataPruebaPsicologicaSubject.asObservable();
+    /**
+     * Establece el ID de la prueba psicológica para la comunicación entre componentes
+     * @param idPruebaPsicologica - ID de la prueba psicológica
+     */
+    public setDataPruebaPsicologica(idPruebaPsicologica: number | null): void {
+        this.dataPruebaPsicologicaSubject.next({ idPruebaPsicologica });
+    }
 
     constructor() { }
 
@@ -86,4 +97,8 @@ export class PruebaPsicologicaService {
         return this.http.put<ResponseGenerico>(url, payload, { observe: 'response' });
     }
 
+    public doInitPruebaPsicologica(idCapturaCedula: number): Observable<PruebaPsicologicaDTOType> {
+        const url = `${this.apiUrlBase}/${idCapturaCedula}/guardar-prueba-psicologica`;
+        return this.http.post<PruebaPsicologicaDTO>(url, { idCapturaCedula }, { observe: 'response' });
+    }
 }

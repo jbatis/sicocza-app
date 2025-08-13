@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { PruebaPsicologica, PruebaPsicologicaDetalleDTO, PruebaPsicologicaDTO, PruebaPsicologicaSimpleDTO } from '../../../models/evaluacion-pruebas.models';
 import { CargaArchivosComponent } from '../../../../../../commons/carga-archivos/carga-archivos.component';
 import { PruebaPsicologicaService } from '../../../services/prueba-psicologica.service';
-import { catchError, map, Observable, of, Subject, takeUntil } from 'rxjs';
+import { catchError, EMPTY, map, Observable, of, Subject, takeUntil, tap } from 'rxjs';
 import { NotificacionService } from '../../../../../../commons/notificacion/notificacion.service';
 import { NotificacionComponent } from '../../../../../../commons/notificacion/notificacion.component';
 import { CedulaData } from '../../../models/evaluacion-resultados.model';
@@ -27,7 +27,8 @@ import { ConfirmacionComponent } from '../../../../../../commons/confirmacion/co
 export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
 
   submitted = false;
-  esEdicion = false;
+  public esEdicion = false;
+  // ID de la evaluación psicológica (id_prueba_psicologica)
   idEvaluacion: number | null = null;
 
   coeficienteIntelectualSelected: ComboModel | null = null;
@@ -282,6 +283,7 @@ export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
         next: (data) => {
           this.esEdicion = true;
           this.toastService.show('Evaluación psicológica guardada exitosamente', 'success');
+          this.cargarDatosDesdeBackend(payload.idCapturaCedula);
         },
         error: (err) => {
           this.toastService.show('Error al cargar datos de cédula: ' + err.error.mensaje, 'error');
@@ -294,34 +296,52 @@ export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
    * @param idCapturaCedula - ID de la captura de cédula
    */
   private cargarDatosDesdeBackend(idCapturaCedula: number): void {
-  this.pruebaPsicologicaService.getPruebaPsicologicaPorCapturaCedula(idCapturaCedula)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe({
-      next: (data: PruebaPsicologicaDTO) => {
-        this.mapearDatosDelBackend(data);
-        this.esEdicion = true;
-      },
-      error: (error) => {
-        if (error.status === 404) {
-          console.log('No se encontró evaluación psicológica existente para esta cédula');
-          this.toastService.show('No se encontró evaluación psicológica existente para esta cédula', 'warning');
-          // No mostrar error, simplemente mantener el formulario vacío para nueva evaluación
-        } else {
-          console.error('Error al cargar datos de evaluación psicológica:', error);
+    this.pruebaPsicologicaService
+      .getPruebaPsicologicaPorCapturaCedula(idCapturaCedula)
+      .pipe(
+        tap(dto => this.aplicarDto(dto, /*esEdicion*/ true)),
+        // Si 404, intenta inicializar
+        catchError(err => {
+          if (err?.status === 404) {
+            // Mantén el formulario vacío pero prepara estado base desde backend
+            return this.pruebaPsicologicaService.doInitPruebaPsicologica(idCapturaCedula).pipe(
+              map(resp => resp?.body as PruebaPsicologicaDTO | null),
+              tap(dto => this.aplicarDto(dto, /*esEdicion*/ false)),
+              // Si doInit también falla, lo manejamos abajo
+              catchError(initErr => {
+                console.error('Error al inicializar evaluación psicológica:', initErr);
+                this.toastService.show('Error al inicializar evaluación psicológica', 'error');
+                return EMPTY;
+              })
+            );
+          }
+          console.error('Error al cargar datos de evaluación psicológica:', err);
           this.toastService.show('Error al cargar datos de evaluación psicológica', 'error');
-        }
-      }
-    });
+          return EMPTY; // Cortamos el stream, ya mostramos el toast
+        }),
+        takeUntil(this.destroy$),
+      )
+      .subscribe(); // Sin lógica en subscribe; todo está en el pipeline
+  }
+
+  private aplicarDto(dto: PruebaPsicologicaDTO | null | undefined, esEdicion: boolean): void {
+    if (!dto) {
+      this.toastService.show('No se recibieron datos válidos de la evaluación psicológica', 'error');
+      return;
+    }
+    this.mapearDatosDelBackend(dto);
+    this.pruebaPsicologicaService.setDataPruebaPsicologica(dto.id ?? null);
+    this.esEdicion = esEdicion;
   }
 
   /**
    * Mapea los datos del backend a las propiedades del componente
    * @param data - Datos de la prueba psicológica obtenidos del backend
    */
-  private mapearDatosDelBackend(data: PruebaPsicologicaDTO): void {
-    this.idEvaluacion = data.id || null;
+  private mapearDatosDelBackend(data: PruebaPsicologicaDTO | null): void {
+    this.idEvaluacion = data?.id || null;
     // Mapear coeficiente intelectual
-    if (data.coeficienteIntelectual) {
+    if (data?.coeficienteIntelectual) {
       this.coeficienteIntelectualSelected = this.encontrarOpcionPorValue(
         this.coeficienteIntelectualOptions, 
         data.coeficienteIntelectual.tipo.value
@@ -332,7 +352,7 @@ export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
     }
 
     // Mapear proyectiva
-    if (data.proyectiva) {
+    if (data?.proyectiva) {
       this.proyectivaSelected = this.encontrarOpcionPorValue(
         this.proyectivaOptions, 
         data.proyectiva.tipo.value
@@ -343,7 +363,7 @@ export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
     }
 
     // Mapear estructurada
-    if (data.estructurada) {
+    if (data?.estructurada) {
       this.estructuradaSelected = this.encontrarOpcionPorValue(
         this.estructuradaOptions, 
         data.estructurada.tipo.value
@@ -354,7 +374,7 @@ export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
     }
 
     // Mapear otras
-    if (data.otras && data.otras.length > 0) {
+    if (data?.otras && data.otras.length > 0) {
       this.otrasFilas = data.otras.map(otra => ({
         id: otra.id || null,
         selected: this.encontrarOpcionPorValue(this.otrasOptions, otra.tipo.value),
@@ -569,34 +589,30 @@ export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
    */
   private eliminarDetalleOtra(idDetalle: number, index: number): void {
       this.pruebaPsicologicaService.doEliminarDetalleOtra(idDetalle)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe({
-              next: (response) => {
-                  if (response.status === 200 && response.body?.estatus === 'success') {
-                      // Eliminar del array local
-                      this.otrasFilas.splice(index, 1);
-                      this.toastService.show(response.body.mensaje, 'success');
-                      console.log('Detalle eliminado exitosamente:', response.body);
-                  } else {
-                      this.toastService.show('No se pudo eliminar el detalle', 'error');
-                  }
-              }, error: (error) => {
-                  console.error('Error al eliminar detalle:', error);
-                  // Manejar errores según el status code
-                  if (error.status === 500 && error.error?.mensaje) {
-                      this.toastService.show(error.error.mensaje, 'error');
-                  } else {
-                      this.toastService.show('Error al eliminar el detalle', 'error');
-                  }
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+          next: (response) => {
+              if (response.status === 200 && response.body?.estatus === 'success') {
+                  // Eliminar del array local
+                  this.otrasFilas.splice(index, 1);
+                  this.toastService.show(response.body.mensaje, 'success');
+                  console.log('Detalle eliminado exitosamente:', response.body);
+              } else {
+                  this.toastService.show('No se pudo eliminar el detalle', 'error');
               }
-          });
+          }, error: (error) => {
+              console.error('Error al eliminar detalle:', error);
+              // Manejar errores según el status code
+              if (error.status === 500 && error.error?.mensaje) {
+                  this.toastService.show(error.error.mensaje, 'error');
+              } else {
+                  this.toastService.show('Error al eliminar el detalle', 'error');
+              }
+          }
+      });
   }
 
 
-  /**
-   * Guarda una fila específica de "otras" pruebas
-   * @param index - Índice de la fila a guardar
-   */
   public ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();

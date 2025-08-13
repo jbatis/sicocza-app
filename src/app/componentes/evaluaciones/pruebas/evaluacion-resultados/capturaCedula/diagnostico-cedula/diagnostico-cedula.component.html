@@ -147,14 +147,7 @@
   <!-- Botones de acción -->
   <div class="row">
     <div class="col-12 d-flex justify-content-end gap-2">
-      <button 
-        type="button" 
-        class="btn btn-secondary"
-        (click)="limpiarFormulario()">
-        <i class="bi bi-arrow-clockwise me-1"></i>
-        Limpiar
-      </button>
-      <button 
+      <button *ngIf="idPruebaPsicologica"
         type="button" 
         class="btn btn-primary"
         (click)="guardarDiagnostico()"
@@ -165,3 +158,4 @@
     </div>
   </div>
 </div>
+<app-notificacion></app-notificacion>
