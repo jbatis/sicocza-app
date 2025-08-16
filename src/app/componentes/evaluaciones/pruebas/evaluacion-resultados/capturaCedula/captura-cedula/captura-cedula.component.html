@@ -47,7 +47,7 @@
           <div *ngIf="activeTab === 'investigacion'">
             <div class="row">
               <div class="col-md-12 mt-3">
-                investigacion
+                <app-detalle-captura-investigacion [idSolicitudEvaluacion]="cedulaData?.idSolicitudEvaluacion ?? 0"></app-detalle-captura-investigacion>
               </div>
             </div>
           </div>
@@ -58,8 +58,17 @@
               </div>
             </div>
           </div>
-          
         </div>
+      </div>
+
+      <div class="col-md-2 mt-3"></div>
+      <div class="col-md-10 mt-3">
+        <app-btns-captura-cedula 
+          *ngIf="cedulaData && datosEvaluacionResultados" 
+          [cedulaData]="cedulaData" 
+          [datosEvaluacionResultados]="datosEvaluacionResultados"
+          (emitRegresaEvent)="onRegresa()">
+        </app-btns-captura-cedula>
       </div>
     </div>
 </div>

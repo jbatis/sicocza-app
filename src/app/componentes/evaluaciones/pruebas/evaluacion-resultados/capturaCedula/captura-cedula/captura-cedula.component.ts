@@ -12,6 +12,8 @@ import { ConfirmacionComponent } from '../../../../../commons/confirmacion/confi
 import { EstatusEvaluacionComponent } from '../estatus-evaluacion/estatus-evaluacion.component';
 import { DesarrolloCapturaCedulaComponent } from '../desarrollo-captura-cedula/desarrollo-captura-cedula.component';
 import { CapturaCedulaService } from '../../services/captura-cedula.service';
+import { BtnsCapturaCedulaComponent } from '../btns-captura-cedula/btns-captura-cedula.component';
+import { DetalleCapturaInvestigacionComponent } from '../../../../../investigacion/detalle-captura-investigacion/detalle-captura-investigacion.component';
 
 @Component({
   selector: 'app-captura-cedula',
@@ -22,7 +24,9 @@ import { CapturaCedulaService } from '../../services/captura-cedula.service';
     NotificacionComponent,
     ConfirmacionComponent,
     EstatusEvaluacionComponent,
-    DesarrolloCapturaCedulaComponent
+    DesarrolloCapturaCedulaComponent,
+    BtnsCapturaCedulaComponent,
+    DetalleCapturaInvestigacionComponent
   ],
   templateUrl: './captura-cedula.component.html',
   styleUrl: './captura-cedula.component.css'
@@ -99,10 +103,6 @@ export class CapturaCedulaComponent implements OnInit, OnDestroy {
     }
   }
 
-  public regresar() {
-    this.router.navigate(['/evaluacion/resultados']);
-  }
-
   public setActiveTab(tab: string): void {
     this.activeTab = tab;
   }
@@ -125,6 +125,11 @@ export class CapturaCedulaComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  // Navega de regreso a la lista de evaluaciones
+  public onRegresa() {
+    this.router.navigate(['/evaluacion/resultados']);
   }
 
 }

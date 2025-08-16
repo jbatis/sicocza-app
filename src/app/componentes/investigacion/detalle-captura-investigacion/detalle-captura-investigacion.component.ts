@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, ViewChild } from '@angular/core';
 import { CapturaInvestigacionService } from '../service/captura-investigacion.service';
-import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
 import { NotificacionService } from '../../commons/notificacion/notificacion.service';
 import { NotificacionComponent } from '../../commons/notificacion/notificacion.component';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-detalle-captura-investigacion',
@@ -13,8 +13,9 @@ import { NotificacionComponent } from '../../commons/notificacion/notificacion.c
   ],
   templateUrl: './detalle-captura-investigacion.component.html'
 })
-export class DetalleCapturaInvestigacionComponent implements OnChanges {
+export class DetalleCapturaInvestigacionComponent implements OnChanges, OnDestroy {
 
+  private destroy$ = new Subject<void>();
 
   @Input({ required: true, alias: 'idSolicitudEvaluacion' })
   public idSolicitudEvaluacion?: number;
@@ -22,17 +23,29 @@ export class DetalleCapturaInvestigacionComponent implements OnChanges {
   private idDocumentoInvestigacion?: number;
   public conclusionInvestigacion: string = '';
 
+  public investigacionCargada: boolean = false;
+
   constructor(
     private toastService: NotificacionService,
     private capturaInvestigacionService: CapturaInvestigacionService) {}
 
   ngOnChanges(): void {
+    this.investigacionCargada = false;
     if (this.idSolicitudEvaluacion) {
       this.capturaInvestigacionService.getInvestigacionAntecedentes(this.idSolicitudEvaluacion)
+        .pipe(takeUntil(this.destroy$))
         .subscribe({
           next: (response) => {
-            this.idDocumentoInvestigacion = response.idDocumentoInvestigacion;
-            this.conclusionInvestigacion = response.conclusionInvestigacion || '';
+            if (response) {
+              this.idDocumentoInvestigacion = response.idDocumentoInvestigacion;
+              this.conclusionInvestigacion = response.conclusionInvestigacion || '';
+              this.investigacionCargada = true;
+            } else {
+              this.idDocumentoInvestigacion = undefined;
+              this.conclusionInvestigacion = '';
+              this.investigacionCargada = false;
+              console.log('No se encontraron antecedentes.');
+            }
           },
           error: () => {
             this.toastService.show('Error al cargar los antecedentes.', 'error');
@@ -73,6 +86,11 @@ export class DetalleCapturaInvestigacionComponent implements OnChanges {
     const filenameRegex = /filename="(.+?)"/;
     const matches = filenameRegex.exec(disposition);
     return matches?.[1] || null;
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
 }

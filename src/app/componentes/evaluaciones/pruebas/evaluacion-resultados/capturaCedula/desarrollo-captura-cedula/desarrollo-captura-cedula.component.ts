@@ -9,6 +9,7 @@ import { CapturaCedulaService } from '../../services/captura-cedula.service';
 import { EvaluacionPsicologicaComponent } from '../evaluaciones/evaluacion-psicologica/evaluacion-psicologica.component';
 import { FaseEvaluacionEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
 import { CommonModule } from '@angular/common';
+import { CorreccionesPruebaComponent } from '../correcciones-prueba/correcciones-prueba.component';
 
 @Component({
   selector: 'app-desarrollo-captura-cedula',
@@ -17,7 +18,8 @@ import { CommonModule } from '@angular/common';
     ConsultaAlertaRiesgoComponent,
     InformePruebaComponent,
     DiagnosticoCedulaComponent,
-    EvaluacionPsicologicaComponent
+    EvaluacionPsicologicaComponent,
+    CorreccionesPruebaComponent
   ],
   templateUrl: './desarrollo-captura-cedula.component.html',
   styleUrl: './desarrollo-captura-cedula.component.css'

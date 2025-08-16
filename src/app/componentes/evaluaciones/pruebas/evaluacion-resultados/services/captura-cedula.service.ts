@@ -1,9 +1,10 @@
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../../../environments/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { CapturaCedulaAutorizadorRecord, CapturaCedulaDetalleRecord, CapturaCedulaRecord, CapturaCedulaRevisorRecord, CedulaData } from '../models/evaluacion-resultados.model';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { CapturaCedulaAutorizadorRecord, CapturaCedulaDetalleRecord, CapturaCedulaRecord, CapturaCedulaRevisorRecord, CedulaData, TipoCedulaProcesar } from '../models/evaluacion-resultados.model';
+import { BehaviorSubject, map, Observable } from 'rxjs';
 import { TipoFaseTurnadoEnum } from '../../../../commons/enums/tipo-fase-turnado.enum';
+import { ESTATUS_CAPTURA, ESTATUS_CONCLUIDA, ESTATUS_CORRECCION, ESTATUS_REVISION, ESTATUS_SUPERVISION, FlujoCapturaCedula } from '../models/flujos-captura-cedula.model';
 
 @Injectable({
   providedIn: 'root'
@@ -22,6 +23,46 @@ export class CapturaCedulaService {
 
   public setCedulaData(data: CedulaData): void {
     this.cedulaDataSubject.next(data);
+  }
+
+  /**
+   * Flujo de estados de captura de cédula
+   */
+  private static ESTATUS_FLUJO_CAPTURA_CEDULA: FlujoCapturaCedula[] = [
+    { actual: ESTATUS_CAPTURA, destino: ESTATUS_REVISION, icon: 'bi-pencil-square' },
+    { actual: ESTATUS_REVISION, destino: ESTATUS_SUPERVISION, icon: 'bi-arrow-right-square' },
+    { actual: ESTATUS_REVISION, destino: ESTATUS_CORRECCION, icon: 'bi-arrow-left-square' },
+    { actual: ESTATUS_CORRECCION, destino: ESTATUS_REVISION, icon: 'bi-arrow-left-square' },
+    { actual: ESTATUS_SUPERVISION, destino: ESTATUS_REVISION, icon: 'bi-arrow-left-square' },
+    { actual: ESTATUS_SUPERVISION, destino: ESTATUS_CONCLUIDA, icon: 'bi-check2-square' },
+  ]
+
+  /**
+   * permite obtener todos los posibes flujos en base al estado actual y rol del usuario
+   * @param estatusActua
+   * @param estatusCedula 
+   * @returns estatus finales
+   */
+  public getFlujoAcciones(estatusActual: TipoCedulaProcesar): FlujoCapturaCedula[] {
+    return CapturaCedulaService.ESTATUS_FLUJO_CAPTURA_CEDULA.filter(item => item.actual.value === estatusActual)
+  }
+
+  /**
+   * Permite actualizar el estatus de una captura de cédula
+   * @param idCapturaCedula 
+   * @param estatus 
+   * @returns true si se actualizó correctamente, false en caso contrario
+   */
+  public doActualizarEstatus(idCapturaCedula: number, estatus: TipoCedulaProcesar): 
+  Observable<boolean> {
+    const params = new HttpParams()
+      .set('idCapturaCedula', idCapturaCedula)
+      .set('estatus', estatus);
+    return this.http.put<boolean>(`${this.apiUrlBase}/actualizar-estatus`, null, { params })
+      .pipe(
+        // 200 sin body, normaliza a false
+        map(res => res === true)
+      );
   }
 
   /**

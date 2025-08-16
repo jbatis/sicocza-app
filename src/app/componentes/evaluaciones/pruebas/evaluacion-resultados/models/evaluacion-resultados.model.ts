@@ -22,9 +22,11 @@ export interface HallazgosAreasModel {
 }
 
 export enum TipoCedulaProcesar {
-  CAPTURA_CEDULA = 'CAPTURA_CEDULA',
-  CEDULA_SUPERVISION = 'CEDULA_SUPERVISION',
-  CEDULA_REVISION = 'CEDULA_REVISION'
+  CAPTURA_CEDULA = 'CAPTURA',
+  CEDULA_SUPERVISION = 'SUPERVISION',
+  CEDULA_REVISION = 'REVISION',
+  CEDULA_CORRECCION = 'CORRECCION',
+  CEDULA_CONCLUIDA = 'CONCLUIDA'
 }
 
 export interface CapturaCedulaDetalleRecord {
@@ -80,4 +82,5 @@ export interface CapturaCedulaAutorizadorRecord {
 export interface CedulaData {
   idSolicitudEvaluacion: number;
   idCapturaCedula: number;
+  tipoCedulaProcesar: TipoCedulaProcesar;
 }

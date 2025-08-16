@@ -208,26 +208,43 @@ export class BusquedaCedulasComponent implements OnChanges{
 
   // Métodos de acciones específicas
   public evaluar(evaluacion: any): void {
-    console.log('Evaluar:', evaluacion);
+    console.debug('Evaluar:', evaluacion);
+    let tipoCedulaProcesar: TipoCedulaProcesar;
+    if (evaluacion && evaluacion.estatusCedula == 'CAPTURA') {
+      tipoCedulaProcesar = TipoCedulaProcesar.CAPTURA_CEDULA;
+    } else {
+      tipoCedulaProcesar = TipoCedulaProcesar.CEDULA_CORRECCION;
+    }
     this.capturaCedulaService.setCedulaData({
       idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
-      idCapturaCedula: evaluacion.idCapturaCedula
+      idCapturaCedula: evaluacion.idCapturaCedula,
+      tipoCedulaProcesar: tipoCedulaProcesar
     });
     this.router.navigate(['/evaluacion/resultados/capturar-cedula']);
   }
 
   public revisar(evaluacion: any): void {
-    console.log('Revisar:', evaluacion);
-    // Implementar lógica de revisión
+    console.debug('Revisar:', evaluacion);
+    this.capturaCedulaService.setCedulaData({
+      idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
+      idCapturaCedula: evaluacion.idCapturaCedula,
+      tipoCedulaProcesar: TipoCedulaProcesar.CEDULA_REVISION
+    });
+    this.router.navigate(['/evaluacion/resultados/capturar-cedula']);
   }
 
   public autorizar(evaluacion: any): void {
-    console.log('Autorizar:', evaluacion);
-    // Implementar lógica de autorización
+    console.debug('Autorizar:', evaluacion);
+    this.capturaCedulaService.setCedulaData({
+      idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
+      idCapturaCedula: evaluacion.idCapturaCedula,
+      tipoCedulaProcesar: TipoCedulaProcesar.CEDULA_SUPERVISION
+    });
+    this.router.navigate(['/evaluacion/resultados/capturar-cedula']);
   }
 
   public verDetalles(evaluacion: any): void {
-    console.log('Ver detalles:', evaluacion);
+    console.debug('Ver detalles:', evaluacion);
     // Implementar lógica para ver detalles
   }
 
