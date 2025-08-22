@@ -4,3 +4,11 @@ export interface InformePsicologicoResponse {
     conclusiones: string,
     idPruebaPsicologica: number
 }
+
+export interface InformePruebaResponse {
+    id?: number | null,
+    informe: string,
+    conclusiones: string,
+    idPrueba: number
+}
+

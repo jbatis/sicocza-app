@@ -2,7 +2,7 @@ import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../../../environments/environment";
 import { HttpClient, HttpResponse } from "@angular/common/http";
 import { Observable } from "rxjs";
-import { InformePsicologicoResponse } from "../models/informe-psicologico-response.model";
+import { InformePsicologicoResponse } from "../models/informe-prueba-response.model";
 
 export type InformePsicologicoResponseType = HttpResponse<InformePsicologicoResponse>;
 

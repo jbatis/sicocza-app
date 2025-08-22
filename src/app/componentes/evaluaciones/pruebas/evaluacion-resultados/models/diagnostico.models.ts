@@ -7,9 +7,9 @@ export interface CriterioIn {
 }
 
 export interface CreateDiagnosticoRequest {
-  idPruebaPsicologica: number;
+  idPrueba: number;
   nivelRiesgoId: number;
-  prueba: PruebaEnum;
+  prueba: PruebaEnum | null;
   criterios: CriterioIn[];
   recomendaciones: number[]; // IDs
 }

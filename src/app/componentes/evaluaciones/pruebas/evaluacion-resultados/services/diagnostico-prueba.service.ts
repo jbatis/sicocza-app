@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from '../../../../../../environments/environment';
 import { CreateDiagnosticoRequest, CriterioItemUI, DiagnosticoResponse, RecomendacionItemUI, UpdateDiagnosticoRequest } from '../models/diagnostico.models';
-import { PruebaEnum } from '../../../../commons/enums/fase-evaluacion.enum';
+import { FaseEvaluacionEnum, PruebaEnum } from '../../../../commons/enums/fase-evaluacion.enum';
 import { buildCreateDiagnosticoRequestFromUI } from '../capturaCedula/diagnostico-cedula/mapper/diagnostico.mapper';
 
 
@@ -38,10 +38,9 @@ export class DiagnosticoPruebaService {
     }
 
     /** Obtener diagnóstico por ID de prueba psicológica */
-    public getDiagnosticoByPruebaId(idPruebaPsicologica: number): Observable<DiagnosticoResponse> {
-        return this.http.get<DiagnosticoResponse>(`${this.apiUrlBase}/by-prueba/${idPruebaPsicologica}`).pipe(
-            catchError(this.handleError)
-        );
+    public getDiagnosticoByPruebaId(tipoPrueba: FaseEvaluacionEnum | null, idPrueba: number): Observable<DiagnosticoResponse> {
+        return this.http.get<DiagnosticoResponse>(`${this.apiUrlBase}/by-prueba/${tipoPrueba}/${idPrueba}`)
+        .pipe(catchError(this.handleError));
     }
 
     /**
@@ -51,15 +50,15 @@ export class DiagnosticoPruebaService {
     public saveFromUI(
         params: {
         id?: number | null;
-        idPruebaPsicologica: number;
+        idPrueba: number;
         riesgoSeleccionado: number | '';
         listaCriterios: CriterioItemUI[];
         listaRecomendaciones: RecomendacionItemUI[];
-        prueba: PruebaEnum;
+        prueba: PruebaEnum | null;
     }
     ): Observable<DiagnosticoResponse> {
         const payload = buildCreateDiagnosticoRequestFromUI(
-            params.idPruebaPsicologica,
+            params.idPrueba,
             params.riesgoSeleccionado,
             params.listaCriterios,
             params.listaRecomendaciones,

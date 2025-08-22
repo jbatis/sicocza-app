@@ -10,6 +10,10 @@ import { EvaluacionPsicologicaComponent } from '../evaluaciones/evaluacion-psico
 import { FaseEvaluacionEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
 import { CommonModule } from '@angular/common';
 import { CorreccionesPruebaComponent } from '../correcciones-prueba/correcciones-prueba.component';
+import { EvaluacionMedicaComponent } from '../evaluaciones/evaluacion-medica/evaluacion-medica.component';
+import { NotificacionComponent } from '../../../../../commons/notificacion/notificacion.component';
+import { ConfirmacionComponent } from '../../../../../commons/confirmacion/confirmacion.component';
+import { PruebaStore } from '../../services/prueba-store.service';
 
 @Component({
   selector: 'app-desarrollo-captura-cedula',
@@ -19,10 +23,14 @@ import { CorreccionesPruebaComponent } from '../correcciones-prueba/correcciones
     InformePruebaComponent,
     DiagnosticoCedulaComponent,
     EvaluacionPsicologicaComponent,
-    CorreccionesPruebaComponent
+    CorreccionesPruebaComponent,
+    EvaluacionMedicaComponent,
+    NotificacionComponent,
+    ConfirmacionComponent
   ],
   templateUrl: './desarrollo-captura-cedula.component.html',
-  styleUrl: './desarrollo-captura-cedula.component.css'
+  styleUrls: ['./desarrollo-captura-cedula.component.css'],
+  providers: [PruebaStore]
 })
 export class DesarrolloCapturaCedulaComponent implements OnInit, OnDestroy {
 

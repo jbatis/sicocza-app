@@ -1,12 +1,14 @@
-import { Component, Input, OnInit, OnDestroy, inject, OnChanges } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Subject, takeUntil } from 'rxjs';
-
+import { distinctUntilChanged, map, Subject, takeUntil, tap } from 'rxjs';
 import { CorreccionCreateRequest, CorreccionResponse } from '../../models/correcciones.models';
 import { FaseEvaluacionEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
 import { CorreccionesService } from '../../services/correcciones.service';
 import { CommonModule } from '@angular/common';
 import { PruebaPsicologicaService } from '../../services/prueba-psicologica.service';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { PruebaState, PruebaStore } from '../../services/prueba-store.service';
+import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
 
 @Component({
   selector: 'app-correcciones-prueba',
@@ -17,19 +19,19 @@ import { PruebaPsicologicaService } from '../../services/prueba-psicologica.serv
   templateUrl: './correcciones-prueba.component.html',
   styleUrl: './correcciones-prueba.component.css'
 })
-export class CorreccionesPruebaComponent implements OnInit, OnDestroy, OnChanges {
+export class CorreccionesPruebaComponent implements OnInit, OnDestroy {
   
-  private readonly pruebaPsicologicaService= inject (PruebaPsicologicaService);
-
-  // Inputs para identificar la prueba
-  @Input({required: true}) 
-  public tipoPrueba!: FaseEvaluacionEnum | undefined;
+  private readonly pruebaPsicologicaService = inject (PruebaPsicologicaService);
   
-  public idPrueba!: number;
+  public idPrueba: number | null = null;
+  public tipoPrueba: FaseEvaluacionEnum | null = null;
 
   // Servicios
   private fb = inject(FormBuilder);
+  private toastService = inject(NotificacionService);
   private correccionesService = inject(CorreccionesService);
+  private pruebaStore = inject(PruebaStore);
+
   private destroy$ = new Subject<void>();
 
   // Propiedades del componente
@@ -39,35 +41,34 @@ export class CorreccionesPruebaComponent implements OnInit, OnDestroy, OnChanges
   guardando = false;
   error: string | null = null;
 
-  ngOnInit(): void {
-    this.initializeForm();
+  constructor() {
+    toObservable(this.pruebaStore.pruebaState)
+      .pipe(
+        takeUntilDestroyed(),
+        map(s => (s && s.id != null && s.prueba ? s as PruebaState : null)),
+        distinctUntilChanged(), // evita recargar con el mismo id
+        tap(prueba => {
+          if (prueba == null) {
+            this.idPrueba = null;
+            this.tipoPrueba = null;
+            return;
+          }
+          this.idPrueba = prueba.id;
+          this.tipoPrueba = prueba.prueba;
+          this.cargarCorrecciones(); // tu método actual
+        })
+      )
+      .subscribe();
   }
 
-  ngOnChanges(): void {
-    this.doLoadIdPruebaByTipo();
+  ngOnInit(): void {
+    this.initializeForm();
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-  }
-
-  private doLoadIdPruebaByTipo(): void {
-    if ( this.tipoPrueba && this.tipoPrueba == FaseEvaluacionEnum.PSICOLOGICA) {
-      this.pruebaPsicologicaService.doCambioPruebaPsicologica$.pipe(
-          takeUntil(this.destroy$)
-        ).subscribe({
-          next: (data) => {
-            if (data && data.idPruebaPsicologica) {
-              this.idPrueba = data.idPruebaPsicologica;
-              this.cargarCorrecciones();
-            }
-          },
-          error: (err) => {
-            console.error('Error al cargar ID de prueba psicológica:', err);
-          }
-        });
-      }    
+    this.pruebaStore.clear();
   }
 
   /**
@@ -140,21 +141,17 @@ export class CorreccionesPruebaComponent implements OnInit, OnDestroy, OnChanges
 
     this.guardando = true;
     this.error = null;
-
     this.correccionesService.crear(payload)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (nuevaCorreccion) => {
           // Agregar la nueva corrección al inicio de la lista
           this.correcciones.unshift(nuevaCorreccion);
-          
           // Limpiar el formulario
           this.limpiarFormulario();
-          
           this.guardando = false;
-          
           console.log('Corrección guardada exitosamente:', nuevaCorreccion);
-          
+          this.toastService.show('Corrección guardada exitosamente', 'success');
           // Aquí podrías agregar un toast de éxito si tienes servicio de notificaciones
         },
         error: (error) => {

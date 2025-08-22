@@ -2,13 +2,13 @@ import { FaseEvaluacionEnum } from "../../../../commons/enums/fase-evaluacion.en
 
 export interface CorreccionCreateRequest {
   detalle: string;
-  tipoPrueba: FaseEvaluacionEnum;
-  idPrueba: number;
+  tipoPrueba: FaseEvaluacionEnum | null;
+  idPrueba: number | null;
 }
 
 export interface CorreccionResponse {
   id: number;
   detalle: string;
-  tipoPrueba: FaseEvaluacionEnum;
-  idPrueba: number;
+  tipoPrueba: FaseEvaluacionEnum | null;
+  idPrueba: number | null;
 }

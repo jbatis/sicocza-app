@@ -3,12 +3,14 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ComboModel } from '../../../../../commons/models/combo.model';
 import { DiagnosticoPruebaService } from '../../services/diagnostico-prueba.service';
-import { PruebaEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
+import { FaseEvaluacionEnum, PruebaEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
 import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
 import { NotificacionComponent } from '../../../../../commons/notificacion/notificacion.component';
-import { Subject, takeUntil } from 'rxjs';
+import { catchError, distinctUntilChanged, EMPTY, map, of, Subject, switchMap, takeUntil, tap } from 'rxjs';
 import { PruebaPsicologicaService } from '../../services/prueba-psicologica.service';
 import { DiagnosticoResponse } from '../../models/diagnostico.models';
+import { PruebaState, PruebaStore } from '../../services/prueba-store.service';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 
 // Interface para Criterios
 interface CriterioItem {
@@ -34,8 +36,7 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
   private readonly diagnosticoSrv = inject(DiagnosticoPruebaService);
   private readonly toastService = inject (NotificacionService);
   private readonly pruebaPsicologicaService= inject (PruebaPsicologicaService);
-
-  private readonly pruebaConst: PruebaEnum = 'PSICOLOGICA';
+  private pruebaStore = inject(PruebaStore)
 
   // Si ya tuvieras un diagnóstico existente:
   public diagnosticoId?: number | null = null;
@@ -74,39 +75,48 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
-  // ID de la prueba psicológica actual
-  public idPruebaPsicologica: number | null = null;
+  // ID de la prueba actual
+  public idPrueba: number | null = null;
+  // Nombre de la prueba actual
+  public nombrePrueba: FaseEvaluacionEnum | null = null;
+
+  constructor() {
+    toObservable(this.pruebaStore.pruebaState)
+      .pipe(
+        takeUntilDestroyed(),
+        map(s => (s && s.id != null && s.prueba ? s as PruebaState : null)),
+        distinctUntilChanged(),
+        switchMap(prueba => {
+          if (prueba == null) {
+            this.idPrueba = null;
+            return EMPTY; // nada que pedir
+          }
+          this.idPrueba = prueba.id;
+          this.nombrePrueba = prueba.prueba;
+          if (this.idPrueba == null) {
+            return EMPTY;
+          }
+          return this.diagnosticoSrv.getDiagnosticoByPruebaId(this.nombrePrueba, this.idPrueba)
+          .pipe(
+            tap((diagnostico: DiagnosticoResponse) => this.doCargarDiagnostico(diagnostico)),
+            catchError(err => {
+              console.error('Error al obtener diagnóstico por ID de prueba psicológica:', err);
+              this.toastService.show('Error al cargar diagnóstico. ', 'error');
+              return of(null);
+            })
+          );
+        })
+      )
+      .subscribe();
+  }
 
   /**
    * Inicializa el componente y carga el diagnóstico si existe 
    */
   ngOnInit(): void {
-    // Inicializar con un elemento por defecto en cada lista
+    // Inicializar con elemento por defecto en cada lista
     this.agregarCriterio();
     this.agregarRecomendacion();
-    this.pruebaPsicologicaService.doCambioPruebaPsicologica$.pipe(
-      takeUntil(this.destroy$)
-    ).subscribe({
-      next: (data) => {
-        this.idPruebaPsicologica = data.idPruebaPsicologica;
-        if (this.idPruebaPsicologica) {
-          this.diagnosticoSrv.getDiagnosticoByPruebaId(this.idPruebaPsicologica)
-            .pipe(takeUntil(this.destroy$))
-            .subscribe({
-              next: (diagnostico: DiagnosticoResponse) => {
-                this.doCargarDiagnostico(diagnostico);
-              },
-              error: (error) => {
-                console.error('Error al obtener diagnóstico por ID de prueba psicológica:', error);
-                this.toastService.show('Error al cargar diagnóstico. ' + (error?.message || ''), 'error');
-              }
-            });
-        }
-      },
-      error: (error) => {
-        console.debug('No existe el ID de la prueba psicológica:', error);
-      }
-    });
   }
 
   /**
@@ -126,7 +136,7 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
         recomendacion: this.encontrarOpcionPorValue(this.recomendaciones, recomendacion.recomendacionId)?.value || ''
       }));
     } else {
-      console.debug('No se encontró diagnóstico para la prueba psicológica con ID:', this.idPruebaPsicologica);
+      console.debug('No se encontró diagnóstico para la prueba psicológica con ID:', this.idPrueba);
     }
   }
 
@@ -249,16 +259,16 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
    * Guarda el diagnóstico
    */
   public guardarDiagnostico(): void {
-    if (this.idPruebaPsicologica && this.idPruebaPsicologica != null) {
+    if (this.idPrueba && this.idPrueba != null) {
       if (this.formularioValido()) {
       // persistimos la prueba.
       this.diagnosticoSrv.saveFromUI({
           id: this.diagnosticoId ?? null,
-          idPruebaPsicologica: this.idPruebaPsicologica,
+          idPrueba: this.idPrueba,
           riesgoSeleccionado: this.riesgoSeleccionado,
           listaCriterios: this.listaCriterios,
           listaRecomendaciones: this.listaRecomendaciones,
-          prueba: this.pruebaConst
+          prueba: this.nombrePrueba
         })
         .pipe(takeUntil(this.destroy$))
         .subscribe({
@@ -293,7 +303,8 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
   public ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-    this.idPruebaPsicologica = null;
+    this.pruebaStore.clear();
+    this.idPrueba = null;
     this.diagnosticoId = null;
     this.listaCriterios = [];
     this.listaRecomendaciones = [];

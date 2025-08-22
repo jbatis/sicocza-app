@@ -20,16 +20,6 @@ export class PruebaPsicologicaService {
 
     protected readonly http = inject(HttpClient);
 
-    private dataPruebaPsicologicaSubject = new BehaviorSubject<{ idPruebaPsicologica: number | null }>({ idPruebaPsicologica: null });
-    public doCambioPruebaPsicologica$: Observable<{ idPruebaPsicologica: number | null }> = this.dataPruebaPsicologicaSubject.asObservable();
-    /**
-     * Establece el ID de la prueba psicológica para la comunicación entre componentes
-     * @param idPruebaPsicologica - ID de la prueba psicológica
-     */
-    public setDataPruebaPsicologica(idPruebaPsicologica: number | null): void {
-        this.dataPruebaPsicologicaSubject.next({ idPruebaPsicologica });
-    }
-
     constructor() { }
 
     /**

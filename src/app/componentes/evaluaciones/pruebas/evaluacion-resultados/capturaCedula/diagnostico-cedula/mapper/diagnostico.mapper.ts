@@ -15,11 +15,11 @@ import {
  * @returns Objeto CreateDiagnosticoRequest listo para enviar al backend.
  */
 export function buildCreateDiagnosticoRequestFromUI(
-    idPruebaPsicologica: number,
+    idPrueba: number,
     riesgoSeleccionado: number | '',
     listaCriterios: CriterioItemUI[],
     listaRecomendaciones: RecomendacionItemUI[],
-    prueba: PruebaEnum): CreateDiagnosticoRequest {
+    prueba: PruebaEnum | null): CreateDiagnosticoRequest {
 
     // Validación del riesgo seleccionado
     if (riesgoSeleccionado === '' || riesgoSeleccionado <= 0) {
@@ -41,7 +41,7 @@ export function buildCreateDiagnosticoRequestFromUI(
         .map(r => Number(r.recomendacion));
 
     return {
-        idPruebaPsicologica,
+        idPrueba,
         nivelRiesgoId: Number(riesgoSeleccionado),
         prueba,
         criterios,

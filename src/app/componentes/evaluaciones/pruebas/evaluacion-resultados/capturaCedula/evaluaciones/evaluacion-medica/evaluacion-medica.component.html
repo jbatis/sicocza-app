@@ -1,0 +1,281 @@
+<form class="container py-3" [formGroup]="form" (ngSubmit)="guardar()">
+
+  <!-- =========== SECCIÓN: SIGNOS VITALES =========== -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">Signos vitales</h5>
+    <!-- <span class="badge" [class.bg-secondary]="cargando()" [class.bg-success]="!cargando()">
+      {{ cargando() ? 'Cargando...' : (modoEdicion() ? 'Edición' : 'Alta') }}
+    </span> -->
+  </div>
+  <hr class="red">
+  <!-- Fila 1 -->
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form">Peso (kg) <span class="text-danger">*</span></label>
+      <input type="number" class="form-control"
+             formControlName="pesoKg" placeholder="Ej. 082.345"
+             step="0.001" min="0" max="999.999">
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('pesoKg')">{{ errorMsg('pesoKg') }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form">Talla (mts) <span class="text-danger">*</span></label>
+      <input type="number" class="form-control"
+             formControlName="tallaM" placeholder="Ej. 1.75"
+             step="0.01" min="0.1" max="9.99">
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('tallaM')">{{ errorMsg('tallaM') }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form">IMC <span class="text-danger">*</span></label>
+      <input type="number" class="form-control" formControlName="imc" placeholder="Calculado">
+      <div class="form-text">IMC = Peso / (Estatura²)</div>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('imc')">{{ errorMsg('imc') }}</div>
+    </div>
+  </div>
+  <!-- Fila 2 -->
+  <div class="row g-3 mt-1">
+    <div class="col-md-4">
+      <label class="form">Tipo IMC <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" formControlName="tipoImc" placeholder="Calculado">
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('tipoImc')">{{ errorMsg('tipoImc') }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form">Presión Arterial (mmHg) <span class="text-danger">*</span></label>
+      <input type="text" class="form-control"
+             formControlName="presionArterial" maxlength="7" placeholder="NNN/NNN">
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('presionArterial')">{{ errorMsg('presionArterial') }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form">Frecuencia Cardiaca (Lat/min) <span class="text-danger">*</span></label>
+      <input type="number" class="form-control"
+             formControlName="frecuenciaCardiaca"
+             step="0.001" min="0" max="999.999" placeholder="Ej. 072.123">
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('frecuenciaCardiaca')">{{ errorMsg('frecuenciaCardiaca') }}</div>
+    </div>
+  </div>
+  <!-- Fila 3 -->
+  <div class="row g-3 mt-1">
+    <div class="col-md-4">
+      <label class="form">Glucosa (mg/dL) <span class="text-danger">*</span></label>
+      <input type="number" class="form-control"
+             formControlName="glucosa"
+             step="0.0001" min="0" max="9999.9999" placeholder="Ej. 095.1234">
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('glucosa')">{{ errorMsg('glucosa') }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form">Saturación de Oxígeno (%) <span class="text-danger">*</span></label>
+      <div class="input-group">
+        <input type="number" class="form-control"
+               formControlName="saturacionOxigeno"
+               step="1" min="0" max="100" placeholder="Ej. 97">
+        <span class="input-group-text">%</span>
+      </div>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('saturacionOxigeno')">{{ errorMsg('saturacionOxigeno') }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form">COL/TGL <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" formControlName="colTgl" maxlength="25"
+             (input)="onColTglInput($event)" placeholder="En MAYÚSCULAS">
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('colTgl')">{{ errorMsg('colTgl') }}</div>
+    </div>
+  </div>
+
+  <hr class="my-4">
+
+  <!-- =========== SECCIÓN: EXPLORACIÓN FÍSICA =========== -->
+  <h5 class="mb-3">Exploración Física</h5>
+  <hr class="red">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form">Lentes <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="lentes">
+        <option value="" disabled selected>Seleccione...</option>
+        <option *ngFor="let op of opcionesSiNo" [value]="op">{{ op }}</option>
+      </select>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('lentes')">{{ errorMsg('lentes') }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form">Carta de Snellen izquierdo <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="cartaSnellenIzq">
+        <option value="" disabled selected>Seleccione...</option>
+        <option *ngFor="let op of opcionesAgudeza" [value]="op">{{ op }}</option>
+      </select>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('cartaSnellenIzq')">{{ errorMsg('cartaSnellenIzq') }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form">Carta de Snellen derecho <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="cartaSnellenDer">
+        <option value="" disabled selected>Seleccione...</option>
+        <option *ngFor="let op of opcionesAgudeza" [value]="op">{{ op }}</option>
+      </select>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('cartaSnellenDer')">{{ errorMsg('cartaSnellenDer') }}</div>
+    </div>
+  </div>
+  <div class="row g-3 mt-1">
+    <div class="col-md-4">&nbsp;</div>
+    <div class="col-md-4">
+      <label class="form">Agujero estenopeico izquierdo <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="estenopeicoIzq">
+        <option value="" disabled selected>Seleccione...</option>
+        <option *ngFor="let op of opcionesAgudeza" [value]="op">{{ op }}</option>
+      </select>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('estenopeicoIzq')">{{ errorMsg('estenopeicoIzq') }}</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form">Agujero estenopeico derecho <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="estenopeicoDer">
+        <option value="" disabled selected>Seleccione...</option>
+        <option *ngFor="let op of opcionesAgudeza" [value]="op">{{ op }}</option>
+      </select>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('estenopeicoDer')">{{ errorMsg('estenopeicoDer') }}</div>
+    </div>
+    <div class="col-md-4 d-none d-md-block">&nbsp;</div>
+  </div>
+
+  <!-- =========== SECCIÓN: RESULTADO DE PRUEBA AUDITIVA =========== -->
+  <hr class="my-4">
+  <h5 class="mb-3">Resultado de Prueba Auditiva</h5>
+  <hr class="red">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form">Prueba de Weber izquierdo <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="weberIzq">
+        <option value="" disabled selected>Seleccione...</option>
+        <option *ngFor="let op of opcionesBinarias" [value]="op">{{ op }}</option>
+      </select>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('weberIzq')">{{ errorMsg('weberIzq') }}</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form">Prueba de Weber derecho <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="weberDer">
+        <option value="" disabled selected>Seleccione...</option>
+        <option *ngFor="let op of opcionesBinarias" [value]="op">{{ op }}</option>
+      </select>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('weberDer')">{{ errorMsg('weberDer') }}</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form">Prueba Rinne izquierdo <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="rinneIzq">
+        <option value="" disabled selected>Seleccione...</option>
+        <option *ngFor="let op of opcionesBinarias" [value]="op">{{ op }}</option>
+      </select>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('rinneIzq')">{{ errorMsg('rinneIzq') }}</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form">Prueba Rinne derecho <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="rinneDer">
+        <option value="" disabled selected>Seleccione...</option>
+        <option *ngFor="let op of opcionesBinarias" [value]="op">{{ op }}</option>
+      </select>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('rinneDer')">{{ errorMsg('rinneDer') }}</div>
+    </div>
+  </div>
+  <div class="row g-3 mt-1">
+    <div class="col-md-6">
+      <label class="form">Resultado de prueba de reflejos <span class="text-danger">*</span></label>
+      <textarea class="form-control" rows="5" formControlName="resultadoReflejos" maxlength="1000"
+                placeholder="Máximo 1000 caracteres"></textarea>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('resultadoReflejos')">{{ errorMsg('resultadoReflejos') }}</div>
+      <div class="form-text">Hasta 1000 caracteres.</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form">Tatuajes <span class="text-danger">*</span></label>
+      <textarea class="form-control" rows="5" formControlName="tatuajes" maxlength="5000"
+                placeholder="Máximo 5000 caracteres"></textarea>
+      <div class="invalid-feedback d-block" *ngIf="isInvalid('tatuajes')">{{ errorMsg('tatuajes') }}</div>
+      <div class="form-text">Hasta 5000 caracteres.</div>
+    </div>
+  </div>
+
+  <!-- =========== SECCIÓN: Padecimientos =========== -->
+  <hr class="my-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <h5 class="mb-3">Padecimientos</h5>
+    <button type="button" class="btn btn-success btn-sm mb-3" style="width: 50px;" (click)="agregarPadecimiento()">
+      <i class="bi bi-plus-circle me-1"></i>
+    </button>
+  </div>
+  <hr class="red">
+  <div class="row g-3">
+    <div formArrayName="padecimientos">
+      <div class="card mb-3" *ngFor="let grp of padecimientosFA.controls; let i = index" [formGroupName]="i">
+        ID:<input type="text" formControlName="id">
+        <div class="card-body">
+          <div class="row g-3">
+            <!-- Sistema -->
+            <div class="col-md-4">
+              <label class="form">Sistema <span class="text-danger">*</span></label>
+              <select class="form-select" formControlName="sistema">
+                <option value="" disabled selected>Seleccione...</option>
+                <option *ngFor="let s of opcionesSistema" [value]="s">{{ s }}</option>
+              </select>
+              <div class="invalid-feedback d-block"
+                  *ngIf="grp.get('sistema')?.invalid && (grp.get('sistema')?.dirty || grp.get('sistema')?.touched)">
+                Campo obligatorio (máx. 15 caracteres).
+              </div>
+            </div>
+            <!-- Patologías (350) -->
+            <div class="col-md-4">
+              <label class="form">Patologías <span class="text-danger">*</span></label>
+              <textarea class="form-control" rows="3" formControlName="patologias" maxlength="350"
+                        placeholder="Máximo 350 caracteres"></textarea>
+              <div class="invalid-feedback d-block"
+                  *ngIf="grp.get('patologias')?.invalid && (grp.get('patologias')?.dirty || grp.get('patologias')?.touched)">
+                Campo obligatorio (máx. 350 caracteres).
+              </div>
+              <div class="form-text"
+                  [class.text-danger]="nearLimit(remainingLen(grp.get('patologias'), 350), 350)">
+                Restantes: {{ remainingLen(grp.get('patologias'), 350) }}
+              </div>
+            </div>
+            <!-- Estatus del padecimiento (500) -->
+            <div class="col-md-4">
+              <label class="form">Estatus del padecimiento <span class="text-danger">*</span></label>
+              <textarea class="form-control" rows="3" formControlName="estatusPadecimiento" maxlength="500"
+                        placeholder="Máximo 500 caracteres"></textarea>
+              <div class="invalid-feedback d-block"
+                  *ngIf="grp.get('estatusPadecimiento')?.invalid && (grp.get('estatusPadecimiento')?.dirty || grp.get('estatusPadecimiento')?.touched)">
+                Campo obligatorio (máx. 500 caracteres).
+              </div>
+              <div class="form-text"
+                  [class.text-danger]="nearLimit(remainingLen(grp.get('estatusPadecimiento'), 500), 500)">
+                Restantes: {{ remainingLen(grp.get('estatusPadecimiento'), 500) }}
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 d-flex justify-content-end">
+            <button type="button" class="btn btn-outline-danger btn-sm"
+                    (click)="eliminarPadecimiento(i)" [disabled]="padecimientosFA.length <= 1">
+              <i class="bi bi-trash3"></i> Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Antecedentes familiares -->
+    <div class="row">
+      <div class="col-12">
+        <label class="form">Antecedentes familiares <span class="text-danger">*</span></label>
+        <textarea class="form-control" rows="4" formControlName="antecedentesFamiliares" maxlength="5000"
+                  placeholder="Máximo 5000 caracteres"></textarea>
+        <div class="invalid-feedback d-block" *ngIf="isInvalid('antecedentesFamiliares')">
+          Campo obligatorio (máx. 5000 caracteres).
+        </div>
+        <div class="form-text"
+            [class.text-danger]="nearLimit(remainingLen(form.get('antecedentesFamiliares'), 5000), 5000)">
+          Restantes: {{ remainingLen(form.get('antecedentesFamiliares'), 5000) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="my-4">
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">
+      {{ modoEdicion() ? 'Guardar cambios' : 'Guardar (Alta)' }}
+    </button>
+
+<!--     <button type="button" class="btn btn-outline-secondary" [disabled]="guardando() || cargando()" (click)="cargar()">
+      Recargar
+    </button> -->
+  </div>
+</form>

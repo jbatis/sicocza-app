@@ -30,6 +30,7 @@
          aria-labelledby="headingDatos" data-bs-parent="#accordionDesarrolloCaptura">
       <div class="accordion-body">
         <app-evaluacion-psicologica *ngIf="faseEvaluacion === 'PSICOLOGICA'" [cedulaData]="cedulaData"></app-evaluacion-psicologica>
+        <app-evaluacion-medica *ngIf="faseEvaluacion === 'MEDICA'" [cedulaData]="cedulaData"></app-evaluacion-medica>
       </div>
     </div>
   </div>
@@ -80,9 +81,12 @@
     <div id="collapseCorrecciones" class="accordion-collapse collapse" 
          aria-labelledby="headingCorrecciones" data-bs-parent="#accordionDesarrolloCaptura">
       <div class="accordion-body">
-        <app-correcciones-prueba [tipoPrueba]="faseEvaluacion"></app-correcciones-prueba>
+        <app-correcciones-prueba></app-correcciones-prueba>
       </div>
     </div>
   </div>
-  
 </div>
+
+<app-notificacion></app-notificacion>
+<app-confirmacion #confirmDialog></app-confirmacion>
+

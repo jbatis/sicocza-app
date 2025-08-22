@@ -11,6 +11,8 @@ import { NotificacionComponent } from '../../../../../../commons/notificacion/no
 import { CedulaData } from '../../../models/evaluacion-resultados.model';
 import { GestorDocumentoService } from '../../../../../../commons/service/gestor-documento.service';
 import { ConfirmacionComponent } from '../../../../../../commons/confirmacion/confirmacion.component';
+import { PruebaStore } from '../../../services/prueba-store.service';
+import { FaseEvaluacionEnum } from '../../../../../../commons/enums/fase-evaluacion.enum';
 
 @Component({
   selector: 'app-evaluacion-psicologica',
@@ -97,6 +99,7 @@ export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
   public confirmDialog!: ConfirmacionComponent;
 
   constructor(
+    private pruebaStore: PruebaStore,
     public toastService: NotificacionService,
     private gestorDocumentoService: GestorDocumentoService,
     private pruebaPsicologicaService: PruebaPsicologicaService) {}
@@ -330,7 +333,10 @@ export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
       return;
     }
     this.mapearDatosDelBackend(dto);
-    this.pruebaPsicologicaService.setDataPruebaPsicologica(dto.id ?? null);
+    this.pruebaStore.setPruebaState({
+      id: dto.id ?? null,
+      prueba: FaseEvaluacionEnum.PSICOLOGICA
+    });
     this.esEdicion = esEdicion;
   }
 
