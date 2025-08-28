@@ -5,7 +5,6 @@ import { CorreccionCreateRequest, CorreccionResponse } from '../../models/correc
 import { FaseEvaluacionEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
 import { CorreccionesService } from '../../services/correcciones.service';
 import { CommonModule } from '@angular/common';
-import { PruebaPsicologicaService } from '../../services/prueba-psicologica.service';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { PruebaState, PruebaStore } from '../../services/prueba-store.service';
 import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
@@ -20,8 +19,6 @@ import { NotificacionService } from '../../../../../commons/notificacion/notific
   styleUrl: './correcciones-prueba.component.css'
 })
 export class CorreccionesPruebaComponent implements OnInit, OnDestroy {
-  
-  private readonly pruebaPsicologicaService = inject (PruebaPsicologicaService);
   
   public idPrueba: number | null = null;
   public tipoPrueba: FaseEvaluacionEnum | null = null;

@@ -22,10 +22,10 @@ export class PruebaMedicaService {
             return throwError(() => new Error('Error en el API, el ID de captura cedula no puede ser nulo o indefinido'));
         const url = `${this.apiUrlBase}/by-captura/${capturaCedulaId}`;
         return this.http.get<PruebaMedicaDTO>(url).pipe(
-        catchError((err: HttpErrorResponse) => {
-            if (err.status === 404) return of(null);
-            return throwError(() => err);
-        })
+            catchError((err: HttpErrorResponse) => {
+                if (err.status === 404) return of(null);
+                return throwError(() => err);
+            })
         );
     }
 

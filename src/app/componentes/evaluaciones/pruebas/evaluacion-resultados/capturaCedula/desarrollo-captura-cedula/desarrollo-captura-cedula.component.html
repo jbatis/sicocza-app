@@ -31,12 +31,13 @@
       <div class="accordion-body">
         <app-evaluacion-psicologica *ngIf="faseEvaluacion === 'PSICOLOGICA'" [cedulaData]="cedulaData"></app-evaluacion-psicologica>
         <app-evaluacion-medica *ngIf="faseEvaluacion === 'MEDICA'" [cedulaData]="cedulaData"></app-evaluacion-medica>
+        <app-evaluacion-socioeconomica *ngIf="faseEvaluacion === 'SOCIOECONOMICA'" [cedulaData]="cedulaData"></app-evaluacion-socioeconomica>
       </div>
     </div>
   </div>
 
-  <!-- 3. Informe Prueba -->
-  <div class="accordion-item">
+  <!-- 3. Informe Prueba; no aplica para prueba socioeconómica. -->
+  <div *ngIf="faseEvaluacion !== 'SOCIOECONOMICA'" class="accordion-item">
     <h2 class="accordion-header" id="headingInforme">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
               data-bs-target="#collapseInforme" aria-expanded="false" aria-controls="collapseInforme">

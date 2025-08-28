@@ -36,9 +36,12 @@ export class CargaArchivosComponent implements OnChanges {
   public constructor(public toastService: NotificacionService) { }
 
   ngOnChanges(): void {
-    if (this.idArchivo !== null) {
+    if (this.idArchivo) {
       this.archivoCargado = true;
       this.nombreArchivo = 'Archivo cargado ' + this.idArchivo;
+    } else {
+      this.archivoCargado = false;
+      this.nombreArchivo = '';
     }
   }
 

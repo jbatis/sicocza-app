@@ -1,0 +1,10 @@
+/* Contador rojo suave al acercarse al límite */
+.counter-danger {
+  color: #b02a37; /* subtle red */
+  font-weight: 600;
+}
+
+/* Cuadro de previsualización */
+.preview-box {
+  min-height: 135px;
+}

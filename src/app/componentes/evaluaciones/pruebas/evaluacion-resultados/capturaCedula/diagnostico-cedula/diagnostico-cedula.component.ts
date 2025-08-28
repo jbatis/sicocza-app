@@ -7,7 +7,6 @@ import { FaseEvaluacionEnum, PruebaEnum } from '../../../../../commons/enums/fas
 import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
 import { NotificacionComponent } from '../../../../../commons/notificacion/notificacion.component';
 import { catchError, distinctUntilChanged, EMPTY, map, of, Subject, switchMap, takeUntil, tap } from 'rxjs';
-import { PruebaPsicologicaService } from '../../services/prueba-psicologica.service';
 import { DiagnosticoResponse } from '../../models/diagnostico.models';
 import { PruebaState, PruebaStore } from '../../services/prueba-store.service';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
@@ -35,7 +34,6 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
   // services
   private readonly diagnosticoSrv = inject(DiagnosticoPruebaService);
   private readonly toastService = inject (NotificacionService);
-  private readonly pruebaPsicologicaService= inject (PruebaPsicologicaService);
   private pruebaStore = inject(PruebaStore)
 
   // Si ya tuvieras un diagnóstico existente:
