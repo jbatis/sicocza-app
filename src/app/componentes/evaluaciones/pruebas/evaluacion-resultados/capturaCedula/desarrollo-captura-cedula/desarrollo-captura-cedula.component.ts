@@ -15,6 +15,7 @@ import { NotificacionComponent } from '../../../../../commons/notificacion/notif
 import { ConfirmacionComponent } from '../../../../../commons/confirmacion/confirmacion.component';
 import { PruebaStore } from '../../services/prueba-store.service';
 import { EvaluacionSocioeconomicaComponent } from '../evaluaciones/evaluacion-socioeconomica/evaluacion-socioeconomica.component';
+import { EvaluacionPsicotecnicaComponent } from '../evaluaciones/evaluacion-psicotecnica/evaluacion-psicotecnica.component';
 
 @Component({
   selector: 'app-desarrollo-captura-cedula',
@@ -28,7 +29,8 @@ import { EvaluacionSocioeconomicaComponent } from '../evaluaciones/evaluacion-so
     EvaluacionMedicaComponent,
     NotificacionComponent,
     ConfirmacionComponent,
-    EvaluacionSocioeconomicaComponent
+    EvaluacionSocioeconomicaComponent,
+    EvaluacionPsicotecnicaComponent
   ],
   templateUrl: './desarrollo-captura-cedula.component.html',
   styleUrls: ['./desarrollo-captura-cedula.component.css'],

@@ -1,4 +1,4 @@
-import { Component, effect, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { catchError, distinctUntilChanged, finalize, map, of, Subject, switchMap, takeUntil, tap } from 'rxjs';
@@ -10,6 +10,7 @@ import { PruebaState, PruebaStore } from '../../services/prueba-store.service';
 import { FaseEvaluacionEnum } from '../../../../../commons/enums/fase-evaluacion.enum';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { InformesMedicosService } from '../../services/informes-medicos.service';
+import { InformesPsicotecnicosService } from '../../services/informes-psicotecnicos.service';
 
 @Component({
   selector: 'app-informe-prueba',
@@ -47,6 +48,7 @@ export class InformePruebaComponent implements OnDestroy {
     private pruebaStore: PruebaStore,
     private toastService: NotificacionService,
     private informesMedicosService: InformesMedicosService,
+    private informesPsicotecnicosService: InformesPsicotecnicosService,
     private informesPsicologicosService: InformesPsicologicosService) {
     toObservable(this.pruebaStore.pruebaState)
       .pipe(
@@ -96,6 +98,20 @@ export class InformePruebaComponent implements OnDestroy {
                 return of(null);
               }),
               finalize(() => (console.debug('Finalizando carga de informe médico')))
+            );
+          }
+
+          if (state.prueba === FaseEvaluacionEnum.PSICOTECNICA) {
+            return this.informesPsicotecnicosService.getInforme(state.id!)
+            .pipe(
+              tap(informe => this.paintInforme(informe)),
+              catchError(err => {
+                console.warn('Aún no está creado el informe psicotécnico.', err);
+                this.isEdicion = false;
+                // this.toast.warn('No existe informe psicotécnico para esta prueba');
+                return of(null);
+              }),
+              finalize(() => (console.debug('Finalizando carga de informe psicotécnico')))
             );
           }
 
@@ -156,7 +172,8 @@ export class InformePruebaComponent implements OnDestroy {
    */
   public formularioValido(): boolean {
     return this.textoInforme.trim().length > 0 && 
-           this.textoConclusiones.trim().length > 0;
+           this.textoConclusiones.trim().length > 0 &&
+           this.idPrueba != null;
   }
 
   /**
@@ -198,6 +215,9 @@ export class InformePruebaComponent implements OnDestroy {
         if (this.pruebaTipo === FaseEvaluacionEnum.MEDICA) {
           this.updateInformeMedico(this.informePruebaResponse);
         }
+        if (this.pruebaTipo === FaseEvaluacionEnum.PSICOTECNICA) {
+          this.updateInformePsicotecnico(this.informePruebaResponse);
+        }
 
       } else {
         // Aquí implementar la lógica de creación
@@ -209,6 +229,9 @@ export class InformePruebaComponent implements OnDestroy {
         }
         if (this.pruebaTipo === FaseEvaluacionEnum.MEDICA) {
           this.addInformeMedico(this.informePruebaResponse);
+        }
+        if (this.pruebaTipo === FaseEvaluacionEnum.PSICOTECNICA) {
+          this.addInformePsicotecnico(this.informePruebaResponse);
         }
       }
     } else {
@@ -284,6 +307,28 @@ export class InformePruebaComponent implements OnDestroy {
         });
   }
 
+  private updateInformePsicotecnico(informePsicotecnicoResponse: InformePruebaResponse) {
+    this.informesPsicotecnicosService.updateInforme(informePsicotecnicoResponse)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          informePsicotecnicoResponse = response.body ? response.body : informePsicotecnicoResponse;
+          if (informePsicotecnicoResponse && informePsicotecnicoResponse.id) {
+            this.textoInforme = informePsicotecnicoResponse.informe;
+            this.textoConclusiones = informePsicotecnicoResponse.conclusiones;
+            this.caracteresRestantesInforme = this.LIMITE_INFORME - this.textoInforme.length;
+            this.caracteresRestantesConclusiones = this.LIMITE_CONCLUSIONES - this.textoConclusiones.length;
+            this.isEdicion = true; // Mantener
+            this.toastService.show('Informe psicotécnico actualizado exitosamente', 'success');
+          }
+        },
+        error: (error) => {
+          this.toastService.show('Error al actualizar el informe psicotécnico', 'error');
+          console.error('Error al actualizar el informe psicotécnico:', error);
+        }
+      });
+  }
+
   private addInformeMedico(informeMedicoResponse: InformePruebaResponse) {
     this.informesMedicosService.saveInformeMedico(informeMedicoResponse)
       .pipe(takeUntil(this.destroy$))
@@ -304,6 +349,30 @@ export class InformePruebaComponent implements OnDestroy {
         error: (error) => {
           this.toastService.show('Error al guardar el informe médico', 'error');
           console.error('Error al guardar el informe médico:', error);
+        }
+      });
+  }
+
+  private addInformePsicotecnico(informePsicotecnicoResponse: InformePruebaResponse) {
+    this.informesPsicotecnicosService.saveInforme(informePsicotecnicoResponse)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          informePsicotecnicoResponse = response.body ? response.body : informePsicotecnicoResponse;
+          if (informePsicotecnicoResponse && informePsicotecnicoResponse.id) {
+            this.informePruebaResponse = informePsicotecnicoResponse;
+            this.idPrueba = informePsicotecnicoResponse.idPrueba;
+            this.textoInforme = informePsicotecnicoResponse.informe;
+            this.textoConclusiones = informePsicotecnicoResponse.conclusiones;
+            this.caracteresRestantesInforme = this.LIMITE_INFORME - this.textoInforme.length;
+            this.caracteresRestantesConclusiones = this.LIMITE_CONCLUSIONES - this.textoConclusiones.length;
+            this.isEdicion = true; // Activar modo edición
+            this.toastService.show('Informe psicotécnico guardado exitosamente', 'success');
+          }
+        },
+        error: (error) => {
+          this.toastService.show('Error al guardar el informe psicotécnico', 'error');
+          console.error('Error al guardar el informe psicotécnico:', error);
         }
       });
   }

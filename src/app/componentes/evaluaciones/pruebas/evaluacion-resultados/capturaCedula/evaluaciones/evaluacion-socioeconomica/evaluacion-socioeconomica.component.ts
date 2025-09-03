@@ -49,7 +49,7 @@ export class EvaluacionSocioeconomicaComponent implements OnChanges, OnDestroy {
   // Estado
   loading = signal(false);
   saving = signal(false);
-  isAlta = computed(() => this.idPruebaSocioeconomica == null || this.idPruebaSocioeconomica() === 0);
+  isAlta = computed(() => this.idPruebaSocioeconomica() == null || this.idPruebaSocioeconomica() === 0);
 
   // Mapa de imágenes seleccionadas SOLO para el primer insert
   private imagenesFiles = new Map<ImageKey, File>();
@@ -112,7 +112,6 @@ export class EvaluacionSocioeconomicaComponent implements OnChanges, OnDestroy {
           if (dto) {
             this.patchFromDto(dto);
           }
-          this.idPruebaSocioeconomica.set(0);
           this.loading.set(false);
         },
         error: (e) => {
