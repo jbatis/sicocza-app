@@ -1,0 +1,5 @@
+.card {
+  border-radius: 0.75rem;
+}
+
+.form-label .text-danger { margin-left: .25rem; }

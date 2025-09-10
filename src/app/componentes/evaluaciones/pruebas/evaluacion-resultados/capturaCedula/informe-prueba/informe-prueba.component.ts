@@ -11,6 +11,7 @@ import { FaseEvaluacionEnum } from '../../../../../commons/enums/fase-evaluacion
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { InformesMedicosService } from '../../services/informes-medicos.service';
 import { InformesPsicotecnicosService } from '../../services/informes-psicotecnicos.service';
+import { InformesToxicologicosService } from '../../services/informes-toxicologicos.service';
 
 @Component({
   selector: 'app-informe-prueba',
@@ -49,7 +50,8 @@ export class InformePruebaComponent implements OnDestroy {
     private toastService: NotificacionService,
     private informesMedicosService: InformesMedicosService,
     private informesPsicotecnicosService: InformesPsicotecnicosService,
-    private informesPsicologicosService: InformesPsicologicosService) {
+    private informesPsicologicosService: InformesPsicologicosService,
+    private informesToxicologicosService: InformesToxicologicosService) {
     toObservable(this.pruebaStore.pruebaState)
       .pipe(
         takeUntilDestroyed(), // limpia solo al destruir el componente
@@ -112,6 +114,20 @@ export class InformePruebaComponent implements OnDestroy {
                 return of(null);
               }),
               finalize(() => (console.debug('Finalizando carga de informe psicotécnico')))
+            );
+          }
+
+          if (state.prueba === FaseEvaluacionEnum.TOXICOLOGICA) {
+            return this.informesToxicologicosService.getInforme(state.id!)
+            .pipe(
+              tap(informe => this.paintInforme(informe)),
+              catchError(err => {
+                console.warn('Aún no está creado el informe toxicológico.', err);
+                this.isEdicion = false;
+                // this.toast.warn('No existe informe toxicológico para esta prueba');
+                return of(null);
+              }),
+              finalize(() => (console.debug('Finalizando carga de informe toxicológico')))
             );
           }
 
@@ -218,6 +234,9 @@ export class InformePruebaComponent implements OnDestroy {
         if (this.pruebaTipo === FaseEvaluacionEnum.PSICOTECNICA) {
           this.updateInformePsicotecnico(this.informePruebaResponse);
         }
+        if (this.pruebaTipo === FaseEvaluacionEnum.TOXICOLOGICA) {
+          this.updateInformeToxicologico(this.informePruebaResponse);
+        }
 
       } else {
         // Aquí implementar la lógica de creación
@@ -232,6 +251,9 @@ export class InformePruebaComponent implements OnDestroy {
         }
         if (this.pruebaTipo === FaseEvaluacionEnum.PSICOTECNICA) {
           this.addInformePsicotecnico(this.informePruebaResponse);
+        }
+        if (this.pruebaTipo === FaseEvaluacionEnum.TOXICOLOGICA) {
+          this.addInformeToxicologico(this.informePruebaResponse);
         }
       }
     } else {
@@ -329,6 +351,28 @@ export class InformePruebaComponent implements OnDestroy {
       });
   }
 
+  private updateInformeToxicologico(informeToxicologicoResponse: InformePruebaResponse) {
+    this.informesToxicologicosService.updateInforme(informeToxicologicoResponse)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          informeToxicologicoResponse = response.body ? response.body : informeToxicologicoResponse;
+          if (informeToxicologicoResponse && informeToxicologicoResponse.id) {
+            this.textoInforme = informeToxicologicoResponse.informe;
+            this.textoConclusiones = informeToxicologicoResponse.conclusiones;
+            this.caracteresRestantesInforme = this.LIMITE_INFORME - this.textoInforme.length;
+            this.caracteresRestantesConclusiones = this.LIMITE_CONCLUSIONES - this.textoConclusiones.length;
+            this.isEdicion = true; // Mantener
+            this.toastService.show('Informe toxicológico actualizado exitosamente', 'success');
+          }
+        },
+        error: (error) => {
+          this.toastService.show('Error al actualizar el informe toxicológico', 'error');
+          console.error('Error al actualizar el informe toxicológico:', error);
+        }
+      });
+  }
+
   private addInformeMedico(informeMedicoResponse: InformePruebaResponse) {
     this.informesMedicosService.saveInformeMedico(informeMedicoResponse)
       .pipe(takeUntil(this.destroy$))
@@ -373,6 +417,30 @@ export class InformePruebaComponent implements OnDestroy {
         error: (error) => {
           this.toastService.show('Error al guardar el informe psicotécnico', 'error');
           console.error('Error al guardar el informe psicotécnico:', error);
+        }
+      });
+  }
+
+  private addInformeToxicologico(informeToxicologicoResponse: InformePruebaResponse) {
+    this.informesToxicologicosService.saveInforme(informeToxicologicoResponse)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          informeToxicologicoResponse = response.body ? response.body : informeToxicologicoResponse;
+          if (informeToxicologicoResponse && informeToxicologicoResponse.id) {
+            this.informePruebaResponse = informeToxicologicoResponse;
+            this.idPrueba = informeToxicologicoResponse.idPrueba;
+            this.textoInforme = informeToxicologicoResponse.informe;
+            this.textoConclusiones = informeToxicologicoResponse.conclusiones;
+            this.caracteresRestantesInforme = this.LIMITE_INFORME - this.textoInforme.length;
+            this.caracteresRestantesConclusiones = this.LIMITE_CONCLUSIONES - this.textoConclusiones.length;
+            this.isEdicion = true; // Activar modo edición
+            this.toastService.show('Informe toxicológico guardado exitosamente', 'success');
+          }
+        },
+        error: (error) => {
+          this.toastService.show('Error al guardar el informe toxicológico', 'error');
+          console.error('Error al guardar el informe toxicológico:', error);
         }
       });
   }

@@ -29,7 +29,7 @@ import { FaseEvaluacionEnum } from '../../../../../../commons/enums/fase-evaluac
   ],
   templateUrl: './evaluacion-psicotecnica.component.html'
 })
-export class EvaluacionPsicotecnicaComponent implements OnChanges, OnDestroy{
+export class EvaluacionPsicotecnicaComponent implements OnChanges, OnDestroy {
 
   private fb = inject(FormBuilder);
   public toastService = inject(NotificacionService);
