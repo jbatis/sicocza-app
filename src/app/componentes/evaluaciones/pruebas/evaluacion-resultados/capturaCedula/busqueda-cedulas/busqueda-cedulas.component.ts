@@ -218,7 +218,8 @@ export class BusquedaCedulasComponent implements OnChanges{
     this.capturaCedulaService.setCedulaData({
       idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
       idCapturaCedula: evaluacion.idCapturaCedula,
-      tipoCedulaProcesar: tipoCedulaProcesar
+      tipoCedulaProcesar: tipoCedulaProcesar,
+      faseEvaluacion: this.datosEvaluacion?.faseEvaluacion ?? null
     });
     this.router.navigate(['/evaluacion/resultados/capturar-cedula']);
   }
@@ -228,7 +229,8 @@ export class BusquedaCedulasComponent implements OnChanges{
     this.capturaCedulaService.setCedulaData({
       idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
       idCapturaCedula: evaluacion.idCapturaCedula,
-      tipoCedulaProcesar: TipoCedulaProcesar.CEDULA_REVISION
+      tipoCedulaProcesar: TipoCedulaProcesar.CEDULA_REVISION,
+      faseEvaluacion: this.datosEvaluacion?.faseEvaluacion ?? null
     });
     this.router.navigate(['/evaluacion/resultados/capturar-cedula']);
   }
@@ -238,7 +240,8 @@ export class BusquedaCedulasComponent implements OnChanges{
     this.capturaCedulaService.setCedulaData({
       idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
       idCapturaCedula: evaluacion.idCapturaCedula,
-      tipoCedulaProcesar: TipoCedulaProcesar.CEDULA_SUPERVISION
+      tipoCedulaProcesar: TipoCedulaProcesar.CEDULA_SUPERVISION,
+      faseEvaluacion: this.datosEvaluacion?.faseEvaluacion ?? null
     });
     this.router.navigate(['/evaluacion/resultados/capturar-cedula']);
   }

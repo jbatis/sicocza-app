@@ -1,26 +1,9 @@
 <table class="table table-striped table-bordered table-estatus-evaluacion">
-    <tr class="table-success">
-        <td>Alerta de Riesgo</td>
-        <td class="text-end">
-            <i class="bi bi-check-circle-fill text-success"></i>
-        </td>
-    </tr>
-    <tr class="table-info">
-        <td>Captura de Cédula</td>
-        <td class="text-end">
-            <i class="bi bi bi-pin-angle-fill text-muted"></i>
-        </td>
-    </tr>
-    <tr>
-        <td>Revisión</td>
-        <td class="text-end">
-            <i class="bi bi-hourglass-split text-muted"></i>
-        </td>
-    </tr>
-    <tr>
-        <td>Supervisión</td>
-        <td class="text-end">
-            <i class="bi bi-hourglass-split text-muted"></i>
-        </td>
-    </tr>
+  <tr *ngFor="let flujo of flujosVisuales" [ngClass]="flujo.estatus == 'ACTUAL' ? 'table-success' : 'table-info'">
+    <td>{{ flujo.label }}</td>
+    <td class="text-end">
+      <i class="bi" [ngClass]="estatusClassMap[flujo.estatus]"></i>
+    </td>
+  </tr>
 </table>
+<app-notificacion></app-notificacion>

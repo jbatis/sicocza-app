@@ -83,4 +83,5 @@ export interface CedulaData {
   idSolicitudEvaluacion: number;
   idCapturaCedula: number;
   tipoCedulaProcesar: TipoCedulaProcesar;
+  faseEvaluacion: FaseEvaluacionEnum | null;
 }

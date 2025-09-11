@@ -4,7 +4,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { CapturaCedulaAutorizadorRecord, CapturaCedulaDetalleRecord, CapturaCedulaRecord, CapturaCedulaRevisorRecord, CedulaData, TipoCedulaProcesar } from '../models/evaluacion-resultados.model';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { TipoFaseTurnadoEnum } from '../../../../commons/enums/tipo-fase-turnado.enum';
-import { ESTATUS_CAPTURA, ESTATUS_CONCLUIDA, ESTATUS_CORRECCION, ESTATUS_REVISION, ESTATUS_SUPERVISION, FlujoCapturaCedula } from '../models/flujos-captura-cedula.model';
+import { ESTATUS_CAPTURA, ESTATUS_CONCLUIDA, ESTATUS_CORRECCION, ESTATUS_REVISION, ESTATUS_SUPERVISION, FlujoCapturaCedula, ResultadoEvaluacionDTO } from '../models/flujos-captura-cedula.model';
+import { FaseEvaluacionEnum } from '../../../../commons/enums/fase-evaluacion.enum';
 
 @Injectable({
   providedIn: 'root'
@@ -23,6 +24,18 @@ export class CapturaCedulaService {
 
   public setCedulaData(data: CedulaData): void {
     this.cedulaDataSubject.next(data);
+  }
+
+
+  /**
+   * Consulta el resultado de evaluación para una solicitud y fase específica.
+   * @param idSolicitud Identificador de la solicitud
+   * @param fase Fase de evaluación (enum FaseEvaluacionEnum)
+   */
+  public getResultadoEvaluacion(idSolicitud: number, fase: FaseEvaluacionEnum): Observable<ResultadoEvaluacionDTO> {
+    const url = `${this.apiUrlBase}/resultado-evaluacion`;
+    const params = { idSolicitud: idSolicitud.toString(), fase };
+    return this.http.get<ResultadoEvaluacionDTO>(url, { params });
   }
 
   /**

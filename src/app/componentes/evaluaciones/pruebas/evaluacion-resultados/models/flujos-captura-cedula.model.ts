@@ -35,3 +35,16 @@ export const ESTATUS_CONCLUIDA: EstatusCedula = {
     value: TipoCedulaProcesar.CEDULA_CONCLUIDA,
     label: 'Cédula Concluida' 
 };
+
+export interface ResultadoEvaluacionDTO {
+  isConfiguradaAlertaRiesgo: boolean;
+  estatusCedula: string | null;
+}
+
+type IdentificadorFlujo = 'PROCESADA' | 'ACTUAL' | 'PENDIENTE';
+
+export interface FlujoVisual {
+  value: string;
+  label: string;
+  estatus: IdentificadorFlujo;
+}
