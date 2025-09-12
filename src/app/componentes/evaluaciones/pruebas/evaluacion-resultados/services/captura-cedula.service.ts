@@ -26,6 +26,12 @@ export class CapturaCedulaService {
     this.cedulaDataSubject.next(data);
   }
 
+  private isConfiguradaAlertaRiesgoSubject = new BehaviorSubject<boolean>(false);
+  public isConfiguradaAlertaRiesgo$ = this.isConfiguradaAlertaRiesgoSubject.asObservable();
+
+  public setIsConfiguradaAlertaRiesgo(value: boolean): void {
+    this.isConfiguradaAlertaRiesgoSubject.next(value);
+  }
 
   /**
    * Consulta el resultado de evaluación para una solicitud y fase específica.

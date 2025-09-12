@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, computed, effect, inject, signal } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, SimpleChanges, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors, FormsModule, FormGroup, FormArray } from '@angular/forms';
 import { ImcService } from '../../../services/imc.service';
@@ -7,9 +7,10 @@ import { NotificacionService } from '../../../../../../commons/notificacion/noti
 import { CedulaData } from '../../../models/evaluacion-resultados.model';
 import { PruebaMedicaService } from '../../../services/prueba-medica.service';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { debounceTime, distinctUntilChanged, map } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, Subject, takeUntil } from 'rxjs';
 import { PruebaStore } from '../../../services/prueba-store.service';
 import { FaseEvaluacionEnum } from '../../../../../../commons/enums/fase-evaluacion.enum';
+import { CapturaCedulaService } from '../../../services/captura-cedula.service';
 
 @Component({
   selector: 'app-evaluacion-medica',
@@ -17,19 +18,24 @@ import { FaseEvaluacionEnum } from '../../../../../../commons/enums/fase-evaluac
   templateUrl: './evaluacion-medica.component.html',
   styleUrl: './evaluacion-medica.component.css'
 })
-export class EvaluacionMedicaComponent implements OnChanges {
+export class EvaluacionMedicaComponent implements OnChanges, OnDestroy {
   
   private fb = inject(FormBuilder);
   private imcSrv = inject(ImcService);
   private toastService = inject(NotificacionService);
   private pruebaMedicaService = inject(PruebaMedicaService);
   private pruebaStore = inject(PruebaStore);
+  private capturaCedulaService = inject(CapturaCedulaService);
 
   public modoEdicion = signal<boolean>(false);
   public cargando = signal<boolean>(false);
   public guardando = signal<boolean>(false);
+  // Indica si el guardado está habilitado (basado en alerta de riesgo)
+  public isHabilitadoGuardar = signal(false);
 
   readonly opcionesBinarias = ['POSITIVO', 'NEGATIVO'] as const;
+
+  private destroy$ = new Subject<void>();
 
   // Opciones para Selects
   readonly opcionesSiNo = ['SI', 'NO'] as const;
@@ -192,6 +198,9 @@ export class EvaluacionMedicaComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
       if (changes['cedulaData'] && this.cedulaData) {
           this.cargar();
+        this.capturaCedulaService.isConfiguradaAlertaRiesgo$
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(value => this.isHabilitadoGuardar.set(value));
       }
   }
 
@@ -413,6 +422,11 @@ export class EvaluacionMedicaComponent implements OnChanges {
     if (v === null || v === undefined || v === '') return null;
     const n = typeof v === 'number' ? v : Number(String(v).replace(',', '.'));
     return Number.isFinite(n) ? n : null;
+  }
+
+  public ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
 }

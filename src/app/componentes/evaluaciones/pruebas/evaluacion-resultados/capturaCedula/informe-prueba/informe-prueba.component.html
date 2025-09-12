@@ -50,7 +50,7 @@
   </div>
 
   <!-- Botones de acción -->
-  <div class="row mt-12">
+  <div class="row mt-12" *ngIf="isHabilitadoGuardar()">
     <div class="col-12 d-flex justify-content-end gap-2">
       <button *ngIf="isEdicion==false" type="button" class="btn btn-secondary" (click)="limpiarCampos()">
         <i class="bi bi-arrow-clockwise me-1"></i>

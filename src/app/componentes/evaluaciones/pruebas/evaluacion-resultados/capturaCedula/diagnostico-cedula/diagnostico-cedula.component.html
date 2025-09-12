@@ -145,7 +145,7 @@
   </div>
 
   <!-- Botones de acción -->
-  <div class="row">
+  <div class="row" *ngIf="isHabilitadoGuardar()">
     <div class="col-12 d-flex justify-content-end gap-2">
       <button *ngIf="idPrueba"
         type="button" 

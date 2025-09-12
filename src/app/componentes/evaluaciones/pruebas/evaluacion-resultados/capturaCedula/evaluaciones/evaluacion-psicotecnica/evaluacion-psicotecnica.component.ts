@@ -19,6 +19,7 @@ import { NotificacionComponent } from '../../../../../../commons/notificacion/no
 import { GestorDocumentoService } from '../../../../../../commons/service/gestor-documento.service';
 import { PruebaStore } from '../../../services/prueba-store.service';
 import { FaseEvaluacionEnum } from '../../../../../../commons/enums/fase-evaluacion.enum';
+import { CapturaCedulaService } from '../../../services/captura-cedula.service';
 
 @Component({
   selector: 'app-evaluacion-psicotecnica',
@@ -36,6 +37,7 @@ export class EvaluacionPsicotecnicaComponent implements OnChanges, OnDestroy {
   private pruebaPsicotecnicaService = inject(PruebaPsicotecnicaService);
   private gestorDocumentoService: GestorDocumentoService = inject(GestorDocumentoService);
   private pruebaStore: PruebaStore = inject(PruebaStore);
+  private capturaCedulaService = inject(CapturaCedulaService);
 
   private destroy$ = new Subject<void>();
 
@@ -61,6 +63,8 @@ export class EvaluacionPsicotecnicaComponent implements OnChanges, OnDestroy {
   // Estado UI
   public guardando = signal(false);
   public modoEdicion = computed(() => this.idPruebaPsicotecnica() !== null);
+  // Indica si el guardado está habilitado (basado en alerta de riesgo)
+  public isHabilitadoGuardar = signal(false);
 
   // Archivos imágenes (solo se envían en INSERT)
   public archivoFactores: File | null = null;
@@ -99,6 +103,9 @@ export class EvaluacionPsicotecnicaComponent implements OnChanges, OnDestroy {
   // Detecta cambios en las entradas
   ngOnChanges() {
     if (this.cedulaData?.idCapturaCedula) {
+      this.capturaCedulaService.isConfiguradaAlertaRiesgo$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(value => this.isHabilitadoGuardar.set(value));
       this.idCapturaCedula = this.cedulaData.idCapturaCedula;
       this.loading.set(true);
       this.pruebaPsicotecnicaService.getPruebaPsicotecnicaByCapturaCedula(this.idCapturaCedula).

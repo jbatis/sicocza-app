@@ -292,7 +292,7 @@
   </div>
 
   <!-- Botonera -->
-  <div class="mt-4 d-flex gap-2">
+  <div class="mt-4 d-flex gap-2" *ngIf="isHabilitadoGuardar()">
     <button type="submit" class="btn btn-primary" [disabled]="guardando()">{{isAlta() ? 'Guardar' : 'Actualizar'}}</button>
   </div>
 </form>

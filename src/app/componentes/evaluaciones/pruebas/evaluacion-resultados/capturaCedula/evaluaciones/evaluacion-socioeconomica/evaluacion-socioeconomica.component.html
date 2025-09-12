@@ -324,7 +324,7 @@
   </div>
 
   <!-- Botón Guardar -->
-  <div class="d-flex gap-2 mt-3">
+  <div class="d-flex gap-2 mt-3" *ngIf="isHabilitadoGuardar()">
     <button type="submit" class="btn btn-primary" [disabled]="saving()"> {{isAlta() ? 'Guardar' : 'Actualizar'}}</button> 
     <button *ngIf="isAlta()" type="button" class="btn btn-outline-secondary" [disabled]="saving()" (click)="form.reset()">Limpiar</button>
   </div>

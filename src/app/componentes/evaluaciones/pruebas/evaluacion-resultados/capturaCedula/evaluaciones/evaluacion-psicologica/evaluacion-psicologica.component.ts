@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
 import { ComboModel } from '../../../../../../commons/models/combo.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,6 +13,7 @@ import { GestorDocumentoService } from '../../../../../../commons/service/gestor
 import { ConfirmacionComponent } from '../../../../../../commons/confirmacion/confirmacion.component';
 import { PruebaStore } from '../../../services/prueba-store.service';
 import { FaseEvaluacionEnum } from '../../../../../../commons/enums/fase-evaluacion.enum';
+import { CapturaCedulaService } from '../../../services/captura-cedula.service';
 
 @Component({
   selector: 'app-evaluacion-psicologica',
@@ -98,17 +99,24 @@ export class EvaluacionPsicologicaComponent implements OnChanges, OnDestroy {
   @ViewChild('confirmDialog') 
   public confirmDialog!: ConfirmacionComponent;
 
+  // Indica si el guardado está habilitado (basado en alerta de riesgo)
+  public isHabilitadoGuardar = signal(false);
+
   constructor(
     private pruebaStore: PruebaStore,
     public toastService: NotificacionService,
     private gestorDocumentoService: GestorDocumentoService,
-    private pruebaPsicologicaService: PruebaPsicologicaService) {}
+    private pruebaPsicologicaService: PruebaPsicologicaService,
+    private capturaCedulaService: CapturaCedulaService) {}
 
   ngOnChanges(): void {
     this.esEdicion = false;
     // Verificar si tenemos datos de cédula para cargar evaluación existente
     if (this.cedulaData?.idCapturaCedula) {
       this.cargarDatosDesdeBackend(this.cedulaData.idCapturaCedula);
+      this.capturaCedulaService.isConfiguradaAlertaRiesgo$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(value => this.isHabilitadoGuardar.set(value));
     }
   }
 

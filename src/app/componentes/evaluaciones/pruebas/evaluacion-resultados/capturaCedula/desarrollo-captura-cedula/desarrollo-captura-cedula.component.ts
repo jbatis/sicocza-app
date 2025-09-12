@@ -1,8 +1,8 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, signal } from '@angular/core';
 import { ConsultaAlertaRiesgoComponent } from '../../consulta-alerta-riesgo/consulta-alerta-riesgo.component';
 import { InformePruebaComponent } from '../informe-prueba/informe-prueba.component';
 import { DiagnosticoCedulaComponent } from '../diagnostico-cedula/diagnostico-cedula.component';
-import { Subject, takeUntil } from 'rxjs';
+import { catchError, EMPTY, merge, Subject, takeUntil, tap } from 'rxjs';
 import { CedulaData } from '../../models/evaluacion-resultados.model';
 import { NotificacionService } from '../../../../../commons/notificacion/notificacion.service';
 import { CapturaCedulaService } from '../../services/captura-cedula.service';
@@ -45,26 +45,33 @@ export class DesarrolloCapturaCedulaComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
   public cedulaData: CedulaData | null = null;
+  // Indica si el guardado está habilitado (basado en alerta de riesgo)
+  public isHabilitadoGuardar = signal(false);
 
   public constructor(
     private capturaCedulaService: CapturaCedulaService,
     public toastService: NotificacionService) {}
 
   ngOnInit(): void {
-    this.doInitApp();
-  }
+    const cedula$ = this.capturaCedulaService.cedulaData$.pipe(
+      tap(data => this.cedulaData = data),
+      catchError(err => {
+        this.toastService.show('Error al cargar datos de cédula: ' + err, 'error');
+        return EMPTY;
+      })
+    );
 
-  private doInitApp(): void {
-    this.capturaCedulaService.cedulaData$
+    const alerta$ = this.capturaCedulaService.isConfiguradaAlertaRiesgo$.pipe(
+      tap(v => this.isHabilitadoGuardar.set(v)),
+      catchError(err => {
+        this.toastService.show('Error al consultar alerta de riesgo: ' + err, 'error');
+        return EMPTY;
+      })
+    );
+
+    merge(cedula$, alerta$)
       .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data) => {
-          this.cedulaData = data;
-        },
-        error: (err) => {
-          this.toastService.show('Error al cargar datos de cédula: ' + err, 'error');
-        }
-      });
+      .subscribe();
   }
 
   ngOnDestroy(): void {

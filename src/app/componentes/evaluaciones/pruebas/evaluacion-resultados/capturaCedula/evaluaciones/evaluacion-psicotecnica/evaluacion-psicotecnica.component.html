@@ -229,7 +229,7 @@
   </div>
 
   <!-- Botón global (redundante al de encabezado, por UX) -->
-  <div class="d-flex justify-content-end mt-3">
+  <div class="d-flex justify-content-end mt-3" *ngIf="isHabilitadoGuardar()">
     <button class="btn btn-primary" type="submit" [disabled]="guardando()">
       {{ modoEdicion() ? 'Actualizar' : 'Guardar' }}
     </button>

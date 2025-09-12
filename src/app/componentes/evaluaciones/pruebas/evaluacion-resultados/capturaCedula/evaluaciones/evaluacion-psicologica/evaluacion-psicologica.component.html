@@ -131,7 +131,7 @@
     </div>
   </div>
 
-  <div class="mb-4">
+  <div class="mb-4" *ngIf="isHabilitadoGuardar()">
     <div class="d-flex justify-content-between gap-1">
       <button *ngIf="esEdicion===false" class="btn btn-success" (click)="guardar()">
         <i class="bi bi-save"></i> Guardar

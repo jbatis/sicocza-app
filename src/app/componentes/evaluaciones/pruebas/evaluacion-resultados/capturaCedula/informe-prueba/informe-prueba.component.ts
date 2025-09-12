@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { catchError, distinctUntilChanged, finalize, map, of, Subject, switchMap, takeUntil, tap } from 'rxjs';
@@ -12,6 +12,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { InformesMedicosService } from '../../services/informes-medicos.service';
 import { InformesPsicotecnicosService } from '../../services/informes-psicotecnicos.service';
 import { InformesToxicologicosService } from '../../services/informes-toxicologicos.service';
+import { CapturaCedulaService } from '../../services/captura-cedula.service';
 
 @Component({
   selector: 'app-informe-prueba',
@@ -22,7 +23,7 @@ import { InformesToxicologicosService } from '../../services/informes-toxicologi
   templateUrl: './informe-prueba.component.html',
   styleUrls: ['./informe-prueba.component.css']
 })
-export class InformePruebaComponent implements OnDestroy {
+export class InformePruebaComponent implements OnDestroy, OnInit{
   
   private destroy$ = new Subject<void>();
   public isEdicion: boolean = false;
@@ -45,13 +46,17 @@ export class InformePruebaComponent implements OnDestroy {
   public caracteresRestantesInforme: number = this.LIMITE_INFORME;
   public caracteresRestantesConclusiones: number = this.LIMITE_CONCLUSIONES;
 
+  // Indica si el guardado está habilitado (basado en alerta de riesgo)
+  public isHabilitadoGuardar = signal(false);
+
   constructor(
     private pruebaStore: PruebaStore,
     private toastService: NotificacionService,
     private informesMedicosService: InformesMedicosService,
     private informesPsicotecnicosService: InformesPsicotecnicosService,
     private informesPsicologicosService: InformesPsicologicosService,
-    private informesToxicologicosService: InformesToxicologicosService) {
+    private informesToxicologicosService: InformesToxicologicosService,
+    private capturaCedulaService: CapturaCedulaService) {
     toObservable(this.pruebaStore.pruebaState)
       .pipe(
         takeUntilDestroyed(), // limpia solo al destruir el componente
@@ -443,6 +448,12 @@ export class InformePruebaComponent implements OnDestroy {
           console.error('Error al guardar el informe toxicológico:', error);
         }
       });
+  }
+
+  ngOnInit(): void {
+    this.capturaCedulaService.isConfiguradaAlertaRiesgo$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(value => this.isHabilitadoGuardar.set(value));
   }
 
   ngOnDestroy(): void {

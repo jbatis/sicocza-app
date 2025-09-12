@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, signal, SimpleChanges, ViewChild } from '@angular/core';
 import { CedulaData, IDatosEvaluacionResultados, TipoCedulaProcesar } from '../../models/evaluacion-resultados.model';
 import { CapturaCedulaService } from '../../services/captura-cedula.service';
 import { EstatusCedula, FlujoCapturaCedula } from '../../models/flujos-captura-cedula.model';
@@ -17,7 +17,7 @@ import { ConfirmacionComponent } from '../../../../../commons/confirmacion/confi
   ],
   templateUrl: './btns-captura-cedula.component.html'
 })
-export class BtnsCapturaCedulaComponent implements OnChanges, OnDestroy {
+export class BtnsCapturaCedulaComponent implements OnChanges, OnDestroy, OnInit {
 
     @ViewChild('confirmDialog') 
     public confirmDialog!: ConfirmacionComponent;
@@ -35,14 +35,24 @@ export class BtnsCapturaCedulaComponent implements OnChanges, OnDestroy {
 
     public acciones: FlujoCapturaCedula[] = [];
 
+    // Indica si el guardado está habilitado (basado en alerta de riesgo)
+    public isHabilitadoGuardar = signal(false);
+
     public constructor(
         public toastService: NotificacionService,
         private capturaCedulaService: CapturaCedulaService) { }
 
+    ngOnInit(): void {
+      this.capturaCedulaService.isConfiguradaAlertaRiesgo$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(value => {
+        this.isHabilitadoGuardar.set(value);
+      });
+    }
+
     ngOnChanges(changes: SimpleChanges): void {
         if (changes['cedulaData']) {
-            console.info('cedulaData changed:', this.cedulaData);
-            if (this.cedulaData?.tipoCedulaProcesar !== undefined && this.datosEvaluacionResultados !== null) {
+            if (this.cedulaData?.tipoCedulaProcesar !== undefined) {
                 this.acciones = this.capturaCedulaService.getFlujoAcciones(this.cedulaData.tipoCedulaProcesar);
             } else {
                 this.acciones = [];

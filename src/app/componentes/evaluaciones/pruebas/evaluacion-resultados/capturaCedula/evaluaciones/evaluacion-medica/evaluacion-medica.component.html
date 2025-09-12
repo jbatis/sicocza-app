@@ -198,7 +198,7 @@
   <div class="row g-3">
     <div formArrayName="padecimientos">
       <div class="card mb-3" *ngFor="let grp of padecimientosFA.controls; let i = index" [formGroupName]="i">
-        ID:<input type="text" formControlName="id">
+        <input type="hidden" formControlName="id">
         <div class="card-body">
           <div class="row g-3">
             <!-- Sistema -->
@@ -269,13 +269,9 @@
   </div>
 
   <hr class="my-4">
-  <div class="d-flex gap-2">
+  <div class="d-flex gap-2" *ngIf="isHabilitadoGuardar()">
     <button type="submit" class="btn btn-primary">
       {{ modoEdicion() ? 'Guardar cambios' : 'Guardar (Alta)' }}
     </button>
-
-<!--     <button type="button" class="btn btn-outline-secondary" [disabled]="guardando() || cargando()" (click)="cargar()">
-      Recargar
-    </button> -->
   </div>
 </form>

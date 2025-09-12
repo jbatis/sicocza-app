@@ -12,6 +12,7 @@ import { catchError, map, Observable, of, Subject, takeUntil } from 'rxjs';
 import { PruebaStore } from '../../../services/prueba-store.service';
 import { FaseEvaluacionEnum } from '../../../../../../commons/enums/fase-evaluacion.enum';
 import { GestorDocumentoService } from '../../../../../../commons/service/gestor-documento.service';
+import { CapturaCedulaService } from '../../../services/captura-cedula.service';
 
 @Component({
   selector: 'app-evaluacion-socioeconomica',
@@ -45,11 +46,15 @@ export class EvaluacionSocioeconomicaComponent implements OnChanges, OnDestroy {
   private socioeconomicaService: SocioeconomicaService = inject(SocioeconomicaService);
   private gestorDocumentoService: GestorDocumentoService = inject(GestorDocumentoService);
   public toastService: NotificacionService = inject(NotificacionService);
+  private capturaCedulaService = inject(CapturaCedulaService);
 
   // Estado
   loading = signal(false);
   saving = signal(false);
   isAlta = computed(() => this.idPruebaSocioeconomica() == null || this.idPruebaSocioeconomica() === 0);
+  // Indica si el guardado está habilitado (basado en alerta de riesgo)
+  public isHabilitadoGuardar = signal(false);
+
 
   // Mapa de imágenes seleccionadas SOLO para el primer insert
   private imagenesFiles = new Map<ImageKey, File>();
@@ -103,6 +108,9 @@ export class EvaluacionSocioeconomicaComponent implements OnChanges, OnDestroy {
    */
   ngOnChanges(): void {
     if (this.cedulaData?.idCapturaCedula) {
+      this.capturaCedulaService.isConfiguradaAlertaRiesgo$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(value => this.isHabilitadoGuardar.set(value));
       this.idCapturaCedula = this.cedulaData.idCapturaCedula;
       this.loading.set(true);
       this.socioeconomicaService.getPruebaSocioeconomicaByCapturaCedula(this.idCapturaCedula).

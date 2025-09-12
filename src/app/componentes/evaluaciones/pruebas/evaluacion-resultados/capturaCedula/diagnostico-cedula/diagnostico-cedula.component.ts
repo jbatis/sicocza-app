@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ComboModel } from '../../../../../commons/models/combo.model';
@@ -10,6 +10,7 @@ import { catchError, distinctUntilChanged, EMPTY, map, of, Subject, switchMap, t
 import { DiagnosticoResponse } from '../../models/diagnostico.models';
 import { PruebaState, PruebaStore } from '../../services/prueba-store.service';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { CapturaCedulaService } from '../../services/captura-cedula.service';
 
 // Interface para Criterios
 interface CriterioItem {
@@ -78,7 +79,10 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
   // Nombre de la prueba actual
   public nombrePrueba: FaseEvaluacionEnum | null = null;
 
-  constructor() {
+  // Indica si el guardado está habilitado (basado en alerta de riesgo)
+  public isHabilitadoGuardar = signal(false);
+
+  constructor(private capturaCedulaService: CapturaCedulaService) {
     toObservable(this.pruebaStore.pruebaState)
       .pipe(
         takeUntilDestroyed(),
@@ -115,6 +119,9 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
     // Inicializar con elemento por defecto en cada lista
     this.agregarCriterio();
     this.agregarRecomendacion();
+    this.capturaCedulaService.isConfiguradaAlertaRiesgo$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(value => this.isHabilitadoGuardar.set(value));
   }
 
   /**

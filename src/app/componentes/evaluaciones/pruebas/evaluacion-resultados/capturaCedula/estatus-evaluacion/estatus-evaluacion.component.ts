@@ -54,7 +54,11 @@ export class EstatusEvaluacionComponent implements OnInit, OnDestroy {
         switchMap(({ idSolicitudEvaluacion, faseEvaluacion }) =>
           this.capturaCedulaService.getResultadoEvaluacion(idSolicitudEvaluacion, faseEvaluacion)
           .pipe(
-            tap(resultado => this.configFlujos(resultado)),
+            tap(resultado => {
+              this.configFlujos(resultado);
+              // Actualiza el estado de alerta de riesgo en el servicio.
+              this.capturaCedulaService.setIsConfiguradaAlertaRiesgo(resultado.isConfiguradaAlertaRiesgo);
+            }),
             catchError(err => {
               console.error('Error al obtener resultado de evaluación:', err);
               this.toastService.show('Error al obtener resultado de evaluación', 'error');
@@ -86,6 +90,7 @@ export class EstatusEvaluacionComponent implements OnInit, OnDestroy {
       this.toastService.show('La evaluación para esta prueba, aún no tiene configurada una alerta de riesgo.', 'warning');
     } else {
       const estatusActual = resultadoEvaluacion.estatusCedula;
+      console.log('Estatus actual de la cédula:', estatusActual, TipoCedulaProcesar.CAPTURA_CEDULA);
       if (estatusActual == TipoCedulaProcesar.CAPTURA_CEDULA) {
         this.flujosVisuales = [
           { value: 'ALERTA_RIESGO', label: 'Alerta de Riesgo', estatus: 'PROCESADA' },
@@ -94,7 +99,7 @@ export class EstatusEvaluacionComponent implements OnInit, OnDestroy {
           { value: 'CEDULA_SUPERVISION', label: 'Cédula en Supervisión', estatus: 'PENDIENTE' },
         ];
       }
-      if (estatusActual == TipoCedulaProcesar.CEDULA_CORRECCION) {
+      else if (estatusActual == TipoCedulaProcesar.CEDULA_CORRECCION) {
         this.flujosVisuales = [
           { value: 'ALERTA_RIESGO', label: 'Alerta de Riesgo', estatus: 'PROCESADA' },
           { value: 'CAPTURA_CEDULA', label: 'Captura de Cédula', estatus: 'ACTUAL' },
@@ -132,9 +137,9 @@ export class EstatusEvaluacionComponent implements OnInit, OnDestroy {
 
   // mapeo de clases CSS por estatus
   public estatusClassMap: Record<string, string> = {
-    PENDIENTE: 'bi-hourglass-split text-muted',
+    PENDIENTE: 'bi-hourglass-split text-primary',
     ACTUAL: 'bi-check-circle-fill text-success',
-    PROCESADA: 'bi-pin-angle-fill text-muted'
+    PROCESADA: 'bi-pin-angle-fill text-secondary'
   };
 
 

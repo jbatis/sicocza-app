@@ -16,6 +16,7 @@ import { startWith, Subject, takeUntil } from 'rxjs';
 import { PruebaStore } from '../../../services/prueba-store.service';
 import { NotificacionService } from '../../../../../../commons/notificacion/notificacion.service';
 import { FaseEvaluacionEnum } from '../../../../../../commons/enums/fase-evaluacion.enum';
+import { CapturaCedulaService } from '../../../services/captura-cedula.service';
 
 
 @Component({
@@ -33,6 +34,7 @@ export class PruebaToxicologicaComponent implements OnChanges, OnDestroy {
   private pruebaEvaluacionToxicologicaService = inject(PruebaEvaluacionToxicologicaService);
   private pruebaStore: PruebaStore = inject(PruebaStore);
   private toastService = inject(NotificacionService);
+  private capturaCedulaService = inject(CapturaCedulaService);
 
   private destroy$ = new Subject<void>();
 
@@ -47,6 +49,8 @@ export class PruebaToxicologicaComponent implements OnChanges, OnDestroy {
   guardando = signal(false);
   submitted = signal(false);
   isAlta = computed(() => this.idPruebaToxicologica() == null || this.idPruebaToxicologica() === 0);
+  // Indica si el guardado está habilitado (basado en alerta de riesgo)
+  public isHabilitadoGuardar = signal(false);
 
   // Form principal
   public form = this.fb.group({
@@ -187,6 +191,9 @@ export class PruebaToxicologicaComponent implements OnChanges, OnDestroy {
   // Detecta cambios en las entradas
   public ngOnChanges() {
     if (this.cedulaData?.idCapturaCedula) {
+      this.capturaCedulaService.isConfiguradaAlertaRiesgo$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(value => this.isHabilitadoGuardar.set(value));
       this.idCapturaCedula = this.cedulaData.idCapturaCedula;
       this.loading.set(true);
       this.pruebaEvaluacionToxicologicaService.getPruebaByCapturaCedula(this.idCapturaCedula).
