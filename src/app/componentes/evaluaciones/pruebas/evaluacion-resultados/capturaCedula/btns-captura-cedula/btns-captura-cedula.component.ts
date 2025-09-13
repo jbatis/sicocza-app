@@ -79,9 +79,13 @@ export class BtnsCapturaCedulaComponent implements OnChanges, OnDestroy, OnInit 
                 .pipe(takeUntil(this.destroy$))
                 .subscribe({
                     next: (response) => {
-                    console.log('Estatus actualizado:', response);
-                    this.toastService.show('Estatus actualizado correctamente.', 'success');
-                    timer(1000).subscribe(() => this.onRegresar());
+                        if (!response) {
+                            this.toastService.show('No se pudo actualizar el estatus, ya que falta información de los campos requeridos.', 'warning');
+                            return;
+                        }
+                        console.log('Estatus actualizado:', response);
+                        this.toastService.show('Estatus actualizado correctamente.', 'success');
+                        timer(1000).subscribe(() => this.onRegresar());
                 },
                 error: (error) => {
                     console.error('Error al actualizar estatus:', error);
