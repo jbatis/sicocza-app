@@ -24,6 +24,15 @@ export class PerfilService {
   }
 
   /**
+   * Verifica si el perfil actual coincide con el perfil proporcionado
+   * @param namePerfil Nombre del perfil a verificar
+   * @returns Verdadero si el perfil coincide, falso en caso contrario
+   */
+  public hasPerfil(namePerfil: string): boolean {
+    return this.perfil === namePerfil;
+  }
+
+  /**
    * Verifica si una acción está presente en un componente específico
    * Ejemplo de uso:
    * Tiene la acción "registro" en el componente "CONTROL_ASISTENCIA"
