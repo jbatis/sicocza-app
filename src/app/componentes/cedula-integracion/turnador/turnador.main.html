@@ -1,0 +1,64 @@
+<div class="container-body">
+  <h2 class="text-primary">Turnado para Integración de Cédulas</h2>
+  <hr class="red">
+  <div class="solicitud-menu-container">
+    <div class="row justify-content-center">
+      <ng-container *ngFor="let menu of tipoMenu">
+        <ng-container [ngSwitch]="menu.tipo">
+          <!-- TURNAR -->
+          <ng-container *ngSwitchCase="'integracion'">
+              <div *tieneAccion="[{ componente: 'TURNADO_INTEGRACION', acciones: ['turnar', 'returnar'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
+
+          <!-- TURNAR A REVISIÓN DE EVALUACIÓN -->
+          <ng-container *ngSwitchCase="'revision'">
+              <div *tieneAccion="[{ componente: 'TURNADO_REVISION_INTEGRACION', acciones: ['returnar'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
+
+          <!-- TURNAR A SUPERVISIÓN DE EVALUACIÓN -->
+          <ng-container *ngSwitchCase="'autorizacion'">
+              <div *tieneAccion="[{ componente: 'TURNADO_SUPERVISION_INTEGRACION', acciones: ['returnar'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
+
+          <!-- EVALUACIÓN -->
+          <ng-container *ngSwitchCase="'validacion'">
+              <div *tieneAccion="[{ componente: 'TURNADO_VALIDACION_INTEGRACION', acciones: ['returnar'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
+
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+</div>

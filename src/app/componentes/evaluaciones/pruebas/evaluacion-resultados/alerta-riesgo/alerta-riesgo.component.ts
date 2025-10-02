@@ -24,7 +24,7 @@ export class AlertaRiesgoComponent implements OnChanges {
 
   public lstPruebasEvaluacion: FaseEvaluacionDetalleRecord[] = [];
   public page: number = 1;
-  public pageSize: number = 10;
+  public pageSize: number = 100;
 
   @Input({ required: true, alias: 'evaluacion' })
   public evaluacion: IDatosEvaluacionResultados | null = null;

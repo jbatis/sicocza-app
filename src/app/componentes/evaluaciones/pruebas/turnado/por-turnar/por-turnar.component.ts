@@ -32,7 +32,7 @@ export class PorTurnarComponent implements OnInit, OnDestroy {
 
   public lstPruebasEvaluacion: ISolicitudFaseEvaluacion[] = [];
   public page: number = 1;
-  public pageSize: number = 10;
+  public pageSize: number = 100;
 
   public evaluacion: string | null = '';
 

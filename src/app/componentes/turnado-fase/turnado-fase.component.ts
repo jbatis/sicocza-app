@@ -48,7 +48,7 @@ export class TurnadoFaseComponent implements OnInit, OnDestroy {
 
   // paginado config.
   public page: number = 1;
-  public pageSize: number = 10;
+  public pageSize: number = 100;
   public tipoTurnado: string = '';
   private tipoFaseTurnado: TipoFaseTurnadoEnum | null = null;
 

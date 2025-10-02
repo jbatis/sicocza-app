@@ -49,7 +49,7 @@ export class BusquedaCedulasComponent implements OnChanges{
   // Datos de ejemplo y paginación
   public lstPruebasEvaluacion: (CapturaCedulaRecord | CapturaCedulaRevisorRecord | CapturaCedulaAutorizadorRecord)[] = [];
   public lstPruebasEvaluacionFiltradas: any[] = [];
-  public pageSize: number = 5;
+  public pageSize: number = 100;
   public page: number = 1;
 
   public constructor(

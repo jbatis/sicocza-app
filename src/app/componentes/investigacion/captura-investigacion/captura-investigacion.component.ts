@@ -21,7 +21,7 @@ export class CapturaInvestigacionComponent implements OnInit {
 
   // Paginación
   public page = 1;
-  public pageSize = 10;
+  public pageSize = 100;
 
   constructor(
     private router: Router,

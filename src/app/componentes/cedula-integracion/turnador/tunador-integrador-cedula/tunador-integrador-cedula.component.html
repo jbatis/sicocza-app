@@ -1,0 +1,60 @@
+<div class="container-body">
+  <h2 class="text-primary"><i class="bi bi-person-exclamation"></i> Turnado de evaluaciones para {{ origen }}</h2>
+  <hr class="red">
+
+  <div class="solicitud-evaluacion-container">
+
+    <!-- Si es INTEGRACIÓN, muestra dos tarjetas -->
+    <ng-container *ngIf="origen === 'integracion'; else soloReturnar">
+      <div class="row justify-content-center">
+        <div class="col-md-4" *tieneAccion="[{ componente: 'TURNADO_INTEGRACION', acciones: ['turnar'] }]">
+          <div class="card border-bottom-primary mb-3">
+            <div class="card-header">
+              📌 <a [routerLink]="['por-turnar']" class="mx-2" routerLinkActive="active">Por Turnar</a>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">{{ numtTareasPorTurnar }} Solicitudes</h5>
+              <p class="card-text">Pendientes de ser turnadas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" *tieneAccion="[{ componente: 'TURNADO_INTEGRACION', acciones: ['returnar'] }]">
+          <div class="card border-bottom-primary mb-3">
+            <div class="card-header">
+              📅 <a [routerLink]="['reTurnar']" class="mx-2" routerLinkActive="active">Returnar</a>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">{{ numtTareasTurnadas }} Solicitudes</h5>
+              <p class="card-text">Turnadas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Para revision/autorizacion/validacion, solo el card de Returnar -->
+    <ng-template #soloReturnar>
+      <div class="row justify-content-center">
+        <div class="col-md-4"
+             *tieneAccion="[{ componente: componentePorOrigen[origen] , acciones: ['returnar'] }]">
+          <div class="card border-bottom-primary mb-3">
+            <div class="card-header">
+              📅 <a [routerLink]="['reTurnar']" class="mx-2" routerLinkActive="active">Returnar</a>
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">{{ numtTareasTurnadas }} Solicitudes</h5>
+              <p class="card-text">Turnadas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <!-- Área de contenido dinámico -->
+    <div class="status-content">
+      <router-outlet (activate)="onActivate($event)"></router-outlet>
+    </div>
+  </div>
+</div>
+<app-notificacion></app-notificacion>

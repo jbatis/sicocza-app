@@ -1,0 +1,185 @@
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../../../environments/environment';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { IDetalleTurnadoIntegracionCedula, IntegracionCedulaResumen } from '../models/cedula-integracion.model';
+import { TipoFaseTurnadoEnum } from '../../commons/enums/tipo-fase-turnado.enum';
+import { FaseTurnadaForm } from '../../turnado-fase/models/fase-turnada-model';
+import { IAsignadorEvaluador } from '../../evaluaciones/evaluaciones.models';
+import { ResponseGenerico } from '../../solicitudEvaluacion/solicitud-evaluacion.model';
+
+// tipos permitidos para mayor seguridad
+export const ORIGENES = ['integracion', 'revision', 'autorizacion', 'validacion'] as const;
+export type Origen = typeof ORIGENES[number];
+export const INTEGRACION = ORIGENES[0];
+export const REVISION = ORIGENES[1];
+export const AUTORIZACION = ORIGENES[2];
+export const VALIDACION = ORIGENES[3];
+
+// alias para mayor claridad
+export type Id = number;
+
+// definición de columnas para tablas
+export type ColumnDef<T> = {
+  header: string;
+  accessor: (row: T) => unknown;
+  width?: string;
+};
+
+const nombreCompleto = (r: IntegracionCedulaResumen) =>
+  `${r.nombre ?? ''} ${r.apellidoPaterno ?? ''} ${r.apellidoMaterno ?? ''}`
+    .replace(/\s+/g, ' ')
+    .trim() || '—';
+
+export const COLUMNS_BY_ORIGEN_TURNADO: Record<Origen, ColumnDef<IntegracionCedulaResumen>[]> = {
+  integracion: [
+    //{ header: 'ID', accessor: r => r.idIntegracionCedula ?? '—' },
+    { header: 'Nombre', accessor: r => nombreCompleto(r) },
+    { header: 'RFC', accessor: r => r.rfc ?? '—' },
+    { header: 'Motivo Evaluación', accessor: r => r.motivoEvaluacion ?? '—' },
+    { header: 'Fecha máxima evaluación', accessor: r => r.fechaMaximaEvaluacion ?? '—' },
+    { header: 'Número Documento', accessor: r => r.numeroDocumento ?? '—' },
+    {
+      header: 'Solicitante',
+      accessor: r =>
+        `${r.nombreSolicitante ?? ''} ${r.apellidoPaternoSolicitante ?? ''} ${r.apellidoMaternoSolicitante ?? ''}`
+          .replace(/\s+/g, ' ')
+          .trim() || '—',
+    },
+  ],
+  revision: [
+    { header: 'Nombre', accessor: r => nombreCompleto(r) },
+    { header: 'RFC', accessor: r => r.rfc ?? '—' },
+    { header: 'Fecha máxima evaluación', accessor: r => r.fechaMaximaEvaluacion ?? '—' },
+    { header: 'Fecha máxima cierre', accessor: r => r.fechaMaximaCierre ?? '—' },
+    { header: 'Supervisor Integración', accessor: r => r.revisorCedula?.label ?? '—' },
+  ],
+  autorizacion: [
+    { header: 'Nombre', accessor: r => nombreCompleto(r) },
+    { header: 'RFC', accessor: r => r.rfc ?? '—' },
+    { header: 'Fecha máxima evaluación', accessor: r => r.fechaMaximaEvaluacion ?? '—' },
+    { header: 'Fecha máxima cierre', accessor: r => r.fechaMaximaCierre ?? '—' },
+    { header: 'Autorizador Integración', accessor: r => r.autorizadorCedula?.label ?? '—' },
+  ],
+  validacion: [
+    { header: 'Nombre', accessor: r => nombreCompleto(r) },
+    { header: 'RFC', accessor: r => r.rfc ?? '—' },
+    { header: 'Fecha máxima evaluación', accessor: r => r.fechaMaximaEvaluacion ?? '—' },
+    { header: 'Fecha máxima cierre', accessor: r => r.fechaMaximaCierre ?? '—' },
+    { header: 'Validación Proceso', accessor: r => r.validadorCedula?.label ?? '—' },
+  ],
+} as const;
+
+
+export const COLUMNS_BY_ORIGEN_RETURNADO: Record<Origen, ColumnDef<IntegracionCedulaResumen>[]> = {
+  integracion: [
+    { header: 'Nombre', accessor: r => nombreCompleto(r) },
+    { header: 'RFC', accessor: r => r.rfc ?? '—' },
+    { header: 'Motivo Evaluación', accessor: r => r.motivoEvaluacion ?? '—' },
+    { header: 'Fecha máxima evaluación', accessor: r => r.fechaMaximaEvaluacion ?? '—' },
+    { header: 'Número de Documento', accessor: r => r.numeroDocumento ?? '—' },
+    { header: 'Solicitante', accessor: r => r.nombreSolicitante ?? '—' },
+    { header: 'Integrador', accessor: r => r.elaboracionCedula?.label ?? '—' },
+  ],
+  revision: [
+    { header: 'Nombre', accessor: r => nombreCompleto(r) },
+    { header: 'RFC', accessor: r => r.rfc ?? '—' },
+    { header: 'Fecha máxima evaluación', accessor: r => r.fechaMaximaEvaluacion ?? '—' },
+    { header: 'Fecha máxima cierre', accessor: r => r.fechaMaximaCierre ?? '—' },
+    { header: 'Supervisor Integración', accessor: r => r.revisorCedula?.label ?? '—' },
+  ],
+  autorizacion: [
+    { header: 'Nombre', accessor: r => nombreCompleto(r) },
+    { header: 'RFC', accessor: r => r.rfc ?? '—' },
+    { header: 'Fecha máxima evaluación', accessor: r => r.fechaMaximaEvaluacion ?? '—' },
+    { header: 'Fecha máxima cierre', accessor: r => r.fechaMaximaCierre ?? '—' },
+    { header: 'Autorizador de Integración', accessor: r => r.autorizadorCedula?.label ?? '—' },
+  ],
+  validacion: [
+    { header: 'Nombre', accessor: r => nombreCompleto(r) },
+    { header: 'RFC', accessor: r => r.rfc ?? '—' },
+    { header: 'Fecha máxima evaluación', accessor: r => r.fechaMaximaEvaluacion ?? '—' },
+    { header: 'Fecha máxima cierre', accessor: r => r.fechaMaximaCierre ?? '—' },
+    { header: 'Validador del Proceso', accessor: r => r.validadorCedula?.label ?? '—' },
+  ],
+} as const;
+
+
+export type ResponseListTurnadores = HttpResponse<FaseTurnadaForm[]>;
+export type ResponseGenericoType = HttpResponse<ResponseGenerico>;
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CedulaIntegracionService {
+
+  /**
+   * Servicio para obtener información común de la aplicación
+   */
+  private pathService = 'api/v1/integracion-cedulas/turnado';
+  private apiUrlBase = `${environment.apiBackendUrl}/${environment.contextBackendUrl}/${this.pathService}`;
+
+  protected readonly http = inject(HttpClient);
+
+  private distribucionPruebasTurnadasSubject = new BehaviorSubject<IDetalleTurnadoIntegracionCedula>({});
+  public distribucionPruebasTurnadas$: Observable<IDetalleTurnadoIntegracionCedula> = this.distribucionPruebasTurnadasSubject.asObservable();
+
+  /**
+   * Permite realizar y/o notificar el listado de la distribucion del listado de las notificaciones.
+   * @param distribucionPruebasTurnadas 
+   */
+  public doNotificaDistribucionPruebasTurnadas(distribucionPruebasTurnadas: IDetalleTurnadoIntegracionCedula) {
+    this.distribucionPruebasTurnadasSubject.next(distribucionPruebasTurnadas);
+  }
+
+  private cambioCifrasSubject = new BehaviorSubject<boolean>(false);
+  public cambioCifras$: Observable<boolean> = this.cambioCifrasSubject.asObservable();
+
+  public notificarCambioCifras(cambio: boolean): void {
+    this.cambioCifrasSubject.next(cambio);
+  }
+
+  constructor() { }
+
+  /** Obtiene el resumen de cédulas de integración.
+   * @param filtraElaboracion Si es true, solo devuelve las cédulas en estatus 'ELABORACION'.
+   *                           Si es false, devuelve todas excepto las 'ELABORACION'.
+   *                           Si es null o undefined, no aplica filtro.
+   * @returns Observable con el arreglo de resúmenes.
+   */
+  public getResumen(filtraElaboracion?: boolean | null): Observable<IntegracionCedulaResumen[]> {
+    let params = new HttpParams();
+    if (filtraElaboracion !== undefined && filtraElaboracion !== null) {
+      params = params.set('filtraElaboracion', String(filtraElaboracion));
+    }
+    const url = `${this.apiUrlBase}/resumen`;
+    return this.http.get<IntegracionCedulaResumen[]>(url, { params });
+  }
+
+  /** 
+   * Permite realizar la consulta de los turnadores por defecto según el tipo de fase.
+   * @param tipoFaseTurnado Tipo de fase para la cual se desean obtener los turnadores por defecto.
+   * @param idIntegracionCedula ID de la cédula de integración.
+   * @returns Observable con el detalle de la cédula.
+   */
+  public getTurnadorDefaultByTipo(tipoFaseTurnado: TipoFaseTurnadoEnum): Observable<ResponseListTurnadores> {
+    const url = `${this.apiUrlBase}/getTurnadorDefaultByTipo`;
+    return this.http.get<FaseTurnadaForm[]>(url,  {
+      params: { tipoFaseTurnado: tipoFaseTurnado.toString() }, observe: 'response'
+    });
+  }
+
+  /** 
+   * Permite asignar un evaluador a las solicitudes seleccionadas.
+   * @param asignadorEvaluador Objeto que contiene el evaluador y los IDs de las fases de evaluación.
+   * @param tipoFaseTurnado Tipo de fase de turnado.
+   * @returns Observable con la respuesta genérica del servidor.
+   */
+  public doAsignaEvaluadorPrueba(asignadorEvaluador:IAsignadorEvaluador, tipoFaseTurnado: TipoFaseTurnadoEnum | null): 
+  Observable<ResponseGenericoType> {
+    const apiUrl = `${this.apiUrlBase}/asigna-integrador`;
+    const params = new HttpParams().set('tipoFaseTurnado', tipoFaseTurnado?.toString() ?? '');
+    return this.http.put<ResponseGenerico>(apiUrl, asignadorEvaluador, { observe: 'response', params });
+  }
+
+}

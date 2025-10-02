@@ -7,6 +7,7 @@ import { ControlAsistenciaRoutes } from './componentes/control-asistencia/contro
 import { investigacioAntecedentesRoutes } from './componentes/investigacion/investigacion-antecedentes.router';
 import { LoginComponent } from './login/login.component';
 import { authGuard } from './login/componentes/auth-guard';
+import { CedulaIntegracionRoutes, TurnadorIntegracionRoutes } from './componentes/cedula-integracion/routers/cedula-integracion.routers';
 
 export const routes: Routes = [
     { path: '', component: WellcomeComponent, canActivate: [authGuard] },
@@ -17,6 +18,7 @@ export const routes: Routes = [
     { path: 'evaluacion', children: pruebasEvaluacionRoutes, canActivate: [authGuard] },
     { path: 'investigacion-antecedentes', children: investigacioAntecedentesRoutes, canActivate: [authGuard] },
     { path: 'control-asistencia', children: ControlAsistenciaRoutes, canActivate: [authGuard] },
-
+    { path: 'reporte-integral', children: CedulaIntegracionRoutes, canActivate: [authGuard] },
+    { path: 'turnado-integracion', children: TurnadorIntegracionRoutes, canActivate: [authGuard] },
     { path: '**', redirectTo: '' } // Redirige cualquier otra URL a la página principal
   ];

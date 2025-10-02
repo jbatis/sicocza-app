@@ -420,7 +420,6 @@ export class MenuPrincipalService {
                   }                  
                  ]
               }
-
             ]
           },
           {
@@ -428,13 +427,13 @@ export class MenuPrincipalService {
             "alias": "Integración",
             "subModulos": [
               {
-                "nombre": "Integración",
-                "ruta": "/integracion",
+                "nombre": "Reporte Integral",
+                "ruta": "/reporte-integral",
                 "icono": "bi bi-puzzle",
                 "opciones": [
                   {
                     "nombreOpcion": "VALIDACION_INTEGRACION",
-                    "rutaOpcion": "/integracion/validacion",
+                    "rutaOpcion": "/reporte-integral/validacion",
                     "acciones": [
                       { "accion": "validacion" }
                     ]
@@ -442,7 +441,40 @@ export class MenuPrincipalService {
                 ]
               }
             ]
-
+          },
+          {
+            "modulo": "INTEGRACION",
+            "alias": "Integración",
+            "subModulos": [
+              {
+                "nombre": "Reporte Integral",
+                "ruta": "/reporte-integral",
+                "icono": "bi bi-puzzle",
+                "opciones": [
+                  {
+                    "nombreOpcion": "VALIDACION_INTEGRACION",
+                    "rutaOpcion": "/reporte-integral/validacion",
+                    "acciones": [
+                      { "accion": "validacion" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nombre": "Reimpresión de cédulas",
+                "ruta": "/reimpresion-cedulas",
+                "icono": "bi bi-patch-exclamation",
+                "opciones": [
+                  {
+                    "nombreOpcion": "REIMPRESION_CEDULAS",
+                    "rutaOpcion": "/reimpresion-cedulas",
+                    "acciones": [
+                      { "accion": "reimpresion" }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -601,13 +633,13 @@ export class MenuPrincipalService {
             "alias": "Integración",
             "subModulos": [
               {
-                "nombre": "Integración",
-                "ruta": "/integracion",
+                "nombre": "Reporte Integral",
+                "ruta": "/reporte-integral",
                 "icono": "bi bi-puzzle",
                 "opciones": [
                   {
                     "nombreOpcion": "VALIDACION_INTEGRACION",
-                    "rutaOpcion": "/integracion/validacion",
+                    "rutaOpcion": "/reporte-integral/validacion",
                     "acciones": [
                       { "accion": "elaboracion" },
                       { "accion": "revision" },
@@ -618,6 +650,7 @@ export class MenuPrincipalService {
               }
             ]
           }
+
         ]
       }
     ]
@@ -1265,7 +1298,198 @@ export class MenuPrincipalService {
         ]
       }
     ]
+  },
+  {
+    "id": "23",
+    "perfil": "AUTORIZADOR_INTEGRACION",
+    "nombre": "Autorizador de integración",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "INTEGRACION",
+            "alias": "Integración",
+            "subModulos": [
+              {
+                "nombre": "Reporte Integral",
+                "ruta": "/reporte-integral",
+                "icono": "bi bi-puzzle",
+                "opciones": [
+                  {
+                    "nombreOpcion": "VALIDACION_INTEGRACION",
+                    "rutaOpcion": "/reporte-integral/validacion",
+                    "acciones": [
+                      { "accion": "elaboracion" },
+                      { "accion": "revision" },
+                      { "accion": "autorizacion" },
+                      { "accion": "validacion" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nombre": "Reimpresión de cédulas",
+                "ruta": "/reimpresion-cedulas",
+                "icono": "bi bi-patch-exclamation",
+                "opciones": [
+                  {
+                    "nombreOpcion": "REIMPRESION_CEDULAS",
+                    "rutaOpcion": "/reimpresion-cedulas",
+                    "acciones": [
+                      { "accion": "reimpresion" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nombre": "Turnado para Integración",
+                "ruta": "/turnado-integracion",
+                "icono": "bi bi-puzzle",
+                "opciones": [
+                  {
+                    "nombreOpcion": "TURNADO_INTEGRACION",
+                    "rutaOpcion": "/turnado-integracion",
+                    "acciones": [
+                      { "accion": "turnar" },
+                      { "accion": "returnar" }
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_REVISION_INTEGRACION",
+                    "rutaOpcion": "/turnado-revision-integracion",
+                    "acciones": [
+                      { "accion": "returnar" }
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_SUPERVISION_INTEGRACION",
+                    "rutaOpcion": "/turnado-supervision-integracion",
+                    "acciones": [
+                      { "accion": "returnar" }
+                    ]
+                  },
+                  {
+                    "nombreOpcion": "TURNADO_VALIDACION_INTEGRACION",
+                    "rutaOpcion": "/turnado-validacion-integracion",
+                    "acciones": [
+                      { "accion": "returnar" }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "perfil": "SUPERVISOR_INTEGRACION",
+    "nombre": "Supervisor de Integración",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "INTEGRACION",
+            "alias": "Integración",
+            "subModulos": [
+              {
+                "nombre": "Reporte Integral",
+                "ruta": "/reporte-integral",
+                "icono": "bi bi-puzzle",
+                "opciones": [
+                  {
+                    "nombreOpcion": "VALIDACION_INTEGRACION",
+                    "rutaOpcion": "/reporte-integral/validacion",
+                    "acciones": [
+                      { "accion": "elaboracion" },
+                      { "accion": "revision" },
+                      { "accion": "autorizacion" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nombre": "Reimpresión de cédulas",
+                "ruta": "/reimpresion-cedulas",
+                "icono": "bi bi-patch-exclamation",
+                "opciones": [
+                  {
+                    "nombreOpcion": "REIMPRESION_CEDULAS",
+                    "rutaOpcion": "/reimpresion-cedulas",
+                    "acciones": [
+                      { "accion": "reimpresion" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nombre": "Turnado para Integración",
+                "ruta": "/turnado-integracion",
+                "icono": "bi bi-puzzle",
+                "opciones": [
+                  {
+                    "nombreOpcion": "TURNADO_INTEGRACION",
+                    "rutaOpcion": "/turnado-integracion",
+                    "acciones": [
+                      { "accion": "turnar" },
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "perfil": "INTEGRADOR",
+    "nombre": "Integrador",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "INTEGRACION",
+            "alias": "Integración",
+            "subModulos": [
+              {
+                "nombre": "Reporte Integral",
+                "ruta": "/reporte-integral",
+                "icono": "bi bi-puzzle",
+                "opciones": [
+                  {
+                    "nombreOpcion": "VALIDACION_INTEGRACION",
+                    "rutaOpcion": "/reporte-integral/validacion",
+                    "acciones": [
+                      { "accion": "elaboracion" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nombre": "Reimpresión de cédulas",
+                "ruta": "/reimpresion-cedulas",
+                "icono": "bi bi-patch-exclamation",
+                "opciones": [
+                  {
+                    "nombreOpcion": "REIMPRESION_CEDULAS",
+                    "rutaOpcion": "/reimpresion-cedulas",
+                    "acciones": [
+                      { "accion": "reimpresion" }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
+          
 ]
 
   protected readonly http = inject(HttpClient);
