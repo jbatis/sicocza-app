@@ -1,0 +1,298 @@
+<form class="container" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <!-- ===================================================== -->
+  <h5 class="mt-3">Resultado Toxicológico</h5>
+  <hr class="red">
+  <div class="mb-3"></div>
+
+  <!-- ¿Se aplica prueba Toxicológica? -->
+  <div class="row g-3 align-items-end">
+    <div class="col-md-4">
+      <label class="form">¿Se aplica prueba Toxicológica? <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="aplicaPruebaTox"
+              [class.is-invalid]="invalid('aplicaPruebaTox')">
+        <option [ngValue]="null">-- Seleccione --</option>
+        <option *ngFor="let o of cat.siNo" [ngValue]="o">{{ o }}</option>
+      </select>
+      <div class="invalid-feedback">
+        {{ errorMsg(form.get('aplicaPruebaTox'), '¿Se aplica prueba Toxicológica?') }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Campos visibles solo si aplicaPruebaTox = SI -->
+  <ng-container *ngIf="aplicaTox()">
+    <div class="row g-3 mt-1">
+      <div class="col-md-4">
+        <label class="form">Número de cadena de <br> custodia <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" maxlength="20" formControlName="numeroCadenaCustodia"
+               [class.is-invalid]="invalid('numeroCadenaCustodia')">
+        <div class="invalid-feedback">
+          {{ errorMsg(form.get('numeroCadenaCustodia'), 'Número de cadena de custodia', 20) }}
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form">Resultado de la prueba <br> rápida <span class="text-danger">*</span></label>
+        <select class="form-select" formControlName="resultadoPruebaRapida"
+                [class.is-invalid]="invalid('resultadoPruebaRapida')">
+          <option [ngValue]="null">-- Seleccione --</option>
+          <option *ngFor="let o of cat.resultadoRapida" [ngValue]="o">{{o}}</option>
+        </select>
+        <div class="invalid-feedback">
+          {{ errorMsg(form.get('resultadoPruebaRapida'), 'Resultado de la prueba rápida') }}
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form">Resultado de la prueba de adulteración de orina <span class="text-danger">*</span></label>
+        <select class="form-select" formControlName="resultadoAdulteracion"
+                [class.is-invalid]="invalid('resultadoAdulteracion')">
+          <option [ngValue]="null">-- Seleccione --</option>
+          <option *ngFor="let o of cat.resultadoAdulteracion" [ngValue]="o">{{o}}</option>
+        </select>
+        <div class="invalid-feedback">
+          {{ errorMsg(form.get('resultadoAdulteracion'), 'Resultado de la prueba de adulteración de orina') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Sustancias (Regla 2, 4) -->
+    <div *ngIf="mostrarSustancias()" class="mt-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <label class="fw-semibold">Sustancias <span class="text-danger">*</span></label>
+        <button type="button" class="btn btn-sm btn-success" style="width: 10%;"
+                (click)="agregarSustancia()"><i class="bi bi-plus-circle me-1"></i></button>
+      </div>
+
+      <div class="row g-2 align-items-end" *ngFor="let fg of sustanciasFA.controls; let i = index" [formGroup]="fg">
+        <div class="col-md-6">
+          <select class="form-select mt-2" formControlName="sustancia"
+                  [class.is-invalid]="invalidInArray(fg, 'sustancia')">
+            <option [ngValue]="null">-- Seleccione Sustancia --</option>
+            <option *ngFor="let s of cat.sustancias" [ngValue]="s">{{s}}</option>
+          </select>
+          <div class="invalid-feedback">
+            {{ errorMsg(fg.get('sustancia'), 'Sustancia') }}
+          </div>
+        </div>
+        <div class="col-md-1">
+            <!-- Botón agregar criterio -->
+            <button 
+                type="button" class="btn btn-sm  btn-outline-danger" 
+                [disabled]="sustanciasFA.length === 1"
+                (click)="eliminarSustancia(i)">
+                <i class="bi bi-trash me-1"></i>
+            </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Adulterante (Regla 3, 5) -->
+    <div *ngIf="mostrarAdulterantes()" class="mt-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <label class="fw-semibold">Adulterante <span class="text-danger">*</span></label>
+        <button type="button" class="btn btn-sm btn-success" style="width: 10%;"
+                (click)="agregarAdulterante()"><i class="bi bi-plus-circle me-1"></i></button>
+      </div>
+
+      <div class="row g-2 align-items-end" *ngFor="let fg of adulterantesFA.controls; let i = index" [formGroup]="fg">
+        <div class="col-md-6">
+          <select class="form-select mt-2" formControlName="adulterante"
+                  [class.is-invalid]="invalidInArray(fg, 'adulterante')">
+            <option [ngValue]="null">-- Seleccione Adulterante --</option>
+            <option *ngFor="let a of cat.adulterantes" [ngValue]="a">{{a}}</option>
+          </select>
+          <div class="invalid-feedback">
+            {{ errorMsg(fg.get('adulterante'), 'Adulterante') }}
+          </div>
+        </div>
+        <div class="col-md-1">
+          <button type="button" class="btn btn-outline-danger"
+                  [disabled]="adulterantesFA.length === 1"
+                  (click)="eliminarAdulterante(i)"><i class="bi bi-trash me-1"></i></button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ===================================================== -->
+  <h5 class="mt-4">Estudio Confirmatorio</h5>
+  <hr class="red">
+  <div class="mb-3"></div>
+
+  <!-- Visible SOLO si Resultado de la prueba rápida = POSITIVO (Regla 6) -->
+  <ng-container *ngIf="mostrarEstudioConfirmatorio()">
+    <!-- ¿Se retiene la muestra? -->
+    <div class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label class="form">¿Se retiene la muestra? <span class="text-danger">*</span></label>
+        <select class="form-select" formControlName="retieneMuestra"
+                [class.is-invalid]="invalid('retieneMuestra')">
+          <option [ngValue]="null">-- Seleccione --</option>
+          <option *ngFor="let o of cat.siNo" [ngValue]="o">{{o}}</option>
+        </select>
+        <div class="invalid-feedback">
+          {{ errorMsg(form.get('retieneMuestra'), '¿Se retiene la muestra?') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de registros si retieneMuestra = SI (Regla 7, 7.1, 7.2) -->
+    <div *ngIf="retieneMuestra()" class="mt-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <label class="fw-semibold">Registros <span class="text-danger">*</span></label>
+        <button type="button" class="btn btn btn-sm btn-success" style="width: 10%;"
+                (click)="agregarEstudio()"><i class="bi bi-plus-circle me-1"></i></button>
+      </div>
+
+      <div class="row g-2 align-items-end" *ngFor="let fg of estudiosFA.controls; let i = index" [formGroup]="fg">
+        <div class="col-md-3">
+          <label class="form">Fecha de envío <span class="text-danger">*</span></label>
+          <input type="date" class="form-control" formControlName="fechaEnvio"
+                 [class.is-invalid]="invalidInArray(fg, 'fechaEnvio')">
+          <div class="invalid-feedback">
+            {{ errorMsg(fg.get('fechaEnvio'), 'Fecha de envío') }}
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label class="form">Fecha de resultado <span class="text-danger">*</span></label>
+          <input type="date" class="form-control" formControlName="fechaResultado"
+                 [class.is-invalid]="invalidInArray(fg, 'fechaResultado')">
+          <div class="invalid-feedback">
+            {{ errorMsg(fg.get('fechaResultado'), 'Fecha de resultado') }}
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label class="form">Metabólito <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="metabolito"
+                  [class.is-invalid]="invalidInArray(fg, 'metabolito')">
+            <option [ngValue]="null">-- Seleccione --</option>
+            <option *ngFor="let s of cat.sustancias" [ngValue]="s">{{s}}</option>
+          </select>
+          <div class="invalid-feedback">
+            {{ errorMsg(fg.get('metabolito'), 'Metabólito') }}
+          </div>
+        </div>
+        <div class="col-md-2">
+          <label class="form">Resultado <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="resultado"
+                  [class.is-invalid]="invalidInArray(fg, 'resultado')">
+            <option [ngValue]="null">-- Seleccione --</option>
+            <option *ngFor="let r of cat.resultadoConfirmatorio" [ngValue]="r">{{r}}</option>
+          </select>
+          <div class="invalid-feedback">
+            {{ errorMsg(fg.get('resultado'), 'Resultado') }}
+          </div>
+        </div>
+        <div class="col-md-1">
+          <label class="form d-block">&nbsp;</label>
+          <button type="button" class="btn btn-outline-danger w-100" style="width: 10%;"
+                  [disabled]="estudiosFA.length === 1"
+                  (click)="eliminarEstudio(i)"><i class="bi bi-trash me-1"></i></button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ===================================================== -->
+  <h5 class="mt-4">Prescripción Médica</h5>
+  <hr class="red">
+  <div class="mb-3"></div>
+
+  <!-- ¿Padecimiento que requiera medicamento controlado? -->
+  <div class="row g-3 align-items-end">
+    <div class="col-md-4">
+      <label class="form">¿Padecimiento que requiera medicamento controlado? <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="requiereMedicamentoControlado"
+              [class.is-invalid]="invalid('requiereMedicamentoControlado')">
+        <option [ngValue]="null">-- Seleccione --</option>
+        <option *ngFor="let o of cat.siNo" [ngValue]="o">{{o}}</option>
+      </select>
+      <div class="invalid-feedback">
+        {{ errorMsg(form.get('requiereMedicamentoControlado'), '¿Padecimiento que requiera medicamento controlado?') }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista de prescripciones (Reglas 8–11) -->
+  <div *ngIf="requiereMedControlado()" class="mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <label class="fw-semibold">Prescripciones <span class="text-danger">*</span></label>
+      <button type="button" class="btn btn-sm btn-success" style="width: 10%;"
+              (click)="agregarPrescripcion()"><i class="bi bi-plus-circle me-1"></i></button>
+    </div>
+
+    <div class="card mb-2" *ngFor="let fg of prescripcionesFA.controls; let i = index" [formGroup]="fg">
+      <div class="card-body">
+        <div class="row g-2">
+          <div class="col-md-4">
+            <label class="form">Padecimiento <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" maxlength="100" formControlName="padecimiento"
+                   [class.is-invalid]="invalidInArray(fg, 'padecimiento')">
+            <div class="invalid-feedback">
+              {{ errorMsg(fg.get('padecimiento'), 'Padecimiento', 100) }}
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form">Medicamento <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" maxlength="100" formControlName="medicamento"
+                   [class.is-invalid]="invalidInArray(fg, 'medicamento')">
+            <div class="invalid-feedback">
+              {{ errorMsg(fg.get('medicamento'), 'Medicamento', 100) }}
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form">¿Receta médica? <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="cuentaReceta"
+                    [class.is-invalid]="invalidInArray(fg, 'cuentaReceta')">
+              <option [ngValue]="null">-- Seleccione --</option>
+              <option *ngFor="let o of cat.siNo" [ngValue]="o">{{o}}</option>
+            </select>
+            <div class="invalid-feedback">
+              {{ errorMsg(fg.get('cuentaReceta'), '¿Cuenta con receta médica?') }}
+            </div>
+          </div>
+          <div class="col-md-1 d-flex align-items-end">
+            <button type="button" class="btn btn-outline-danger w-100"
+                    [disabled]="prescripcionesFA.length === 1"
+                    (click)="eliminarPrescripcion(i)"><i class="bi bi-trash me-1"></i></button>
+          </div>
+        </div>
+
+        <!-- Campos adicionales si cuentaReceta = SI (Regla 9) -->
+        <div class="row g-2 mt-1" *ngIf="(fg.get('cuentaReceta')!.value) === 'SI'">
+          <div class="col-md-3">
+            <label class="form">Expedición <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" formControlName="expedicion"
+                   [class.is-invalid]="invalidInArray(fg, 'expedicion')">
+            <div class="invalid-feedback">
+              {{ errorMsg(fg.get('expedicion'), 'Expedición') }}
+            </div>
+          </div>
+          <div class="col-md-5">
+            <label class="form">Nombre del Médico <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" maxlength="150" formControlName="nombreMedico"
+                   [class.is-invalid]="invalidInArray(fg, 'nombreMedico')">
+            <div class="invalid-feedback">
+              {{ errorMsg(fg.get('nombreMedico'), 'Nombre del Médico', 150) }}
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form">Cédula Profesional <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" maxlength="20" formControlName="cedulaProfesional"
+                   [class.is-invalid]="invalidInArray(fg, 'cedulaProfesional')">
+            <div class="invalid-feedback">
+              {{ errorMsg(fg.get('cedulaProfesional'), 'Cédula Profesional', 20) }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botonera -->
+  <div class="mt-4 d-flex gap-2" *ngIf="isHabilitadoGuardar()">
+    <button type="submit" class="btn btn-primary" [disabled]="guardando()">{{isAlta() ? 'Guardar' : 'Actualizar'}}</button>
+  </div>
+</form>

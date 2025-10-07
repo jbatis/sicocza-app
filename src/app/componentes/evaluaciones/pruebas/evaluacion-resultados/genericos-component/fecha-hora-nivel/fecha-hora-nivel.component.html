@@ -1,0 +1,16 @@
+<form [formGroup]="datosNivelFechaHora">
+    <div class="row d-flex">
+        <div class="col-md-4 mb-2">
+            <label>Fecha de Evaluacion</label>
+            <input type="text" name="" class="form-control form-control-sm" value="{{datosNivelFechaHora.get('dsFechaEvaluacion')?.value}}" id="dsFechaEvaluacion" readonly disabled>
+        </div>
+        <div class="col-md-4 mb-2">
+            <label>Hora de Evaluacion</label>
+            <input type="text" name="" class="form-control form-control-sm" value="{{datosNivelFechaHora.get('dsHoraEvaluacion')?.value | ampm}}" id="dsHoraEvaluacion" readonly disabled>
+        </div>
+        <div class="col-md-4 mb-2">
+            <label>Registro de asistencia</label>
+            <input type="text" name="" class="form-control form-control-sm" value="{{datosNivelFechaHora.get('registroAsistencia')?.value}}" id="registroAsistencia" readonly disabled>
+        </div>
+    </div>
+</form>

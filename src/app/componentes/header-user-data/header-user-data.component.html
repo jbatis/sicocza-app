@@ -1,0 +1,13 @@
+<div *ngIf="estaLogueado" class="position-relative">
+  <button class="btn btn-outline-light" (click)="toggleDetalle()">
+    <i class="bi bi-person-circle"></i> {{ usuario?.nombre }}
+  </button>
+  <div *ngIf="mostrarDetalle" #detallePanel class="card mt-2 p-3 shadow" style="width: 300px; position: absolute; right: 0; background-color: white; z-index: 999;">
+    <h6 class="mb-2">Información del Usuario</h6>
+    <p class="h6"><strong>Perfil:</strong> {{ usuario?.perfilUsuario | replaceUnderscore }}</p>
+    <p class="h6"><strong>Nombre:</strong> {{ usuario?.nombre }} {{ usuario?.primerApellido }} {{ usuario?.segundoApellido }}</p>
+    <p class="h6"><strong>CURP:</strong> {{ usuario?.curp }}</p>
+    <p class="h6"><strong>RFC:</strong> {{ usuario?.rfc }}{{usuario?.homoclave}}</p>
+    <button class="btn btn-primary mt-2" (click)="cerrarSesion()"><i class="bi bi-person-fill-lock"></i> Cerrar Sesión</button>
+  </div>
+</div>

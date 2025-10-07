@@ -1,0 +1,11 @@
+.text-end {
+  text-align: end;
+  margin-right: 0px;
+  padding-right: 0px;
+}
+
+.table-estatus-evaluacion {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 50px;
+}

@@ -10,116 +10,14 @@
       <h2 class="mb-0 d-md-none">Sicocza</h2>
     </div>
     <div class="d-flex align-items-center">
-      <span class="me-3">Usuario: <strong>Juan Pérez</strong></span>
-      <button class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+      <app-header-user-data *ngIf="isVisibleMenu==true"></app-header-user-data>
     </div>
   </header>
-
   <div class="d-flex flex-grow-1">
     <!--  Menú de navegación lateral -->
-    <nav [ngClass]="{'menu-hidden': isMenuHidden, 'menu-visible': !isMenuHidden}" class="sidebar">
-      <ul class="nav flex-column">
-        <li class="nav-item">
-          <a class="nav-link menu-title" data-bs-toggle="collapse" href="#adminMenu1">
-            <i class="bi bi-calendar-check"></i> Programaci&oacute;n
-          </a>
-          <div class="collapse show" id="adminMenu1">
-            <ul class="nav flex-column submenu">
-              <li class="nav-item">
-                <a class="nav-link" href="/solicitud-evaluacion"><i class="bi bi-card-text"></i> Solicitud de Evaluación</a>
-              </li>
-            </ul>
-          </div>
-
-          <!-- <div class="collapse show" id="adminMenu1">
-            <ul class="nav flex-column submenu">
-              <li class="nav-item">
-                <a class="nav-link" href="/reprogramar"><i class="bi bi-arrow-counterclockwise"></i> Reprogramar</a>
-              </li>
-            </ul>
-          </div> -->
-
-          <div class="collapse show" id="adminMenu1">
-            <ul class="nav flex-column submenu">
-              <li class="nav-item">
-                <a class="nav-link" href="/control-asistencia"><i class="bi bi-person-check-fill"></i> Control de Asistencia</a>
-              </li>
-            </ul>
-          </div>
-
-        </li>
-
-        <!--  Turnado -->
-        <li class="nav-item">
-          <a class="nav-link menu-title" data-bs-toggle="collapse" href="#turnadoMain">
-            <i class="bi bi-card-checklist"></i> Evaluaciones
-          </a>
-            <div class="collapse show" id="turnadoMain">
-              <ul class="nav flex-column submenu">
-                <li class="nav-item">
-                  <a class="nav-link" routerLink="/evaluacion/prueba/psicotecnica"><i class="bi bi-person-add"></i> Psicotécnica</a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="collapse show" id="turnadoMain">
-              <ul class="nav flex-column submenu">
-                <li class="nav-item">
-                  <a class="nav-link" routerLink="/evaluacion/prueba/psicologica"><i class="bi bi-person-add"></i> Psicológica</a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="collapse show" id="turnadoMain">
-              <ul class="nav flex-column submenu">
-                <li class="nav-item">
-                  <a class="nav-link" routerLink="/evaluacion/prueba/socioeconomica"><i class="bi bi-person-add"></i> Socioeconómica</a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="collapse show" id="turnadoMain">
-              <ul class="nav flex-column submenu">
-                <li class="nav-item">
-                  <a class="nav-link" routerLink="/evaluacion/prueba/toxicologica"><i class="bi bi-person-add"></i> Toxicológica</a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="collapse show" id="turnadoMain">
-              <ul class="nav flex-column submenu">
-                <li class="nav-item">
-                  <a class="nav-link" routerLink="/evaluacion/prueba/medica"><i class="bi bi-person-add"></i> Médica</a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="collapse show" id="turnadoMain">
-              <ul class="nav flex-column submenu">
-                <li class="nav-item">
-                  <a class="nav-link" href="#"><i class="bi bi-person-add"></i> Investigación de Antecedentes</a>
-                </li>
-              </ul>
-            </div>
-
-        </li>
-
-        <!--  Administrador -->
-        <li class="nav-item">
-          <a class="nav-link menu-title" data-bs-toggle="collapse" href="#adminMenu">
-            <i class="bi bi-gear"></i> Gestión
-          </a>
-          <div class="collapse show" id="adminMenu">
-            <ul class="nav flex-column submenu">
-              <li class="nav-item">
-                <a class="nav-link" href="#"><i class="bi bi-folder"></i> Gestión de Catálogos</a>
-              </li>
-            </ul>
-          </div>
-        </li>
-
-
-      </ul>
+    <nav *ngIf="isVisibleMenu==true" [ngClass]="{'menu-hidden': isMenuHidden, 'menu-visible': !isMenuHidden}" class="sidebar">
+      <app-menu-principal *ngIf="perfilUsuario!=''" [perfil]="perfilUsuario"></app-menu-principal>
+      <modal-personaliza-sesion *ngIf="mostrarModal" (cerrar)="cerrarModal()" (enviarDatos)="doAjustaMenu($event)"></modal-personaliza-sesion>
     </nav>
     <!-- Contenido Principal con efecto de expansión -->
     <main [ngClass]="{'content-expanded': isMenuHidden}" class="workspace">

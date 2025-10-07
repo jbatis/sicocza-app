@@ -6,7 +6,7 @@
     <div class="row">
       <!-- Institución Solicitante -->
       <div class="col-md-4 mb-2 position-relative">
-        <label class="form-label" for="field_institucion">Institución Solicitante</label><span class="obligatorio"> *</span>
+        <label for="field_institucion">Institución Solicitante</label><span class="obligatorio"> *</span>
         <!-- Input de búsqueda -->
         <input 
           type="text" 
@@ -40,7 +40,7 @@
 
       <!-- Solicitante -->
       <div class="col-md-4 mb-2">
-          <label class="form-label" for="field_solicitante">Solicitante</label><span class="obligatorio"> *</span>
+          <label for="field_solicitante">Solicitante</label><span class="obligatorio"> *</span>
           <select class="form-select form-select-sm" id="field_solicitante" data-cy="solicitante" name="solicitante" formControlName="solicitante" required
           [ngClass]="{'is-invalid': solicitudForm.get('solicitante')?.invalid && solicitudForm.get('solicitante')?.touched}" >
             <option [ngValue]="null" disabled>--Seleccione un solicitante--</option>
@@ -51,7 +51,7 @@
       </div>
       <!-- Fecha de Solicitud -->
       <div class="col-md-4 mb-2">
-            <label class="form-label" for="field_fechaSolicitud">Fecha de Solicitud</label><span class="obligatorio"> *</span>
+            <label for="field_fechaSolicitud">Fecha de Solicitud</label><span class="obligatorio"> *</span>
             <input type="date" class="form-control form-control-sm" id="field_fechaSolicitud" formControlName="fechaSolicitud" name="fechaSolicitud" required
             [ngClass]="{'is-invalid': solicitudForm.get('fechaSolicitud')?.invalid && solicitudForm.get('fechaSolicitud')?.touched}">
             <div *ngIf="solicitudForm.get('fechaSolicitud')?.invalid && solicitudForm.get('fechaSolicitud')?.touched" class="invalid-feedback">
@@ -62,7 +62,7 @@
     <div class="row">
       <!-- Vía de Solicitud -->
       <div class="col-md-4 mb-2">
-        <label class="form-label" for="field_viaSolicitud">Vía de Solicitud</label><span class="obligatorio"> *</span>
+        <label for="field_viaSolicitud">Vía de Solicitud</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="viaSolicitud" name="viaSolicitud" formControlName="viaSolicitud"
         required [ngClass]="{'is-invalid': solicitudForm.get('viaSolicitud')?.invalid && solicitudForm.get('viaSolicitud')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione una vía de solicitud--</option>
@@ -73,7 +73,7 @@
       </div>
       <!-- Número de Documento -->
       <div class="col-md-4 mb-2">
-        <label class="form-label" for="field_numeroDocumento">Número de Documento</label><span class="obligatorio"> *</span>
+        <label for="field_numeroDocumento">Número de Documento</label><span class="obligatorio"> *</span>
         <input type="text" class="form-control form-control-sm" id="field_numeroDocumento" formControlName="numeroDocumento" name="numeroDocumento" required (input)="transformToUppercase($event, 'numeroDocumento')"
         [ngClass]="{'is-invalid': solicitudForm.get('numeroDocumento')?.invalid && solicitudForm.get('numeroDocumento')?.touched}">
         <div *ngIf="solicitudForm.get('numeroDocumento')?.invalid && solicitudForm.get('numeroDocumento')?.touched" class="invalid-feedback">
@@ -82,7 +82,7 @@
       </div>
       <!-- Objetivo de Evaluación -->
       <div class="col-md-4 mb-2">
-          <label class="form-label" for="field_objetivoEvaluacion">Objeto de Evaluación</label><span class="obligatorio"> *</span>
+          <label for="field_objetivoEvaluacion">Objeto de Evaluación</label><span class="obligatorio"> *</span>
           <select class="form-select form-select-sm" id="field_objetivoEvaluacion" data-cy="objetivoEvaluacion" name="objetivoEvaluacion" formControlName="objetivoEvaluacion" required
           [ngClass]="{'is-invalid': solicitudForm.get('objetivoEvaluacion')?.invalid && solicitudForm.get('objetivoEvaluacion')?.touched}">
               <option [ngValue]="null" disabled>--Seleccione un objeto de evaluación--</option>
@@ -98,7 +98,7 @@
     <div class="row">
       <!-- RFC -->
       <div class="col-md-4 mb-2">
-        <label class="form-label" for="field_rfc">RFC</label><span class="obligatorio"> *</span>
+        <label for="field_rfc">RFC</label><span class="obligatorio"> *</span>
         <input type="text" class="form-control form-control-sm" id="field_rfc" formControlName="rfc" name="rfc" required
         [ngClass]="{'is-invalid': solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched}">
         <div *ngIf="solicitudForm.get('rfc')?.invalid && solicitudForm.get('rfc')?.touched" class="invalid-feedback">
@@ -108,7 +108,7 @@
       </div>
       <!-- CURP -->
       <div class="col-md-4 mb-2">
-        <label class="form-label" for="field_curp">CURP</label><span class="obligatorio"> *</span>
+        <label for="field_curp">CURP</label><span class="obligatorio"> *</span>
         <input type="text" class="form-control form-control-sm" id="field_curp" formControlName="curp" name="curp" required
         [ngClass]="{'is-invalid': solicitudForm.get('curp')?.invalid && solicitudForm.get('curp')?.touched}">
         <div *ngIf="solicitudForm.get('curp')?.invalid && solicitudForm.get('curp')?.touched" class="invalid-feedback">
@@ -121,7 +121,7 @@
     <div class="row">
       <!-- Apellido Paterno -->
       <div class="col-md-4 mb-2">
-        <label class="form-label" for="field_apellidoPaterno">Apellido Paterno</label><span class="obligatorio"> *</span>
+        <label for="field_apellidoPaterno">Apellido Paterno</label><span class="obligatorio"> *</span>
         <input type="text" class="form-control form-control-sm" id="field_apellidoPaterno" formControlName="apellidoPaterno" name="apellidoPaterno" required (input)="transformToUppercase($event, 'apellidoPaterno')"
         [ngClass]="{'is-invalid': solicitudForm.get('apellidoPaterno')?.invalid && solicitudForm.get('apellidoPaterno')?.touched}">
         <div *ngIf="solicitudForm.get('apellidoPaterno')?.invalid && solicitudForm.get('apellidoPaterno')?.touched" class="invalid-feedback">
@@ -130,12 +130,12 @@
       </div>
       <!-- Apellido Materno -->
       <div class="col-md-4 mb-2">
-        <label class="form-label">Apellido Materno</label>
+        <label >Apellido Materno</label>
         <input type="text" class="form-control form-control-sm" formControlName="apellidoMaterno" name="apellidoMaterno" (input)="transformToUppercase($event, 'apellidoMaterno')">
       </div>
       <!-- Nombre -->
       <div class="col-md-4 mb-2">
-        <label class="form-label">Nombre</label><span class="obligatorio"> *</span>
+        <label >Nombre</label><span class="obligatorio"> *</span>
         <input type="text" class="form-control form-control-sm" formControlName="nombres" name="nombre" required (input)="transformToUppercase($event, 'nombres')"
         [ngClass]="{'is-invalid': solicitudForm.get('nombres')?.invalid && solicitudForm.get('nombres')?.touched}">
         <div *ngIf="solicitudForm.get('nombres')?.invalid && solicitudForm.get('nombres')?.touched" class="invalid-feedback">
@@ -147,13 +147,13 @@
     <div class="row">
       <!-- Edad -->
       <div class="col-md-3 mb-2">
-        <label class="form-label">Edad</label><span class="obligatorio"> *</span>
+        <label >Edad</label><span class="obligatorio"> *</span>
         <input type="number" class="form-control form-control-sm" formControlName="edad" name="edad" required 
         [ngClass]="{'is-invalid': solicitudForm.get('edad')?.invalid && solicitudForm.get('edad')?.touched}">
       </div>
       <!-- Estado Civil -->
       <div class="col-md-3 mb-2">
-        <label class="form-label">Estado Civil</label><span class="obligatorio"> *</span>
+        <label >Estado Civil</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" formControlName="estadoCivil" name="estadoCivil" required
         [ngClass]="{'is-invalid': solicitudForm.get('estadoCivil')?.invalid && solicitudForm.get('estadoCivil')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione--</option>
@@ -164,7 +164,7 @@
       </div>
       <!-- Género -->
         <div class="col-md-3 mb-2">
-        <label class="form-label" for="field_genero">Género </label><span class="obligatorio"> *</span>
+        <label for="field_genero">Género </label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_genero" formControlName="genero" name="genero" required
         [ngClass]="{'is-invalid': solicitudForm.get('genero')?.invalid && solicitudForm.get('genero')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione--</option>
@@ -175,7 +175,7 @@
       </div>
       <!-- Escolaridad -->
       <div class="col-md-3 mb-2">
-        <label class="form-label" for="field_escolaridad">Escolaridad</label><span class="obligatorio"> *</span>
+        <label for="field_escolaridad">Escolaridad</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_escolaridad" formControlName="escolaridad" name="escolaridad" required
         [ngClass]="{'is-invalid': solicitudForm.get('escolaridad')?.invalid && solicitudForm.get('escolaridad')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione--</option>
@@ -189,7 +189,7 @@
     <div class="row">
       <!-- Localidad -->
       <div class="col-md-4 mb-2">
-        <label class="form-label" for="field_localidad">Localidad</label><span class="obligatorio"> *</span>
+        <label for="field_localidad">Localidad</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_localidad" formControlName="localidad" name="localidad" required
         [ngClass]="{'is-invalid': solicitudForm.get('localidad')?.invalid && solicitudForm.get('localidad')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione--</option>
@@ -200,13 +200,13 @@
       </div>
       <!-- Fecha de Solicitud -->
       <div class="col-md-4 mb-2">
-        <label class="form-label" for="field_fechaIngreso">Fecha de Ingreso a la Instituci&oacute;n</label><span class="obligatorio"> *</span>
+        <label for="field_fechaIngreso">Fecha de Ingreso a la Instituci&oacute;n</label><span class="obligatorio"> *</span>
         <input type="date" class="form-control form-control-sm" id="field_fechaIngreso" formControlName="fechaIngresoInstitucion" name="fechaIngresoInstitucion" required
         [ngClass]="{'is-invalid': solicitudForm.get('fechaIngresoInstitucion')?.invalid && solicitudForm.get('fechaIngresoInstitucion')?.touched}">
       </div>
       <!-- Motivo de Evaluación -->
       <div class="col-md-4 mb-2">
-        <label class="form-label" for="field_motivoEvaluacion">Motivo de Evaluación</label><span class="obligatorio"> *</span>
+        <label for="field_motivoEvaluacion">Motivo de Evaluación</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_motivoEvaluacion"  formControlName="motivoEvaluacion" name="motivoEvaluacion" required
         [ngClass]="{'is-invalid': solicitudForm.get('motivoEvaluacion')?.invalid && solicitudForm.get('motivoEvaluacion')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione--</option>
@@ -220,7 +220,7 @@
     <div class="row">
       <!-- Unidad Responsable -->
       <div class="col-md-3 mb-2">
-        <label class="form-label" for="field_unidadResponsable">Unidad Responsable</label><span class="obligatorio"> *</span>
+        <label for="field_unidadResponsable">Unidad Responsable</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_unidadResponsable" formControlName="unidadResponsable" name="unidadResponsable" required
         [ngClass]="{'is-invalid': solicitudForm.get('unidadResponsable')?.invalid && solicitudForm.get('unidadResponsable')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione--</option>
@@ -231,7 +231,7 @@
       </div>
       <!-- Unidad Administrativa -->
       <div class="col-md-3 mb-2">
-        <label class="form-label" for="field_unidadAdministrativa">Unidad Administrativa</label><span class="obligatorio"> *</span>
+        <label for="field_unidadAdministrativa">Unidad Administrativa</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_unidadAdministrativa" formControlName="unidadAdministrativa" name="unidadAdministrativa" required
         [ngClass]="{'is-invalid': solicitudForm.get('unidadAdministrativa')?.invalid && solicitudForm.get('unidadAdministrativa')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione--</option>
@@ -242,7 +242,7 @@
       </div>
       <!-- Puesto -->
       <div class="col-md-3 mb-2">
-        <label class="form-label" for="field_puesto">Puesto</label><span class="obligatorio"> *</span>
+        <label for="field_puesto">Puesto</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_puesto" formControlName="puesto" name="puesto" required
         [ngClass]="{'is-invalid': solicitudForm.get('puesto')?.invalid && solicitudForm.get('puesto')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione--</option>
@@ -253,7 +253,7 @@
       </div>
       <!-- Nivel -->
       <div class="col-md-3 mb-2">
-        <label class="form-label" for="field_nivel">Nivel</label><span class="obligatorio"> *</span>
+        <label for="field_nivel">Nivel</label><span class="obligatorio"> *</span>
         <select class="form-select form-select-sm" id="field_nivel" formControlName="nivel" name="nivel" required
         [ngClass]="{'is-invalid': solicitudForm.get('nivel')?.invalid && solicitudForm.get('nivel')?.touched}">
           <option [ngValue]="null" disabled>--Seleccione--</option>
@@ -267,7 +267,7 @@
     <div class="row">
       <!-- Funciones (Texto Ampliado) -->
       <div class="col-md-12 mb-2">
-        <label class="form-label" for="field_funciones">Funciones</label><span class="obligatorio"> *</span>
+        <label for="field_funciones">Funciones</label><span class="obligatorio"> *</span>
         <textarea class="form-control form-control-sm" id="field_funciones" formControlName="funciones" name="funciones" rows="15" required (input)="transformToUppercase($event, 'funciones')"
         [ngClass]="{'is-invalid': solicitudForm.get('funciones')?.invalid && solicitudForm.get('funciones')?.touched}" maxlength="5000">
       </textarea>

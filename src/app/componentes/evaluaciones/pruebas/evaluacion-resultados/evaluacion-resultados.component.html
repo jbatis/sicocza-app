@@ -1,0 +1,37 @@
+<div class="container-body">
+    <h2 class="text-primary">Evaluaciones para {{datosEvaluacionResultados?.aliasPrueba}} </h2>
+    <hr class="red">
+    <div class="solicitud-evaluacion-container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <ul class="nav nav-tabs justify-content-around">
+                    <ng-container *ngFor="let tab of tabs">
+                        <li class="nav-item" *tieneAccion="[tab.accion]">
+                            <a class="nav-link"
+                                [class.active]="activeTab === tab.id"
+                                (click)="setActiveTab(tab.id)">
+                                <i class="bi {{ tab.icon }} me-1"></i> {{ tab.label }}
+                            </a>
+                        </li>
+                    </ng-container>
+                </ul>
+                <div class="tab-content bg-white rounded p-4">
+                    <div *ngIf="activeTab === 'riesgo'">
+                        <app-alerta-riesgo [evaluacion]="datosEvaluacionResultados"></app-alerta-riesgo>
+                    </div>
+                    <div *ngIf="activeTab === 'cedula'">
+                        <app-busqueda-cedulas [tipoCedulaProcesar]="capturaCedula" [datosEvaluacion]="datosEvaluacionResultados"></app-busqueda-cedulas>
+                    </div>
+                    <div *ngIf="activeTab === 'revision'">
+                        <app-busqueda-cedulas [tipoCedulaProcesar]="cedulaRevision" [datosEvaluacion]="datosEvaluacionResultados"></app-busqueda-cedulas>
+                    </div>
+                    <div *ngIf="activeTab === 'supervision'">
+                        <app-busqueda-cedulas [tipoCedulaProcesar]="cedulaSupervision" [datosEvaluacion]="datosEvaluacionResultados"></app-busqueda-cedulas>
+                    </div>
+                </div>
+          </div>
+        </div>
+    </div>
+</div>
+
+

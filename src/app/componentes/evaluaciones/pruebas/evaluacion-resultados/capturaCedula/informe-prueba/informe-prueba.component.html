@@ -1,0 +1,67 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- Textarea para Informe -->
+    <div class="col-md-12">
+      <div class="mb-3">
+        <label for="informe" class="fw-bold">
+          Informe <span class="text-danger">*</span>
+        </label>
+        <textarea 
+          id="informe"
+          class="form-control"
+          rows="5"
+          maxlength="8000"
+          placeholder="Escriba el informe aquí..."
+          [(ngModel)]="textoInforme"
+          (input)="actualizarContadorInforme($event)">
+        </textarea>
+        <div class="form-text d-flex justify-content-between">
+          <small class="text-muted">Máximo 8,000 caracteres</small>
+          <small [class]="getClaseContador(caracteresRestantesInforme)">
+            {{ caracteresRestantesInforme }} caracteres restantes
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Textarea para Conclusiones -->
+    <div class="col-md-12">
+      <div class="mb-3">
+        <label for="conclusiones" class="fw-bold">
+          Conclusiones <span class="text-danger">*</span>
+        </label>
+        <textarea 
+          id="conclusiones"
+          class="form-control"
+          rows="5"
+          maxlength="1500"
+          placeholder="Escriba las conclusiones aquí..."
+          [(ngModel)]="textoConclusiones"
+          (input)="actualizarContadorConclusiones($event)">
+        </textarea>
+        <div class="form-text d-flex justify-content-between">
+          <small class="text-muted">Máximo 1,500 caracteres</small>
+          <small [class]="getClaseContador(caracteresRestantesConclusiones)">
+            {{ caracteresRestantesConclusiones }} caracteres restantes
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones de acción -->
+  <div class="row mt-12" *ngIf="isHabilitadoGuardar()">
+    <div class="col-12 d-flex justify-content-end gap-2">
+      <button *ngIf="isEdicion==false" type="button" class="btn btn-secondary" (click)="limpiarCampos()">
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Limpiar
+      </button>
+      <button type="button" class="btn btn-primary" (click)="guardarInforme()" 
+              [disabled]="!formularioValido()">
+        <i class="bi bi-save me-1"></i>
+        Guardar Informe
+      </button>
+    </div>
+  </div>
+</div>
+<app-notificacion></app-notificacion>

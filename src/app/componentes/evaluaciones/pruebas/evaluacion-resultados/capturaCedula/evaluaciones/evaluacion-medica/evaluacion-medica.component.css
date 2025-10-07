@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+input[disabled] {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.form-text {
+  font-size: 0.8rem;
+}
+
+/* Para que textarea se ajuste suavemente */
+textarea { resize: vertical; }
+.card { border-radius: .75rem; }

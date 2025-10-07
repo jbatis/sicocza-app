@@ -19,24 +19,25 @@
           </tr>
         </thead>
         <tbody>
-          <tr
-            *ngFor="let faseEvaluacion of lstProgramaFaseEvaluacion | paginate: { itemsPerPage: pageSize, currentPage: page }">
-            <td>{{ faseEvaluacion.faseEvaluacion }}</td>
-            <td>{{ faseEvaluacion.sedeEvaluacion }}</td>
+        <ng-container *ngFor="let faseEvaluacion of ListiTablaRecepcionAsistencia | paginate: { itemsPerPage: pageSize, currentPage: page }" >
+          <tr *ngIf="faseEvaluacion.dsRegistroAsistencia == 'Pendiente'">
+            <td>{{ faseEvaluacion.dsFaseEvaluacion }}</td>
+            <td>{{ faseEvaluacion.dsSedeEvaluacion }}</td>
             <td>{{ faseEvaluacion.fechaEvaluacion }}</td>
-            <td>{{ faseEvaluacion.horarioEvaluacion | ampm }}</td>
-            <td>{{ faseEvaluacion.estatusAsistencia }}</td>
+            <td>{{ faseEvaluacion.horaEvaluacion | ampm }}</td>
+            <td>{{ faseEvaluacion.dsRegistroAsistencia }}</td>
             <td class="text-center">
               <div class="d-flex justify-content-center gap-2">
                 <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                  data-bs-placement="top" (click)="confirmarAsistencia(faseEvaluacion)"><i
+                  data-bs-placement="top" title="Confirmar Asistencia" (click)="confirmarAsistencia(faseEvaluacion)"><i
                     class="bi bi-check-circle"></i></button>
                 <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                  data-bs-placement="top" (click)="confirmarInasistencia(faseEvaluacion)"><i
+                  data-bs-placement="top" title="Registrar Inasistencia" (click)="confirmarInasistencia(faseEvaluacion)"><i
                     class="bi bi-x"></i></button>
               </div>
             </td>
           </tr>
+        </ng-container>
         </tbody>
       </table>
     </div>

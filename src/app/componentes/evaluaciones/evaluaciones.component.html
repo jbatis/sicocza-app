@@ -1,12 +1,11 @@
 
-<div class="row justify-content-center">
-    <div class="col-md-4 mb-4" *ngFor="let evaluacion of evaluaciones">
-    <div class="card text-center border-bottom-primary fixed-card">
-        <img [src]="evaluacion.imagen" class="card-img-top" alt="Imagen de {{ evaluacion.titulo }}" (click)="doSend(evaluacion)">
-        <div class="card-body">
-        <h5 class="card-title">{{ evaluacion.titulo }}</h5>
-        <p class="card-text">{{ evaluacion.subtitulo }}</p>
+
+    <div class="row justify-content-center" *ngFor="let evaluacion of evaluaciones">
+        <div class="col-md-6 mb-4" *tienePerfil="evaluacion.roles" class="card text-center border-bottom-primary fixed-card">
+            <img [src]="evaluacion.imagen" class="card-img-top" alt="Imagen de {{ evaluacion.titulo }}" (click)="doSend(evaluacion)">
+            <div class="card-body">
+            <h5 class="card-title">{{ evaluacion.titulo }}</h5>
+            <p class="card-text">{{ evaluacion.subtitulo }}</p>
+            </div>
         </div>
     </div>
-    </div>
-</div>

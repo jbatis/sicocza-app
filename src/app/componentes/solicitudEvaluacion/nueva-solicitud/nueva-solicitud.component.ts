@@ -121,7 +121,6 @@ export class NuevaSolicitudComponent implements OnInit {
     }
     let _viaSolicitud = this.viasSolicitud.find(v => v.value == data.viaSolicitud?.value);
     if (_viaSolicitud) {
-      console.info('Via de solicitud encontrada:', _viaSolicitud);
       this.solicitudForm.get('viaSolicitud')?.setValue(_viaSolicitud);
     }
     let _objetivoEvaluacion = this.objetivosEvaluacion.find(o => o.value == data.objetivoEvaluacion?.value);
@@ -300,7 +299,7 @@ export class NuevaSolicitudComponent implements OnInit {
           if (response) {
             this.toastService.show('Operación exitosa!', 'success');
           } else {
-            console.log('Operación cancelada.');
+            console.debug('Operación cancelada.');
           }
         });
       }

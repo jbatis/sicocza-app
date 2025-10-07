@@ -1,0 +1,95 @@
+<!-- Acordeón con 4 elementos -->
+<div class="accordion" id="accordionDesarrolloCaptura">
+  <!-- 1. Alerta de Riesgo -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingAlerta">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#collapseAlerta" aria-expanded="true" aria-controls="collapseAlerta">
+        <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+        Alerta de Riesgo
+      </button>
+    </h2>
+    <div id="collapseAlerta" class="accordion-collapse collapse show" 
+         aria-labelledby="headingAlerta" data-bs-parent="#accordionDesarrolloCaptura">
+      <div class="accordion-body">
+        <app-consulta-alerta-riesgo [idSolicitudEvaluacion]="cedulaData?.idSolicitudEvaluacion ?? null"></app-consulta-alerta-riesgo>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Datos Obtenidos en la Evaluación -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingDatos">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#collapseDatos" aria-expanded="false" aria-controls="collapseDatos">
+        <i class="bi bi-clipboard-data text-info me-2"></i>
+        Datos Obtenidos en la Evaluación
+      </button>
+    </h2>
+    <div id="collapseDatos" class="accordion-collapse collapse" 
+         aria-labelledby="headingDatos" data-bs-parent="#accordionDesarrolloCaptura">
+      <div class="accordion-body" *ngIf="isHabilitadoGuardar()">
+        <app-evaluacion-psicologica *ngIf="faseEvaluacion === 'PSICOLOGICA'" [cedulaData]="cedulaData"></app-evaluacion-psicologica>
+        <app-evaluacion-medica *ngIf="faseEvaluacion === 'MEDICA'" [cedulaData]="cedulaData"></app-evaluacion-medica>
+        <app-evaluacion-socioeconomica *ngIf="faseEvaluacion === 'SOCIOECONOMICA'" [cedulaData]="cedulaData"></app-evaluacion-socioeconomica>
+        <app-evaluacion-psicotecnica *ngIf="faseEvaluacion === 'PSICOTECNICA'" [cedulaData]="cedulaData"></app-evaluacion-psicotecnica>
+        <app-prueba-toxicologica *ngIf="faseEvaluacion === 'TOXICOLOGICA'" [cedulaData]="cedulaData"></app-prueba-toxicologica>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Informe Prueba; no aplica para prueba socioeconómica. -->
+  <div *ngIf="faseEvaluacion !== 'SOCIOECONOMICA'" class="accordion-item">
+    <h2 class="accordion-header" id="headingInforme">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#collapseInforme" aria-expanded="false" aria-controls="collapseInforme">
+        <i class="bi bi-file-earmark-text text-primary me-2"></i>
+        Informe Prueba
+      </button>
+    </h2>
+    <div id="collapseInforme" class="accordion-collapse collapse" 
+         aria-labelledby="headingInforme" data-bs-parent="#accordionDesarrolloCaptura">
+      <div class="accordion-body" *ngIf="isHabilitadoGuardar()">
+        <app-informe-prueba></app-informe-prueba>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Diagnóstico -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingDiagnostico">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#collapseDiagnostico" aria-expanded="false" aria-controls="collapseDiagnostico">
+        <i class="bi bi bi-bookmark-star-fill me-2"></i>
+        Diagnóstico
+      </button>
+    </h2>
+    <div id="collapseDiagnostico" class="accordion-collapse collapse" 
+         aria-labelledby="headingDiagnostico" data-bs-parent="#accordionDesarrolloCaptura">
+      <div class="accordion-body" *ngIf="isHabilitadoGuardar()">
+        <app-diagnostico-cedula></app-diagnostico-cedula>
+      </div>
+    </div>
+  </div>
+
+  <!-- Correcciones de Prueba -->
+  <div class="accordion-item" *ngIf="cedulaData?.tipoCedulaProcesar != 'CAPTURA'">
+    <h2 class="accordion-header" id="headingCorrecciones">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#collapseCorrecciones" aria-expanded="false" aria-controls="collapseCorrecciones">
+        <i class="bi bi-file-earmark-text text-primary me-2"></i>
+        Correcciones
+      </button>
+    </h2>
+    <div id="collapseCorrecciones" class="accordion-collapse collapse" 
+         aria-labelledby="headingCorrecciones" data-bs-parent="#accordionDesarrolloCaptura">
+      <div class="accordion-body" *ngIf="isHabilitadoGuardar()">
+        <app-correcciones-prueba></app-correcciones-prueba>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-notificacion></app-notificacion>
+<app-confirmacion #confirmDialog></app-confirmacion>
+

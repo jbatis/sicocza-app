@@ -1,0 +1,59 @@
+<app-notificacion></app-notificacion>
+<div class="status-container">
+    <hr class="red">
+    <p>Seleccione el registro de la persona que evaluarás para prueba {{evaluacion?.aliasPrueba}}</p>
+  </div>
+  <!-- Filtros -->
+  <div class="row mb-3 d-flex justify-content-start align-items-end">
+    <div class="col-md-6 ">
+        <label for="rfc">Nombre:</label>
+        <input type="text" id="nombre" [(ngModel)]="filtroNombre" class="form-control" placeholder="Buscar por Nombre">
+      </div>
+    <div class="col-md-3">
+      <button style="width: auto; text-align: right;" class="btn btn-primary me-2" (click)="exportarExcel()"><i class=""></i> Buscar</button>
+    </div>
+  </div>
+
+  <div class="scroll-container p-3">
+    <!-- Tabla con paginación -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 25%;">Nombre</th>
+            <th style="width: 20%;">RFC</th>
+            <th style="width: 10%;">Fecha de Evaluación</th>
+            <th style="width: 10%;">Hora de Evaluación</th>
+            <th style="width: 35%;">Asistencia</th>
+            <th style="width: 35%;">Evaluar</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let evaluacion of lstPruebasEvaluacion | paginate: { itemsPerPage: pageSize, currentPage: page }; trackBy: trackById">
+                <td>{{ evaluacion.nombreCompleto }}</td>
+                <td>{{ evaluacion.rfc }}</td>
+                <td>{{ evaluacion.fechaEvaluacion }}</td>
+                <td>{{ evaluacion.horarioEvaluacion }}</td>
+                <td>{{ evaluacion.dsRegistroAsistencia }}</td>
+                <td>
+                  <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                  data-bs-placement="top" title="Evaluar" (click)="alertasRiesgo(evaluacion)"><i
+                    class="bi bi-person-circle"></i></button>
+                </td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Paginación -->
+    <div class="pagination-container">
+      <pagination-controls
+        (pageChange)="page = $event"
+        previousLabel="Anterior"
+        nextLabel="Siguiente"
+        screenReaderPaginationLabel="Paginación"
+        screenReaderPageLabel="página"
+        screenReaderCurrentLabel="Página actual">
+      </pagination-controls>
+    </div>
+  </div>

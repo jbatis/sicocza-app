@@ -164,7 +164,6 @@ export class ProgramarSolicitudComponent implements OnInit {
       subscribe({
         next: (response) => {
           this.toastService.show('Se realizó el guardado correctamente!', 'success');
-          console.info('Guardado correctamente!', response);
           this.solicitudEvaluacion = response.body ?? undefined;
           // Normalizar referencias de sedeEvaluacion
           // Esto se realiza con la finalidad de igualar el objeto de la sede de evaluación para el select.
@@ -191,7 +190,6 @@ export class ProgramarSolicitudComponent implements OnInit {
       subscribe({
         next: (response) => {
           this.toastService.show('Se realizó la programación correctamente!', 'success');
-          console.info('Programación guardada correctamente!', response);
           timer(1000).subscribe(() => {
             this.location.back();
           });

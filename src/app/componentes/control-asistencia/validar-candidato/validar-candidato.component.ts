@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
 import { from, Observable, of, switchMap } from 'rxjs';
 import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
 import { CancelarSolicitudEvaluacionComponent } from '../modals/cancelar-solicitud-evaluacion/cancelar-solicitud-evaluacion.component';
-import { ISolicitudEvaluacionCancelacion } from '../solicitud-control-asistencia.model';
+import { ISolicitudEvaluacionCancelacion,ITrValidarCandidato } from '../solicitud-control-asistencia.model';
 
 @Component({
   selector: 'app-validar-candidato',
@@ -46,6 +46,8 @@ export class ValidarCandidatoComponent {
    */
   public mostrarModal = false;
 
+  /* public iTrValidarCandidato!: ITrValidarCandidato; */
+
   /**
    * Constructor de la clase ControlAsistenciaComponent.
    * @param router Servicio de ruteo.
@@ -67,49 +69,41 @@ export class ValidarCandidatoComponent {
       const idSolicitudEvaluacion = state['idSolicitudEvaluacion'];
       if (idSolicitudEvaluacion) {
         this.pagoForm = this.fb.group({
-          id: [null],
-          rfc: [null],
-          idSolicitud: [null],
-          estatus: [null],
-          idProcessInstance: [null],
-          fechaSolicitud: [null],
-          numeroDocumento: [null],
-          curp: [null],
-          apellidoPaterno: [null],
-          apellidoMaterno: [null],
-          nombres: [null],
-          edad: [null],
-          funciones: [null],
-          idSolicitante: [null],
-          solicitante: [null],
-          idInstitucion: [null],
-          institucion: [null],
-          idViaSolicitud: [null],
-          viaSolicitud: [null],
-          idEstadoCivil: [null],
-          estadoCivil: [null],
-          idGenero: [null],
-          genero: [null],
-          idEscolaridad: [null],
-          escolaridad: [null],
-          idEntidadFederativa: [null],
-          entidadFederativa: [null],
-          idMotivoEvaluacion: [null],
-          motivoEvaluacion: [null],
-          idUnidadResponsable: [null],
-          unidadResponsable: [null],
-          idUnidadAdministrativa: [null],
-          unidadAdministrativa: [null],
+          idSolicitudEvaluacion: [null],
+          idEstatusProceso: [null],
+          dsEstatus: [null],
+          idObjetoEvaluacion: [null],
+          dsObjetoEvaluacion: [null],
+          idMotivoEvalaucion: [null],
+          dsMotivoEvaluacion: [null],
+          rfcServidorPublico: [null],
+          curpServidorPublico: [null],
+          nombreServidorPublico: [null],
+          apPaterno: [null],
+          apMaterno: [null],
+          edadServidorPublico: [null],
+          dsEstadoCivil: [null],
+          dsGenero: [null],
+          dsEscolaridad: [null],
+          dsLocalidad: [null],
           idPuesto: [null],
-          puesto: [null],
+          dsPuesto: [null],
           idNivel: [null],
-          nivel: [null],
+          dsNivel: [null],
+          idInstitucionSolicitante: [null],
+          dsInstitucionSolicitante: [null],
+          idUnidadResposable: [null],
+          dsUnidadResponsable: [null],
+          idUnidadAdministrativa: [null],
+          dsUnidadAdministrativa: [null],
+          isValidado: [null]
         });
 
-        /* this.solicitudEvaluacionService.getSolicitudById(idSolicitudEvaluacion).subscribe((result) => {
+        this.solicitudControlAsistenciaService.getDatosSolicitudById(idSolicitudEvaluacion).subscribe((result) => {
           this.solicitud = result;
           this.pagoForm.patchValue(result);
-        }); */
+          this.pagoForm.disable();
+        });
       } else {
         this.router.navigate(['/control-asistencia']);
       }
@@ -135,19 +129,16 @@ export class ValidarCandidatoComponent {
    */
   public validar() {
     if (!this.selectedFile) return;
-
     const formData = new FormData();
-    formData.append('file', this.selectedFile);
-    formData.append('fileName', this.selectedFile.name);
-    formData.append('fileSize', this.selectedFile.size.toString());
-
-    const msgValidacionRFC = `Está seguro de validar la información del servidor público convocado a evaluar con RFC ${this.solicitud.rfc}?`;
+    formData.append('archivo', this.selectedFile);
+    formData.append('idSolicitudEvaluacion', this.solicitud.idSolicitudEvaluacion);
+    const msgValidacionRFC = `Está seguro de validar la información del servidor público convocado a evaluar con RFC ${this.solicitud.rfcServidorPublico}?`;
     from(this.confirmDialog.confirm(msgValidacionRFC)).subscribe(confirmado => {
       if (confirmado == true) {
-        this.solicitudControlAsistenciaService.postValidarCandidato(this.solicitud.id, formData).subscribe({
+        this.solicitudControlAsistenciaService.postValidarCandidato(formData).subscribe({
           next: (result) => {
             setTimeout(() => {
-              const message = `Se ha validado la información del servidor público convocado a evaluar con ${this.solicitud.rfc}`;
+              const message = `Se ha validado la información del servidor público convocado a evaluar con ${this.solicitud.rfcServidorPublico}`;
               this.toastService.show(message, 'success');
               this.router.navigate(['/control-asistencia']);
             }, 200);

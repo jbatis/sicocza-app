@@ -20,30 +20,27 @@
         </thead>
         <tbody>
           <tr
-            *ngFor="let faseEvaluacion of lstProgramaFaseEvaluacion | paginate: { itemsPerPage: pageSize, currentPage: page }">
-            <td>{{ faseEvaluacion.faseEvaluacion }}</td>
-            <td>{{ faseEvaluacion.sedeEvaluacion }}</td>
+            *ngFor="let faseEvaluacion of ListiTablaRecepcionAsistencia | paginate: { itemsPerPage: pageSize, currentPage: page }">
+            @if (faseEvaluacion.dsRegistroAsistencia !== 'Pendiente' || faseEvaluacion.fechaEvaluacion != this.currentFecha) {
+            <td>{{ faseEvaluacion.dsFaseEvaluacion }}</td>
+            <td>{{ faseEvaluacion.dsSedeEvaluacion }}</td>
             <td>{{ faseEvaluacion.fechaEvaluacion }}</td>
-            <td>{{ faseEvaluacion.horarioEvaluacion | ampm }}</td>
-            <td>
-              @if (faseEvaluacion.estatusAsistencia !== 'PENDIENTE') {
-              {{ faseEvaluacion.estatusAsistencia }}
-              }
-            </td>
+            <td>{{ faseEvaluacion.horaEvaluacion | ampm }}</td>
+            <td> {{ faseEvaluacion.dsRegistroAsistencia }} </td>
             <td class="text-center">
-
               <div class="d-flex justify-content-center gap-2">
-                @if (faseEvaluacion.estatusAsistencia == 'ASISTENCIA') {
+                @if (faseEvaluacion.dsRegistroAsistencia == 'Asistencia') {
                 <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
                   data-bs-placement="top"><i class="bi bi-check-circle-fill"></i></button>
                 }
-                @if (faseEvaluacion.estatusAsistencia == 'INASISTENCIA') {
+                @if (faseEvaluacion.dsRegistroAsistencia == 'Inasistencia') {
                 <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
                   data-bs-placement="top" (click)="verInasistencia(faseEvaluacion)"><i
                     class="bi bi-eye-fill"></i></button>
                 }
               </div>
             </td>
+          }
           </tr>
         </tbody>
       </table>
@@ -60,5 +57,5 @@
 
 <app-confirmacion #confirmDialog></app-confirmacion>
 
-<modal-inasistencia-fase-evaluacion *ngIf="mostrarModal" [programaFaseEvaluacion]="currentProgramaFaseEvaluacion"
-  [readonly]="true" (cerrar)="cerrarModal()"></modal-inasistencia-fase-evaluacion>
+  <modal-inasistencia-fase-evaluacion *ngIf="mostrarModal" [myForm]="myFormulario"
+  (cerrar)="cerrarModal()"></modal-inasistencia-fase-evaluacion>
