@@ -1,12 +1,13 @@
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { IDetalleTurnadoIntegracionCedula, IntegracionCedulaResumen } from '../models/cedula-integracion.model';
+import { BehaviorSubject, catchError, Observable, throwError } from 'rxjs';
+import { AutorizadorCedulaIntegracion, ElaboracionCedulaIntegracion, IDetalleTurnadoIntegracionCedula, IntegracionCedulaResumen, RevisionCedulaIntegracion, ValidacionCedulaIntegracion } from '../models/cedula-integracion.model';
 import { TipoFaseTurnadoEnum } from '../../commons/enums/tipo-fase-turnado.enum';
 import { FaseTurnadaForm } from '../../turnado-fase/models/fase-turnada-model';
 import { IAsignadorEvaluador } from '../../evaluaciones/evaluaciones.models';
 import { ResponseGenerico } from '../../solicitudEvaluacion/solicitud-evaluacion.model';
+import { joinUrl } from '../../commons/service/functions-commons';
 
 // tipos permitidos para mayor seguridad
 export const ORIGENES = ['integracion', 'revision', 'autorizacion', 'validacion'] as const;
@@ -119,6 +120,12 @@ export class CedulaIntegracionService {
   private pathService = 'api/v1/integracion-cedulas/turnado';
   private apiUrlBase = `${environment.apiBackendUrl}/${environment.contextBackendUrl}/${this.pathService}`;
 
+  private pathServiceBase = 'api/v1/integracion-cedulas';
+
+  private baseUrl(): string {
+    return joinUrl(environment.apiBackendUrl, environment.contextBackendUrl, this.pathServiceBase);
+  }
+
   protected readonly http = inject(HttpClient);
 
   private distribucionPruebasTurnadasSubject = new BehaviorSubject<IDetalleTurnadoIntegracionCedula>({});
@@ -181,5 +188,54 @@ export class CedulaIntegracionService {
     const params = new HttpParams().set('tipoFaseTurnado', tipoFaseTurnado?.toString() ?? '');
     return this.http.put<ResponseGenerico>(apiUrl, asignadorEvaluador, { observe: 'response', params });
   }
+
+
+
+  /**
+   * GET /api/v1/integracion-cedulas/elaboracion-cedula?curp=...
+   */
+  public getElaboracionCedula(): Observable<ElaboracionCedulaIntegracion[]> {
+    const url = joinUrl(this.baseUrl(), 'elaboracion-cedula');
+    return this.http.get<ElaboracionCedulaIntegracion[]>(url)
+      .pipe(catchError(this.handleError('getElaboracionCedula')));
+  }
+
+  /**
+   * GET /api/v1/integracion-cedulas/revision-cedula?curp=...
+   */
+  public getRevisionCedula(): Observable<RevisionCedulaIntegracion[]> {
+    const url = joinUrl(this.baseUrl(), 'revision-cedula');
+    return this.http.get<RevisionCedulaIntegracion[]>(url)
+      .pipe(catchError(this.handleError('getRevisionCedula')));
+  }
+
+  /**
+   * GET /api/v1/integracion-cedulas/autorizacion-cedula?curp=...
+   */
+  public getAutorizacionCedula(): Observable<AutorizadorCedulaIntegracion[]> {
+    const url = joinUrl(this.baseUrl(), 'autorizacion-cedula');
+    return this.http.get<AutorizadorCedulaIntegracion[]>(url)
+      .pipe(catchError(this.handleError('getAutorizacionCedula')));
+  }
+
+  /**
+   * GET /api/v1/integracion-cedulas/validacion-cedula?curp=...
+   */
+  public getValidacionCedula(): Observable<ValidacionCedulaIntegracion[]> {
+    const url = joinUrl(this.baseUrl(), 'validacion-cedula');
+    return this.http.get<ValidacionCedulaIntegracion[]>(url)
+      .pipe(catchError(this.handleError('getValidacionCedula')));
+  }
+
+  // ————————————————————————
+  // Error handling básico (puedes integrarlo a tu ToastService)
+  // ————————————————————————
+  private handleError(op: string) {
+    return (err: unknown) => {
+      console.error(`[IntegracionCedulaApiService:${op}]`, err);
+      return throwError(() => err);
+    };
+  }
+
 
 }

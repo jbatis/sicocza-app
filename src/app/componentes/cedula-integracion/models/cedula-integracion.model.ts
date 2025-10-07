@@ -35,4 +35,48 @@ export interface IntegracionCedulaResumen {
 export interface IDetalleTurnadoIntegracionCedula {
   pruebasEvaluacionPendientes?: IntegracionCedulaResumen[],
   pruebasEvaluacionAsignadas?: IntegracionCedulaResumen[]
-} 
+}
+
+export interface ElaboracionCedulaIntegracion {
+  idIntegracionCedula: number;
+  nombre: string;
+  apellidoPaterno: string;
+  apellidoMaterno: string;
+  rfc: string;
+  fechaMaximaEvaluacion: string;
+  fechaMaximaCierre: string;
+  estatusCedula: string;
+}
+
+export interface RevisionCedulaIntegracion {
+  idIntegracionCedula: number;
+  nombre: string;
+  apellidoPaterno: string;
+  apellidoMaterno: string;
+  rfc: string;
+  fechaMaximaEvaluacion: string;
+  fechaMaximaCierre: string;
+  integrador: string;
+}
+
+export interface AutorizadorCedulaIntegracion {
+  idIntegracionCedula: number;
+  nombre: string;
+  apellidoPaterno: string;
+  apellidoMaterno: string;
+  rfc: string;
+  fechaMaximaCierre: string;
+  resultadoPropuesto: string;
+  autorizador: string;
+}
+
+export interface ValidacionCedulaIntegracion {
+  idIntegracionCedula: number;
+  nombre: string;
+  apellidoPaterno: string;
+  apellidoMaterno: string;
+  rfc: string;
+  fechaMaximaEvaluacion: string;
+  fechaMaximaCierre: string;
+  validador: string;
+}

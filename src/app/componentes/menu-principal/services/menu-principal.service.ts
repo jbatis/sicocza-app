@@ -439,26 +439,6 @@ export class MenuPrincipalService {
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "modulo": "INTEGRACION",
-            "alias": "Integración",
-            "subModulos": [
-              {
-                "nombre": "Reporte Integral",
-                "ruta": "/reporte-integral",
-                "icono": "bi bi-puzzle",
-                "opciones": [
-                  {
-                    "nombreOpcion": "VALIDACION_INTEGRACION",
-                    "rutaOpcion": "/reporte-integral/validacion",
-                    "acciones": [
-                      { "accion": "validacion" }
-                    ]
-                  }
-                ]
               },
               {
                 "nombre": "Reimpresión de cédulas",

@@ -1,1 +1,53 @@
-<p>elaboracion-cedula-integracion works!</p>
+<div class="container-body">
+  <h2 class="text-primary">Integración de resultados</h2>
+  <hr class="red">
+
+  <app-datos-evaluado></app-datos-evaluado>
+  <app-estatus-integracion></app-estatus-integracion>
+
+  <div class="row">
+    <div class="col-md-12 mt-3">
+
+        <!-- componente de las tabs -->
+        <div>
+          <ul class="nav nav-tabs justify-content-around">
+              <ng-container *ngFor="let tab of tabs">
+                  <li class="nav-item">
+                      <a class="nav-link"
+                          [class.active]="activeTab === tab.id"
+                          (click)="setActiveTab(tab.id)">
+                          <i class="bi {{ tab.icon }} me-1"></i> {{ tab.label }}
+                      </a>
+                  </li>
+              </ng-container>
+          </ul>
+        </div>
+        <!-- contenido de los tabs -->
+        <div class="tab-content bg-white rounded p-4">
+          <div *ngIf="activeTab === 'captura'">
+              <div class="row">
+                <div class="col-md-12 mt-3">
+                  captura
+                </div>
+              </div>
+          </div>
+          <div *ngIf="activeTab === 'investigacion'">
+            <div class="row">
+              <div class="col-md-12 mt-3">
+                investigacion
+              </div>
+            </div>
+          </div>
+          <div *ngIf="activeTab === 'antecedentes'">
+            <div class="row">
+              <div class="col-md-12 mt-3">
+                antecedentes
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </div>
+  </div>
+
+</div>

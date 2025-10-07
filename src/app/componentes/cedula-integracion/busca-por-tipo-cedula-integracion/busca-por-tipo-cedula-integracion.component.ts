@@ -1,9 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, inject, Input, OnChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { NotificacionComponent } from '../../commons/notificacion/notificacion.component';
-import { EstatusCedulaIntegracion } from '../models/cedula-integracion.model';
+import { AutorizadorCedulaIntegracion, ElaboracionCedulaIntegracion, EstatusCedulaIntegracion, RevisionCedulaIntegracion, ValidacionCedulaIntegracion } from '../models/cedula-integracion.model';
+import { CedulaIntegracionService } from '../service/cedula-integracion.service';
+import { Router } from '@angular/router';
 
 interface ColumnConfig {
   key: string;
@@ -34,7 +36,7 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
   public filtroRFC: string = '';
 
   // info del paginado
-  public lstPruebasEvaluacion: any[] = []; //(CapturaCedulaRecord | CapturaCedulaRevisorRecord | CapturaCedulaAutorizadorRecord)[] = [];
+  public lstPruebasEvaluacion: (ElaboracionCedulaIntegracion | RevisionCedulaIntegracion | AutorizadorCedulaIntegracion | ValidacionCedulaIntegracion)[] = [];
   public lstPruebasEvaluacionFiltradas: any[] = [];
   public page: number = 1;
   public pageSize: number = 100;
@@ -42,6 +44,8 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
   // Configuración de columnas dinámicas
   public columns: ColumnConfig[] = [];
 
+  public cedulaIntegracionService = inject(CedulaIntegracionService);
+  public router: Router = inject(Router);
   
   constructor() { }
 
@@ -52,7 +56,61 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
   }
 
   private doCargaListadoCapturaCedulaIntegracion() {
-    // Lógica para cargar el listado de captura de cédula
+    switch (this.tipoCedulaIntegracion) {
+          case EstatusCedulaIntegracion.CEDULA_ELABORACION:
+            this.cedulaIntegracionService.getElaboracionCedula().subscribe({
+              next: (data) => {
+                this.lstPruebasEvaluacion = data;
+                this.aplicarFiltros();
+              },
+              error: (error) => {
+                console.error('Error al cargar las cédulas en elaboración:', error);
+              }
+            });
+            break;
+
+          case EstatusCedulaIntegracion.CEDULA_REVISION:
+            this.cedulaIntegracionService.getRevisionCedula().subscribe({
+              next: (data) => {
+                this.lstPruebasEvaluacion = data;
+                this.aplicarFiltros();
+              },
+              error: (error) => {
+                console.error('Error al cargar las cédulas en revisión:', error);
+              }
+            });
+            break;
+
+          case EstatusCedulaIntegracion.CEDULA_AUTORIZACION:
+            this.cedulaIntegracionService.getAutorizacionCedula().subscribe({
+              next: (data) => {
+                this.lstPruebasEvaluacion = data;
+                this.aplicarFiltros();
+              },
+              error: (error) => {
+                console.error('Error al cargar las cédulas en autorización:', error);
+              }
+            });
+            break;
+
+          case EstatusCedulaIntegracion.CEDULA_VALIDACION:
+            this.cedulaIntegracionService.getValidacionCedula().subscribe({
+              next: (data) => {
+                this.lstPruebasEvaluacion = data;
+                this.aplicarFiltros();
+              },
+              error: (error) => {
+                console.error('Error al cargar las cédulas en validación:', error);
+              }
+            });
+            break;
+
+          default:
+            console.warn('Tipo de cédula no reconocido:', this.tipoCedulaIntegracion);
+            this.lstPruebasEvaluacion = [];
+            this.lstPruebasEvaluacionFiltradas = [];
+    }
+
   }
 
   // Método para aplicar filtros a los datos
@@ -87,6 +145,8 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
 
   public evaluar(evaluacion: any): void {
     // Lógica para evaluar la cédula
+    this.router.navigate(['/reporte-integral/resultados/capturar-cedula-integracion']);
+
   }
 
   public autorizar(evaluacion: any): void {
@@ -109,10 +169,10 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
         this.columns = [
           { key: 'nombre', label: 'Nombre', width: '30%' },
           { key: 'rfc', label: 'RFC', width: '20%' },
-          { key: 'fechaEvaluacion', label: 'Fecha Máxima de Evaluación', width: '15%' },
-          { key: 'fechaCierre', label: 'Fecha Máxima de Cierre', width: '15%' },
+          { key: 'fechaMaximaEvaluacion', label: 'Fecha Máxima de Evaluación', width: '15%' },
+          { key: 'fechaMaximaCierre', label: 'Fecha Máxima de Cierre', width: '15%' },
           { key: 'estatus', label: 'Estatus', width: '10%' },
-          { key: 'acciones', label: 'Acciones', width: '10%' }
+          { key: 'acciones', label: 'Concluir Cédula', width: '10%' }
         ];
         break;
 
@@ -120,8 +180,8 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
         this.columns = [
           { key: 'nombre', label: 'Nombre', width: '30%' },
           { key: 'rfc', label: 'RFC', width: '15%' },
-          { key: 'fechaEvaluacion', label: 'Fecha Máxima de Evaluación', width: '10%' },
-          { key: 'fechaCierre', label: 'Fecha Máxima de Cierre', width: '10%' },
+          { key: 'fechaMaximaEvaluacion', label: 'Fecha Máxima de Evaluación', width: '10%' },
+          { key: 'fechaMaximaCierre', label: 'Fecha Máxima de Cierre', width: '10%' },
           { key: 'integrador', label: 'Integrador', width: '25%' },
           { key: 'acciones', label: 'Acciones', width: '10%' }
         ];
@@ -131,7 +191,7 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
         this.columns = [
           { key: 'nombre', label: 'Nombre', width: '30%' },
           { key: 'rfc', label: 'RFC', width: '15%' },
-          { key: 'fechaCierre', label: 'Fecha Máxima de Cierre', width: '10%' },
+          { key: 'fechaMaximaCierre', label: 'Fecha Máxima de Cierre', width: '10%' },
           { key: 'resultadoPropuesto', label: 'Resultado Propuesto', width: '10%' },
           { key: 'autorizador', label: 'Autorizador', width: '25%' },
           { key: 'acciones', label: 'Acciones', width: '10%' }
@@ -142,7 +202,7 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
         this.columns = [
           { key: 'nombre', label: 'Nombre', width: '30%' },
           { key: 'rfc', label: 'RFC', width: '15%' },
-          { key: 'fechaCierre', label: 'Fecha Máxima de Cierre', width: '10%' },
+          { key: 'fechaMaximaCierre', label: 'Fecha Máxima de Cierre', width: '10%' },
           { key: 'resultadoPropuesto', label: 'Resultado Propuesto', width: '10%' },
           { key: 'validador', label: 'Validador', width: '25%' },
           { key: 'acciones', label: 'Acciones', width: '10%' }

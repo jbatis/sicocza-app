@@ -36,10 +36,10 @@
             <td *ngIf="hasColumn('rfc')" style="text-align: center;">{{ evaluacion.rfc }}</td>
 
             <!-- Columnas específicas para CEDULA_ELABORACION y CEDULA_REVISION -->
-            <td *ngIf="hasColumn('fechaEvaluacion')" style="text-align: center;">{{ evaluacion.fechaEvaluacion }}</td>
+            <td *ngIf="hasColumn('fechaMaximaEvaluacion')" style="text-align: center;">{{ evaluacion.fechaMaximaEvaluacion }}</td>
             
             <!-- Columnas comunes para todos los tipos -->
-            <td *ngIf="hasColumn('fechaCierre')" style="text-align: center;">{{ evaluacion.fechaCierre }}</td>
+            <td *ngIf="hasColumn('fechaMaximaCierre')" style="text-align: center;">{{ evaluacion.fechaMaximaCierre }}</td>
 
             <!-- Columnas específicas para CEDULA_ELABORACION -->
             <td *ngIf="hasColumn('estatus')" style="text-align: center;">{{ evaluacion.estatusCedula }}</td>
