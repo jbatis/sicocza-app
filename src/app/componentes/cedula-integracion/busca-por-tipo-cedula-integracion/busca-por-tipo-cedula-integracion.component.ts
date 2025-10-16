@@ -146,7 +146,10 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
   public evaluar(evaluacion: any): void {
     // Lógica para evaluar la cédula
     this.router.navigate(['/reporte-integral/resultados/capturar-cedula-integracion']);
-
+    this.cedulaIntegracionService.setDataidIntegracion(
+      { idIntegracionCedula: evaluacion.idIntegracionCedula, 
+        idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion 
+      });
   }
 
   public autorizar(evaluacion: any): void {

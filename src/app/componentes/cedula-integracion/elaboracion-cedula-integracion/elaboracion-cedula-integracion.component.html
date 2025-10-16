@@ -2,7 +2,7 @@
   <h2 class="text-primary">Integración de resultados</h2>
   <hr class="red">
 
-  <app-datos-evaluado></app-datos-evaluado>
+  <app-datos-evaluado [idIntegracionCedula]="dataidIntegracion?.idIntegracionCedula"></app-datos-evaluado>
   <app-estatus-integracion></app-estatus-integracion>
 
   <div class="row">
@@ -27,7 +27,209 @@
           <div *ngIf="activeTab === 'captura'">
               <div class="row">
                 <div class="col-md-12 mt-3">
-                  captura
+
+                  <!-- Componente resumen de resultados de evaluaciones -->
+                  <app-resumen-resultado-evaluaciones
+                    [idSolicitudEvaluacion]="dataidIntegracion?.idSolicitudEvaluacion ?? null"
+                    [rolesUsuario]="['SUPERVISOR_INTEGRACION']">
+                  </app-resumen-resultado-evaluaciones>
+
+                  <!-- Acordeón con las secciones de la cédula de integración -->
+<div class="accordion acordeon-guinda mt-3" id="acordeonMulti-captura">
+  <!-- Item 1 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-1">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-1"
+              aria-expanded="false" aria-controls="col-captura-1">
+        Conclusiones
+      </button>
+    </h2>
+    <div id="col-captura-1" class="accordion-collapse collapse" aria-labelledby="hdr-captura-1">
+      <div class="accordion-body">
+        <app-conclusiones-evaluacion [idSolicitudEvaluacion]="dataidIntegracion?.idSolicitudEvaluacion ?? null"></app-conclusiones-evaluacion>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-2">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-2"
+              aria-expanded="false" aria-controls="col-captura-2">
+        Semblanza Profesional del Evaluado
+      </button>
+    </h2>
+    <div id="col-captura-2" class="accordion-collapse collapse" aria-labelledby="hdr-captura-2">
+      <div class="accordion-body">
+        <app-componente-common-integracion
+          [curp]="'BABJ820719HDFTRN07'"
+          [tipoComponenteCommon]="'SEMBLANZA'">
+        </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-3">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-3"
+              aria-expanded="false" aria-controls="col-captura-3">
+        Red de vínculos
+      </button>
+    </h2>
+    <div id="col-captura-3" class="accordion-collapse collapse" aria-labelledby="hdr-captura-3">
+      <div class="accordion-body">
+        <app-componente-common-integracion
+          [curp]="'BABJ820719HDFTRN07'"
+          [tipoComponenteCommon]="'RED_VINCULOS'">
+        </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-4">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-4"
+              aria-expanded="false" aria-controls="col-captura-4">
+        Perfil psicológico
+      </button>
+    </h2>
+    <div id="col-captura-4" class="accordion-collapse collapse" aria-labelledby="hdr-captura-4">
+      <div class="accordion-body">
+        <app-componente-common-integracion
+          [curp]="'BABJ820719HDFTRN07'"
+          [tipoComponenteCommon]="'PERFIL_PSICOLOGICO'">
+        </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-5">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-5"
+              aria-expanded="false" aria-controls="col-captura-5">
+        Situación de Salud y Hábitos de Consumo
+      </button>
+    </h2>
+    <div id="col-captura-5" class="accordion-collapse collapse" aria-labelledby="hdr-captura-5">
+      <div class="accordion-body">
+        <app-componente-common-integracion
+          [curp]="'BABJ820719HDFTRN07'"
+          [tipoComponenteCommon]="'SALUD_HABITOS'">
+        </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-6">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-6"
+              aria-expanded="false" aria-controls="col-captura-6">
+        Situación Económico - Patrimonial
+      </button>
+    </h2>
+    <div id="col-captura-6" class="accordion-collapse collapse" aria-labelledby="hdr-captura-6">
+      <div class="accordion-body">
+        <app-componente-common-integracion
+          [curp]="'BABJ820719HDFTRN07'"
+          [tipoComponenteCommon]="'SITUACION_ECONOMICA'">
+        </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-7">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-7"
+              aria-expanded="false" aria-controls="col-captura-7">
+        Análisis de Integridad
+      </button>
+    </h2>
+    <div id="col-captura-7" class="accordion-collapse collapse" aria-labelledby="hdr-captura-7">
+      <div class="accordion-body">
+        <app-componente-common-integracion
+          [curp]="'BABJ820719HDFTRN07'"
+          [tipoComponenteCommon]="'ANALISIS_INTEGRIDAD'">
+        </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-8">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-8"
+              aria-expanded="false" aria-controls="col-captura-8">
+        Síntesis Técnica
+      </button>
+    </h2>
+    <div id="col-captura-8" class="accordion-collapse collapse" aria-labelledby="hdr-captura-8">
+      <div class="accordion-body">
+        <app-componente-common-integracion
+          [curp]="'BABJ820719HDFTRN07'"
+          [tipoComponenteCommon]="'SINTESIS_TECNICA'">
+        </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-9">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-9"
+              aria-expanded="false" aria-controls="col-captura-9">
+        Resumen
+      </button>
+    </h2>
+    <div id="col-captura-9" class="accordion-collapse collapse" aria-labelledby="hdr-captura-9">
+      <div class="accordion-body">
+        <app-componente-common-integracion
+          [curp]="'BABJ820719HDFTRN07'"
+          [tipoComponenteCommon]="'RESUMEN'">
+        </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-10">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-10"
+              aria-expanded="false" aria-controls="col-captura-10">
+        Recomendaciones
+      </button>
+    </h2>
+    <div id="col-captura-10" class="accordion-collapse collapse" aria-labelledby="hdr-captura-10">
+      <div class="accordion-body">
+        <app-componente-common-integracion
+          [curp]="'BABJ820719HDFTRN07'"
+          [tipoComponenteCommon]="'RECOMENDACIONES'">
+        </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+                  
+                  
+
+                  
+
                 </div>
               </div>
           </div>

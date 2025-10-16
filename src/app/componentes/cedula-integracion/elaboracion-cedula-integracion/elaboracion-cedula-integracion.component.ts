@@ -1,19 +1,35 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject, OnDestroy, OnInit } from '@angular/core';
 import { DatosEvaluadoComponent } from '../../commons/datos-evaluado/datos-evaluado.component';
 import { EstatusIntegracionComponent } from './components/estatus-integracion/estatus-integracion.component';
 import { CommonModule } from '@angular/common';
+import { ResumenResultadoEvaluacionesComponent } from './components/resumen-resultado-evaluaciones/resumen-resultado-evaluaciones.component';
+import { ConclusionesEvaluacionComponent } from './components/conclusiones-evaluacion/conclusiones-evaluacion.component';
+import { ComponenteCommonIntegracionComponent } from './components/componente-common-integracion/componente-common-integracion.component';
+import { CedulaIntegracionService } from '../service/cedula-integracion.service';
+import { Subject } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DataidIntegracionCedulaCommon } from '../models/cedula-integracion.model';
 
 @Component({
   selector: 'app-elaboracion-cedula-integracion',
   imports: [
     CommonModule,
     DatosEvaluadoComponent,
-    EstatusIntegracionComponent
+    EstatusIntegracionComponent,
+    ResumenResultadoEvaluacionesComponent,
+    ConclusionesEvaluacionComponent,
+    ComponenteCommonIntegracionComponent
   ],
   templateUrl: './elaboracion-cedula-integracion.component.html',
   styleUrls: ['./elaboracion-cedula-integracion.component.css']
 })
-export class ElaboracionCedulaIntegracionComponent {
+export class ElaboracionCedulaIntegracionComponent implements OnInit {
+
+  // Destrucción del componente
+  private readonly destroyRef = inject(DestroyRef);
+  private cedulaIntegracionService = inject(CedulaIntegracionService);
+
+  public dataidIntegracion: DataidIntegracionCedulaCommon | null = null;
 
   public activeTab: string = 'captura';
   public tabs = [
@@ -40,5 +56,10 @@ export class ElaboracionCedulaIntegracionComponent {
     this.activeTab = tab;
   }
 
+  ngOnInit(): void {
+      this.cedulaIntegracionService.dataidIntegracion$
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(item => this.dataidIntegracion = item);
+  }
 
 }

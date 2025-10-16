@@ -38,6 +38,7 @@ export interface IDetalleTurnadoIntegracionCedula {
 }
 
 export interface ElaboracionCedulaIntegracion {
+  idSolicitudEvaluacion: number;
   idIntegracionCedula: number;
   nombre: string;
   apellidoPaterno: string;
@@ -49,6 +50,7 @@ export interface ElaboracionCedulaIntegracion {
 }
 
 export interface RevisionCedulaIntegracion {
+  idSolicitudEvaluacion: number;
   idIntegracionCedula: number;
   nombre: string;
   apellidoPaterno: string;
@@ -60,6 +62,7 @@ export interface RevisionCedulaIntegracion {
 }
 
 export interface AutorizadorCedulaIntegracion {
+  idSolicitudEvaluacion: number;
   idIntegracionCedula: number;
   nombre: string;
   apellidoPaterno: string;
@@ -71,6 +74,7 @@ export interface AutorizadorCedulaIntegracion {
 }
 
 export interface ValidacionCedulaIntegracion {
+  idSolicitudEvaluacion: number;
   idIntegracionCedula: number;
   nombre: string;
   apellidoPaterno: string;
@@ -79,4 +83,43 @@ export interface ValidacionCedulaIntegracion {
   fechaMaximaEvaluacion: string;
   fechaMaximaCierre: string;
   validador: string;
+}
+
+
+// enums e interfaces compartidas
+
+export type TipoPrueba = 'Psicotécnica' | 'Psicológica' | 'Socioeconómica' | 'Toxicológica' | 'Médica';
+export type Asistencia = 'Asistencia' | 'Inasistencia' | 'Pendiente' | any;
+export type Riesgo = 'Bajo' | 'Medio' | 'Alto';
+
+// Estatus por FASE/PRUEBA (fila)
+export type EstatusCedula =
+  | 'SIN_CAPTURA'
+  | 'CAPTURA'
+  | 'REVISION'
+  | 'AUTORIZACION'
+  | 'VALIDACION'
+  | 'CONCLUIDA';
+
+// Estatus global de Integración (controla visibilidad columna “Aperturar Cédula”)
+export type EstatusIntegracion = 'ELABORACION' | 'REVISION' | 'AUTORIZACION' | 'VALIDACION' | 'CONCLUIDA';
+
+// Roles autorizados para aperturar
+export type RolUsuario = 'SUPERVISOR_INTEGRACION' | 'AUTORIZADOR_INTEGRACION' | 'VALIDADOR_PROCESO';
+
+export interface FilaEvaluacion {
+  idIntegracionCedula?: number;            // ID de la integración (no se muestra)
+  evaluacion: TipoPrueba;                  // Col 2: “Evaluación”
+  fechaEvaluacion: string;                 // dd/MM/yyyy - Col 3
+  asistencia: Asistencia;                  // Col 4
+  fechaCierreCedula: string;               // dd/MM/yyyy - Col 5
+  riesgo: Riesgo;                          // Col 6
+  evaluador: string;                       // Col 7
+  estatus: EstatusCedula;                  // Col 8
+  urlCedula?: string;                      // para descarga (Col 9)
+}
+
+export interface DataidIntegracionCedulaCommon {
+  idIntegracionCedula: number | null;
+  idSolicitudEvaluacion: number | null;
 }

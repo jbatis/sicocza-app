@@ -1,0 +1,16 @@
+
+<!-- Loader simple -->
+<div *ngIf="loading" class="text-muted">Cargando imagen…</div>
+
+<!-- Imagen -->
+<img
+  *ngIf="!loading && fotoUrl"
+  [src]="fotoUrl"
+  [alt]="filename || 'Foto del servidor público'"
+  class="w-100 h-100 object-fit-cover"
+/>
+
+<!-- Placeholder opcional si no hay imagen -->
+<div *ngIf="!loading && !fotoUrl" class="text-secondary">
+  Sin imagen para mostrar
+</div>

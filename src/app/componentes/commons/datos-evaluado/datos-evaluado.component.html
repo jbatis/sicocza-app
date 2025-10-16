@@ -5,11 +5,9 @@
     <div class="col-12 col-md-4 col-lg-3">
       <div class="d-flex flex-column align-items-center gap-2">
         <div class="ratio ratio-1x1 border rounded overflow-hidden shadow-sm" style="width: 180px; max-width: 100%;">
-          <img
-            [src]="fotoUrl"
-            alt="Foto del servidor público"
-            class="w-100 h-100 object-fit-cover"
-          />
+          <app-visor-imagen 
+            [idDocumento]="idDocumentoFoto">
+          </app-visor-imagen>
         </div>
         <div class="text-muted small text-center">Foto del servidor público evaluado</div>
       </div>

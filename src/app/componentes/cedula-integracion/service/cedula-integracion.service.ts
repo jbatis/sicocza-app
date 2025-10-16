@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, catchError, Observable, throwError } from 'rxjs';
-import { AutorizadorCedulaIntegracion, ElaboracionCedulaIntegracion, IDetalleTurnadoIntegracionCedula, IntegracionCedulaResumen, RevisionCedulaIntegracion, ValidacionCedulaIntegracion } from '../models/cedula-integracion.model';
+import { AutorizadorCedulaIntegracion, DataidIntegracionCedulaCommon, ElaboracionCedulaIntegracion, IDetalleTurnadoIntegracionCedula, IntegracionCedulaResumen, RevisionCedulaIntegracion, ValidacionCedulaIntegracion } from '../models/cedula-integracion.model';
 import { TipoFaseTurnadoEnum } from '../../commons/enums/tipo-fase-turnado.enum';
 import { FaseTurnadaForm } from '../../turnado-fase/models/fase-turnada-model';
 import { IAsignadorEvaluador } from '../../evaluaciones/evaluaciones.models';
@@ -142,8 +142,23 @@ export class CedulaIntegracionService {
   private cambioCifrasSubject = new BehaviorSubject<boolean>(false);
   public cambioCifras$: Observable<boolean> = this.cambioCifrasSubject.asObservable();
 
+  /**
+   * Notifica un cambio en las cifras.
+   * @param cambio Indica si hubo un cambio en las cifras.
+   */
   public notificarCambioCifras(cambio: boolean): void {
     this.cambioCifrasSubject.next(cambio);
+  }
+
+  private idIntegracionCedulaSubject = new BehaviorSubject<DataidIntegracionCedulaCommon | null>(null);
+  public dataidIntegracion$: Observable<DataidIntegracionCedulaCommon | null> = this.idIntegracionCedulaSubject.asObservable();
+
+  /**
+   * Notifica los datos de la cédula de integración seleccionada.
+   * @param dataidIntegracion detalla dos campos: idIntegracionCedula e idSolicitudEvaluacion
+   */
+  public setDataidIntegracion(dataidIntegracion: DataidIntegracionCedulaCommon | null): void {
+    this.idIntegracionCedulaSubject.next(dataidIntegracion);
   }
 
   constructor() { }

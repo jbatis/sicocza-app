@@ -1,0 +1,18 @@
+.table {
+  th, td { vertical-align: middle; }
+
+  .estatus-pill {
+    display: inline-block;
+    padding: .25rem .5rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    background: #eef1f4;
+  }
+
+  .estatus-pill[data-estatus="CONCLUIDA"] { background: #e6ffed; }
+  .estatus-pill[data-estatus="REVISION"]  { background: #fff7e6; }
+  .estatus-pill[data-estatus="AUTORIZACION"] { background: #e6f4ff; }
+  .estatus-pill[data-estatus="VALIDACION"] { background: #f0e6ff; }
+  .estatus-pill[data-estatus="CAPTURA"]   { background: #e6f7ff; }
+  .estatus-pill[data-estatus="SIN_CAPTURA"] { background: #f8f9fa; }
+}
