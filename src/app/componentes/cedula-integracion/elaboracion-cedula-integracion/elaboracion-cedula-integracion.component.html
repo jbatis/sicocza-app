@@ -57,14 +57,14 @@
       <button class="accordion-button collapsed" type="button"
               data-bs-toggle="collapse" data-bs-target="#col-captura-2"
               aria-expanded="false" aria-controls="col-captura-2">
-        Semblanza Profesional del Evaluado
+        Semblanza Profesional del Evaluado&nbsp;<b>*</b>
       </button>
     </h2>
     <div id="col-captura-2" class="accordion-collapse collapse" aria-labelledby="hdr-captura-2">
       <div class="accordion-body">
         <app-componente-common-integracion
-          [curp]="'BABJ820719HDFTRN07'"
-          [tipoComponenteCommon]="'SEMBLANZA'">
+          [idIntegracionDetalle]="1"
+          [segmento]="$any('semblanza')">
         </app-componente-common-integracion>
       </div>
     </div>
@@ -76,14 +76,14 @@
       <button class="accordion-button collapsed" type="button"
               data-bs-toggle="collapse" data-bs-target="#col-captura-3"
               aria-expanded="false" aria-controls="col-captura-3">
-        Red de vínculos
+        Red de Vínculos&nbsp;<b>*</b>
       </button>
     </h2>
     <div id="col-captura-3" class="accordion-collapse collapse" aria-labelledby="hdr-captura-3">
       <div class="accordion-body">
         <app-componente-common-integracion
-          [curp]="'BABJ820719HDFTRN07'"
-          [tipoComponenteCommon]="'RED_VINCULOS'">
+          [idIntegracionDetalle]="1"
+          [segmento]="$any('redVinculos')">
         </app-componente-common-integracion>
       </div>
     </div>
@@ -95,14 +95,14 @@
       <button class="accordion-button collapsed" type="button"
               data-bs-toggle="collapse" data-bs-target="#col-captura-4"
               aria-expanded="false" aria-controls="col-captura-4">
-        Perfil psicológico
+        Perfil Psicológico&nbsp;<b>*</b>
       </button>
     </h2>
     <div id="col-captura-4" class="accordion-collapse collapse" aria-labelledby="hdr-captura-4">
       <div class="accordion-body">
         <app-componente-common-integracion
-          [curp]="'BABJ820719HDFTRN07'"
-          [tipoComponenteCommon]="'PERFIL_PSICOLOGICO'">
+          [idIntegracionDetalle]="1"
+          [segmento]="$any('perfilPsicologico')">
         </app-componente-common-integracion>
       </div>
     </div>
@@ -114,14 +114,14 @@
       <button class="accordion-button collapsed" type="button"
               data-bs-toggle="collapse" data-bs-target="#col-captura-5"
               aria-expanded="false" aria-controls="col-captura-5">
-        Situación de Salud y Hábitos de Consumo
+        Situación de Salud y Hábitos de Consumo&nbsp;<b>*</b>
       </button>
     </h2>
     <div id="col-captura-5" class="accordion-collapse collapse" aria-labelledby="hdr-captura-5">
       <div class="accordion-body">
         <app-componente-common-integracion
-          [curp]="'BABJ820719HDFTRN07'"
-          [tipoComponenteCommon]="'SALUD_HABITOS'">
+          [idIntegracionDetalle]="1"
+          [segmento]="$any('saludHabitos')">
         </app-componente-common-integracion>
       </div>
     </div>
@@ -133,14 +133,14 @@
       <button class="accordion-button collapsed" type="button"
               data-bs-toggle="collapse" data-bs-target="#col-captura-6"
               aria-expanded="false" aria-controls="col-captura-6">
-        Situación Económico - Patrimonial
+        Situación Económico - Patrimonial&nbsp;<b>*</b>
       </button>
     </h2>
     <div id="col-captura-6" class="accordion-collapse collapse" aria-labelledby="hdr-captura-6">
       <div class="accordion-body">
         <app-componente-common-integracion
-          [curp]="'BABJ820719HDFTRN07'"
-          [tipoComponenteCommon]="'SITUACION_ECONOMICA'">
+          [idIntegracionDetalle]="1"
+          [segmento]="$any('situacionEconomica')">
         </app-componente-common-integracion>
       </div>
     </div>
@@ -152,15 +152,33 @@
       <button class="accordion-button collapsed" type="button"
               data-bs-toggle="collapse" data-bs-target="#col-captura-7"
               aria-expanded="false" aria-controls="col-captura-7">
-        Análisis de Integridad
+        Análisis de Integridad&nbsp;<b>*</b>
       </button>
     </h2>
     <div id="col-captura-7" class="accordion-collapse collapse" aria-labelledby="hdr-captura-7">
       <div class="accordion-body">
         <app-componente-common-integracion
-          [curp]="'BABJ820719HDFTRN07'"
-          [tipoComponenteCommon]="'ANALISIS_INTEGRIDAD'">
+          [idIntegracionDetalle]="1"
+          [segmento]="$any('analisisIntegridad')">
         </app-componente-common-integracion>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="hdr-captura-11">
+      <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse" data-bs-target="#col-captura-11"
+              aria-expanded="false" aria-controls="col-captura-11">
+        Resultados&nbsp;<b>*</b>
+      </button>
+    </h2>
+    <div id="col-captura-11" class="accordion-collapse collapse" aria-labelledby="hdr-captura-11">
+      <div class="accordion-body">
+        <app-resultados-integracion-cedula 
+          [idIntegracionCedula]="dataidIntegracion?.idIntegracionCedula ?? null">
+        </app-resultados-integracion-cedula>
       </div>
     </div>
   </div>
@@ -171,14 +189,14 @@
       <button class="accordion-button collapsed" type="button"
               data-bs-toggle="collapse" data-bs-target="#col-captura-8"
               aria-expanded="false" aria-controls="col-captura-8">
-        Síntesis Técnica
+        Síntesis Técnica&nbsp;<b>*</b>
       </button>
     </h2>
     <div id="col-captura-8" class="accordion-collapse collapse" aria-labelledby="hdr-captura-8">
       <div class="accordion-body">
         <app-componente-common-integracion
-          [curp]="'BABJ820719HDFTRN07'"
-          [tipoComponenteCommon]="'SINTESIS_TECNICA'">
+          [idIntegracionDetalle]="1"
+          [segmento]="$any('sintesisTecnica')">
         </app-componente-common-integracion>
       </div>
     </div>
@@ -190,14 +208,14 @@
       <button class="accordion-button collapsed" type="button"
               data-bs-toggle="collapse" data-bs-target="#col-captura-9"
               aria-expanded="false" aria-controls="col-captura-9">
-        Resumen
+        Resumen&nbsp;<b>*</b>
       </button>
     </h2>
     <div id="col-captura-9" class="accordion-collapse collapse" aria-labelledby="hdr-captura-9">
       <div class="accordion-body">
         <app-componente-common-integracion
-          [curp]="'BABJ820719HDFTRN07'"
-          [tipoComponenteCommon]="'RESUMEN'">
+          [idIntegracionDetalle]="1"
+          [segmento]="$any('resumen')">
         </app-componente-common-integracion>
       </div>
     </div>
@@ -209,14 +227,14 @@
       <button class="accordion-button collapsed" type="button"
               data-bs-toggle="collapse" data-bs-target="#col-captura-10"
               aria-expanded="false" aria-controls="col-captura-10">
-        Recomendaciones
+        Recomendaciones&nbsp;<b>*</b>
       </button>
     </h2>
     <div id="col-captura-10" class="accordion-collapse collapse" aria-labelledby="hdr-captura-10">
       <div class="accordion-body">
         <app-componente-common-integracion
-          [curp]="'BABJ820719HDFTRN07'"
-          [tipoComponenteCommon]="'RECOMENDACIONES'">
+          [idIntegracionDetalle]="1"
+          [segmento]="$any('recomendaciones')">
         </app-componente-common-integracion>
       </div>
     </div>

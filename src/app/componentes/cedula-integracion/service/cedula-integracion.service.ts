@@ -242,9 +242,6 @@ export class CedulaIntegracionService {
       .pipe(catchError(this.handleError('getValidacionCedula')));
   }
 
-  // ————————————————————————
-  // Error handling básico (puedes integrarlo a tu ToastService)
-  // ————————————————————————
   private handleError(op: string) {
     return (err: unknown) => {
       console.error(`[IntegracionCedulaApiService:${op}]`, err);

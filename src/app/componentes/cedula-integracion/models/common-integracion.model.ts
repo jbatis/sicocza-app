@@ -22,20 +22,44 @@ export const CLASIFICADOR_LABEL: Record<TipoClasificador, string> = {
   RECOMENDACIONES: 'Recomendaciones',
 };
 
-export interface CommonIntegracionDTO {
-  curp: string;
-  tipo: TipoClasificador;
-  texto: string;
-  // Si backend necesita ID u otros metadatos, agrégalos aquí
-  lastUpdate?: string;
-}
-
 export const MAX_TEXTO = 8000;
 
-export function permiteImagen(tipo: TipoClasificador): boolean {
-  // NO visible para estos tipos:
-  if (['SALUD_HABITOS', 'SINTESIS_TECNICA', 'RESUMEN', 'RECOMENDACIONES'].includes(tipo)) {
-    return false;
+
+/// nuevos campos
+
+export interface DetalleSegmentoIntegracionView {
+  segmento: string;
+  aceptaArchivo: boolean;
+  texto: string | null;
+  documentoId?: number | null;
+}
+
+export enum SegmentoDetalleIntegracionEnum {
+  semblanza = 'semblanza',
+  redVinculos = 'redVinculos',
+  perfilPsicologico = 'perfilPsicologico',
+  situacionEconomica = 'situacionEconomica',
+  analisisIntegridad = 'analisisIntegridad',
+  // sin documento
+  saludHabitos = 'saludHabitos',
+  sintesisTecnica = 'sintesisTecnica',
+  resumen = 'resumen',
+  recomendaciones = 'recomendaciones'
+}
+
+export interface DetalleSegmentoIntegracionForm {
+  detalleIntegracion: string;   // requerido
+  documento?: File | null;      // opcional
+}
+
+export function segmentoAceptaArchivo(s: SegmentoDetalleIntegracionEnum): boolean {
+  switch (s) {
+    case SegmentoDetalleIntegracionEnum.saludHabitos:
+    case SegmentoDetalleIntegracionEnum.sintesisTecnica:
+    case SegmentoDetalleIntegracionEnum.resumen:
+    case SegmentoDetalleIntegracionEnum.recomendaciones:
+      return false;
+    default:
+      return true;
   }
-  return true;
 }

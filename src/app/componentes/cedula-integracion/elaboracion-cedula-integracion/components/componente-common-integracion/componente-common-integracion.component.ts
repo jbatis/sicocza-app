@@ -1,8 +1,8 @@
-import { Component, Input, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, Input, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CommonIntegracionService } from '../../../service/common-integracion.service';
-import { CLASIFICADOR_LABEL, MAX_TEXTO,  TipoClasificador, permiteImagen, } from '../../../models/common-integracion.model';
+import { DetalleSegmentoIntegracionView,  SegmentoDetalleIntegracionEnum, segmentoAceptaArchivo, } from '../../../models/common-integracion.model';
+import { IntegracionDetalleService } from '../../../service/integracion.detalle.service';
 
 @Component({
   selector: 'app-componente-common-integracion',
@@ -14,143 +14,108 @@ import { CLASIFICADOR_LABEL, MAX_TEXTO,  TipoClasificador, permiteImagen, } from
 export class ComponenteCommonIntegracionComponent implements OnInit {
   
   private fb = inject(FormBuilder);
-  private svc = inject(CommonIntegracionService);
+  private integracionDetalleService = inject(IntegracionDetalleService);
 
-  /** Clasificador en curso (obligatorio) */
-  @Input({ required: true }) tipoComponenteCommon!: TipoClasificador;
-  /** CURP del evaluado (obligatorio para persistir) */
-  @Input({ required: true }) curp!: string;
+  @Input({ required: true }) idIntegracionDetalle!: number;
+  @Input({ required: true }) segmento!: SegmentoDetalleIntegracionEnum;
 
-  readonly MAX = MAX_TEXTO;
-  readonly label = computed(
-    () => CLASIFICADOR_LABEL[this.tipoComponenteCommon]
-  );
-  readonly showImage = computed(() => permiteImagen(this.tipoComponenteCommon));
-
-  cargando = signal(true);
-  guardando = signal(false);
-  tieneImagen = signal(false);
-  imgNombre = signal<string | null>(null);
-  imgError = signal<string | null>(null);
+  readonly MAX = 8000;
 
   form = this.fb.group({
     texto: ['', [Validators.required, Validators.maxLength(this.MAX)]],
   });
 
-  ngOnInit(): void {
-    this.cargar();
+  private archivo: File | null = null;
+  loading = signal(false);
+  successMsg = signal<string | null>(null);
+  errorMsg = signal<string | null>(null);
+
+  archivoNombre = signal<string | null>(null);
+  vista = signal<DetalleSegmentoIntegracionView | null>(null);
+
+  aceptaArchivo = () => {
+    // Preferimos la info del backend si ya cargó la vista
+    const v = this.vista();
+    if (v) return v.aceptaArchivo;
+    return segmentoAceptaArchivo(this.segmento);
+  };
+
+  ngOnInit() {
+    this.cargarVista();
   }
 
-private cargar(): void {
-  this.cargando.set(true);
-  this.svc.get(this.curp, this.tipoComponenteCommon).subscribe((dto) => {
-    if (dto) this.form.patchValue({ texto: dto.texto || '' });
-    this.cargando.set(false);
-  });
-  this.svc.hasImage(this.curp, this.tipoComponenteCommon).subscribe((has) => this.tieneImagen.set(has));
-  // En mock el nombre se actualiza al subir; en backend real puedes pedir metadata si la expones
-}
-
-  remaining(): number {
-    const v = this.form.value.texto ?? '';
-    return this.MAX - v.length;
+  public doDescargarDocumento() {
+    console.info('Descargando documento...', this.vista()?.documentoId);
   }
 
-  onFileSelected(ev: Event) {
-    this.imgError.set(null);
-    const input = ev.target as HTMLInputElement;
-    const file = (input.files && input.files[0]) || null;
-    if (!file) return;
-
-    // Tipos permitidos: JPG/PNG
-    const isJpg = file.type === 'image/jpeg' || /\.jpe?g$/i.test(file.name);
-    const isPng = file.type === 'image/png'  || /\.png$/i.test(file.name);
-    if (!isJpg && !isPng) {
-      this.imgError.set('Solo se permiten imágenes JPG o PNG.');
-      input.value = '';
-      return;
-    }
-
-    // Tamaño máximo: 500 KB
-    const maxBytes = 500 * 1024;
-    if (file.size > maxBytes) {
-      this.imgError.set('La imagen excede 500 KB.');
-      input.value = '';
-      return;
-    }
-
-    // Subir (reemplaza si ya existe)
-    /* this.guardando.set(true);
-    this.svc.uploadImage(this.curp, this.tipoComponenteCommon, file).subscribe({
-      next: () => {
-        this.tieneImagen.set(true);
-        this.imgNombre.set(file.name);
-        // Opcional: toast/alert
-        // alert('Imagen subida correctamente');
+  private cargarVista() {
+    this.loading.set(true);
+    this.integracionDetalleService.getSegmento(this.idIntegracionDetalle, this.segmento).
+    subscribe({
+      next: (view) => {
+        this.vista.set(view);
+        if (view?.texto) {
+          this.form.patchValue({ texto: view.texto });
+        }
+        this.loading.set(false);
       },
-      error: () => this.imgError.set('No se pudo cargar la imagen.'),
-      complete: () => {
-        this.guardando.set(false);
-        input.value = ''; // permite volver a seleccionar el mismo archivo si se desea
-      },
-    }); */
-  }
-
-  descargarImagen() {
-    this.svc
-      .downloadImage(this.curp, this.tipoComponenteCommon)
-      .subscribe((blob) => {
-        if (!blob || !blob.size) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = (
-          this.imgNombre() ?? `${this.tipoComponenteCommon}.jpg`
-        ).toLowerCase();
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      });
-  }
-
-  eliminarImagen() {
-    if (!this.tieneImagen()) return;
-    this.guardando.set(true);
-    this.svc.deleteImage(this.curp, this.tipoComponenteCommon).subscribe({
-      next: () => {
-        this.tieneImagen.set(false);
-        this.imgNombre.set(null);
-        // alert('Imagen eliminada');
-      },
-      error: () => {
-        this.imgError.set('No se pudo eliminar la imagen.');
-      },
-      complete: () => this.guardando.set(false),
+      error: (err) => {
+        this.loading.set(false);
+        const msg = err?.error?.message || 'No fue posible cargar la información del segmento.';
+        this.errorMsg.set(`${msg} (HTTP ${err.status || '??'})`);
+      }
     });
   }
 
-  guardar() {
+  public onFileChange(evt: Event) {
+    const input = evt.target as HTMLInputElement;
+    const file = input.files && input.files.length ? input.files[0] : null;
+    this.archivo = file;
+    this.archivoNombre.set(file ? file.name : null);
+  }
+
+  public onReset() {
+    this.form.reset();
+    this.archivo = null;
+    this.archivoNombre.set(null);
+    this.successMsg.set(null);
+    this.errorMsg.set(null);
+    // restaurar texto desde la vista
+    const v = this.vista();
+    if (v?.texto) this.form.patchValue({ texto: v.texto });
+  }
+
+  public onSubmit() {
+    this.successMsg.set(null);
+    this.errorMsg.set(null);
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    this.guardando.set(true);
-    this.svc
-      .save({
-        curp: this.curp,
-        tipo: this.tipoComponenteCommon,
-        texto: this.form.value.texto!,
-      })
-      .subscribe({
-        next: () => alert('Información guardada correctamente'),
-        error: () => alert('No se pudo guardar la información'),
-        complete: () => this.guardando.set(false),
-      });
-  }
+    this.loading.set(true);
 
-  get textoInvalid(): boolean {
-    const c = this.form.get('texto');
-    return !!c && c.invalid && (c.dirty || c.touched);
+    const payload = {
+      detalleIntegracion: this.form.value.texto ?? '',
+      documento: this.aceptaArchivo() ? this.archivo : null
+    };
+
+    this.integracionDetalleService.doActualizarSegmento(this.idIntegracionDetalle, this.segmento, payload)
+      .subscribe({
+        next: () => {
+          this.loading.set(false);
+          this.successMsg.set('Segmento actualizado correctamente.');
+          // refrescar vista para ver metadatos del nuevo documento
+          this.cargarVista();
+          // limpiar selección local de archivo
+          this.archivo = null;
+          this.archivoNombre.set(null);
+        },
+        error: (err) => {
+          this.loading.set(false);
+          const msg = err?.error?.message || 'No fue posible actualizar el segmento.';
+          this.errorMsg.set(`${msg} (HTTP ${err.status || '??'})`);
+        }
+      });
   }
 }

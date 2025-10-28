@@ -4,6 +4,12 @@ Este directorio permite contenerizar el frontend Angular 19 del proyecto SIEC us
 
 ## Development server
 
+Para instalar las dependencias del proyecto:
+
+```bash
+npm ci
+```
+
 Para ejecutar el servidor, ejecuta:
 
 ```bash
@@ -50,7 +56,7 @@ Por defecto, si no defines `ENV`, se usará `production`.
 ## ▶️ Ejecutar contenedor
 
 ```bash
-docker run -d -p 4200:80 --network siec-net --name siec-frontend siec-frontend:dev
+docker run -d -p 4200:80 --network siec_siec-net --name siec-frontend siec-frontend:dev
 ```
 
 ---
