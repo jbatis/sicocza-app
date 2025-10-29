@@ -4,10 +4,16 @@
 <table class="table table-striped table-bordered table-estatus-evaluacion">
   <tbody>
     <tr>
-      <td>Elaboración</td>
-      <td>Revisión</td>
-      <td>Autorización</td>
-      <td>Validación</td>
+      <td *ngFor="let flujo of flujosVisuales" class="text-center fw-semibold">
+        {{ flujo.label }}
+      </td>
+    </tr>
+    <tr>
+      <td *ngFor="let flujo of flujosVisuales" class="text-center" [ngClass]="estatusIntegracionCellClassMap[flujo.estatus]">
+        <i class="bi" [ngClass]="estatusIntegracionClassMap[flujo.estatus]"></i>
+        <span class="ms-1">{{ flujo.estatus }}</span>
+      </td>
     </tr>
   </tbody>
 </table>
+<app-notificacion></app-notificacion>

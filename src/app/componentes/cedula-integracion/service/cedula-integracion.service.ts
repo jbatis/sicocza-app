@@ -242,6 +242,16 @@ export class CedulaIntegracionService {
       .pipe(catchError(this.handleError('getValidacionCedula')));
   }
 
+  /**
+   * GET /api/v1/integracion-cedulas/estatus-cedula?idIntegracionCedula=...
+   */
+  public getEstatusCedula(idIntegracionCedula: number): Observable<string> {
+    const url = joinUrl(this.baseUrl(), 'estatus-cedula');
+    const params = new HttpParams().set('idIntegracionCedula', String(idIntegracionCedula));
+    return this.http.get(url, { params, responseType: 'text' })
+      .pipe(catchError(this.handleError('getEstatusCedula')));
+  }
+
   private handleError(op: string) {
     return (err: unknown) => {
       console.error(`[IntegracionCedulaApiService:${op}]`, err);

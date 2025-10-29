@@ -100,11 +100,11 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
           this.listaCriterios = criteriosUI.length ? criteriosUI : this.listaCriterios;
           this.listaRecomendaciones = recomendacionesUI.length ? recomendacionesUI : this.listaRecomendaciones;
           this.isHabilitadoGuardar.set(this.formularioValido());
-          console.log('Diagnóstico cargado:', diagnostico);
-          this.toastService.show('Diagnóstico cargado exitosamente', 'success');
-        } else {
+          /* console.log('Diagnóstico cargado:', diagnostico);
+          this.toastService.show('Diagnóstico cargado exitosamente', 'success'); */
+        } /* else {
           this.toastService.show('No se encontró un diagnóstico para esta integración de cédula', 'success');
-        }
+        } */
       },
       error: (e) => {
         console.error('Error al cargar diagnóstico', e);

@@ -1,10 +1,10 @@
 <div class="container-body">
   <h2 class="text-primary">Integración de resultados</h2>
   <hr class="red">
-
   <app-datos-evaluado [idIntegracionCedula]="dataidIntegracion?.idIntegracionCedula"></app-datos-evaluado>
-  <app-estatus-integracion></app-estatus-integracion>
+  <app-estatus-integracion [idIntegracionCedula]="dataidIntegracion?.idIntegracionCedula ?? null"></app-estatus-integracion>
 
+  <hr class="red">
   <div class="row">
     <div class="col-md-12 mt-3">
 
@@ -34,7 +34,7 @@
                     [rolesUsuario]="['SUPERVISOR_INTEGRACION']">
                   </app-resumen-resultado-evaluaciones>
 
-                  <!-- Acordeón con las secciones de la cédula de integración -->
+                  <!-- Acordeón con las secciones de la cédula de integración --> 
 <div class="accordion acordeon-guinda mt-3" id="acordeonMulti-captura">
   <!-- Item 1 -->
   <div class="accordion-item">
