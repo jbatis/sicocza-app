@@ -1,10 +1,12 @@
 import { ComboModel } from "../../commons/models/combo.model";
 
 export enum EstatusCedulaIntegracion {
+  CEDULA_PENDIENTE = 'PENDIENTE',
   CEDULA_ELABORACION = 'ELABORACION',
   CEDULA_REVISION = 'REVISION',
   CEDULA_AUTORIZACION = 'AUTORIZACION',
-  CEDULA_VALIDACION = 'VALIDACION'
+  CEDULA_VALIDACION = 'VALIDACION',
+  CEDULA_CONCLUIDA = 'CONCLUIDA'
 }
 
 export interface IntegracionCedulaResumen {
@@ -86,13 +88,10 @@ export interface ValidacionCedulaIntegracion {
 }
 
 
-// enums e interfaces compartidas
-
 export type TipoPrueba = 'Psicotécnica' | 'Psicológica' | 'Socioeconómica' | 'Toxicológica' | 'Médica';
 export type Asistencia = 'Asistencia' | 'Inasistencia' | 'Pendiente' | any;
 export type Riesgo = 'Bajo' | 'Medio' | 'Alto';
 
-// Estatus por FASE/PRUEBA (fila)
 export type EstatusCedula =
   | 'SIN_CAPTURA'
   | 'CAPTURA'
@@ -101,25 +100,64 @@ export type EstatusCedula =
   | 'VALIDACION'
   | 'CONCLUIDA';
 
-// Estatus global de Integración (controla visibilidad columna “Aperturar Cédula”)
-export type EstatusIntegracion = 'ELABORACION' | 'REVISION' | 'AUTORIZACION' | 'VALIDACION' | 'CONCLUIDA';
-
 // Roles autorizados para aperturar
 export type RolUsuario = 'SUPERVISOR_INTEGRACION' | 'AUTORIZADOR_INTEGRACION' | 'VALIDADOR_PROCESO';
 
 export interface FilaEvaluacion {
-  idIntegracionCedula?: number;            // ID de la integración (no se muestra)
-  evaluacion: TipoPrueba;                  // Col 2: “Evaluación”
-  fechaEvaluacion: string;                 // dd/MM/yyyy - Col 3
-  asistencia: Asistencia;                  // Col 4
-  fechaCierreCedula: string;               // dd/MM/yyyy - Col 5
-  riesgo: Riesgo;                          // Col 6
-  evaluador: string;                       // Col 7
-  estatus: EstatusCedula;                  // Col 8
-  urlCedula?: string;                      // para descarga (Col 9)
+  idIntegracionCedula?: number;
+  evaluacion: TipoPrueba;
+  fechaEvaluacion: string;
+  asistencia: Asistencia;
+  fechaCierreCedula: string;
+  riesgo: Riesgo;
+  evaluador: string;
+  estatus: EstatusCedula;
+  urlCedula?: string;
 }
 
 export interface DataidIntegracionCedulaCommon {
   idIntegracionCedula: number | null;
   idSolicitudEvaluacion: number | null;
+  estatusCedulaIntegracion: EstatusCedulaIntegracion;
 }
+
+export interface EstatusIntegracion {
+  label: string;
+  value: EstatusCedulaIntegracion;
+}
+
+export interface FlujoCapturaCedulaIntegracion {
+  actual: EstatusIntegracion,
+  destino: EstatusIntegracion,
+  icon: string
+}
+
+export const ESTATUS_CEDULA_INTEGRACION_PENDIENTE: EstatusIntegracion = { 
+    value: EstatusCedulaIntegracion.CEDULA_PENDIENTE,
+    label: 'Guardar' 
+};
+
+export const ESTATUS_CEDULA_INTEGRACION_ELABORACION: EstatusIntegracion = { 
+    value: EstatusCedulaIntegracion.CEDULA_ELABORACION,
+    label: 'Elaboración de Cédula' 
+};
+
+export const ESTATUS_CEDULA_INTEGRACION_REVISION: EstatusIntegracion = { 
+    value: EstatusCedulaIntegracion.CEDULA_REVISION,
+    label: 'Revisión de Cédula' 
+};
+
+export const ESTATUS_CEDULA_INTEGRACION_AUTORIZACION: EstatusIntegracion = { 
+    value: EstatusCedulaIntegracion.CEDULA_AUTORIZACION,
+    label: 'Autorización de Cédula' 
+};
+
+export const ESTATUS_CEDULA_INTEGRACION_VALIDACION: EstatusIntegracion = { 
+    value: EstatusCedulaIntegracion.CEDULA_VALIDACION,
+    label: 'Validación de Cédula' 
+};
+
+export const ESTATUS_CEDULA_INTEGRACION_CONCLUIDA: EstatusIntegracion = { 
+    value: EstatusCedulaIntegracion.CEDULA_CONCLUIDA,
+    label: 'Cédula Concluida' 
+};

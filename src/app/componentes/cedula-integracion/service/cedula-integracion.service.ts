@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, catchError, Observable, throwError } from 'rxjs';
-import { AutorizadorCedulaIntegracion, DataidIntegracionCedulaCommon, ElaboracionCedulaIntegracion, IDetalleTurnadoIntegracionCedula, IntegracionCedulaResumen, RevisionCedulaIntegracion, ValidacionCedulaIntegracion } from '../models/cedula-integracion.model';
+import { AutorizadorCedulaIntegracion, DataidIntegracionCedulaCommon, ElaboracionCedulaIntegracion, ESTATUS_CEDULA_INTEGRACION_AUTORIZACION, ESTATUS_CEDULA_INTEGRACION_CONCLUIDA, ESTATUS_CEDULA_INTEGRACION_ELABORACION, ESTATUS_CEDULA_INTEGRACION_PENDIENTE, ESTATUS_CEDULA_INTEGRACION_REVISION, ESTATUS_CEDULA_INTEGRACION_VALIDACION, EstatusCedulaIntegracion, EstatusIntegracion, FlujoCapturaCedulaIntegracion, IDetalleTurnadoIntegracionCedula, IntegracionCedulaResumen, RevisionCedulaIntegracion, ValidacionCedulaIntegracion } from '../models/cedula-integracion.model';
 import { TipoFaseTurnadoEnum } from '../../commons/enums/tipo-fase-turnado.enum';
 import { FaseTurnadaForm } from '../../turnado-fase/models/fase-turnada-model';
 import { IAsignadorEvaluador } from '../../evaluaciones/evaluaciones.models';
@@ -163,6 +163,31 @@ export class CedulaIntegracionService {
 
   constructor() { }
 
+  /**
+   * Flujo de estados de captura de cédula
+   */
+  private static ESTATUS_FLUJO_CAPTURA_CEDULA_INTEGRACION: FlujoCapturaCedulaIntegracion[] = [
+    { actual: ESTATUS_CEDULA_INTEGRACION_PENDIENTE, destino: ESTATUS_CEDULA_INTEGRACION_PENDIENTE, icon: 'bi-pencil-square'},
+    { actual: ESTATUS_CEDULA_INTEGRACION_PENDIENTE, destino: ESTATUS_CEDULA_INTEGRACION_REVISION, icon: 'bi-pencil-square' },
+    { actual: ESTATUS_CEDULA_INTEGRACION_ELABORACION, destino: ESTATUS_CEDULA_INTEGRACION_REVISION, icon: 'bi-arrow-right-square' },
+    { actual: ESTATUS_CEDULA_INTEGRACION_REVISION, destino: ESTATUS_CEDULA_INTEGRACION_ELABORACION, icon: 'bi-arrow-left-square' },
+    { actual: ESTATUS_CEDULA_INTEGRACION_REVISION, destino: ESTATUS_CEDULA_INTEGRACION_AUTORIZACION, icon: 'bi-arrow-right-square' },
+    { actual: ESTATUS_CEDULA_INTEGRACION_AUTORIZACION, destino: ESTATUS_CEDULA_INTEGRACION_REVISION, icon: 'bi-arrow-left-square' },
+    { actual: ESTATUS_CEDULA_INTEGRACION_AUTORIZACION, destino: ESTATUS_CEDULA_INTEGRACION_VALIDACION, icon: 'bi-arrow-right-square' },
+    { actual: ESTATUS_CEDULA_INTEGRACION_VALIDACION, destino: ESTATUS_CEDULA_INTEGRACION_AUTORIZACION, icon: 'bi-arrow-left-square' },
+    { actual: ESTATUS_CEDULA_INTEGRACION_VALIDACION, destino: ESTATUS_CEDULA_INTEGRACION_CONCLUIDA, icon: 'bi-check2-square' },
+  ]
+
+  /**
+   * permite obtener todos los posibes flujos en base al estado actual
+   * @param estatusActua
+   * @param estatusCedula 
+   * @returns estatus finales
+   */
+  public getFlujoAcciones(estatusActual: string): FlujoCapturaCedulaIntegracion[] {
+    return CedulaIntegracionService.ESTATUS_FLUJO_CAPTURA_CEDULA_INTEGRACION.filter(item => item.actual.value === estatusActual)
+  }
+
   /** Obtiene el resumen de cédulas de integración.
    * @param filtraElaboracion Si es true, solo devuelve las cédulas en estatus 'ELABORACION'.
    *                           Si es false, devuelve todas excepto las 'ELABORACION'.
@@ -203,8 +228,6 @@ export class CedulaIntegracionService {
     const params = new HttpParams().set('tipoFaseTurnado', tipoFaseTurnado?.toString() ?? '');
     return this.http.put<ResponseGenerico>(apiUrl, asignadorEvaluador, { observe: 'response', params });
   }
-
-
 
   /**
    * GET /api/v1/integracion-cedulas/elaboracion-cedula?curp=...
@@ -250,6 +273,17 @@ export class CedulaIntegracionService {
     const params = new HttpParams().set('idIntegracionCedula', String(idIntegracionCedula));
     return this.http.get(url, { params, responseType: 'text' })
       .pipe(catchError(this.handleError('getEstatusCedula')));
+  }
+
+  /** 
+   * PUT /api/v1/integracion-cedulas/estatus-cedula/{idIntegracionCedula}?nuevoEstatus=...
+   */
+  public updateEstatusIntegracionCedula(idIntegracionCedula: number, nuevoEstatus: string): Observable<ResponseGenericoType> {
+    const url = joinUrl(this.baseUrl(), 'estatus-cedula', idIntegracionCedula.toString());
+    console.log('URL para actualizar estatus:', url);
+    const params = new HttpParams()
+      .set('estatusCedula', nuevoEstatus);
+    return this.http.put<ResponseGenerico>(url, {}, { params, observe: 'response' });
   }
 
   private handleError(op: string) {

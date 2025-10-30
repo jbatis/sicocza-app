@@ -5,7 +5,6 @@ import { Subject } from 'rxjs';
 import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
 import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
 import { ComboModel } from '../../../../commons/models/combo.model';
-import { DiagnosticoResponse } from '../../../../evaluaciones/pruebas/evaluacion-resultados/models/diagnostico.models';
 import { IntegracionDetalleService } from '../../../service/integracion.detalle.service';
 import { buildDiagnosticoDTOFromUI, buildUIFromDiagnosticoDTO } from '../../../models/diagnostico-integracion.mappers';
 
@@ -100,18 +99,13 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
           this.listaCriterios = criteriosUI.length ? criteriosUI : this.listaCriterios;
           this.listaRecomendaciones = recomendacionesUI.length ? recomendacionesUI : this.listaRecomendaciones;
           this.isHabilitadoGuardar.set(this.formularioValido());
-          /* console.log('Diagnóstico cargado:', diagnostico);
-          this.toastService.show('Diagnóstico cargado exitosamente', 'success'); */
-        } /* else {
-          this.toastService.show('No se encontró un diagnóstico para esta integración de cédula', 'success');
-        } */
+        }
       },
       error: (e) => {
         console.error('Error al cargar diagnóstico', e);
         this.toastService.show('Ocurrió un error al cargar el diagnóstico. ' + (e?.message || ''), 'error'); 
       }
-    }
-    );
+    });
   }
 
   /**
@@ -127,25 +121,6 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
   private actualizarHabilitadoGuardar(): void {
     this.isHabilitadoGuardar.set(this.formularioValido());
   }
-
-  /**
-   * Carga el diagnóstico si existe
-   * @param diagnostico Diagnóstico obtenido de la API
-   */
-  /* private doCargarDiagnostico(diagnostico: DiagnosticoResponse): void {
-    if (diagnostico) {
-      this.diagnosticoId = diagnostico.id;
-      this.riesgoSeleccionado = diagnostico.nivelRiesgoId;
-      this.listaCriterios = diagnostico.criterios.map(criterio => ({
-        criterioGeneral: this.encontrarOpcionPorValue(this.criteriosGenerales, criterio.criterioGeneralId)?.value || '',
-        criterioEspecifico: this.encontrarOpcionPorValue(this.criteriosEspecificos, criterio.criterioEspecificoId)?.value || '',
-        minutoHallazgo: criterio.minutoHallazgo
-      }));
-      this.listaRecomendaciones = diagnostico.recomendaciones.map(recomendacion => ({
-        recomendacion: this.encontrarOpcionPorValue(this.recomendaciones, recomendacion.recomendacionId)?.value || ''
-      }));
-    } 
-  } */
 
   /**
    * Agrega un nuevo criterio a la lista

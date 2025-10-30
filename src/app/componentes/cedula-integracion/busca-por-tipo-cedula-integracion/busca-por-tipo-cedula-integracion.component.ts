@@ -143,26 +143,16 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
     return this.columns.some(column => column.key === columnKey);
   }
 
-  public evaluar(evaluacion: any): void {
+  public doConsultaCedulaIntegracion(evaluacion: any): void {
     // Lógica para evaluar la cédula
     this.router.navigate(['/reporte-integral/resultados/capturar-cedula-integracion']);
     this.cedulaIntegracionService.setDataidIntegracion(
       { idIntegracionCedula: evaluacion.idIntegracionCedula, 
-        idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion 
+        idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
+        estatusCedulaIntegracion: this.tipoCedulaIntegracion!
       });
   }
 
-  public autorizar(evaluacion: any): void {
-    // Lógica para autorizar la cédula
-  }
-
-  public revisar(evaluacion: any): void {
-    // Lógica para revisar la cédula
-  }
-
-  public validar(evaluacion: any): void {
-    // Lógica para validar la cédula
-  }
 
   // Configura las columnas según el tipo de cédula
   private configureColumns() {
