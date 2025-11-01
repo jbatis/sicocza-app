@@ -52,7 +52,7 @@ export class CorreccionesPruebaComponent implements OnInit, OnDestroy {
           }
           this.idPrueba = prueba.id;
           this.tipoPrueba = prueba.prueba;
-          this.cargarCorrecciones(); // tu método actual
+          this.cargarCorrecciones();
         })
       )
       .subscribe();

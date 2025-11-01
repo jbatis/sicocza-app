@@ -363,6 +363,32 @@
                     </div>
                   </div>
                 </div>
+
+                <div class="accordion-item" *ngIf="dataidIntegracion?.estatusCedulaIntegracion != 'PENDIENTE' && 
+                          dataidIntegracion?.estatusCedulaIntegracion != 'ELABORACION'">
+                  <h2 class="accordion-header" id="hdr-captura-12">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#col-captura-12"
+                      aria-expanded="false"
+                      aria-controls="col-captura-12"
+                    >
+                      Correcciones a la Cédula de Integración
+                    </button>
+                  </h2>
+                  <div
+                    id="col-captura-12"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="hdr-captura-12">
+                    <div class="accordion-body">
+                      <app-correcion-cedula-integracion
+                        [idIntegracionCedula]="dataidIntegracion?.idIntegracionCedula ?? null">
+                      </app-correcion-cedula-integracion>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -388,5 +414,4 @@
       (emitRegresaEvent)="onRegresa()">
     </app-btn-captura-cedula-integracion>
   </div>
-
 </div>
