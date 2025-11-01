@@ -163,7 +163,7 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
     if (this.listaCriterios.length > 1) {
       this.listaCriterios.splice(index, 1);
     } else {
-      alert('Debe mantener al menos un criterio en la lista');
+      this.toastService.show('Debe mantener al menos un criterio en la lista', 'warning');
     }
   }
 
@@ -183,7 +183,7 @@ export class DiagnosticoCedulaComponent implements OnInit, OnDestroy {
     if (this.listaRecomendaciones.length > 1) {
       this.listaRecomendaciones.splice(index, 1);
     } else {
-      alert('Debe mantener al menos una recomendación en la lista');
+      this.toastService.show('Debe mantener al menos una recomendación en la lista', 'warning');
     }
   }
 

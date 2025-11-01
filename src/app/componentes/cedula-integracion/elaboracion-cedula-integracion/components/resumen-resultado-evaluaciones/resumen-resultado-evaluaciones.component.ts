@@ -79,10 +79,6 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
       alert('No cuentas con permisos para aperturar la cédula.');
       return;
     }
-
-    // Aquí iría la llamada a tu backend (PATCH/POST) para aperturar la cédula de la prueba seleccionada
-    // Ejemplo:
-    // this.http.patch(`/api/cedulas/${idCedula}/aperturar`, { motivo }).subscribe(...)
     console.log('Aperturando cédula para:', fila.evaluacion);
     alert(`Se ha solicitado la apertura de la cédula de: ${fila.evaluacion}`);
   }

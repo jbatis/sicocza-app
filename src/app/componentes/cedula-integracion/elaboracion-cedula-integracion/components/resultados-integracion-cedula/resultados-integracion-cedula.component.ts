@@ -142,7 +142,7 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
       this.listaCriterios.splice(index, 1);
       this.actualizarHabilitadoGuardar();
     } else {
-      alert('Debe mantener al menos un criterio en la lista');
+      this.toastService.show('Debe mantener al menos un criterio en la lista', 'warning');
     }
   }
 
@@ -164,7 +164,7 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
       this.listaRecomendaciones.splice(index, 1);
       this.actualizarHabilitadoGuardar();
     } else {
-      alert('Debe mantener al menos una recomendación en la lista');
+      this.toastService.show('Debe mantener al menos una recomendación en la lista', 'warning');
     }
   }
 

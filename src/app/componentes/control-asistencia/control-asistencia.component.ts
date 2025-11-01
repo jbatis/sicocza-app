@@ -164,7 +164,7 @@ export class ControlAsistenciaComponent implements OnInit{
       saveAs(blob, 'solicitud-control-asistencia.csv');
     } catch (error) {
       console.error('Error al generar y descargar el archivo CSV:', error);
-      alert('Ocurrió un error al intentar descargar el archivo. Verifica los datos e intenta nuevamente.');
+      this.toastService.show('Ocurrió un error al intentar descargar el archivo. Verifica los datos e intenta nuevamente.', 'error');
     }
   }
 
