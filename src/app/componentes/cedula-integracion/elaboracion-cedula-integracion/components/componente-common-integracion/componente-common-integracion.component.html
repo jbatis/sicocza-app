@@ -22,7 +22,6 @@
 
         <!-- Texto -->
         <div class="mb-3">
-          <label class="form-label">Detalle (texto)</label>
           <textarea
             class="form-control"
             rows="6"
@@ -45,7 +44,7 @@
 
         <!-- Archivo (opcional) -->
         <div class="mb-3" *ngIf="aceptaArchivo()">
-          <label class="form-label">Documento (opcional)</label>
+          <label class="form">Documento (opcional)</label>
           <input type="file" class="form-control" (change)="onFileChange($event)" />
           <div class="form-text">Si cargas un archivo nuevo, reemplaza al existente.</div>
           <div *ngIf="archivoNombre()" class="mt-1">
