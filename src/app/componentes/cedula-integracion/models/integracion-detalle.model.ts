@@ -22,6 +22,7 @@ export interface DatosEvaluadoDTO {
   idDocumento: number | null;
   rutaArchivo: string | null;
   tipoContenido: string | null;
+  funcionesServidorPublico: string | null;
 }
 
 export interface DatosPruebasEvaluadoDTO {

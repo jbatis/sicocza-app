@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { take } from 'rxjs';
@@ -7,6 +7,7 @@ import { IntegracionDetalleService } from '../../cedula-integracion/service/inte
 import { DatosEvaluadoDTO } from '../../cedula-integracion/models/integracion-detalle.model';
 import { ServidorPublicoEvaluado } from './models/datos-evaluado.model';
 import { VisorImagenComponent } from '../visor-imagen/visor-imagen.component';
+import { FuncioneServidorPublicoComponent } from '../funcione-servidor-publico/funcione-servidor-publico.component';
 
 @Component({
   selector: 'app-datos-evaluado',
@@ -14,7 +15,8 @@ import { VisorImagenComponent } from '../visor-imagen/visor-imagen.component';
   imports: [
     CommonModule, 
     ReactiveFormsModule,
-    VisorImagenComponent
+    VisorImagenComponent,
+    FuncioneServidorPublicoComponent
   ],
   templateUrl: './datos-evaluado.component.html',
   styleUrls: ['./datos-evaluado.component.css']
@@ -24,6 +26,12 @@ export class DatosEvaluadoComponent implements OnInit {
   private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   private integracionDetalleService = inject(IntegracionDetalleService);
+
+  // Definción para el modal de funciones del servidor público
+  public funcionesServidorPublico!: string;
+  
+  @ViewChild('modalFunciones') 
+  public modalComponent!: FuncioneServidorPublicoComponent;
 
   @Input()
   public idIntegracionCedula?: number | null;
@@ -66,6 +74,10 @@ export class DatosEvaluadoComponent implements OnInit {
     this.loadDatosEvaluado(idDetalle);
   }
 
+  abrirModal(): void {
+    this.modalComponent.abrir();
+  }
+
   get fotoUrl(): string {
     return this.datos?.fotoUrl || this.placeholder;
   }
@@ -83,6 +95,7 @@ export class DatosEvaluadoComponent implements OnInit {
   }
 
   private loadDatosEvaluado(idDetalle: number): void {
+    this.funcionesServidorPublico = '';
     this.integracionDetalleService.getDatosEvaluado(idDetalle)
       .pipe(take(1))
       .subscribe({
@@ -99,6 +112,7 @@ export class DatosEvaluadoComponent implements OnInit {
 
   private mapToServidorPublicoEvaluado(dto: DatosEvaluadoDTO): ServidorPublicoEvaluado {
     this.idDocumentoFoto = dto.idDocumento || null;
+    this.funcionesServidorPublico = dto.funcionesServidorPublico ?? '';
     return {
       fotoUrl: dto.rutaArchivo ?? this.placeholder,
       objetoEvaluacion: dto.dsObjetivoEvaluacion ?? '',
