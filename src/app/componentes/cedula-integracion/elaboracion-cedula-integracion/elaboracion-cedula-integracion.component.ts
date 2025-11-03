@@ -12,6 +12,7 @@ import { ResultadosIntegracionCedulaComponent } from './components/resultados-in
 import { BtnCapturaCedulaIntegracionComponent } from './components/btn-captura-cedula-integracion/btn-captura-cedula-integracion.component';
 import { Router } from '@angular/router';
 import { CorrecionCedulaIntegracionComponent } from './components/correcion-cedula-integracion/correcion-cedula-integracion.component';
+import { DetalleCapturaInvestigacionComponent } from '../../investigacion/detalle-captura-investigacion/detalle-captura-investigacion.component';
 
 @Component({
   selector: 'app-elaboracion-cedula-integracion',
@@ -24,7 +25,8 @@ import { CorrecionCedulaIntegracionComponent } from './components/correcion-cedu
     ComponenteCommonIntegracionComponent,
     ResultadosIntegracionCedulaComponent,
     BtnCapturaCedulaIntegracionComponent,
-    CorrecionCedulaIntegracionComponent
+    CorrecionCedulaIntegracionComponent,
+    DetalleCapturaInvestigacionComponent
   ],
   templateUrl: './elaboracion-cedula-integracion.component.html',
   styleUrls: ['./elaboracion-cedula-integracion.component.css']

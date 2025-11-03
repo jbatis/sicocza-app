@@ -395,7 +395,7 @@
         </div>
         <div *ngIf="activeTab === 'investigacion'">
           <div class="row">
-            <div class="col-md-12 mt-3">investigacion</div>
+            <app-detalle-captura-investigacion [idSolicitudEvaluacion]="dataidIntegracion?.idSolicitudEvaluacion ?? 0"></app-detalle-captura-investigacion>
           </div>
         </div>
         <div *ngIf="activeTab === 'antecedentes'">
