@@ -34,13 +34,8 @@
             <div class="col-md-12 mt-3">
               <!-- Componente resumen de resultados de evaluaciones -->
               <app-resumen-resultado-evaluaciones
-                [idSolicitudEvaluacion]="
-                  dataidIntegracion?.idSolicitudEvaluacion ?? null
-                "
-                [rolesUsuario]="['SUPERVISOR_INTEGRACION']"
-              >
+                [idSolicitudEvaluacion]="dataidIntegracion?.idSolicitudEvaluacion ?? null" [rolesUsuario]="['SUPERVISOR_INTEGRACION']">
               </app-resumen-resultado-evaluaciones>
-
               <!-- Acordeón con las secciones de la cédula de integración -->
               <div
                 class="accordion acordeon-guinda mt-3"
@@ -344,21 +339,18 @@
                       data-bs-toggle="collapse"
                       data-bs-target="#col-captura-10"
                       aria-expanded="false"
-                      aria-controls="col-captura-10"
-                    >
+                      aria-controls="col-captura-10">
                       Recomendaciones&nbsp;<b>*</b>
                     </button>
                   </h2>
                   <div
                     id="col-captura-10"
                     class="accordion-collapse collapse"
-                    aria-labelledby="hdr-captura-10"
-                  >
+                    aria-labelledby="hdr-captura-10">
                     <div class="accordion-body">
                       <app-componente-common-integracion
                         [idIntegracionDetalle]="1"
-                        [segmento]="$any('recomendaciones')"
-                      >
+                        [segmento]="$any('recomendaciones')">
                       </app-componente-common-integracion>
                     </div>
                   </div>

@@ -3,26 +3,33 @@ import { Component, DestroyRef, Input, OnInit, computed, inject, signal } from '
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IntegracionDetalleService } from '../../../service/integracion.detalle.service';
 import { DatosPruebasEvaluadoDTO } from '../../../models/integracion-detalle.model';
-import { EstatusCedulaIntegracion, FilaEvaluacion, RolUsuario } from '../../../models/cedula-integracion.model';
+import { DataidIntegracionCedulaCommon, EstatusCedulaIntegracion, FilaEvaluacion, RolUsuario } from '../../../models/cedula-integracion.model';
+import { CedulaIntegracionService } from '../../../service/cedula-integracion.service';
+import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
+import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
 
 @Component({
   selector: 'app-resumen-resultado-evaluaciones',
   imports: [
-    CommonModule
+    CommonModule,
+    NotificacionComponent
   ],
   templateUrl: './resumen-resultado-evaluaciones.component.html',
   styleUrl: './resumen-resultado-evaluaciones.component.css'
 })
 export class ResumenResultadoEvaluacionesComponent implements OnInit {
 
+  private cedulaIntegracionService = inject(CedulaIntegracionService);
   private readonly integracionDetalleService = inject(IntegracionDetalleService);
   private readonly destroyRef = inject(DestroyRef);
+  public toastService: NotificacionService = inject(NotificacionService);
+  public dataidIntegracion: DataidIntegracionCedulaCommon | null = null;
 
   /**
    * Estatus global de la Cédula de Integración de Resultados.
    * La columna “Aperturar Cédula” se muestra sólo cuando este estatus === 'REVISION'.
    */
-  @Input() estatusIntegracion: EstatusCedulaIntegracion = EstatusCedulaIntegracion.CEDULA_ELABORACION;
+  public estatusIntegracion: EstatusCedulaIntegracion | null = null;
 
   /**
    * Roles del usuario autenticado (controla habilitación del botón “Aperturar Cédula”).
@@ -49,7 +56,11 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
   readonly filas = signal<FilaEvaluacion[]>([]);
 
   // Computed: ¿mostrar columna Aperturar?
-  readonly mostrarAperturar = computed(() => this.estatusIntegracion === EstatusCedulaIntegracion.CEDULA_REVISION);
+  readonly mostrarAperturar = computed(() => 
+    this.estatusIntegracion === EstatusCedulaIntegracion.CEDULA_REVISION || 
+    this.estatusIntegracion === EstatusCedulaIntegracion.CEDULA_AUTORIZACION ||
+    this.estatusIntegracion === EstatusCedulaIntegracion.CEDULA_VALIDACION
+  );
 
   constructor() {}
 
@@ -58,6 +69,13 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
     if (this._idSolicitudEvaluacion !== null && this._idSolicitudEvaluacion !== undefined) {
       this.cargarResultadosEvaluaciones(this._idSolicitudEvaluacion);
     }
+    // Suscripción a datos de integración
+    this.cedulaIntegracionService.dataidIntegracion$
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(item => {
+          this.dataidIntegracion = item;
+          this.estatusIntegracion = item ? item.estatusCedulaIntegracion : null;
+        });
   }
 
   onDescargarCedula(fila: FilaEvaluacion) {
@@ -76,18 +94,18 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
       r === 'SUPERVISOR_INTEGRACION' || r === 'AUTORIZADOR_INTEGRACION' || r === 'VALIDADOR_PROCESO'
     );
     if (!autorizado) {
-      alert('No cuentas con permisos para aperturar la cédula.');
+      this.toastService.show('No cuentas con permisos para aperturar la cédula.', 'warning');
       return;
     }
     console.log('Aperturando cédula para:', fila.evaluacion);
-    alert(`Se ha solicitado la apertura de la cédula de: ${fila.evaluacion}`);
+    this.toastService.show(`Se ha solicitado la apertura de la cédula de: ${fila.evaluacion}`, 'success');
   }
 
   // Helper para deshabilitar botón de Aperturar por fila (p.ej. sólo si no está CONCLUIDA o si está bloqueada)
   botonAperturarDeshabilitado(fila: FilaEvaluacion): boolean {
-    // ejemplo: permitir aperturar cualquier fila visible mientras el estatus global = REVISION.
-    // Si quieres limitar más, ajusta aquí (p.ej., no permitir si la fila aún está en SIN_CAPTURA).
-    return !this.mostrarAperturar();
+    let estatusNoPermitido = this.mostrarAperturar();
+    console.log('Estatus no permitido:', estatusNoPermitido);
+    return estatusNoPermitido;
   }
 
   private cargarResultadosEvaluaciones(idIntegracionCedula: number): void {

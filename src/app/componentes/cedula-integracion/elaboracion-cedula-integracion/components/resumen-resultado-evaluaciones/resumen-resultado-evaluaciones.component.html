@@ -59,8 +59,9 @@
           <button type="button"
                   class="btn btn-sm btn-outline-primary"
                   [disabled]="!fila.urlCedula"
+                  title="Descargar Cédula"
                   (click)="onDescargarCedula(fila)">
-            Descargar
+              <i class="bi bi-eye"></i>
           </button>
         </td>
 
@@ -77,3 +78,4 @@
     </tbody>
   </table>
 </div>
+<app-notificacion></app-notificacion>
