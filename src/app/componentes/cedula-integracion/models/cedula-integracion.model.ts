@@ -6,7 +6,17 @@ export enum EstatusCedulaIntegracion {
   CEDULA_REVISION = 'REVISION',
   CEDULA_AUTORIZACION = 'AUTORIZACION',
   CEDULA_VALIDACION = 'VALIDACION',
-  CEDULA_CONCLUIDA = 'CONCLUIDA'
+  CEDULA_CONCLUIDA = 'CONCLUIDA',
+  CEDULA_APERTURADA = 'APERTURADA'
+}
+
+export function isEstatusCedulaIntegracion(v: unknown): v is EstatusCedulaIntegracion {
+  return Object.values(EstatusCedulaIntegracion).includes(v as EstatusCedulaIntegracion);
+}
+
+export function parseEstatusCedula(s: string | null): EstatusCedulaIntegracion | null {
+  const v = (s ?? '').trim().toUpperCase();
+  return isEstatusCedulaIntegracion(v) ? v : null;
 }
 
 export interface IntegracionCedulaResumen {
@@ -104,7 +114,7 @@ export type EstatusCedula =
 export type RolUsuario = 'SUPERVISOR_INTEGRACION' | 'AUTORIZADOR_INTEGRACION' | 'VALIDADOR_PROCESO';
 
 export interface FilaEvaluacion {
-  idIntegracionCedula?: number;
+  idCapturaCedula?: number;
   evaluacion: TipoPrueba;
   fechaEvaluacion: string;
   asistencia: Asistencia;
@@ -118,7 +128,7 @@ export interface FilaEvaluacion {
 export interface DataidIntegracionCedulaCommon {
   idIntegracionCedula: number | null;
   idSolicitudEvaluacion: number | null;
-  estatusCedulaIntegracion: EstatusCedulaIntegracion;
+  estatusCedulaIntegracion?: EstatusCedulaIntegracion;
 }
 
 export interface EstatusIntegracion {

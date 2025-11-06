@@ -1,9 +1,11 @@
-import { Component, inject, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnChanges, OnInit } from '@angular/core';
 import { CedulaIntegracionService } from '../../../service/cedula-integracion.service';
 import { FlujoVisual } from '../../../../evaluaciones/pruebas/evaluacion-resultados/models/flujos-captura-cedula.model';
 import { CommonModule } from '@angular/common';
 import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
 import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DataidIntegracionCedulaCommon } from '../../../models/cedula-integracion.model';
 
 @Component({
   selector: 'app-estatus-integracion',
@@ -14,32 +16,39 @@ import { NotificacionService } from '../../../../commons/notificacion/notificaci
   templateUrl: './estatus-integracion.component.html',
   styleUrl: './estatus-integracion.component.css'
 })
-export class EstatusIntegracionComponent implements OnChanges {
+export class EstatusIntegracionComponent implements OnInit {
 
+  private readonly destroyRef = inject(DestroyRef);
   private cedulaIntegracionService = inject(CedulaIntegracionService);
   public toastService: NotificacionService = inject(NotificacionService);
-
-  @Input({ required: true }) 
-  public idIntegracionCedula!: number | null;
-
   public flujosVisuales: FlujoVisual[] = [];
   
-  ngOnChanges(): void {
-    this.loadEstatusIntegracion();
+  ngOnInit(): void {
+    this.cedulaIntegracionService.dataidIntegracion$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(dataIntegracion => {
+        if (dataIntegracion == null) {
+          this.toastService.show('Información de integración no disponible', 'warning');
+          return;
+        }
+        this.loadEstatusIntegracion(dataIntegracion);
+      });
   }
 
-  private loadEstatusIntegracion(): void {
-    if (!this.idIntegracionCedula) {
-      this.toastService.show('ID de integración de cédula no proporcionado.', 'error');
+  private loadEstatusIntegracion(dataIntegracion: DataidIntegracionCedulaCommon): void {
+    const id = dataIntegracion?.idIntegracionCedula;
+    if (id == null) {
+      this.toastService.show('Id de integración no disponible', 'warning');
       return;
     }
-    this.cedulaIntegracionService.getEstatusCedula(this.idIntegracionCedula)
+    this.cedulaIntegracionService.getEstatusCedula(id)
       .subscribe({
         next: (estatus: string) => {
           this.doConfigurarFlujos(estatus);
         },
         error: (error) => {
-          this.toastService.show('Error al cargar el estatus de integración:', error);
+          const msg = typeof error === 'string' ? error : (error?.message ?? JSON.stringify(error));
+          this.toastService.show('Error al cargar el estatus de integración: ' + msg, 'error');
         }
       });
   }

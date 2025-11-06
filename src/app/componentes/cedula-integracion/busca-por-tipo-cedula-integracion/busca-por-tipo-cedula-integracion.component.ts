@@ -3,9 +3,10 @@ import { Component, inject, Input, OnChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { NotificacionComponent } from '../../commons/notificacion/notificacion.component';
-import { AutorizadorCedulaIntegracion, ElaboracionCedulaIntegracion, EstatusCedulaIntegracion, RevisionCedulaIntegracion, ValidacionCedulaIntegracion } from '../models/cedula-integracion.model';
+import { AutorizadorCedulaIntegracion, ElaboracionCedulaIntegracion, EstatusCedulaIntegracion, parseEstatusCedula, RevisionCedulaIntegracion, ValidacionCedulaIntegracion } from '../models/cedula-integracion.model';
 import { CedulaIntegracionService } from '../service/cedula-integracion.service';
 import { Router } from '@angular/router';
+import { NotificacionService } from '../../commons/notificacion/notificacion.service';
 
 interface ColumnConfig {
   key: string;
@@ -25,6 +26,8 @@ interface ColumnConfig {
   styleUrl: './busca-por-tipo-cedula-integracion.component.css'
 })
 export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
+
+  public toastService: NotificacionService = inject(NotificacionService);
 
   @Input({required: true}) 
   public tipoCedulaIntegracion: EstatusCedulaIntegracion | null = null;
@@ -146,10 +149,25 @@ export class BuscaPorTipoCedulaIntegracionComponent implements OnChanges {
   public doConsultaCedulaIntegracion(evaluacion: any): void {
     // Lógica para evaluar la cédula
     this.router.navigate(['/reporte-integral/resultados/capturar-cedula-integracion']);
-    this.cedulaIntegracionService.setDataidIntegracion(
-      { idIntegracionCedula: evaluacion.idIntegracionCedula, 
-        idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
-        estatusCedulaIntegracion: this.tipoCedulaIntegracion!
+          this.cedulaIntegracionService.setDataidIntegracion(
+          { idIntegracionCedula: evaluacion.idIntegracionCedula, 
+            idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
+            estatusCedulaIntegracion: undefined
+          });
+    this.cedulaIntegracionService.getEstatusCedula(evaluacion.idIntegracionCedula)
+      .subscribe({
+        next: (estatusActual: string) => {
+          const estatusEnum = parseEstatusCedula(estatusActual);
+          this.cedulaIntegracionService.setDataidIntegracion(
+          { idIntegracionCedula: evaluacion.idIntegracionCedula, 
+            idSolicitudEvaluacion: evaluacion.idSolicitudEvaluacion,
+            estatusCedulaIntegracion: estatusEnum ?? undefined
+          });
+        },
+        error: (error) => {
+          console.error('Error al cargar el estatus de integración:', error);
+          this.toastService.show('Error al cargar el estatus de integración:', error);
+        }
       });
   }
 

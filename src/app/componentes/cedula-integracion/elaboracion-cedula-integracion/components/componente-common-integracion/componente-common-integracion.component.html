@@ -1,11 +1,4 @@
 <div class="card shadow-sm">
-    <div class="card-header">
-      <div class="d-flex align-items-center justify-content-between">
-        <h6 class="mb-0">Actualizar segmento: <span class="text-primary">{{ segmento }}</span></h6>
-        <small class="text-muted">ID detalle: {{ idIntegracionDetalle }}</small>
-      </div>
-    </div>
-
     <div class="card-body">
 
       <!-- INFO DEL DOCUMENTO EXISTENTE -->
@@ -43,7 +36,7 @@
         </div>
 
         <!-- Archivo (opcional) -->
-        <div class="mb-3" *ngIf="aceptaArchivo()">
+        <div class="mb-3" *ngIf="aceptaArchivo() && mostrarAperturar()">
           <label class="form">Documento (opcional)</label>
           <input type="file" class="form-control" (change)="onFileChange($event)" />
           <div class="form-text">Si cargas un archivo nuevo, reemplaza al existente.</div>
@@ -52,11 +45,10 @@
           </div>
         </div>
 
-        <div class="d-flex gap-2">
+        <div class="d-flex gap-2" *ngIf="mostrarAperturar()">
           <button class="btn btn-primary" type="submit" [disabled]="form.invalid || loading()">
             {{ loading() ? 'Guardando...' : 'Guardar' }}
           </button>
-          <button class="btn btn-outline-secondary" type="button" (click)="onReset()" [disabled]="loading()">Limpiar</button>
         </div>
       </form>
 

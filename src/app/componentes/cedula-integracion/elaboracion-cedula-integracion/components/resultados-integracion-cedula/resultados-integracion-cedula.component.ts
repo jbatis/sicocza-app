@@ -1,4 +1,4 @@
-import { Component, inject, Input, input, OnChanges, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, Input, input, OnChanges, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject } from 'rxjs';
@@ -7,6 +7,9 @@ import { NotificacionService } from '../../../../commons/notificacion/notificaci
 import { ComboModel } from '../../../../commons/models/combo.model';
 import { IntegracionDetalleService } from '../../../service/integracion.detalle.service';
 import { buildDiagnosticoDTOFromUI, buildUIFromDiagnosticoDTO } from '../../../models/diagnostico-integracion.mappers';
+import { DataidIntegracionCedulaCommon, EstatusCedulaIntegracion } from '../../../models/cedula-integracion.model';
+import { CedulaIntegracionService } from '../../../service/cedula-integracion.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 // Interface para Criterios
 interface CriterioItem {
@@ -32,6 +35,9 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
   // services
   private readonly toastService = inject (NotificacionService);
   private readonly api = inject(IntegracionDetalleService);
+  // Destrucción del componente
+  private readonly destroyRef = inject(DestroyRef);
+  private cedulaIntegracionService = inject(CedulaIntegracionService);
 
   // Si ya tuvieras un diagnóstico existente:
   public diagnosticoId?: number | null = null;
@@ -73,8 +79,15 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
   // Indica si el guardado está habilitado (basado en alerta de riesgo)
   public isHabilitadoGuardar = signal(false);
 
-  @Input({ required: true }) 
-  public idIntegracionCedula!: number | null;
+  //@Input({ required: true }) 
+  private dataIntegracion: DataidIntegracionCedulaCommon | null = null;
+
+  readonly mostrarAperturar = computed(() => 
+    this.dataIntegracion?.estatusCedulaIntegracion === EstatusCedulaIntegracion.CEDULA_ELABORACION ||
+    this.dataIntegracion?.estatusCedulaIntegracion === EstatusCedulaIntegracion.CEDULA_REVISION || 
+    this.dataIntegracion?.estatusCedulaIntegracion === EstatusCedulaIntegracion.CEDULA_AUTORIZACION ||
+    this.dataIntegracion?.estatusCedulaIntegracion === EstatusCedulaIntegracion.CEDULA_VALIDACION
+  );
 
   constructor() {
 
@@ -86,11 +99,11 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
 
 
   private cargarDiagnostico(): void {
-    if (!this.idIntegracionCedula) {
+    if (!this.dataIntegracion?.idIntegracionCedula) {
       this.toastService.show('El identificador de integración de cédula es requerido', 'error');
       return;
     }
-    this.api.getByIntegracionDetalle(this.idIntegracionCedula)
+    this.api.getByIntegracionDetalle(this.dataIntegracion.idIntegracionCedula)
     .subscribe({
       next: (diagnostico) => {
         if (diagnostico) {
@@ -116,6 +129,11 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
     this.agregarCriterio();
     this.agregarRecomendacion();
     this.actualizarHabilitadoGuardar();
+
+    this.cedulaIntegracionService.dataidIntegracion$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(item => this.dataIntegracion = item);
+
   }
 
   private actualizarHabilitadoGuardar(): void {
@@ -257,7 +275,7 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
       this.recomendaciones
     );
 
-    this.api.upsert(this.idIntegracionCedula, body).subscribe({
+    this.api.upsert(this.dataIntegracion?.idIntegracionCedula, body).subscribe({
       next: (resp) => {
         this.toastService.show('Diagnóstico guardado exitosamente', 'success');
         // Si quieres refrescar la pantalla con lo que vino del backend (IDs, etc.)

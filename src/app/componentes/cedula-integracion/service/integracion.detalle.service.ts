@@ -112,7 +112,10 @@ export class IntegracionDetalleService {
     return this.http.put<DiagnosticoIntegracionParserDTO>(`${this.apiUrlBase}/upsert/${idIntegracionCedula}`, body);
   }
 
-  public getByIntegracionDetalle(idIntegracionCedula: number): Observable<DiagnosticoIntegracionParserDTO | null> {
+  public getByIntegracionDetalle(idIntegracionCedula: number | null | undefined): Observable<DiagnosticoIntegracionParserDTO | null> {
+    if (!idIntegracionCedula) {
+      return throwError(() => new Error('El identificador de cédula de integración es requerido para obtener el diagnóstico.'));
+    }
     return this.http.get<DiagnosticoIntegracionParserDTO>(`${this.apiUrlBase}/diagnostico-integracion/${idIntegracionCedula}`, {
       observe: 'response'
     }).pipe(

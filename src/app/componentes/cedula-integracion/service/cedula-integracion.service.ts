@@ -230,6 +230,18 @@ export class CedulaIntegracionService {
   }
 
   /**
+   * POST /api/v1/integracion-cedulas/aperturar-cedulas
+   * Solicita la reapertura de las cédulas indicadas.
+   */
+  public aperturarCedulas(dataidIntegracion: DataidIntegracionCedulaCommon, idsIntegracionCedula: number[], motivoApertura: string): 
+  Observable<ResponseGenericoType> {
+    const url = joinUrl(this.baseUrl(), 'aperturar-cedulas');
+    const body = { dataidIntegracion, idsIntegracionCedula, motivoApertura };
+    return this.http.post<ResponseGenerico>(url, body, { observe: 'response' })
+      .pipe(catchError(this.handleError('aperturarCedulas')));
+  }
+
+  /**
    * GET /api/v1/integracion-cedulas/elaboracion-cedula?curp=...
    */
   public getElaboracionCedula(): Observable<ElaboracionCedulaIntegracion[]> {

@@ -1,8 +1,9 @@
 import {
   Component,
   Input,
+  OnChanges,
   OnDestroy,
-  OnInit,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -17,6 +18,7 @@ import { IntegracionDetalleService } from '../../../service/integracion.detalle.
 import { GestorDocumentoService } from '../../../../commons/service/gestor-documento.service';
 import { Subject, takeUntil } from 'rxjs';
 import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
+import { DataidIntegracionCedulaCommon, EstatusCedulaIntegracion } from '../../../models/cedula-integracion.model';
 
 @Component({
   selector: 'app-componente-common-integracion',
@@ -25,7 +27,7 @@ import { NotificacionService } from '../../../../commons/notificacion/notificaci
   templateUrl: './componente-common-integracion.component.html',
   styleUrls: ['./componente-common-integracion.component.css'],
 })
-export class ComponenteCommonIntegracionComponent implements OnInit, OnDestroy {
+export class ComponenteCommonIntegracionComponent implements OnChanges, OnDestroy {
   private fb = inject(FormBuilder);
   public toastService: NotificacionService = inject(NotificacionService);
   private integracionDetalleService = inject(IntegracionDetalleService);
@@ -33,12 +35,27 @@ export class ComponenteCommonIntegracionComponent implements OnInit, OnDestroy {
     GestorDocumentoService
   );
 
-  @Input({ required: true }) idIntegracionDetalle!: number;
-  @Input({ required: true }) segmento!: SegmentoDetalleIntegracionEnum;
+  private readonly dataIntegracionSig = signal<DataidIntegracionCedulaCommon | null>(null);
+
+  @Input({ required: true })
+  set dataIntegracion(value: DataidIntegracionCedulaCommon | null) {
+    this.dataIntegracionSig.set(value);
+  }
+  
+  @Input({ required: true }) 
+  public segmento!: SegmentoDetalleIntegracionEnum;
+
+  readonly mostrarAperturar = computed(() => {
+    const estatus = this.dataIntegracionSig()?.estatusCedulaIntegracion;
+    return estatus === EstatusCedulaIntegracion.CEDULA_ELABORACION ||
+          estatus === EstatusCedulaIntegracion.CEDULA_REVISION ||
+          estatus === EstatusCedulaIntegracion.CEDULA_AUTORIZACION ||
+          estatus === EstatusCedulaIntegracion.CEDULA_VALIDACION;
+  });
 
   readonly MAX = 8000;
 
-  form = this.fb.group({
+  public form = this.fb.group({
     texto: ['', [Validators.required, Validators.maxLength(this.MAX)]],
   });
 
@@ -58,7 +75,8 @@ export class ComponenteCommonIntegracionComponent implements OnInit, OnDestroy {
     return segmentoAceptaArchivo(this.segmento);
   };
 
-  ngOnInit() {
+  public ngOnChanges(): void {
+    this.onReset();
     this.cargarVista();
   }
 
@@ -130,7 +148,7 @@ export class ComponenteCommonIntegracionComponent implements OnInit, OnDestroy {
   private cargarVista() {
     this.loading.set(true);
     this.integracionDetalleService
-      .getSegmento(this.idIntegracionDetalle, this.segmento)
+      .getSegmento(this.dataIntegracionSig()?.idIntegracionCedula ?? 0, this.segmento)
       .subscribe({
         next: (view) => {
           this.vista.set(view);
@@ -183,7 +201,7 @@ export class ComponenteCommonIntegracionComponent implements OnInit, OnDestroy {
     };
 
     this.integracionDetalleService
-      .doActualizarSegmento(this.idIntegracionDetalle, this.segmento, payload)
+      .doActualizarSegmento(this.dataIntegracionSig()?.idIntegracionCedula ?? 0, this.segmento, payload)
       .subscribe({
         next: () => {
           this.loading.set(false);

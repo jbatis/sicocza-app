@@ -1,5 +1,5 @@
 import { CommonModule, formatDate } from '@angular/common';
-import { Component, DestroyRef, Input, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, Input, OnInit, Output, ViewChild, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IntegracionDetalleService } from '../../../service/integracion.detalle.service';
 import { DatosPruebasEvaluadoDTO } from '../../../models/integracion-detalle.model';
@@ -7,12 +7,19 @@ import { DataidIntegracionCedulaCommon, EstatusCedulaIntegracion, FilaEvaluacion
 import { CedulaIntegracionService } from '../../../service/cedula-integracion.service';
 import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
 import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
+import { ConfirmacionComponent } from '../../../../commons/confirmacion/confirmacion.component';
+import { timer } from 'rxjs';
+import { ConfirmaReaperturaCedulaComponent } from './confirma-reapertura-cedula/confirma-reapertura-cedula.component';
+import { ReplaceUnderscorePipe } from '../../../../pipes/replace-underscore.pipe';
 
 @Component({
   selector: 'app-resumen-resultado-evaluaciones',
   imports: [
     CommonModule,
-    NotificacionComponent
+    NotificacionComponent,
+    ConfirmacionComponent,
+    ConfirmaReaperturaCedulaComponent,
+    ReplaceUnderscorePipe
   ],
   templateUrl: './resumen-resultado-evaluaciones.component.html',
   styleUrl: './resumen-resultado-evaluaciones.component.css'
@@ -24,12 +31,23 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   public toastService: NotificacionService = inject(NotificacionService);
   public dataidIntegracion: DataidIntegracionCedulaCommon | null = null;
+  private readonly rolesPermitidos: RolUsuario[] = [
+    'SUPERVISOR_INTEGRACION',
+    'AUTORIZADOR_INTEGRACION',
+    'VALIDADOR_PROCESO'
+  ];
+
+  @ViewChild('confirmDialog') 
+  public confirmDialog!: ConfirmacionComponent;
 
   /**
    * Estatus global de la Cédula de Integración de Resultados.
    * La columna “Aperturar Cédula” se muestra sólo cuando este estatus === 'REVISION'.
    */
   public estatusIntegracion: EstatusCedulaIntegracion | null = null;
+
+  // Controla la visibilidad del modal de confirmación de reapertura
+  public modalOpen = false;
 
   /**
    * Roles del usuario autenticado (controla habilitación del botón “Aperturar Cédula”).
@@ -49,18 +67,24 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
     this.cargarResultadosEvaluaciones(value);
   }
 
+  @Output()
+  public emitRegresaEvent: EventEmitter<void> = new EventEmitter<void>();
+
   private _idSolicitudEvaluacion: number | null = null;
   private inicializado = false;
 
   // 5 filas de la tabla
   readonly filas = signal<FilaEvaluacion[]>([]);
+  readonly filasSeleccionadas = signal<Set<number>>(new Set());
 
   // Computed: ¿mostrar columna Aperturar?
   readonly mostrarAperturar = computed(() => 
+    this.estatusIntegracion === EstatusCedulaIntegracion.CEDULA_ELABORACION ||
     this.estatusIntegracion === EstatusCedulaIntegracion.CEDULA_REVISION || 
     this.estatusIntegracion === EstatusCedulaIntegracion.CEDULA_AUTORIZACION ||
     this.estatusIntegracion === EstatusCedulaIntegracion.CEDULA_VALIDACION
   );
+  readonly haySeleccion = computed(() => this.filasSeleccionadas().size > 0);
 
   constructor() {}
 
@@ -74,7 +98,10 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(item => {
           this.dataidIntegracion = item;
-          this.estatusIntegracion = item ? item.estatusCedulaIntegracion : null;
+          this.estatusIntegracion = item?.estatusCedulaIntegracion ?? null;
+          if (!this.mostrarAperturar()) {
+            this.filasSeleccionadas.set(new Set());
+          }
         });
   }
 
@@ -88,24 +115,65 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
     a.click();
   }
 
-  onAperturarCedula(fila: FilaEvaluacion) {
-    // Validación de roles
-    const autorizado = this.rolesUsuario.some(r =>
-      r === 'SUPERVISOR_INTEGRACION' || r === 'AUTORIZADOR_INTEGRACION' || r === 'VALIDADOR_PROCESO'
-    );
-    if (!autorizado) {
+  onToggleSeleccionFila(fila: FilaEvaluacion, seleccionado: boolean): void {
+    const id = fila.idCapturaCedula;
+    if (!id) {
+      return;
+    }
+    if (!this.tienePermisoApertura()) {
       this.toastService.show('No cuentas con permisos para aperturar la cédula.', 'warning');
       return;
     }
-    console.log('Aperturando cédula para:', fila.evaluacion);
-    this.toastService.show(`Se ha solicitado la apertura de la cédula de: ${fila.evaluacion}`, 'success');
+    const seleccionActual = new Set(this.filasSeleccionadas());
+    if (seleccionado) {
+      seleccionActual.add(id);
+    } else {
+      seleccionActual.delete(id);
+    }
+    this.filasSeleccionadas.set(seleccionActual);
+  }
+
+  async onAperturarCedulasSeleccionadas() {
+    if (!this.haySeleccion()) {
+      return;
+    }
+    if (!this.tienePermisoApertura()) {
+      this.toastService.show('No cuentas con permisos para aperturar la cédula.', 'warning');
+      return;
+    }
+    const confirmed = await this.confirmDialog.confirm('¿Estás seguro de que deseas aperturar las cédulas seleccionadas?');
+    if (!confirmed) {
+      return;
+    }
+    if (!this.dataidIntegracion) {
+      this.toastService.show('No se cuenta con la información de la cédula de integración.', 'error');
+      return;
+    }
+    // Abrir modal de confirmación de reapertura
+    this.openConfirm();
+  }
+
+  public onRegresar(): void {
+      this.emitRegresaEvent.emit();
+  }
+
+  estaFilaSeleccionada(fila: FilaEvaluacion): boolean {
+    const id = fila.idCapturaCedula;
+    if (!id) {
+      return false;
+    }
+    return this.filasSeleccionadas().has(id);
   }
 
   // Helper para deshabilitar botón de Aperturar por fila (p.ej. sólo si no está CONCLUIDA o si está bloqueada)
   botonAperturarDeshabilitado(fila: FilaEvaluacion): boolean {
-    let estatusNoPermitido = this.mostrarAperturar();
-    console.log('Estatus no permitido:', estatusNoPermitido);
-    return estatusNoPermitido;
+    if (!this.mostrarAperturar()) {
+      return true;
+    }
+    if (!fila.idCapturaCedula) {
+      return true;
+    }
+    return !this.tienePermisoApertura();
   }
 
   private cargarResultadosEvaluaciones(idIntegracionCedula: number): void {
@@ -125,7 +193,7 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
     const riesgo = this.normalizarRiesgo(dto.riesgo);
     const estatus = this.normalizarEstatus(dto.estatusCedula);
     return {
-      idIntegracionCedula: dto.idCapturaCedula ?? undefined,
+      idCapturaCedula: dto.idCapturaCedula ?? undefined,
       evaluacion: this.normalizarEvaluacion(dto.evaluacion),
       fechaEvaluacion: this.formatearFecha(dto.fechaEvaluacion),
       asistencia,
@@ -202,5 +270,47 @@ export class ResumenResultadoEvaluacionesComponent implements OnInit {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase();
+  }
+
+  openConfirm(): void {
+    this.modalOpen = true;
+  }
+
+  onModalCancel(): void {
+    this.modalOpen = false;
+  }
+
+  onModalConfirm(motivo: string): void {
+    this.modalOpen = false;
+    // Aquí llamas tu servicio para crear el motivo e iniciar la reapertura:
+    // this.motivoService.crear({ idIntegracionCedula, curpSolicita, motivo }).subscribe(...)
+    // this.onAperturarCedulasSeleccionadas(motivo);
+    console.log('Motivo confirmado:', motivo);
+    if (!this.dataidIntegracion) {
+      this.toastService.show('No se cuenta con la información de la cédula de integración.', 'error');
+      return;
+    }
+    const ids = Array.from(this.filasSeleccionadas());
+    // Llamada al servicio para aperturar cédulas
+    this.cedulaIntegracionService.aperturarCedulas(this.dataidIntegracion, ids, motivo)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.toastService.show('Se realizó con éxito la apertura de las cédulas seleccionadas.', 'success');
+          this.filasSeleccionadas.set(new Set());
+          timer(1000).subscribe(() => {
+            this.onRegresar();
+          });
+        },
+        error: (error) => {
+          console.error('No fue posible solicitar la apertura de las cédulas.', error);
+          this.toastService.show('No fue posible solicitar la apertura de las cédulas seleccionadas.', 'error');
+        }
+      });
+
+  }
+
+  private tienePermisoApertura(): boolean {
+    return this.rolesUsuario.some(rol => this.rolesPermitidos.includes(rol));
   }
 }

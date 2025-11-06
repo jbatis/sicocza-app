@@ -23,7 +23,7 @@
         </div>
         <div class="col-md-1">
             <!-- Botón agregar criterio -->
-            <button 
+            <button *ngIf="mostrarAperturar()"
                 type="button" 
                 class="btn btn-success"
                 (click)="agregarCriterio()">
@@ -64,7 +64,7 @@
         </div>
         <div class="col-md-1">
           <button 
-            type="button" 
+            type="button" *ngIf="mostrarAperturar()"
             class="btn btn-danger btn-sm"
             (click)="eliminarCriterio(i)"
             title="Eliminar criterio">
@@ -90,7 +90,7 @@
           <span>Recomendación <span class="text-danger">*</span></span>
         </div>
         <div class="col-md-1">
-          <button 
+          <button *ngIf="mostrarAperturar()"
             type="button" 
             class="btn btn-success"
             (click)="agregarRecomendacion()">
@@ -110,7 +110,7 @@
           </select>
         </div>
         <div class="col-md-1">
-          <button 
+          <button *ngIf="mostrarAperturar()"
             type="button" 
             class="btn btn-danger btn-sm"
             (click)="eliminarRecomendacion(i)"
@@ -148,7 +148,7 @@
   </div>
 
   <!-- Botones de acción -->
-  <div class="row" *ngIf="isHabilitadoGuardar()">
+  <div class="row" *ngIf="isHabilitadoGuardar() && mostrarAperturar()">
     <div class="col-12 d-flex justify-content-end gap-2">
                 <!-- *ngIf="idPrueba" -->
       <button type="button"
