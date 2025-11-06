@@ -1,0 +1,80 @@
+<app-notificacion></app-notificacion>
+  <!-- Filtros -->
+  <div class="row mb-3">
+    <div class="col-md-3">
+        <label for="rfc">Nombre:</label>
+        <input type="text" id="nombre" [(ngModel)]="filtroNombre" class="form-control" placeholder="Buscar por Nombre">
+      </div>
+    <div class="col-md-2">
+      <label for="rfc">RFC:</label>
+      <input type="text" id="rfc" [(ngModel)]="filtroRFC" class="form-control" placeholder="Buscar por RFC">
+    </div>
+    <div class="col-md-7 d-flex justify-content-end align-items-end">
+        <button style="width: auto;" class="btn btn-primary me-2" (click)="exportarExcel()"><i class="bi bi-cloud-download-fill"></i> Descargar</button>
+        <button style="width: auto;" class="btn btn-primary" (click)="doAsignaEvaluador()"><i class="bi bi-person-lines-fill"></i> Asignar Integrador</button>
+    </div>
+  </div>
+
+  <div class="scroll-container p-3">
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <!-- Columna fija de selección -->
+            <th style="width: 5%;">
+              <div class="form-check d-flex justify-content-center">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  [checked]="allChecked()"
+                  [indeterminate]="someChecked()"
+                  (change)="toggleAll($event)"
+                />
+              </div>
+            </th>
+
+            <!-- Columnas dinámicas -->
+            <th *ngFor="let col of columns()" [style.width]="col.width || 'auto'">
+              {{ col.header }}
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            *ngFor="let evaluacion of (pruebasEvaluacionFiltradas() | paginate: { itemsPerPage: pageSize, currentPage: page() }); trackBy: trackById">
+            <!-- Checkbox fila -->
+            <td>
+              <div class="form-check d-flex justify-content-center">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  [checked]="isSelected(evaluacion.idIntegracionCedula)"
+                  (change)="toggle(evaluacion.idIntegracionCedula, $event)"
+                />
+              </div>
+            </td>
+
+            <!-- Celdas dinámicas -->
+            <td *ngFor="let col of columns()">
+              {{ col.accessor(evaluacion) }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación -->
+    <div class="pagination-container">
+      <pagination-controls
+        (pageChange)="onPageChange($event)"
+        previousLabel="Anterior"
+        nextLabel="Siguiente"
+        screenReaderPaginationLabel="Paginación"
+        screenReaderPageLabel="página"
+        screenReaderCurrentLabel="Página actual">
+      </pagination-controls>
+    </div>
+  </div>
+
+<modal-asigna-turnador-integrador *ngIf="mostrarModal" [tipoFaseTurnado]="tipoFaseTurnado()" (cerrar)="cerrarModal()" (enviarDatos)="asignaTurnadorIntegrador($event)"></modal-asigna-turnador-integrador>

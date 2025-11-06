@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap">
+  <!-- Botón Regresar a la izquierda -->
+  <div>
+    <button type="button" class="btn btn-secondary" (click)="onRegresar()">
+      <i class="bi bi-arrow-left-square"></i> Regresar
+    </button>
+  </div>
+
+  <!-- Botones de acciones a la derecha -->
+  <div class="d-flex gap-2 flex-wrap" *ngIf="isHabilitadoGuardar()">
+    <div class="row align-items-center justify-content-center">
+      <div class="col-auto">
+        <button type="button" class="btn btn-primary">
+          <i class="bi bi-file-earmark-text"></i> Generar Vista Previa
+        </button>
+      </div>
+
+      <div class="col-auto" *ngFor="let accion of acciones">
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="doSendAccion(accion)">
+          <i class="bi {{ accion.icon }}"></i> Enviar a {{ accion.destino.label }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<app-notificacion></app-notificacion>
+<app-confirmacion #confirmDialog></app-confirmacion>

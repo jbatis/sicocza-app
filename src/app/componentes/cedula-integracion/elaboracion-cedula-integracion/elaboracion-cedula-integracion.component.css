@@ -1,0 +1,104 @@
+.nav-tabs {
+    background-color: #e9e6e6;
+}
+  
+.nav-tabs .nav-link {
+  background-color: #ffffff;
+  color: #611232;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+  
+.nav-tabs .nav-link:hover {
+  background-color: #f8f9fa;
+  color: #611232;
+}
+  
+.nav-tabs .nav-link.active {
+  background-color: #611232;
+  color: #ffffff;
+  font-weight: 700;
+  border-bottom: 2px solid #611232;
+}
+
+
+/* Tema guinda para acordeón */
+.acordeon-guinda {
+  --guinda: #611232;
+  --bg-tabs: #e9e6e6;
+  --bg-item: #ffffff;
+  --bg-hover: #f8f9fa;
+  --txt: #611232;
+
+  background: var(--bg-tabs);
+  padding: .25rem .25rem 0;
+  border-radius: .75rem;
+}
+
+/* Card del item */
+.acordeon-guinda .accordion-item {
+  background: transparent;
+  border: none;
+  margin-bottom: .5rem;
+}
+
+/* Header / botón */
+.acordeon-guinda .accordion-button {
+  background-color: var(--bg-item);
+  color: var(--txt);
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: .5rem .5rem 0 0;
+  font-weight: 500;
+  transition: all .3s ease;
+  box-shadow: none; /* quita sombra Bootstrap */
+  padding: .9rem 1rem;
+
+  /* icono careta */
+  position: relative;
+}
+.acordeon-guinda .accordion-button::after {
+  transition: transform .2s ease;
+}
+.acordeon-guinda .accordion-button:not(.collapsed)::after {
+  transform: rotate(180deg);
+}
+
+/* Hover */
+.acordeon-guinda .accordion-button:hover {
+  background-color: var(--bg-hover);
+  color: var(--txt);
+}
+
+/* Estado abierto (activo) */
+.acordeon-guinda .accordion-button:not(.collapsed) {
+  background-color: var(--guinda);
+  color: #fff;
+  font-weight: 700;
+  border-bottom: 2px solid var(--guinda);
+}
+
+/* Cuerpo */
+.acordeon-guinda .accordion-collapse {
+  /* quita bordes y sombras por defecto */
+}
+.acordeon-guinda .accordion-body {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-top: none;
+  border-radius: 0 0 .5rem .5rem;
+  padding: 1rem 1.25rem;
+}
+
+/* Quita borde focus azul chillón y dale uno acorde */
+.acordeon-guinda .accordion-button:focus {
+  box-shadow: 0 0 0 .2rem rgba(97,18,50,.15);
+}
+
+/* Opcional: separar visualmente items abiertos simultáneos */
+.acordeon-guinda .accordion-item + .accordion-item {
+  margin-top: .25rem;
+}

@@ -3,8 +3,7 @@ export interface ComboModel {
     label: string;
 }
 
-export interface TabsGenericoModel {
-    identificador: string;
-    etiqueta: string;
-    activo: boolean;
-}
+export interface ComboValue {
+    value: string;
+    label: string;
+ }

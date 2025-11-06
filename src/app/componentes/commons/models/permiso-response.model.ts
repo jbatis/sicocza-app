@@ -12,6 +12,7 @@ export interface Usuario {
 
 export interface PerfilItem {
   perfil: string;
+  alias: string;
 }
 
 export interface Asignaciones {

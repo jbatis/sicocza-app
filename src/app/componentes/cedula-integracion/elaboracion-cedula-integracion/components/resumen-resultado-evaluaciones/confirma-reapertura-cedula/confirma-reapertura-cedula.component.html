@@ -1,0 +1,63 @@
+  <!-- Backdrop manual (Bootstrap CSS) -->
+  <div class="modal-backdrop fade" [class.show]="open" *ngIf="open"></div>
+
+  <!-- Modal -->
+  <div class="modal fade" tabindex="-1" role="dialog"
+       [class.show]="open"
+       [style.display]="open ? 'block' : 'none'"
+       aria-modal="true"
+       [attr.aria-hidden]="!open"
+       [attr.aria-labelledby]="'modalReaperturaTitle'">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalReaperturaTitle">
+            Ingresa el motivo de reapertura
+          </h5>
+          <button type="button" class="btn-close" aria-label="Cerrar" (click)="onCancel()"></button>
+        </div>
+
+        <div class="modal-body">
+          <form [formGroup]="form" (ngSubmit)="onConfirm()">
+            <div class="mb-2">
+              <textarea id="motivoTextarea"
+                        class="form-control"
+                        rows="5"
+                        required
+                        [attr.maxlength]="maxLen"
+                        formControlName="motivo"
+                        [class.is-invalid]="isInvalid('motivo')"
+                        [attr.aria-describedby]="'motivoHelp motivoErrors'">
+              </textarea>
+              <div id="motivoHelp" class="form-text">
+                Describe brevemente el motivo. Máximo {{ maxLen }} caracteres.
+              </div>
+
+              <!-- errores -->
+              <div id="motivoErrors" class="invalid-feedback" *ngIf="isInvalid('motivo')">
+                <ng-container *ngIf="f.motivo?.errors?.['required']">El motivo es requerido.</ng-container>
+                <ng-container *ngIf="f.motivo?.errors?.['maxlength']">Excede el máximo de {{ maxLen }} caracteres.</ng-container>
+                <ng-container *ngIf="f.motivo?.errors?.['whitespace']">El motivo no puede ser solo espacios.</ng-container>
+              </div>
+
+              <!-- contador -->
+              <div class="text-end small text-muted mt-1">
+                {{ remainingChars }} caracteres restantes
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer d-flex justify-content-end align-items-center gap-2 flex-nowrap">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+        <button type="button"
+                class="btn btn-primary"
+                [disabled]="form.invalid || form.pending"
+                (click)="onConfirm()">
+            Reaperturar
+        </button>
+        </div>
+      </div>
+    </div>
+  </div>

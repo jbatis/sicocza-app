@@ -84,21 +84,6 @@ export interface ICsvProgramadasPorPeriodo {
   dsRegistroAsistencia: String;
 }
 
-/* export interface IProgramaFaseEvaluacion {
-  id: number;
-  nombre: string;
-  rfc: string;
-  motivoEvaluacion: string;
-  faseEvaluacion: string;
-  sedeEvaluacion: string;
-  estatusSolicitud: string;
-  fechaEvaluacion?: Date | null;
-  horarioEvaluacion?: string | null;
-  estatusAsistencia?: string | null;
-  tipoInasistencia?: string | null;
-  detalleInasistencia?: string | null;
-} */
-
 export interface ISolicitudEvaluacionCancelacion {
   motivoCancelacion?: ComboModel | null;
   detalleCancelacion: string;

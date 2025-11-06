@@ -1,0 +1,42 @@
+<div class="archivo-indicador-container d-flex justify-content-center align-items-center">
+  <input
+    type="file"
+    [accept]="tiposPermitidos.join(',')"
+    class="d-none"
+    #inputFile
+    (change)="onFileChange($event)"
+  />
+
+  <div class="indicador-archivo btn-sm ms-2" (click)="inputFile.click()">
+    <i
+      [ngClass]="{
+        'bi': true,
+        'bi-filetype-jpg': archivoCargado,
+        'bi-upload': !archivoCargado,
+        'icono-verde': archivoCargado,
+        'icono-rojo': !archivoCargado
+      }"
+    ></i>
+    <span class="archivo-nombre">
+      {{ archivoCargado ? ''  : 'Sin archivo' }}
+    </span>
+  </div>
+  <!-- Botón de descarga -->
+  <button
+    style="width: 40px;"
+    *ngIf="idArchivo"
+    class="btn btn-outline-primary btn-sm ms-2"
+    (click)="onDescargar()"
+    type="button">
+    <i class="bi bi-download me-1"></i>
+  </button>
+
+  <button
+    *ngIf="archivoCargado && showBtonDelete"
+    class="btn btn-outline-danger btn-sm ms-2"
+    (click)="onEliminar()"
+    type="button">
+    <i class="bi bi-trash"></i>
+  </button>
+
+</div>

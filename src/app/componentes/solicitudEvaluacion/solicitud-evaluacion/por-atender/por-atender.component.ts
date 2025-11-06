@@ -29,7 +29,7 @@ export class PorAtenderComponent implements AfterViewInit, OnDestroy, OnInit {
 
   // Paginación
   public page = 1;
-  public pageSize = 10;
+  public pageSize = 100;
 
   // Filtro
   public filtro = {

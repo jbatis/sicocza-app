@@ -1,0 +1,24 @@
+
+<div class="modal-overlay">
+    <div class="modal-content">
+        <h3 class="text-primary">Turnado</h3>
+        <hr class="red">
+        <p>Selecciona un evaluador para darle seguimiento a las evaluaciones seleccionadas.</p>
+       <div class="row mb-3">
+        <div class="col-md-12">
+            <select class="form-select" size="10" style="width: 100%;" [(ngModel)]="evaluadorSelected" name="evaluadorSelected" required placeholder="Seleccione" >
+                <option [ngValue]="null" disabled>Seleccione un evaluador...</option>
+                <option *ngFor="let evaluador of evaluadores" [ngValue]="evaluador">{{ evaluador.nombreCompleto }}</option>
+            </select>
+        </div>
+       </div>
+       <div class="row mb-3">
+            <div class="col-md-9"></div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()"> Cerrar</button>
+                <button type="submit" class="btn btn-primary" [disabled]="!evaluadorSelected" (click)="enviarFormulario()"> Turnar</button>
+            </div>
+        </div>
+    </div>
+</div>
+

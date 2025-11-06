@@ -8,7 +8,7 @@
         <div class="col-md-12">
             <select class="form-select" size="10" style="width: 100%;" [(ngModel)]="perfilSelected" name="perfilSelected" required placeholder="Seleccione" >
                 <option [ngValue]="null" disabled>Seleccione un perfil...</option>
-                <option *ngFor="let perfil of perfiles" [ngValue]="perfil">{{ perfil.perfil | uppercase | replaceUnderscore }}</option>
+                <option *ngFor="let perfil of perfiles" [ngValue]="perfil">{{ perfil.alias | uppercase | replaceUnderscore }}</option>
             </select>
         </div>
        </div>

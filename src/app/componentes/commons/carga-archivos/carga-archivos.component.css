@@ -1,0 +1,25 @@
+.archivo-indicador-container {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.indicador-archivo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icono-verde {
+  color: green;
+  font-size: 1.8rem;
+}
+
+.icono-rojo {
+  color: red;
+  font-size: 1.8rem;
+}
+
+.archivo-nombre {
+  font-size: 1rem;
+}

@@ -1,0 +1,79 @@
+  <div class="container-fluid p-0">
+    <div>
+        <div class="row d-flex justify-content-start">
+          <a class="col-md-12 btn d-flex justify-content-start" (click)="mostrarOcultar()">
+            <h3 class="text-guin mb-0"> Datos del Candidato <i class="bi bi-chevron-down"></i> </h3>
+          </a>
+          <hr class="red">
+        </div>
+        <!-- formulario generico con los datos del candidato-->
+        <div id="formDatosCandidato" class="" style="display: block;">
+          <app-datos-candidato-form [idSolicitudEvaluacion]="cedulaData?.idSolicitudEvaluacion ?? 0"></app-datos-candidato-form>
+          <!-- nivel fecha y hora style="border: solid orange;" -->
+          <div id="nivelFechaHora"> 
+              <app-fecha-hora-nivel [faseEvaluacion]="datosEvaluacionResultados?.faseEvaluacion ?? null" [idSolicitudEvaluacion]="cedulaData?.idSolicitudEvaluacion ?? null"></app-fecha-hora-nivel>
+          </div>
+        </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-2">
+        <app-estatus-evaluacion></app-estatus-evaluacion>
+      </div>
+      <div class="col-md-10">
+        <!-- componente de las tabs -->
+        <div>
+          <ul class="nav nav-tabs justify-content-around">
+              <ng-container *ngFor="let tab of tabs">
+                  <li class="nav-item">
+                      <a class="nav-link"
+                          [class.active]="activeTab === tab.id"
+                          (click)="setActiveTab(tab.id)">
+                          <i class="bi {{ tab.icon }} me-1"></i> {{ tab.label }}
+                      </a>
+                  </li>
+              </ng-container>
+          </ul>
+        </div>
+        <!-- contenido de los tabs -->
+        <div class="tab-content bg-white rounded p-4">
+          <div *ngIf="activeTab === 'captura'">
+              <div class="row">
+                <div class="col-md-12 mt-3">
+                  <app-desarrollo-captura-cedula [faseEvaluacion]="datosEvaluacionResultados?.faseEvaluacion"></app-desarrollo-captura-cedula>
+                </div>
+              </div>
+          </div>
+          <div *ngIf="activeTab === 'investigacion'">
+            <div class="row">
+              <div class="col-md-12 mt-3">
+                <app-detalle-captura-investigacion [idSolicitudEvaluacion]="cedulaData?.idSolicitudEvaluacion ?? 0"></app-detalle-captura-investigacion>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="activeTab === 'antecedentes'">
+            <div class="row">
+              <div class="col-md-12 mt-3">
+                antecedentes
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-2 mt-3"></div>
+      <div class="col-md-10 mt-3">
+        <app-btns-captura-cedula 
+          *ngIf="cedulaData && datosEvaluacionResultados" 
+          [cedulaData]="cedulaData" 
+          [datosEvaluacionResultados]="datosEvaluacionResultados"
+          (emitRegresaEvent)="onRegresa()">
+        </app-btns-captura-cedula>
+      </div>
+    </div>
+</div>
+
+
+<app-notificacion></app-notificacion>
+<!-- modal de confirmacion -->
+<app-confirmacion #confirmDialog></app-confirmacion>

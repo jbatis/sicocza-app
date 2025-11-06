@@ -1,39 +1,33 @@
 <div class="container-body">
-    <h2 class="text-primary">Evaluaciones para {{datosEvaluacionResultados?.prueba}} </h2>
+    <h2 class="text-primary">Evaluaciones para {{datosEvaluacionResultados?.aliasPrueba}} </h2>
     <hr class="red">
     <div class="solicitud-evaluacion-container">
         <div class="row justify-content-center">
             <div class="col-md-12">
                 <ul class="nav nav-tabs justify-content-around">
-                    <li class="nav-item">
-                    <a class="nav-link" [class.active]="activeTab === 'riesgo'" (click)="setActiveTab('riesgo')">
-                        <i class="bi bi-exclamation-triangle-fill me-1"></i> Alerta de riesgo
-                    </a>
-                    </li>
-                    <li class="nav-item">
-                    <a class="nav-link" [class.active]="activeTab === 'cedula'" (click)="setActiveTab('cedula')">
-                        <i class="bi bi-pencil-square me-1"></i> Captura de Cédula
-                    </a>
-                    </li>
-                    <li class="nav-item">
-                    <a class="nav-link" [class.active]="activeTab === 'revision'" (click)="setActiveTab('revision')">
-                        <i class="bi bi-search me-1"></i> Revisión
-                    </a>
-                    </li>
-                    <li class="nav-item">
-                    <a class="nav-link" [class.active]="activeTab === 'supervision'" (click)="setActiveTab('supervision')">
-                        <i class="bi bi-eye-fill me-1"></i> Supervisión
-                    </a>
-                    </li>
+                    <ng-container *ngFor="let tab of tabs">
+                        <li class="nav-item" *tieneAccion="[tab.accion]">
+                            <a class="nav-link"
+                                [class.active]="activeTab === tab.id"
+                                (click)="setActiveTab(tab.id)">
+                                <i class="bi {{ tab.icon }} me-1"></i> {{ tab.label }}
+                            </a>
+                        </li>
+                    </ng-container>
                 </ul>
-
                 <div class="tab-content bg-white rounded p-4">
                     <div *ngIf="activeTab === 'riesgo'">
-                        <app-alerta-riesgo></app-alerta-riesgo>
+                        <app-alerta-riesgo [evaluacion]="datosEvaluacionResultados"></app-alerta-riesgo>
                     </div>
-                    <div *ngIf="activeTab === 'cedula'">Contenido de Captura de Cédula...</div>
-                    <div *ngIf="activeTab === 'revision'">Contenido de Revisión...</div>
-                    <div *ngIf="activeTab === 'supervision'">Contenido de Supervisión...</div>
+                    <div *ngIf="activeTab === 'cedula'">
+                        <app-busqueda-cedulas [tipoCedulaProcesar]="capturaCedula" [datosEvaluacion]="datosEvaluacionResultados"></app-busqueda-cedulas>
+                    </div>
+                    <div *ngIf="activeTab === 'revision'">
+                        <app-busqueda-cedulas [tipoCedulaProcesar]="cedulaRevision" [datosEvaluacion]="datosEvaluacionResultados"></app-busqueda-cedulas>
+                    </div>
+                    <div *ngIf="activeTab === 'supervision'">
+                        <app-busqueda-cedulas [tipoCedulaProcesar]="cedulaSupervision" [datosEvaluacion]="datosEvaluacionResultados"></app-busqueda-cedulas>
+                    </div>
                 </div>
           </div>
         </div>

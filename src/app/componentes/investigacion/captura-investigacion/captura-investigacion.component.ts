@@ -21,7 +21,7 @@ export class CapturaInvestigacionComponent implements OnInit {
 
   // Paginación
   public page = 1;
-  public pageSize = 10;
+  public pageSize = 100;
 
   constructor(
     private router: Router,
@@ -73,8 +73,6 @@ export class CapturaInvestigacionComponent implements OnInit {
   public doConsultaRegistro(item: IInvestigacionesEvaluacionResumen) {
     let idSolicitudEvaluacion = item.idSolicitudEvaluacion;
     this.router.navigate(['/investigacion-antecedentes/antecedente-detail', idSolicitudEvaluacion]);
-
-
   }
 
 }

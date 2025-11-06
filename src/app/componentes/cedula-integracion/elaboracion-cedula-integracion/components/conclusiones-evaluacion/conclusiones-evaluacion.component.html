@@ -1,0 +1,35 @@
+<div class="container-fluid">
+  <div class="d-flex align-items-center gap-2" *ngIf="cargando()">
+    <div class="spinner-border spinner-border-sm" role="status"></div>
+    <span>Cargando…</span>
+  </div>
+
+  <form [formGroup]="form" *ngIf="!cargando()">
+    <div class="row" *ngFor="let fase of fases">
+      <div class="col-12 mt-3">
+        <h5 class="mb-0">{{ labels[fase] }}</h5>
+        <hr class="my-2" />
+
+        <textarea
+          class="form-control form-control-sm"
+          [class.is-invalid]="isInvalid(fase)"
+          [attr.aria-describedby]="fase + '-help'"
+          [attr.maxlength]="maxLen"
+          rows="5"
+          [formControlName]="fase"
+          required
+          [readonly]="readOnly"
+        ></textarea>
+        <!-- <div class="d-flex justify-content-between small mt-1">
+          <div id="{{ fase }}-help" class="form-text">
+            <span *ngIf="isInvalid(fase)" class="text-danger">{{ labelError(fase) }}</span>
+            <span *ngIf="!isInvalid(fase)">Obligatorio. Máximo {{ maxLen }} caracteres.</span>
+          </div>
+          <div class="text-muted">
+            {{ remaining(fase) }} caracteres restantes
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </form>
+</div>

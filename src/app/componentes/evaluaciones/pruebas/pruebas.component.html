@@ -1,45 +1,76 @@
 <div class="container-body">
-    <h2 class="text-primary">Prueba <span>{{tipoPrueba.prueba}}</span></h2>
-    <hr class="red">
-    <div class="solicitud-menu-container">
-      <div class="row justify-content-center">
-        <div class="col-md-4 mb-4" *ngFor="let menu of tipoMenu">
-          <div *ngIf="menu.tipo == 'turnar'" >
-            <div *tieneAccion="[
-              { componente: 'TURNADO', acciones: ['turnar', 'returnar'] }
-              ]" class="card text-center border-bottom-primary fixed-card">
-              <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}" (click)="doSend(menu)" [ngStyle]="{'cursor': 'pointer'}">
-              <div class="card-body">
-                <h5 class="card-title">{{ menu.titulo }} para prueba {{tipoPrueba.prueba}}</h5>
-                <p class="card-text">Turna la solicitud a un evaluador.</p>
-              </div>    
-            </div>
-          </div>
+  <h2 class="text-primary">Prueba <span>{{ tipoPrueba?.aliasPrueba }}</span></h2>
+  <hr class="red">
+  <div class="solicitud-menu-container">
+    <div class="row justify-content-center">
+      <ng-container *ngFor="let menu of tipoMenu">
+        <ng-container [ngSwitch]="menu.tipo">
+          <!-- TURNAR -->
+          <ng-container *ngSwitchCase="'turnar'">
+              <div *tieneAccion="[{ componente: 'TURNADO', acciones: ['turnar', 'returnar'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }} para prueba {{ tipoPrueba?.aliasPrueba }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
 
-          <div *ngIf="menu.titulo == 'evaluacion'" >
-            <div *tieneAccion="[
-              { componente: 'AJUSTA', acciones: ['turnar', 'returnar'] }
-              ]" class="card text-center border-bottom-primary fixed-card">
-              <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}" (click)="doSend(menu)" [ngStyle]="{'cursor': 'pointer'}">
-              <div class="card-body">
-                <h5 class="card-title">{{ menu.titulo }} para prueba {{tipoPrueba.prueba}}</h5>
-                <p class="card-text">Turna la solicitud a un evaluador.</p>
-              </div>    
-            </div>
-          </div>
+          <!-- TURNAR A REVISIÓN DE EVALUACIÓN -->
+          <ng-container *ngSwitchCase="'turnar-revision-evaluacion'">
+              <div *tieneAccion="[{ componente: 'TURNADO_REVISION_EVALUACION', acciones: ['turnar', 'returnar'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }} para prueba {{ tipoPrueba?.aliasPrueba }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
 
-          <div *ngIf="menu.titulo == 'impresionCedulas'" >
-            <div *tieneAccion="[
-              { componente: 'AJUSTA', acciones: ['turnar', 'returnar'] }
-              ]" class="card text-center border-bottom-primary fixed-card">
-              <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}" (click)="doSend(menu)" [ngStyle]="{'cursor': 'pointer'}">
-              <div class="card-body">
-                <h5 class="card-title">{{ menu.titulo }} para prueba {{tipoPrueba.prueba}}</h5>
-                <p class="card-text">Turna la solicitud a un evaluador.</p>
-              </div>    
-            </div>
-          </div>
-        </div>
-      </div>
+          <!-- TURNAR A SUPERVISIÓN DE EVALUACIÓN -->
+          <ng-container *ngSwitchCase="'turnar-supervision-evaluacion'">
+              <div *tieneAccion="[{ componente: 'TURNADO_SUPERVISION_EVALUACION', acciones: ['turnar', 'returnar'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }} para prueba {{ tipoPrueba?.aliasPrueba }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
+
+          <!-- EVALUACIÓN -->
+          <ng-container *ngSwitchCase="'evaluacion'">
+              <div *tieneAccion="[{ componente: 'ALERTA_RIESGO', acciones: ['captura_alerta', 'captura_cedula', 'revision_cedula', 'supervision_cedula'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }} para prueba {{ tipoPrueba?.aliasPrueba }}</h5>
+                    </div>
+                  </div>
+              </div>
+          </ng-container>
+
+          <!-- IMPRESIÓN CÉDULAS -->
+          <ng-container *ngSwitchCase="'impresionCedulas'">
+              <div *tieneAccion="[{ componente: 'CONSULTAR_CEDULAS', acciones: ['consultar_cedulas'] }]" class="col-md-4 mb-4">
+                  <div class="card text-center border-bottom-primary fixed-card">
+                    <img [src]="menu.imagen" class="card-img-top" alt="Imagen de {{ menu.titulo }}"
+                        (click)="doSend(menu)" [ngStyle]="{ 'cursor': 'pointer' }">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ menu.titulo }} para prueba {{ tipoPrueba?.aliasPrueba }}</h5>
+                    </div>
+                  </div>
+                </div>
+          </ng-container>
+        </ng-container>
+      </ng-container>
     </div>
+  </div>
 </div>

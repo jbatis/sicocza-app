@@ -1,0 +1,34 @@
+<div class="container-body">
+    <div class="solicitud-evaluacion-container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <ul class="nav nav-tabs justify-content-around">
+                    <ng-container *ngFor="let tab of tabs">
+                        <li class="nav-item" *tienePerfil="tab.roles">
+                            <a class="nav-link"
+                                [class.active]="activeTab === tab.id"
+                                (click)="setActiveTab(tab.id)">
+                                <i class="bi {{ tab.icon }} me-1"></i> {{ tab.label }}
+                            </a>
+                        </li>
+                    </ng-container>
+                </ul>
+                <div class="tab-content bg-white rounded p-4">
+                    <div *ngIf="activeTab === 'elaboracion'">
+                        <app-busca-por-tipo-cedula-integracion [tipoCedulaIntegracion]="elaboracionCedula"></app-busca-por-tipo-cedula-integracion>
+                    </div>
+                    <div *ngIf="activeTab === 'revision'">
+                        <app-busca-por-tipo-cedula-integracion [tipoCedulaIntegracion]="revisionCedula"></app-busca-por-tipo-cedula-integracion>
+                    </div>
+                    <div *ngIf="activeTab === 'autorizacion'">
+                        <app-busca-por-tipo-cedula-integracion [tipoCedulaIntegracion]="autorizacionCedula"></app-busca-por-tipo-cedula-integracion>
+                    </div>
+                    <div *ngIf="activeTab === 'validacion'">
+                        <app-busca-por-tipo-cedula-integracion [tipoCedulaIntegracion]="validacionCedula"></app-busca-por-tipo-cedula-integracion>
+                    </div>
+                </div>
+          </div>
+        </div>
+    </div>
+</div>
+

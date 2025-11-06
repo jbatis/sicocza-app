@@ -32,7 +32,7 @@ export class PorTurnarComponent implements OnInit, OnDestroy {
 
   public lstPruebasEvaluacion: ISolicitudFaseEvaluacion[] = [];
   public page: number = 1;
-  public pageSize: number = 10;
+  public pageSize: number = 100;
 
   public evaluacion: string | null = '';
 
@@ -143,7 +143,10 @@ export class PorTurnarComponent implements OnInit, OnDestroy {
       return (
         nombreCompleto.includes(this.filtroNombre.toLowerCase()) &&
         prueba.rfc?.toLowerCase().includes(this.filtroRFC.toLowerCase()) &&
-        this.filtroFechaEvaluacion === null || prueba.fechaEvaluacion == this.filtroFechaEvaluacion
+        (
+          this.filtroFechaEvaluacion === null ||
+          filtroFechaEvaluacion === dayjs(this.filtroFechaEvaluacion).format('DD/MM/YYYY')
+        )
       );
     });
   }

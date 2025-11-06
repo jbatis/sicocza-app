@@ -1,34 +1,45 @@
-import { Component, inject, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EvaluacionResultadosService } from '../../../service/evaluacion-resultados.service';
 import { HallazgosAreasModel, IDatosEvaluacionResultados } from '../models/evaluacion-resultados.model';
-import { TabsHorizontalesComponent } from "../../../../commons/generic-components/tabs-horizontales/tabs-horizontales.component";
-import { TabsGenericoModel } from '../../../../commons/models/combo.model';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NotificacionService } from '../../../../commons/notificacion/notificacion.service';
-import { ServicesCommonsService } from '../../../../commons/service/services-commons.service';
-import { from, of } from 'rxjs';
+import { combineLatest, delay, EMPTY, from, of, Subject, switchMap, takeUntil } from 'rxjs';
 import { ConfirmacionComponent } from '../../../../commons/confirmacion/confirmacion.component';
 import { Router } from '@angular/router';
 import { DatosCandidatoFormComponent } from '../genericos-component/datos-candidato-form/datos-candidato-form.component';
 import { FechaHoraNivelComponent } from "../genericos-component/fecha-hora-nivel/fecha-hora-nivel.component";
+import { AlertaRiesgoPruebaService } from '../../../../investigacion/service/alerta-riesgo-prueba.service';
+import { FaseEvaluacionDetalleRecord, IAlertaRiesgoPrueba } from '../../../../commons/models/alerta-riesgo.model';
+import { NotificacionComponent } from '../../../../commons/notificacion/notificacion.component';
+import { DetalleCapturaInvestigacionComponent } from '../../../../investigacion/detalle-captura-investigacion/detalle-captura-investigacion.component';
 
 @Component({
   selector: 'app-capturar-alertas-riesgo',
-  imports: [DatosCandidatoFormComponent, CommonModule, ReactiveFormsModule, TabsHorizontalesComponent, ConfirmacionComponent, FechaHoraNivelComponent],
+  imports: [
+    DatosCandidatoFormComponent, 
+    CommonModule, 
+    ReactiveFormsModule, 
+    ConfirmacionComponent, 
+    FechaHoraNivelComponent, 
+    NotificacionComponent,
+    DetalleCapturaInvestigacionComponent
+  ],
   templateUrl: './capturar-alertas-riesgo.component.html',
   styleUrl: './capturar-alertas-riesgo.component.css'
 })
 
-export class CapturarAlertasRiesgoComponent implements OnInit{
-  //
-  public listaDeTabsOrigen: TabsGenericoModel[] = [];
-  //
+export class CapturarAlertasRiesgoComponent implements OnInit, OnDestroy {
+
+  // Subject para manejar la destrucción del componente
+  // Esto es útil para evitar fugas de memoria al desuscribirse de observables
+  // y limpiar recursos cuando el componente se destruye.
+  // Se usa para manejar la suscripción a los observables de forma segura.
+  // Se puede usar en combinación con takeUntil para completar las suscripciones.
+  private destroy$ = new Subject<void>();
   public datosEvaluacionResultados: IDatosEvaluacionResultados | null = null;
-  //
-  private evaluacionResultadosService: EvaluacionResultadosService = inject(EvaluacionResultadosService);
-  //
-  public tabActivo!: TabsGenericoModel[];
+  public faseEvaluacionDetalle: FaseEvaluacionDetalleRecord | null = null;
+  
   // formGroup para recIbir el los valores del texarea
   public textAreaForm!: FormGroup;
   //
@@ -37,17 +48,48 @@ export class CapturarAlertasRiesgoComponent implements OnInit{
   @ViewChild('confirmDialog')
   public confirmDialog!: ConfirmacionComponent;
 
+  public activeTab: string = 'riesgo';
+  public tabs = [
+    {
+      id: 'riesgo',
+      label: 'Alerta de riesgo',
+      icon: 'bi-exclamation-triangle-fill'
+    },
+    {
+      id: 'investigacion',
+      label: 'Investigación',
+      icon: 'bi-pencil-square'
+    },
+    {
+      id: 'antecedentes',
+      label: 'Antecedentes',
+      icon: 'bi-search'
+    }
+  ];
+
+  public setActiveTab(tab: string): void {
+    this.activeTab = tab;
+  }
+
+  public isConfiguradaAlerta: boolean = false;
+
   /**
    * @param formBuilder 
    * @param router 
    * @param toastService 
    * @param commonService 
    */
-  constructor(private formBuilder: FormBuilder,
+  constructor(
+    private formBuilder: FormBuilder,
     private router: Router,
-    public toastService: NotificacionService,
-    private commonService: ServicesCommonsService
-  ){}
+    private alertaRiesgoPruebaService: AlertaRiesgoPruebaService,
+    private evaluacionResultadosService: EvaluacionResultadosService,
+    public toastService: NotificacionService) {}
+
+  ngOnInit(): void {
+    this.doInitApp();
+    this.construirForm();
+  }
 
   // funcion para simular el acordeon
   public mostrarOcultar(){
@@ -59,34 +101,17 @@ export class CapturarAlertasRiesgoComponent implements OnInit{
      }
   }
 
-  // se construyen los tabs vacios
-  public setEtiquetasNav(){
-    this.listaDeTabsOrigen = [
-      {identificador:'riesgo', etiqueta:'Alertas de riesgo', activo: true},
-      {identificador:'investigacion', etiqueta:'Investigación', activo: false},
-      {identificador:'antecedentes', etiqueta:'Antecedentes', activo: false}
-    ];
-    // guardo los valores de los tabs para poder usarlos 
-    this.commonService.setTabsValores(this.listaDeTabsOrigen);
-  }
-
-   // se llena el arrya de hallazgos
-  public setHallazgos(){
-    this.hallazgos = [
-      { id: 1, dsFaseEvaluacion:'Psicotécnica', dsHallazgo: 'Detalle de hallazgos encontrados' },
-      { id: 2, dsFaseEvaluacion:'Psicológica', dsHallazgo: 'Detalle de hallazgos encontrados' },
-      { id: 3, dsFaseEvaluacion:'Socioeconómica', dsHallazgo: null },
-      { id: 4, dsFaseEvaluacion:'Toxicológica', dsHallazgo: 'Detalle de hallazgos encontrados' },
-    ]
-  }
-
   // se inicializa el formGroup para las textAreas
   public construirForm(){
     return this.textAreaForm = this.formBuilder.group(
       {
-        id:[null],
-        dsFaseEvaluacion:[null],
-        dsHallazgo:['',[Validators.required,Validators.maxLength(2000)]]
+        id: [null],
+        dsFaseEvaluacion: [null],
+        dsHallazgo: ['', [
+          Validators.required,
+          Validators.maxLength(4000),
+          Validators.minLength(10) // Mínimo 10 caracteres
+        ]]
       }
     );
   }
@@ -97,49 +122,133 @@ export class CapturarAlertasRiesgoComponent implements OnInit{
   }
 
   // boton guardar informacion
-  public guardarInfo(){
-    if (this.textAreaForm.get('dsHallazgo')?.valid) {
-      const messageConfirm = `Está seguro de que desea cerrar hallazgos y asignarse la evaluación?`;
-      from(this.confirmDialog.confirm(messageConfirm)).subscribe(confirmado => {
-        if (confirmado == true) {
-            console.log(this.textAreaForm.get('dsHallazgo')?.value);
-        return of(null);  
-      } else {
-        return of(null);
-      }
+  public guardarInfo(): void {
+    // Validar que el formulario sea válido
+    if (!this.textAreaForm.valid) {
+      this.marcarCamposInvalidos();
+      this.toastService.show("Por favor complete la información requerida", "error");
+      return;
+    }
+
+    const messageConfirm = `¿Está seguro de que desea cerrar hallazgos y asignarse la evaluación?`;
+    from(this.confirmDialog.confirm(messageConfirm))
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (confirmado) => {
+          if (confirmado === true) {
+            this.procesarGuardado();
+          }
+          // Si no confirma, no hacer nada
+        },
+        error: (err) => {
+          console.error('Error en confirmación:', err);
+          this.toastService.show('Error al procesar la confirmación', 'error');
+        }
       });
-    } else {
-      this.toastService.show("Por favor carga la información requrida","error");
-      console.log('no es valido');
+  }
+
+  private marcarCamposInvalidos(): void {
+    Object.keys(this.textAreaForm.controls).forEach(key => {
+      const control = this.textAreaForm.get(key);
+      if (control && control.invalid) {
+        control.markAsTouched();
+        control.markAsDirty();
+      }
+    });
+  }
+
+  private procesarGuardado(): void {
+    const hallazgoData: IAlertaRiesgoPrueba = {
+      idAlertaRiesgoPrueba: this.textAreaForm.get('id')?.value || null,
+      dsAlertaRiesgo: this.textAreaForm.get('dsHallazgo')?.value
+    };    
+    console.debug('Datos a guardar:', hallazgoData);
+    this.alertaRiesgoPruebaService.guardarAlerta(hallazgoData).subscribe({
+      next: (response) => {
+        this.toastService.show('Alerta de riesgo guardada correctamente', 'success');
+        // Recargar las alertas para reflejar los cambios
+        of(null).pipe(delay(1000)).subscribe(() => {
+          this.regresar();
+        });
+      }, error: (err) => {
+        console.error('Error al guardar alerta:', err);
+        this.toastService.show('Error al guardar alerta de riesgo', 'error');
+      }
+    });
+  }
+
+  // permite cargar los datos iniciales del componente
+  // y subscribirse a los cambios de datos de evaluación y detalle de evaluación.
+  private doInitApp(): void {
+    this.isConfiguradaAlerta = false;
+    // Combinar los primeros dos observables
+    combineLatest([
+      this.evaluacionResultadosService.notificaDatosEvaluacionResultados$,
+      this.alertaRiesgoPruebaService.evaluacionDetalleSubscriber$
+    ]).pipe(
+      switchMap(([datos, detalle]) => {
+        // Procesar datos de evaluación
+        this.procesarDatosEvaluacion(datos);
+        this.procesarDetalleEvaluacion(detalle);
+        // Si hay detalle, cargar alertas; si no, retornar observable vacío
+        return detalle?.idSolicitudEvaluacion 
+          ? this.alertaRiesgoPruebaService.getAllByIdSolicitudEvaluacion(detalle.idSolicitudEvaluacion)
+          : EMPTY;
+      }),
+      takeUntil(this.destroy$)
+    ).subscribe({
+      next: (alertas) => this.procesarAlertas(alertas),
+      error: (err) => this.handleError('datos generales', err)
+    });
+  }
+
+  private procesarDatosEvaluacion(datos: IDatosEvaluacionResultados | null): void {
+    if (datos) {
+      this.datosEvaluacionResultados = datos;
+      if (this.datosEvaluacionResultados) {
+        this.datosEvaluacionResultados.aliasPrueba = this.datosEvaluacionResultados.aliasPrueba?.toUpperCase() || '';
+      }
     }
   }
 
-
-  public loadData(){
-    this.evaluacionResultadosService.notificaDatosEvaluacionResultados$.subscribe({
-      next: datos => {
-        if (datos) {
-          this.datosEvaluacionResultados = datos;
-        }
-      }
-    });
-
-    this.commonService.getValoresTabs().subscribe({
-      next: datos => {
-        if(datos){
-          this.tabActivo = datos;
-          console.log("this.tabActivo: " + JSON.stringify(this.tabActivo));
-        }
-      }
-    });
+  private procesarDetalleEvaluacion(detalle: FaseEvaluacionDetalleRecord | null): void {
+    if (detalle) {
+      this.faseEvaluacionDetalle = detalle;
+    }
   }
 
-  ngOnInit(): void {
-    //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
-    //Add 'implements OnInit' to the class.
-    this.loadData();
-    this.setHallazgos();
-    this.construirForm();
-    this.setEtiquetasNav();
+  private procesarAlertas(alertas: any[]): void {
+    this.hallazgos = []; // Limpiar hallazgos antes de cargar nuevos
+    if (alertas && alertas.length > 0) {
+      this.hallazgos = alertas.map(alerta => ({
+        id: alerta.idAlertaRiesgoPrueba,
+        dsFaseEvaluacion: alerta.faseEvaluacion || '',
+        dsHallazgo: alerta.dsAlertaRiesgo || '',
+        isConfigurado: alerta.isConfigurado || false
+      }));
+      // Permite identificar la alerta actual en el formulario, con la finalidad de editarla si es necesario.
+      const hallazgoActual = this.hallazgos.find(h => h.dsFaseEvaluacion === this.datosEvaluacionResultados?.faseEvaluacion);
+      if (hallazgoActual) {
+        this.textAreaForm.patchValue({
+          id: hallazgoActual.id,
+          dsHallazgo: hallazgoActual.dsHallazgo || ''
+        });
+        this.isConfiguradaAlerta = hallazgoActual.isConfigurado || false;
+      }
+    } else {
+      this.toastService.show('No se encontraron alertas de riesgo.', 'warning');
+    }
   }
+
+  private handleError(tipo: string, error: any): void {
+    console.error(`Error al cargar ${tipo}:`, error);
+    this.toastService.show(`Error al cargar ${tipo}`, 'error');
+    this.hallazgos = [];
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
 }

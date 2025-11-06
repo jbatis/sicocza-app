@@ -1,0 +1,108 @@
+{
+  "perfiles": [
+    {
+      "alias": "Autorizador de evaluación médica",
+      "perfil": "AUTORIZADOR_EVALUACION_MEDICA"
+    },
+    {
+      "alias": "Autorizador de evaluación psicológica",
+      "perfil": "AUTORIZADOR_EVALUACION_PSICOLOGICA"
+    },
+    {
+      "alias": "Autorizador de evaluación psicotécnica",
+      "perfil": "AUTORIZADOR_EVALUACION_PSICOTECNICA"
+    },
+    {
+      "alias": "Autorizador de evaluación socioeconómica",
+      "perfil": "AUTORIZADOR_EVALUACION_SOCIOECONOMICA"
+    },
+    {
+      "alias": "Autorizador de evaluación toxicológica",
+      "perfil": "AUTORIZADOR_EVALUACION_TOXICOLOGICA"
+    },
+    {
+      "alias": "Autorizador de integración",
+      "perfil": "AUTORIZADOR_INTEGRACION"
+    },
+    {
+      "alias": "Autorizador de programación",
+      "perfil": "AUTORIZADOR_PROGRAMACION"
+    },
+    {
+      "alias": "Coordinador",
+      "perfil": "COORDINADOR"
+    },
+    {
+      "alias": "Evaluador médico",
+      "perfil": "EVALUADOR_MEDICO"
+    },
+    {
+      "alias": "Evaluador psicológico",
+      "perfil": "EVALUADOR_PSICOLOGICO"
+    },
+    {
+      "alias": "Evaluador psicotécnico",
+      "perfil": "EVALUADOR_PSICOTECNICO"
+    },
+    {
+      "alias": "Evaluador socioeconómico",
+      "perfil": "EVALUADOR_SOCIOECONOMICO"
+    },
+    {
+      "alias": "Evaluador toxicológico",
+      "perfil": "EVALUADOR_TOXICOLOGICO"
+    },
+    {
+      "alias": "Integrador",
+      "perfil": "INTEGRADOR"
+    },
+    {
+      "alias": "Investigador",
+      "perfil": "INVESTIGADOR"
+    },
+    {
+      "alias": "Notificador",
+      "perfil": "NOTIFICADOR"
+    },
+    {
+      "alias": "Programador",
+      "perfil": "PROGRAMADOR"
+    },
+    {
+      "alias": "Revisor de evaluación médica",
+      "perfil": "REVISOR_EVALUACION_MEDICA"
+    },
+    {
+      "alias": "Revisor de evaluación psicológica",
+      "perfil": "REVISOR_EVALUACION_PSICOLOGICA"
+    },
+    {
+      "alias": "Revisor de evaluación psicotécnica",
+      "perfil": "REVISOR_EVALUACION_PSICOTECNICA"
+    },
+    {
+      "alias": "Revisor de evaluación socioeconómica",
+      "perfil": "REVISOR_EVALUACION_SOCIOECONOMICA"
+    },
+    {
+      "alias": "Revisor de evaluación toxicológica",
+      "perfil": "REVISOR_EVALUACION_TOXICOLOGICA"
+    },
+    {
+      "alias": "Supervisor de integración",
+      "perfil": "SUPERVISOR_INTEGRACION"
+    },
+    {
+      "alias": "Supervisor de investigación",
+      "perfil": "SUPERVISOR_INVESTIGACION"
+    },
+    {
+      "alias": "Supervisor de programación",
+      "perfil": "SUPERVISOR_PROGRAMACION"
+    },
+    {
+      "alias": "Validador del proceso",
+      "perfil": "VALIDADOR_PROCESO"
+    }
+  ]
+}

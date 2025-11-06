@@ -26,7 +26,7 @@ export class ReTurnarInvestigadorComponent implements OnInit, OnDestroy {
   public mostrarModal = false;
   public lstServidoresPublicos: IServidorPublicoTurnadoToInvestigador[] = [];
   public page: number = 1;
-  public pageSize: number = 10;
+  public pageSize: number = 100;
 
   private turnadoInvestigadorSubscription!: Subscription;
 

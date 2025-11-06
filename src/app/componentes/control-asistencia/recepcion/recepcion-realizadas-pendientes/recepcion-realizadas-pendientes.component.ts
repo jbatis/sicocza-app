@@ -31,7 +31,7 @@ export class RecepcionRealizadasPendientesComponent implements OnInit {
   public page = 1;
 
   /** Indica el número de elementos por página para la paginación. */
-  public pageSize = 6;
+  public pageSize = 100;
 
   /** Lista de pruebas de evaluacion. */
   public ListiTablaRecepcionAsistencia: ITablaRecepcionAsistencia[] =[];

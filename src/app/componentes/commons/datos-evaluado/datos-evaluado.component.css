@@ -1,0 +1,3 @@
+:host { display: block; }
+label.form-label { margin-bottom: .25rem; }
+.object-fit-cover { object-fit: cover; }

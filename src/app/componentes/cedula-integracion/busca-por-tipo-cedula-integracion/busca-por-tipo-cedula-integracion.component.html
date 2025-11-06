@@ -1,0 +1,153 @@
+<app-notificacion></app-notificacion>
+  <!-- Filtros -->
+  <div class="row mb-3 d-flex justify-content-start align-items-end">
+    <div class="col-md-3">
+        <label for="rfc">Nombre:</label>
+        <input type="text" id="nombre" [(ngModel)]="filtroNombre" class="form-control" placeholder="Buscar por Nombre">
+    </div>
+    <div class="col-md-3">
+        <label for="rfc">RFC:</label>
+        <input type="text" id="rfc" [(ngModel)]="filtroRFC" class="form-control" placeholder="Buscar por RFC">
+    </div>
+    <div class="col-md-3" style="text-align: right;">
+      <button style="width: auto;" class="btn btn-primary me-2" (click)="aplicarFiltros()"><i class="bi bi-search me-1"></i> Buscar</button>
+      <button style="width: auto;" class="btn btn-secondary" (click)="limpiarFiltros()"><i class="bi bi-eraser me-1"></i> Limpiar</button>
+    </div>
+  </div>
+
+  <div class="scroll-container p-3">
+    <!-- Tabla con paginación -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th 
+              *ngFor="let column of columns" 
+              [style.width]="column.width">
+              {{ column.label }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Ejemplo de fila de datos - reemplazar con datos reales -->
+          <tr *ngFor="let evaluacion of lstPruebasEvaluacionFiltradas | paginate: { itemsPerPage: pageSize, currentPage: page }; trackBy: trackById">
+            <!-- Columnas comunes para todos los tipos -->
+            <td *ngIf="hasColumn('nombre')" style="text-align: center;">{{ evaluacion.nombre }} {{ evaluacion.apellidoPaterno }} {{ evaluacion.apellidoMaterno }}</td>
+            <td *ngIf="hasColumn('rfc')" style="text-align: center;">{{ evaluacion.rfc }}</td>
+
+            <!-- Columnas específicas para CEDULA_ELABORACION y CEDULA_REVISION -->
+            <td *ngIf="hasColumn('fechaMaximaEvaluacion')" style="text-align: center;">{{ evaluacion.fechaMaximaEvaluacion }}</td>
+            
+            <!-- Columnas comunes para todos los tipos -->
+            <td *ngIf="hasColumn('fechaMaximaCierre')" style="text-align: center;">{{ evaluacion.fechaMaximaCierre }}</td>
+
+            <!-- Columnas específicas para CEDULA_ELABORACION -->
+            <td *ngIf="hasColumn('estatus')" style="text-align: center;">{{ evaluacion.estatusCedula }}</td>
+
+            <!-- Columnas específicas para CEDULA_REVISION -->
+            <td *ngIf="hasColumn('integrador')" style="text-align: center;">{{ evaluacion.integrador }}</td>
+
+            <!-- Columnas específicas para CEDULA_AUTORIZACION y CEDULA_VALIDACION -->
+            <td *ngIf="hasColumn('resultadoPropuesto')" style="text-align: center;">{{ evaluacion.resultadoPropuesto }}</td>
+
+            <!-- Columnas específicas para CEDULA_AUTORIZACION -->
+            <td *ngIf="hasColumn('autorizador')" style="text-align: center;">{{ evaluacion.autorizador }}</td>
+
+            <!-- Columnas específicas para CEDULA_VALIDACION -->
+            <td *ngIf="hasColumn('validador')" style="text-align: center;">{{ evaluacion.validador }}</td>
+
+
+            <!-- Columna de acciones -->
+            <td *ngIf="hasColumn('acciones')" class="text-center">
+              <div class="d-flex gap-1 justify-content-center">
+                <!-- Botones específicos por tipo de cédula -->
+                <ng-container [ngSwitch]="tipoCedulaIntegracion">
+                  <!-- Acciones para CEDULA_ELABORACION -->
+                  <ng-container *ngSwitchCase="EstatusCedulaIntegracion.CEDULA_ELABORACION">
+                    <div>
+                        <button 
+                        class="btn btn-outline-primary btn-sm" 
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top" 
+                        title="Evaluar" 
+                        (click)="doConsultaCedulaIntegracion(evaluacion)">
+                        <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                  </ng-container>
+                  
+                  <!-- Acciones para CEDULA_REVISION -->
+                  <ng-container *ngSwitchCase="EstatusCedulaIntegracion.CEDULA_REVISION">
+                    <div>
+                        <button 
+                        class="btn btn-outline-warning btn-sm" 
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top" 
+                        title="Revisar" 
+                        (click)="doConsultaCedulaIntegracion(evaluacion)">
+                        <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                  </ng-container>
+                  
+                  <!-- Acciones para CEDULA_AUTORIZACION -->
+                  <ng-container *ngSwitchCase="EstatusCedulaIntegracion.CEDULA_AUTORIZACION">
+                    <div>
+                        <button 
+                        class="btn btn-outline-success btn-sm" 
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top" 
+                        title="Autorizar" 
+                        (click)="doConsultaCedulaIntegracion(evaluacion)">
+                        <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                  </ng-container>
+
+                  <!-- Acciones para CEDULA_VALIDACION -->
+                  <ng-container *ngSwitchCase="EstatusCedulaIntegracion.CEDULA_VALIDACION">
+                    <div>
+                        <button 
+                        class="btn btn-outline-success btn-sm" 
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top" 
+                        title="Autorizar" 
+                        (click)="doConsultaCedulaIntegracion(evaluacion)">
+                        <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                  </ng-container>
+
+                </ng-container>
+              </div>
+            </td>
+          </tr>
+          
+          <!-- Mensaje cuando no hay datos -->
+          <tr *ngIf="lstPruebasEvaluacionFiltradas.length === 0">
+            <td [attr.colspan]="columns.length" class="text-center text-muted">
+              <ng-container *ngIf="filtroNombre || filtroRFC; else noDataMessage">
+                No se encontraron registros que coincidan con los filtros aplicados
+              </ng-container>
+              <ng-template #noDataMessage>
+                No se encontraron registros
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Paginación -->
+    <div class="pagination-container">
+      <pagination-controls
+        (pageChange)="page = $event"
+        previousLabel="Anterior"
+        nextLabel="Siguiente"
+        screenReaderPaginationLabel="Paginación"
+        screenReaderPageLabel="página"
+        screenReaderCurrentLabel="Página actual">
+      </pagination-controls>
+    </div>
+  </div>
+<app-notificacion></app-notificacion>

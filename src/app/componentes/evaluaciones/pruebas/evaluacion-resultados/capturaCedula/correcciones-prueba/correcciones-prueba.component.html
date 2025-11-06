@@ -1,0 +1,160 @@
+<div class="container-fluid">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">
+        <i class="bi bi-pencil-square me-2"></i>
+        Correcciones de la Prueba
+      </h5>
+    </div>
+    
+    <div class="card-body">
+      <!-- Lista de correcciones existentes (solo lectura) -->
+      <div *ngIf="correcciones.length > 0" class="mb-4">
+        <h6 class="text-secondary mb-3">
+          <i class="bi bi-list-check me-2"></i>
+          Correcciones registradas ({{correcciones.length}})
+        </h6>
+        
+        <div class="row g-3">
+          <div class="col-12" *ngFor="let correccion of correcciones; let i = index">
+            <div class="card border-start border-success border-3">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="flex-grow-1">
+                    <div class="d-flex align-items-center mb-2">
+                      <span class="badge bg-light text-dark me-2">#{{i + 1}}</span>
+                      <span class="badge bg-success">
+                        <i class="bi bi-check-circle-fill me-1"></i>
+                        Guardada
+                      </span>
+                    </div>
+                    <p class="mb-2 text-break">{{correccion.detalle}}</p>
+                    <small class="text-muted">
+                      <i class="bi bi-info-circle me-1"></i>
+                      • Prueba: {{correccion.tipoPrueba}}
+                    </small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Separador -->
+      <hr *ngIf="correcciones.length > 0" class="my-4">
+
+      <!-- Formulario para nueva corrección -->
+      <div class="nueva-correccion">
+        <div class="d-flex align-items-center mb-3">
+          <h6 class="text-primary mb-0">
+            <i class="bi bi-plus-circle-fill me-2"></i>
+            Nueva Corrección
+          </h6>
+          <span class="badge bg-info ms-2" *ngIf="!guardando">
+            Máximo 2,000 caracteres
+          </span>
+        </div>
+        
+        <form [formGroup]="correccionForm" (ngSubmit)="guardarCorreccion()" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label for="detalleCorreccion" class="form">
+              Detalle de la Corrección 
+              <span class="text-danger">*</span>
+            </label>
+            <textarea 
+              id="detalleCorreccion"
+              class="form-control form-control-lg"
+              formControlName="detalle"
+              rows="5"
+              maxlength="2000"
+              placeholder="Escriba aquí el detalle de la corrección..."
+              [class.is-invalid]="correccionForm.get('detalle')?.invalid && correccionForm.get('detalle')?.touched"
+              [class.is-valid]="correccionForm.get('detalle')?.valid && correccionForm.get('detalle')?.touched">
+            </textarea>
+            
+            <!-- Mensajes de validación y contador -->
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="flex-grow-1">
+                <div *ngIf="correccionForm.get('detalle')?.invalid && correccionForm.get('detalle')?.touched" 
+                     class="invalid-feedback d-block">
+                  <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                  El detalle de la corrección es requerido.
+                </div>
+                <div *ngIf="correccionForm.get('detalle')?.valid && correccionForm.get('detalle')?.touched"
+                     class="valid-feedback d-block">
+                  <i class="bi bi-check-circle-fill me-1"></i>
+                  Detalle válido.
+                </div>
+              </div>
+              
+              <!-- Contador de caracteres -->
+              <small class="text-muted ms-3">
+                <i class="bi bi-fonts me-1"></i>
+                <span [class]="getCharacterCountClass()">
+                  {{getCharacterCount()}}/2,000
+                </span>
+              </small>
+            </div>
+          </div>
+
+          <!-- Botones -->
+          <div class="d-flex gap-2 justify-content-end">
+            <button 
+              type="button" 
+              class="btn btn-outline-secondary"
+              (click)="limpiarFormulario()"
+              [disabled]="guardando">
+              <i class="bi bi-arrow-clockwise me-2"></i>
+              Limpiar
+            </button>
+            
+            <button 
+              type="submit" 
+              class="btn btn-primary btn-lg"
+              [disabled]="correccionForm.invalid || guardando">
+              <span *ngIf="guardando" class="spinner-border spinner-border-sm me-2" role="status"></span>
+              <i *ngIf="!guardando" class="bi bi-save me-2"></i>
+              {{guardando ? 'Guardando...' : 'Guardar Corrección'}}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Estados especiales -->
+      
+      <!-- Estado vacío -->
+      <div *ngIf="correcciones.length === 0 && !cargando" 
+           class="text-center py-5">
+        <div class="text-muted">
+          <i class="bi bi-clipboard2-x display-1 mb-3 d-block"></i>
+          <h5>No hay correcciones registradas</h5>
+          <p class="mb-4">Esta prueba aún no tiene correcciones. Agregue la primera corrección usando el formulario superior.</p>
+        </div>
+      </div>
+
+      <!-- Estado de carga -->
+      <div *ngIf="cargando" class="d-flex justify-content-center align-items-center py-5">
+        <div class="text-center">
+          <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;"></div>
+          <div class="text-muted">
+            <h6>Cargando correcciones...</h6>
+            <p class="small mb-0">Por favor, espere un momento.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado de error -->
+      <div *ngIf="error" class="alert alert-danger d-flex align-items-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <div>
+          <strong>Error:</strong> {{error}}
+          <button class="btn btn-sm btn-outline-danger ms-3" (click)="cargarCorrecciones()">
+            <i class="bi bi-arrow-clockwise me-1"></i>
+            Reintentar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
