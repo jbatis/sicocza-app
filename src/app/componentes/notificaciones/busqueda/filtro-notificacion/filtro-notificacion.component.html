@@ -1,0 +1,70 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="form" class="container-fluid">
+  <div class="row g-3">
+    <!-- 1. Nombre -->
+    <div class="col-12 col-md-4">
+      <label class="form" for="nombre">Nombre</label>
+      <input id="nombre" type="text" class="form-control" formControlName="nombre" placeholder="Nombre del servidor público">
+    </div>
+
+    <!-- 2. CURP -->
+    <div class="col-12 col-md-4">
+      <label class="form" for="curp">CURP</label>
+      <input id="curp" type="text" class="form-control" formControlName="curp"
+             placeholder="AAAA000000HDFRRR00" maxlength="18" autocomplete="off">
+      <div class="invalid-feedback d-block" *ngIf="f.curp.touched && f.curp.invalid">
+        Formato de CURP inválido.
+      </div>
+    </div>
+
+    <!-- 3. Dependencia / Institución -->
+    <div class="col-12 col-md-4">
+      <label class="form" for="dep">Dependencia / Institución</label>
+      <input id="dep" type="text" class="form-control" formControlName="dependencia" placeholder="Dependencia o Institución">
+    </div>
+
+    <!-- 4. Puesto -->
+    <div class="col-12 col-md-4">
+      <label class="form" for="puesto">Puesto</label>
+      <input id="puesto" type="text" class="form-control" formControlName="puesto" placeholder="Nombre del Puesto">
+    </div>
+
+    <!-- 5. Folio del Expediente -->
+    <div class="col-12 col-md-4">
+      <label class="form" for="folio">Folio del Expediente</label>
+      <input id="folio" type="text" class="form-control" formControlName="folioExpediente" placeholder="[3S-25-000001-CURP-AAAA]">
+    </div>
+
+    <div class="col-12 col-md-4" *ngIf="tipoGestionNotificacion!==TIPO_GESTION_NOTIFICACION_NOTIFICADAS">
+      <span>&nbsp;</span>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+
+    <!-- Fechas opcionales -->
+    <ng-container *ngIf="tipoGestionNotificacion===TIPO_GESTION_NOTIFICACION_NOTIFICADAS">
+      <!-- a) Fecha de notificación / acuse -->
+      <div class="col-12 col-md-4">
+        <label class="form" for="fAcuse">Fecha de notificación / acuse</label>
+        <input id="fAcuse" type="text" class="form-control" formControlName="fechaAcuse"
+               placeholder="dd/mm/aaaa" inputmode="numeric">
+        <div class="invalid-feedback d-block" *ngIf="f.fechaAcuse.touched && f.fechaAcuse.invalid">
+          Usa el formato dd/mm/aaaa.
+        </div>
+      </div>
+
+      <!-- b) Fecha Máxima de Evaluación -->
+      <div class="col-12 col-md-4">
+        <label class="form" for="fMax">Fecha Máxima de Evaluación</label>
+        <input id="fMax" type="text" class="form-control" formControlName="fechaMaximaEvaluacion"
+               placeholder="dd/mm/aaaa" inputmode="numeric">
+        <div class="invalid-feedback d-block" *ngIf="f.fechaMaximaEvaluacion.touched && f.fechaMaximaEvaluacion.invalid">
+          Usa el formato dd/mm/aaaa.
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <button type="submit" class="btn btn-primary">
+          Buscar
+        </button>
+    </div>
+    </ng-container>
+  </div>
+</form>

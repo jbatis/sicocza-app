@@ -1,0 +1,131 @@
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <div class="fw-semibold">
+    Resultados
+    <ng-container *ngIf="total !== null"> ({{ total }})</ng-container>
+  </div>
+  <div class="small text-muted" *ngIf="total !== null">
+    Página {{ currentPage }} de {{ totalPages }}
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Nombre</th>
+        <th>CURP</th>
+        <th>Dependencia / Institución</th>
+        <th>Resulado Integral</th>
+        <!-- Columnas condicionales -->
+        <th *ngIf="isPorRevisar()">Puesto</th>
+        <th *ngIf="isNotificadas()">Fecha notificación / acuse</th>
+        <th *ngIf="isNotificadas()">Estatus</th>
+        <th>Folio expediente</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- Vacío -->
+      <tr *ngIf="!loading && (!data || data.length === 0)">
+        <td colspan="9" class="text-center text-muted py-4">Sin resultados</td>
+      </tr>
+
+      <!-- Filas -->
+      <tr *ngFor="let row of data; trackBy: trackById">
+        <td class="text-truncate" style="max-width: 280px">{{ row.nombre }}</td>
+        <td>{{ row.curp }}</td>
+        <td class="text-truncate" style="max-width: 260px">
+          {{ row.dependencia }}
+        </td>
+        <td>{{ row.resultadoIntegral }}</td>
+
+        <!-- Puesto: solo POR_REVISAR -->
+        <td *ngIf="isPorRevisar()">
+          {{ $any(row).puesto }}
+        </td>
+
+        <!-- NOTIFICADAS: fecha y estatus -->
+        <td *ngIf="isNotificadas()">
+          {{ fmtFecha($any(row).fechaNotificacionAcuse) || "—" }}
+        </td>
+        <td *ngIf="isNotificadas()">
+          {{ $any(row).estatus }}
+        </td>
+
+        <td>{{ row.folioExpediente }}</td>
+
+        <!-- Acción -->
+        <td class="text-end">
+          <!-- POR_NOTIFICAR / POR_REVISAR: navegar -->
+          <button
+            *ngIf="isPorNotificar() || isPorRevisar()"
+            type="button"
+            class="btn btn-sm btn-outline-primary"
+            [disabled]="loading"
+            (click)="onNavegar($any(row))">
+            Gestionar
+          </button>
+
+          <!-- NOTIFICADAS: descargar acuse -->
+          <button
+            *ngIf="isNotificadas()"
+            type="button"
+            class="btn btn-sm btn-success"
+            [disabled]="loading"
+            (click)="onDescargarAcuse($any(row))">
+            Descargar acuse
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Paginación -->
+<nav
+  class="d-flex justify-content-between align-items-center mt-2"
+  *ngIf="total && total > 0"
+  role="navigation"
+  aria-label="Resultados paginados">
+  <div class="small text-muted">
+    Mostrando
+    {{ (currentPage - 1) * pageSize + 1 }}
+    –
+    {{ currentPage * pageSize < total! ? currentPage * pageSize : total! }}
+    de {{ total }}
+  </div>
+  <ul class="pagination pagination-sm mb-0" role="list">
+    <li
+      class="page-item"
+      [class.disabled]="loading || currentPage === 1"
+      [attr.aria-disabled]="loading || currentPage === 1 ? 'true' : null">
+      <button
+        class="page-link"
+        type="button"
+        (click)="onPrev()"
+        [disabled]="loading || currentPage === 1"
+        aria-label="Página anterior">
+        « Anterior
+      </button>
+    </li>
+    <li class="page-item disabled">
+      <span class="page-link" aria-current="page">
+        {{ currentPage }} / {{ totalPages }}
+      </span>
+    </li>
+    <li
+      class="page-item"
+      [class.disabled]="loading || currentPage === totalPages"
+      [attr.aria-disabled]="loading || currentPage === totalPages ? 'true' : null">
+      <button
+        class="page-link"
+        type="button"
+        (click)="onNext()"
+        [disabled]="loading || currentPage === totalPages"
+        aria-label="Página siguiente">
+        Siguiente »
+      </button>
+    </li>
+  </ul>
+</nav>

@@ -1,0 +1,7 @@
+/* Ajustes sutiles de espaciado y tipografía */
+:host {
+  display: block;
+}
+.form-label {
+  margin-bottom: .25rem;
+}

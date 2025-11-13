@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.table {
+  --bs-table-bg: var(--bs-body-bg);
+}
+
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
