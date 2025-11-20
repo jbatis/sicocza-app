@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { NotificacionAction, NotificacionBaseRowDTO, NotificacionNotificadaRowDTO, NotificacionRowDTO, TIPO_GESTION_NOTIFICACION } from '../../models/notificacion-busqueda';
-import { PageRequest, RESULTADOS_NOTIFICACION_PAGE_SIZE } from '../../service/notificaciones.api.service';
+import { NotificacionAction, NotificacionBaseRowDTO, NotificacionNotificadaRowDTO, NotificacionRowDTO, PageRequest, TIPO_GESTION_NOTIFICACION } from '../../models/notificacion-busqueda';
+import { RESULTADOS_NOTIFICACION_PAGE_SIZE } from '../../service/notificaciones.api.service';
 
 @Component({
   selector: 'app-resultados-notificacion',
@@ -50,7 +50,7 @@ export class ResultadosNotificacionComponent {
   public pageSize = RESULTADOS_NOTIFICACION_PAGE_SIZE;
 
   // TrackBy para performance en *ngFor
-  trackById = (_: number, r: NotificacionRowDTO) => r.idNotificacionExpediente;
+  trackById = (_: number, r: NotificacionRowDTO) => r.idExpediente;
 
   // Helpers
   isPorNotificar(): boolean {

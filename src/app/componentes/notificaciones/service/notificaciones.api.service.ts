@@ -1,48 +1,106 @@
 import { inject, Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { NotificacionRowDTO, NotificacionSearchCriteria } from '../models/notificacion-busqueda';
+import { map, Observable, of } from 'rxjs';
+import { NotificacionPageResponse, NotificacionRowDTO, NotificacionSearchCriteria, PageRequest, PageResponse, TIPO_GESTION_NOTIFICACION } from '../models/notificacion-busqueda';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 
-export const RESULTADOS_NOTIFICACION_PAGE_SIZE = 200;
-
-export interface PageRequest {
-  page: number;
-  size: number;
-}
-
-export interface PagedResponse<T> {
-  items: T[];
-  total: number;
-  page: number;
-  size: number;
-}
+export const RESULTADOS_NOTIFICACION_PAGE_SIZE = 100;
 
 @Injectable({ providedIn: 'root' })
 export class NotificacionesApiService {
 
   private http = inject(HttpClient);
-  private baseUrl = '/api/v1/notificaciones';
 
-  buscarPorNotificar(criteria: NotificacionSearchCriteria, pr: PageRequest):
-    Observable<PagedResponse<NotificacionRowDTO>> {
-    const url = `${this.baseUrl}/por-notificar/buscar`;
-    return this.getPaged<PagedResponse<NotificacionRowDTO>>(url, criteria, pr);
+  private pathService = 'api/v1/notificacion-expediente';
+  private apiUrlBase = `${environment.apiBackendUrl}/${environment.contextBackendUrl}/${this.pathService}`;
+
+
+  /**
+   * Búsqueda para tipo POR_NOTIFICAR
+   */
+  buscarPorNotificar(
+    criteria: NotificacionSearchCriteria,
+    pageReq: PageRequest
+  ): Observable<NotificacionPageResponse<NotificacionRowDTO>> {
+    return this.buscarPorTipo(TIPO_GESTION_NOTIFICACION.POR_NOTIFICAR, criteria, pageReq);
   }
 
-  buscarPorRevisar(criteria: NotificacionSearchCriteria, pr: PageRequest):
-    Observable<PagedResponse<NotificacionRowDTO>> {
-    const url = `${this.baseUrl}/por-revisar/buscar`;
-    return this.getPaged<PagedResponse<NotificacionRowDTO>>(url, criteria, pr);
+  /**
+   * Búsqueda para tipo POR_REVISAR
+   */
+  buscarPorRevisar(
+    criteria: NotificacionSearchCriteria,
+    pageReq: PageRequest
+  ): Observable<NotificacionPageResponse<NotificacionRowDTO>> {
+    return this.buscarPorTipo(TIPO_GESTION_NOTIFICACION.POR_REVISAR, criteria, pageReq);
   }
 
-  buscarNotificadas(criteria: NotificacionSearchCriteria, pr: PageRequest):
-    Observable<PagedResponse<NotificacionRowDTO>> {
-    const url = `${this.baseUrl}/notificadas/buscar`;
-    return this.getPaged<PagedResponse<NotificacionRowDTO>>(url, criteria, pr);
+  /**
+   * Búsqueda para tipo NOTIFICADAS
+   */
+  buscarNotificadas(
+    criteria: NotificacionSearchCriteria,
+    pageReq: PageRequest
+  ): Observable<NotificacionPageResponse<NotificacionRowDTO>> {
+    return this.buscarPorTipo(TIPO_GESTION_NOTIFICACION.NOTIFICADAS, criteria, pageReq);
+  }
+
+
+private buscarPorTipo(
+    tipo: TIPO_GESTION_NOTIFICACION,
+    criteria: NotificacionSearchCriteria,
+    pageReq: PageRequest
+  ): Observable<NotificacionPageResponse<NotificacionRowDTO>> {
+
+    // Backend usa el mismo string que el enum de frontend: POR_NOTIFICAR, etc.
+    let params = new HttpParams()
+      .set('estatusExpediente', tipo);
+
+    if (criteria.nombre) {
+      params = params.set('nombre', criteria.nombre.trim());
+    }
+    if (criteria.curp) {
+      params = params.set('curp', criteria.curp.trim());
+    }
+    if (criteria.dependencia) {
+      params = params.set('dependencia', criteria.dependencia.trim());
+    }
+    // El backend hoy no filtra por puesto, fechaAcuse ni fechaMaximaEvaluacion,
+    // si más adelante se agrega, aquí se mapean los parámetros.
+    if (criteria.folioExpediente) {
+      params = params.set('folio', criteria.folioExpediente.trim());
+    }
+
+    // Componente usa page 1-based; backend Spring espera 0-based
+    const zeroBasedPage = (pageReq.page ?? 1) - 1;
+    params = params.set('page', String(zeroBasedPage));
+    params = params.set('size', String(pageReq.size ?? RESULTADOS_NOTIFICACION_PAGE_SIZE));
+
+    const url = `${this.apiUrlBase}/buscar`;
+    console.log('NotificacionesApiService.buscarPorTipo', { url, params });
+    return this.http
+      .get<PageResponse<NotificacionRowDTO>>(url, { params })
+      .pipe(
+        map((resp) => {
+          const items: NotificacionRowDTO[] = (resp.content ?? []).map(row => ({
+            ...row,
+            nombreCompleto: `${row.nombre} ${row.apellidoPaterno} ${row.apellidoMaterno}`.trim()
+          }));
+
+          const pageResponse: NotificacionPageResponse<NotificacionRowDTO> = {
+            items,
+            total: resp.totalElements ?? 0,
+            page: (resp.number ?? 0) + 1, // lo regresamos 1-based para el componente
+            size: resp.size ?? pageReq.size ?? RESULTADOS_NOTIFICACION_PAGE_SIZE
+          };
+
+          return pageResponse;
+        })
+      );
   }
 
   descargarAcuse(idIntegracionCedula: number) {
-    return this.http.get(`${this.baseUrl}/acuse/${idIntegracionCedula}`, { responseType: 'blob' });
+    return this.http.get(`${this.apiUrlBase}/acuse/${idIntegracionCedula}`, { responseType: 'blob' });
   }
 
   // ---------- Helpers ----------
@@ -52,17 +110,17 @@ export class NotificacionesApiService {
       .set('size', String(pr.size));
 
     // Mapear criterios a query params (solo si tienen valor)
-    const c = this.normCriteria(criteria);
+    const criterias = this.normCriteria(criteria);
 
-    params = this.appendIf(params, 'nombre', c.nombre);
-    params = this.appendIf(params, 'curp', c.curp);
-    params = this.appendIf(params, 'dependencia', c.dependencia);
-    params = this.appendIf(params, 'puesto', c.puesto);
-    params = this.appendIf(params, 'folioExpediente', c.folioExpediente);
+    params = this.appendIf(params, 'nombre', criterias.nombre);
+    params = this.appendIf(params, 'curp', criterias.curp);
+    params = this.appendIf(params, 'dependencia', criterias.dependencia);
+    params = this.appendIf(params, 'puesto', criterias.puesto);
+    params = this.appendIf(params, 'folioExpediente', criterias.folioExpediente);
 
     // Fechas (solo aplican en NOTIFICADAS; si las envías en otros tipos, el backend puede ignorarlas)
-    params = this.appendIf(params, 'fechaAcuse', c.fechaAcuse);                     // yyyy-MM-dd
-    params = this.appendIf(params, 'fechaMaximaEvaluacion', c.fechaMaximaEvaluacion); // yyyy-MM-dd
+    params = this.appendIf(params, 'fechaAcuse', criterias.fechaAcuse);                     // yyyy-MM-dd
+    params = this.appendIf(params, 'fechaMaximaEvaluacion', criterias.fechaMaximaEvaluacion); // yyyy-MM-dd
 
     // (Opcional) sort
     // params = params.set('sort', 'nombre,asc'); // ejemplo

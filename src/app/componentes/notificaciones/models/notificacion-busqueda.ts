@@ -19,12 +19,19 @@ export enum TIPO_GESTION_NOTIFICACION {
 
 /** Base común de cualquier fila */
 export interface NotificacionBaseRowDTO {
-  idNotificacionExpediente: number;
+  idExpediente: number;
+  idSolicitudEvaluacion: number;
   nombre: string;
+  apellidoMaterno: string;
+  apellidoPaterno: string;
   curp: string;
   dependencia: string;
-  resultadoIntegral: string;
-  folioExpediente: string;
+  dsResultadoIntegral: string;
+  puesto: string;
+  folio: string;
+
+  // Campo derivado opcional, útil para la vista
+  nombreCompleto?: string;
 }
 
 /** POR_REVISAR agrega puesto */
@@ -48,3 +55,28 @@ export type NotificacionRowDTO =
 export type NotificacionAction =
   | { type: 'navegar'; row: NotificacionBaseRowDTO }
   | { type: 'descargar-acuse'; row: NotificacionNotificadaRowDTO };
+
+
+export interface PageResponse<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  size: number;
+  number: number;
+  numberOfElements: number;
+  first: boolean;
+  last: boolean;
+  empty: boolean;
+}
+
+export interface NotificacionPageResponse<T> {
+  items: T[];
+  total: number;
+  page: number;
+  size: number;
+}
+
+export interface PageRequest {
+  page: number;
+  size: number;
+}

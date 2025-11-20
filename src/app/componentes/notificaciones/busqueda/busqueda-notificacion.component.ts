@@ -4,10 +4,11 @@ import {
   NotificacionNotificadaRowDTO,
   NotificacionRowDTO,
   NotificacionSearchCriteria,
+  PageRequest,
   TIPO_GESTION_NOTIFICACION,
 } from '../models/notificacion-busqueda';
 import { ResultadosNotificacionComponent } from './resultados-notificacion/resultados-notificacion.component';
-import { NotificacionesApiService, PageRequest } from '../service/notificaciones.api.service';
+import { NotificacionesApiService, RESULTADOS_NOTIFICACION_PAGE_SIZE } from '../service/notificaciones.api.service';
 
 @Component({
   selector: 'app-busqueda-notificacion',
@@ -33,7 +34,7 @@ export class BusquedaNotificacionComponent {
 
   // Paginación 1-based
   readonly page = signal<number>(1);
-  readonly pageSize = signal<number>(200);
+  readonly pageSize = signal<number>(RESULTADOS_NOTIFICACION_PAGE_SIZE);
 
   // Criterios actuales para navegar entre páginas sin perder filtros
   private lastCriteria: NotificacionSearchCriteria | null = null;
@@ -77,7 +78,8 @@ export class BusquedaNotificacionComponent {
         this.page.set(resp.page ?? this.page());
         this.loading.set(false);
       },
-      error: () => {
+      error: (e) => {
+        console.warn('Error al cargar las notificaciones', e);
         this.rows.set([]);
         this.total.set(0);
         this.loading.set(false);
@@ -90,7 +92,7 @@ export class BusquedaNotificacionComponent {
       // this.router.navigate(['/siec/gestionar', ev.row.idNotificacionExpediente]);
     }
     if (ev.type === 'descargar-acuse') {
-      this.api.descargarAcuse((ev.row as NotificacionNotificadaRowDTO).idNotificacionExpediente)
+      this.api.descargarAcuse((ev.row as NotificacionNotificadaRowDTO).idExpediente)
         .subscribe();
     }
   }
