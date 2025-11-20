@@ -1,0 +1,31 @@
+<div class="container-body">
+    <div class="solicitud-evaluacion-container">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <ul class="nav nav-tabs justify-content-around">
+                    <ng-container *ngFor="let tab of tabs">
+                        <li class="nav-item" *tienePerfil="tab.roles">
+                            <a class="nav-link"
+                                [class.active]="activeTab === tab.id"
+                                (click)="setActiveTab(tab.id)">
+                                <i class="bi {{ tab.icon }} me-1"></i> {{ tab.label }}
+                            </a>
+                        </li>
+                    </ng-container>
+                </ul>
+                <div class="tab-content bg-white rounded p-4">
+                    <div *ngIf="activeTab === 'por_notificar'">
+                        <app-busqueda-notificacion [tipoGestionNotificacion]="TIPO_GESTION_NOTIFICACION_POR_NOTIFICAR"></app-busqueda-notificacion>
+                    </div>
+                    <div *ngIf="activeTab === 'por_revision'">
+                        <app-busqueda-notificacion [tipoGestionNotificacion]="TIPO_GESTION_NOTIFICACION_POR_REVISAR"></app-busqueda-notificacion>
+                    </div>
+                    <div *ngIf="activeTab === 'notificadas'">
+                        <app-busqueda-notificacion [tipoGestionNotificacion]="TIPO_GESTION_NOTIFICACION_NOTIFICADAS"></app-busqueda-notificacion>
+                    </div>
+                </div>
+          </div>
+        </div>
+    </div>
+</div>
+

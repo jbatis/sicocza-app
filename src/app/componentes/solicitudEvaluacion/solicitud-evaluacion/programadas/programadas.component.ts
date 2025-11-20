@@ -46,7 +46,7 @@ export class ProgramadasComponent implements AfterViewInit, OnDestroy, OnInit {
   // Paginación
   public page = 1;
 
-  public pageSize = 100;
+  public pageSize = 20;
 
   // Filtro
   public filtro = {

@@ -47,7 +47,8 @@ export class ComponenteCommonIntegracionComponent implements OnChanges, OnDestro
 
   readonly mostrarAperturar = computed(() => {
     const estatus = this.dataIntegracionSig()?.estatusCedulaIntegracion;
-    return estatus === EstatusCedulaIntegracion.CEDULA_ELABORACION ||
+    return estatus === EstatusCedulaIntegracion.CEDULA_PENDIENTE ||
+          estatus === EstatusCedulaIntegracion.CEDULA_ELABORACION ||
           estatus === EstatusCedulaIntegracion.CEDULA_REVISION ||
           estatus === EstatusCedulaIntegracion.CEDULA_AUTORIZACION ||
           estatus === EstatusCedulaIntegracion.CEDULA_VALIDACION;

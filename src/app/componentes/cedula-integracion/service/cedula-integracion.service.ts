@@ -288,7 +288,7 @@ export class CedulaIntegracionService {
   }
 
   /** 
-   * PUT /api/v1/integracion-cedulas/estatus-cedula/{idIntegracionCedula}?nuevoEstatus=...
+   * PUT /api/v1/integracion-cedulas/estatus-cedula/{idIntegracionCedula}?estatusCedula=...
    */
   public updateEstatusIntegracionCedula(idIntegracionCedula: number, nuevoEstatus: string): Observable<ResponseGenericoType> {
     const url = joinUrl(this.baseUrl(), 'estatus-cedula', idIntegracionCedula.toString());

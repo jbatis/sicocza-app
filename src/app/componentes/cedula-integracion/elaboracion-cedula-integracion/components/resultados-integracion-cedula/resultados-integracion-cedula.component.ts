@@ -79,15 +79,21 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
   // Indica si el guardado está habilitado (basado en alerta de riesgo)
   public isHabilitadoGuardar = signal(false);
 
-  //@Input({ required: true }) 
-  private dataIntegracion: DataidIntegracionCedulaCommon | null = null;
+  private readonly dataIntegracionSig = signal<DataidIntegracionCedulaCommon | null>(null);
 
-  readonly mostrarAperturar = computed(() => 
-    this.dataIntegracion?.estatusCedulaIntegracion === EstatusCedulaIntegracion.CEDULA_ELABORACION ||
-    this.dataIntegracion?.estatusCedulaIntegracion === EstatusCedulaIntegracion.CEDULA_REVISION || 
-    this.dataIntegracion?.estatusCedulaIntegracion === EstatusCedulaIntegracion.CEDULA_AUTORIZACION ||
-    this.dataIntegracion?.estatusCedulaIntegracion === EstatusCedulaIntegracion.CEDULA_VALIDACION
-  );
+  @Input({ required: true })
+  set dataIntegracion(value: DataidIntegracionCedulaCommon | null) {
+    this.dataIntegracionSig.set(value);
+  }
+
+  readonly mostrarAperturar = computed(() => {
+    const estatus = this.dataIntegracionSig()?.estatusCedulaIntegracion;
+    return estatus === EstatusCedulaIntegracion.CEDULA_PENDIENTE ||
+          estatus === EstatusCedulaIntegracion.CEDULA_ELABORACION ||
+          estatus === EstatusCedulaIntegracion.CEDULA_REVISION ||
+          estatus === EstatusCedulaIntegracion.CEDULA_AUTORIZACION ||
+          estatus === EstatusCedulaIntegracion.CEDULA_VALIDACION;
+  });
 
   constructor() {
 
@@ -99,11 +105,11 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
 
 
   private cargarDiagnostico(): void {
-    if (!this.dataIntegracion?.idIntegracionCedula) {
+    if (!this.dataIntegracionSig()?.idIntegracionCedula) {
       this.toastService.show('El identificador de integración de cédula es requerido', 'error');
       return;
     }
-    this.api.getByIntegracionDetalle(this.dataIntegracion.idIntegracionCedula)
+    this.api.getByIntegracionDetalle(this.dataIntegracionSig()?.idIntegracionCedula)
     .subscribe({
       next: (diagnostico) => {
         if (diagnostico) {
@@ -129,11 +135,6 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
     this.agregarCriterio();
     this.agregarRecomendacion();
     this.actualizarHabilitadoGuardar();
-
-    this.cedulaIntegracionService.dataidIntegracion$
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(item => this.dataIntegracion = item);
-
   }
 
   private actualizarHabilitadoGuardar(): void {
@@ -275,7 +276,7 @@ export class ResultadosIntegracionCedulaComponent implements OnInit, OnChanges, 
       this.recomendaciones
     );
 
-    this.api.upsert(this.dataIntegracion?.idIntegracionCedula, body).subscribe({
+    this.api.upsert(this.dataIntegracionSig()?.idIntegracionCedula, body).subscribe({
       next: (resp) => {
         this.toastService.show('Diagnóstico guardado exitosamente', 'success');
         // Si quieres refrescar la pantalla con lo que vino del backend (IDs, etc.)
