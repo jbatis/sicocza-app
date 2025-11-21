@@ -89,4 +89,5 @@ export interface DetalleEvaluacionProgramada {
   puesto: string;
   motivoEvaluacion: string;
   fasesEvaluacion: IProgramaFaseEvaluacion[];
+  objetivoEvaluacion: string;
 }

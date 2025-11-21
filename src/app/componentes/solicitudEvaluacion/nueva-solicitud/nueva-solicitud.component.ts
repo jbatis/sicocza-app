@@ -276,7 +276,8 @@ export class NuevaSolicitudComponent implements OnInit {
           switchMap(respuesta => {
             if (respuesta == true) {
               // Si hay registros, preguntar al usuario si desea continuar
-              const msgValidacionRFC = `El RFC ${rfc} ingresado ya existe, deseas continuar?`;
+              // const msgValidacionRFC = `El RFC ${rfc} ingresado ya existe, deseas continuar?`;
+              const msgValidacionRFC = `¿Confirma modificar la información del RFC ${rfc} ?`;
               return this.mostrarDialogoConfirmacionValidate(msgValidacionRFC).pipe(
                 switchMap(confirmado => {
                   if (confirmado == true) {
@@ -315,7 +316,7 @@ export class NuevaSolicitudComponent implements OnInit {
     // Asegurar que idSolicitudEvaluacion sea null antes de llamar a doCreate
     const nuevaSolicitud: NewSolicitudEvaluacion = { ...solicitud, idSolicitudEvaluacion: null };
     const rfc = this.solicitudForm.get('rfc')?.value ?? '';
-    const msg = '¿Está seguro de agregar a la persona con RFC '+ rfc +' ?';
+    const msg = `¿Está seguro de agregar a la persona con RFC ${rfc} ?`;
     this.mostrarDialogoConfirmacion(msg).subscribe( confirmado => {
       // si el usuario confirma que si decea guardar, entonces... 
       if (confirmado == true) {

@@ -22,13 +22,17 @@
       <label class="form">Institución</label>
       <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.institucion| uppercase}}" readonly>
     </div>
-    <div class="col-md-3 mb-2">
+    <div class="col-md-4 mb-2">
       <label class="form">Puesto</label>
       <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.puesto | uppercase}}" readonly>
     </div>
     <div class="col-md-3 mb-2">
       <label class="form">Motivo de Evaluación</label>
       <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.motivoEvaluacion | uppercase}}" readonly>
+    </div>
+    <div class="col-md-3 mb-2">
+      <label class="form">Objeto de Evaluación</label>
+      <input type="text" class="form-control form-control-sm" value="{{solicitudEvaluacion?.objetivoEvaluacion| uppercase}}" readonly>
     </div>
     <div class="col-md-2 mb-2  d-flex  justify-content-center align-items-end">
       <button style="width: auto;" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
