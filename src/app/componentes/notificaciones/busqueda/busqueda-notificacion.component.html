@@ -1,0 +1,18 @@
+<div class="row mb-3 d-flex justify-content-start align-items-end">
+    <app-filtro-notificacion [tipoGestionNotificacion]="tipoGestionNotificacion" (search)="onBuscar($event)"></app-filtro-notificacion>
+</div>
+
+<div class="scroll-container">
+  <app-resultados-notificacion
+    class="mt-3"
+    [tipoGestionNotificacion]="tipo()"
+    [data]="rows()"
+    [loading]="loading()"
+    [total]="total()"
+    [currentPage]="page()"
+    [pageSize]="pageSize()"
+    (pageChange)="onPageChange($event)"
+    (action)="onAction($event)">
+  </app-resultados-notificacion>
+</div>
+

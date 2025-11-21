@@ -36,10 +36,10 @@
             <td *ngIf="hasColumn('rfc')" style="text-align: center;">{{ evaluacion.rfc }}</td>
 
             <!-- Columnas específicas para CEDULA_ELABORACION y CEDULA_REVISION -->
-            <td *ngIf="hasColumn('fechaEvaluacion')" style="text-align: center;">{{ evaluacion.fechaEvaluacion }}</td>
+            <td *ngIf="hasColumn('fechaMaximaEvaluacion')" style="text-align: center;">{{ evaluacion.fechaMaximaEvaluacion }}</td>
             
             <!-- Columnas comunes para todos los tipos -->
-            <td *ngIf="hasColumn('fechaCierre')" style="text-align: center;">{{ evaluacion.fechaCierre }}</td>
+            <td *ngIf="hasColumn('fechaMaximaCierre')" style="text-align: center;">{{ evaluacion.fechaMaximaCierre }}</td>
 
             <!-- Columnas específicas para CEDULA_ELABORACION -->
             <td *ngIf="hasColumn('estatus')" style="text-align: center;">{{ evaluacion.estatusCedula }}</td>
@@ -70,7 +70,7 @@
                         data-bs-toggle="tooltip"
                         data-bs-placement="top" 
                         title="Evaluar" 
-                        (click)="evaluar(evaluacion)">
+                        (click)="doConsultaCedulaIntegracion(evaluacion)">
                         <i class="bi bi-eye"></i>
                         </button>
                     </div>
@@ -84,7 +84,7 @@
                         data-bs-toggle="tooltip"
                         data-bs-placement="top" 
                         title="Revisar" 
-                        (click)="revisar(evaluacion)">
+                        (click)="doConsultaCedulaIntegracion(evaluacion)">
                         <i class="bi bi-eye"></i>
                         </button>
                     </div>
@@ -98,7 +98,7 @@
                         data-bs-toggle="tooltip"
                         data-bs-placement="top" 
                         title="Autorizar" 
-                        (click)="autorizar(evaluacion)">
+                        (click)="doConsultaCedulaIntegracion(evaluacion)">
                         <i class="bi bi-eye"></i>
                         </button>
                     </div>
@@ -112,7 +112,7 @@
                         data-bs-toggle="tooltip"
                         data-bs-placement="top" 
                         title="Autorizar" 
-                        (click)="autorizar(evaluacion)">
+                        (click)="doConsultaCedulaIntegracion(evaluacion)">
                         <i class="bi bi-eye"></i>
                         </button>
                     </div>
@@ -150,3 +150,4 @@
       </pagination-controls>
     </div>
   </div>
+<app-notificacion></app-notificacion>

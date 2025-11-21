@@ -1,0 +1,121 @@
+<div class="container py-3">
+  <!-- Fila superior: Foto a la izquierda, primeros campos a la derecha -->
+  <div class="row g-4 align-items-start">
+    <!-- Columna izquierda: Foto (solo lectura) -->
+    <div class="col-12 col-md-4 col-lg-3">
+      <div class="d-flex flex-column align-items-center gap-2">
+        <div class="ratio ratio-1x1 border rounded overflow-hidden shadow-sm" style="width: 180px; max-width: 100%;">
+          <app-visor-imagen 
+            [idDocumento]="idDocumentoFoto">
+          </app-visor-imagen>
+        </div>
+        <div class="text-muted small text-center">Foto del servidor público evaluado</div>
+      </div>
+    </div>
+
+    <!-- Columna derecha: Campos superiores (antes de 'Edad') -->
+    <div class="col-12 col-md-8 col-lg-9">
+      <div class="row g-3">
+        <div class="col-12 col-lg-6">
+          <label >Objeto de Evaluación</label>
+          <input class="form-control" [formControl]="form.controls.objetoEvaluacion">
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <label >Motivo de Evaluación</label>
+          <input class="form-control" [formControl]="form.controls.motivoEvaluacion">
+        </div>
+
+        <div class="col-12 col-md-5">
+          <label >RFC</label>
+          <input class="form-control" [formControl]="form.controls.rfc">
+        </div>
+        <div class="col-12 col-md-5">
+          <label >CURP</label>
+          <input class="form-control" [formControl]="form.controls.curp">
+        </div>
+        <div class="col-12 col-md-2">
+          <label >&nbsp;</label>
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="abrirModal()">
+            Ver funciones
+          </button>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label >Primer Apellido</label>
+          <input class="form-control" [formControl]="form.controls.primerApellido">
+        </div>
+        <div class="col-12 col-md-4">
+          <label >Segundo Apellido</label>
+          <input class="form-control" [formControl]="form.controls.segundoApellido">
+        </div>
+        <div class="col-12 col-md-4">
+          <label >Nombre(s)</label>
+          <input class="form-control" [formControl]="form.controls.nombres">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección inferior: desde 'Edad' hacia abajo, debajo de la imagen -->
+  <div class="row g-3 mt-2">
+    
+    <div class="col-12 col-md-3">
+      <label >Edad</label>
+      <input class="form-control" [formControl]="form.controls.edad">
+    </div>
+    <div class="col-12 col-md-3">
+      <label >Estado Civil</label>
+      <input class="form-control" [formControl]="form.controls.estadoCivil">
+    </div>
+    <div class="col-12 col-md-3">
+      <label >Escolaridad</label>
+      <input class="form-control" [formControl]="form.controls.escolaridad">
+    </div>
+    <div class="col-12 col-md-3">
+      <label >Fecha de Ingreso a la Institución</label>
+      <input class="form-control" [formControl]="form.controls.fechaIngresoInstitucion">
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label >Institución</label>
+      <input class="form-control" [formControl]="form.controls.institucion">
+    </div>
+    <div class="col-12 col-md-6">
+      <label >Unidad Administrativa</label>
+      <input class="form-control" [formControl]="form.controls.unidadAdministrativa">
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label >Unidad Responsable</label>
+      <input class="form-control" [formControl]="form.controls.unidadResponsable">
+    </div>
+    <div class="col-12 col-md-6">
+      <label >Puesto</label>
+      <input class="form-control" [formControl]="form.controls.puesto">
+    </div>
+
+    <div class="col-12 col-md-2">
+      <label >Nivel Tabulador</label>
+      <input class="form-control" [formControl]="form.controls.nivelTabulador">
+    </div>
+    <div class="col-12 col-md-3">
+      <label >Fecha máxima de Evaluación</label>
+      <input class="form-control" [formControl]="form.controls.fechaMaximaEvaluacion">
+    </div>
+    <div class="col-12 col-md-3">
+      <label >Fecha máxima de Cierre</label>
+      <input class="form-control" [formControl]="form.controls.fechaMaximaCierre">
+    </div>
+    <div class="col-12 col-md-4">
+      <label >Integrador(a)</label>
+      <input class="form-control" [formControl]="form.controls.integrador">
+    </div>
+  </div>
+</div>
+
+    <!-- Modal -->
+    <app-funcione-servidor-publico
+      #modalFunciones
+      [textoFunciones]="funcionesServidorPublico">
+    </app-funcione-servidor-publico>

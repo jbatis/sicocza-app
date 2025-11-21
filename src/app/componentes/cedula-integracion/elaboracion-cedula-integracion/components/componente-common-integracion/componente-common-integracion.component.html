@@ -1,0 +1,62 @@
+<div class="card shadow-sm">
+    <div class="card-body">
+
+      <!-- INFO DEL DOCUMENTO EXISTENTE -->
+      <div *ngIf="vista() && vista()?.documentoId && vista()?.aceptaArchivo" class="alert alert-info d-flex align-items-center gap-2" role="alert">
+        <div *ngIf="vista()?.documentoId">
+          <div class="fw-semibold">Documento existente:</div>
+          <button type="button" class="btn btn-outline-danger btn-sm" (click)="doDescargarDocumento()">
+            Descargar
+          </button>
+        </div>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <!-- Texto -->
+        <div class="mb-3">
+          <textarea
+            class="form-control"
+            rows="6"
+            formControlName="texto"
+            [class.is-invalid]="form.controls.texto.touched && form.controls.texto.invalid"
+            [attr.maxlength]="MAX"
+          ></textarea>
+          <div class="d-flex justify-content-between mt-1">
+            <div class="invalid-feedback" *ngIf="form.controls.texto.touched && form.controls.texto.hasError('required')">
+              El texto es obligatorio.
+            </div>
+            <div class="invalid-feedback" *ngIf="form.controls.texto.touched && form.controls.texto.hasError('maxlength')">
+              Máximo {{ MAX }} caracteres.
+            </div>
+            <small class="text-muted ms-auto">
+              {{ form.value.texto?.length || 0 }} / {{ MAX }}
+            </small>
+          </div>
+        </div>
+
+        <!-- Archivo (opcional) -->
+        <div class="mb-3" *ngIf="aceptaArchivo() && mostrarAperturar()">
+          <label class="form">Documento (opcional)</label>
+          <input type="file" class="form-control" (change)="onFileChange($event)" />
+          <div class="form-text">Si cargas un archivo nuevo, reemplaza al existente.</div>
+          <div *ngIf="archivoNombre()" class="mt-1">
+            <span class="badge bg-secondary">Seleccionado: {{ archivoNombre() }}</span>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2" *ngIf="mostrarAperturar()">
+          <button class="btn btn-primary" type="submit" [disabled]="form.invalid || loading()">
+            {{ loading() ? 'Guardando...' : 'Guardar' }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Alertas -->
+      <div *ngIf="successMsg()" class="alert alert-success mt-3" role="alert">
+        {{ successMsg() }}
+      </div>
+      <div *ngIf="errorMsg()" class="alert alert-danger mt-3" role="alert">
+        {{ errorMsg() }}
+      </div>
+    </div>
+  </div>

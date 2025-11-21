@@ -6,9 +6,11 @@ import { PorTurnarCedulaIntegracionComponent } from "../turnador/por-turnar-cedu
 import { PorReTurnarCedulaIntegracionComponent } from "../turnador/por-re-turnar-cedula-integracion/por-re-turnar-cedula-integracion.component";
 import { inject } from "@angular/core";
 import { Origen, ORIGENES } from "../service/cedula-integracion.service";
+import { ElaboracionCedulaIntegracionComponent } from "../elaboracion-cedula-integracion/elaboracion-cedula-integracion.component";
 
 export const CedulaIntegracionRoutes: Routes = [
-    { path: '', component: CedulaIntegracionComponent }
+    { path: '', component: CedulaIntegracionComponent },
+    { path: 'resultados/capturar-cedula-integracion', component: ElaboracionCedulaIntegracionComponent}, 
 ];
 
 

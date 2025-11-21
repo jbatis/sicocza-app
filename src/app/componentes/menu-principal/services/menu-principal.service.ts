@@ -439,26 +439,6 @@ export class MenuPrincipalService {
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "modulo": "INTEGRACION",
-            "alias": "Integración",
-            "subModulos": [
-              {
-                "nombre": "Reporte Integral",
-                "ruta": "/reporte-integral",
-                "icono": "bi bi-puzzle",
-                "opciones": [
-                  {
-                    "nombreOpcion": "VALIDACION_INTEGRACION",
-                    "rutaOpcion": "/reporte-integral/validacion",
-                    "acciones": [
-                      { "accion": "validacion" }
-                    ]
-                  }
-                ]
               },
               {
                 "nombre": "Reimpresión de cédulas",
@@ -1488,7 +1468,40 @@ export class MenuPrincipalService {
         ]
       }
     ]
-  }
+  },
+
+  {
+    "id": "26",
+    "perfil": "NOTIFICADOR",
+    "nombre": "Notificador",
+    "permisos": [
+      {
+        "modulos": [
+          {
+            "modulo": "INTEGRACION",
+            "alias": "Integración",
+            "subModulos": [
+              {
+                "nombre": "Gestión de Notificación y Expediente",
+                "ruta": "/notificacion-integracion",
+                "icono": "bi bi-puzzle",
+                "opciones": [
+                  {
+                    "nombreOpcion": "NOTIFICACION_INTEGRACION",
+                    "rutaOpcion": "/notificacion-integracion",
+                    "acciones": [
+                      { "accion": "por_notificar" }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
           
 ]
 

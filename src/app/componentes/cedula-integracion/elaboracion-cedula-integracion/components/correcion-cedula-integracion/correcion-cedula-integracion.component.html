@@ -1,0 +1,64 @@
+<div class="card shadow-sm">
+  <div class="card-header py-2">
+    <strong>Observaciones de corrección</strong>
+  </div>
+
+  <div class="card-body">
+    <!-- Alertas -->
+    <div *ngIf="errorMsg()" class="alert alert-danger py-2" role="alert">
+      {{ errorMsg() }}
+    </div>
+
+    <!-- Formulario de alta -->
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="mb-2">
+        <textarea
+          class="form-control"
+          rows="3"
+          formControlName="detalleCorreccion"
+          [attr.maxlength]="maxLen"
+          placeholder="Describe la corrección a registrar"
+        ></textarea>
+        <div class="form-text">
+          {{ form.get('detalleCorreccion')?.value?.length || 0 }} / {{ maxLen }}
+        </div>
+        <div class="invalid-feedback d-block" *ngIf="form.get('detalleCorreccion')?.touched && form.get('detalleCorreccion')?.invalid">
+          El detalle es obligatorio y no debe exceder {{ maxLen }} caracteres.
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-sm">
+          <span *ngIf="!loading(); else loadingTpl">Guardar</span>
+        </button>
+        <ng-template #loadingTpl>
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Guardando...
+        </ng-template>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="loadItems()" [disabled]="loading()">
+          Refrescar
+        </button>
+      </div>
+    </form>
+
+    <hr />
+    <!-- Listado -->
+    <div class="d-flex align-items-center mb-2" *ngIf="loading()">
+      <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+      Cargando observaciones...
+    </div>
+    <ul class="list-group list-group-flush" *ngIf="!loading() && items().length; else emptyTpl">
+        <li class="list-group-item py-2" *ngFor="let item of items(); let i = index;">
+        <div class="d-flex align-items-start">
+            <div class="me-2 text-muted">{{ i + 1 }}.</div>
+            <div class="me-2 text-muted">{{ item.curpUsuarioRegistra }}</div>
+            <div class="flex-fill">{{ item.detalleCorreccion }}</div>
+        </div>
+        </li>
+    </ul>
+    <ng-template #emptyTpl>
+      <div class="text-muted">No hay observaciones registradas todavía.</div>
+    </ng-template>
+  </div>
+</div>
+<app-confirmacion #confirmDialog></app-confirmacion>

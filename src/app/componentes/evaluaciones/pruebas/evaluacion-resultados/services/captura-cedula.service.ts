@@ -49,8 +49,8 @@ export class CapturaCedulaService {
    */
   private static ESTATUS_FLUJO_CAPTURA_CEDULA: FlujoCapturaCedula[] = [
     { actual: ESTATUS_CAPTURA, destino: ESTATUS_REVISION, icon: 'bi-pencil-square' },
-    { actual: ESTATUS_REVISION, destino: ESTATUS_SUPERVISION, icon: 'bi-arrow-right-square' },
     { actual: ESTATUS_REVISION, destino: ESTATUS_CORRECCION, icon: 'bi-arrow-left-square' },
+    { actual: ESTATUS_REVISION, destino: ESTATUS_SUPERVISION, icon: 'bi-arrow-right-square' },
     { actual: ESTATUS_CORRECCION, destino: ESTATUS_REVISION, icon: 'bi-arrow-left-square' },
     { actual: ESTATUS_SUPERVISION, destino: ESTATUS_REVISION, icon: 'bi-arrow-left-square' },
     { actual: ESTATUS_SUPERVISION, destino: ESTATUS_CONCLUIDA, icon: 'bi-check2-square' },

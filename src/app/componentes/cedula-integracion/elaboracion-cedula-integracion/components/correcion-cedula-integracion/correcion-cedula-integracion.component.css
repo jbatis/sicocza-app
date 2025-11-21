@@ -1,0 +1,36 @@
+.card {
+  border-radius: 0.75rem;
+}
+.list-group-item {
+  border: 0;
+  border-top: 1px solid rgba(0,0,0,.05);
+}
+
+/* correccion-cedula.component.scss */
+.curp-col {
+  /* ocupa un ancho razonable, pero flexible */
+  flex: 0 1 40%;
+  min-width: 12rem;
+  max-width: 40rem;
+
+  /* evita que desborde y trunca con elipsis */
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  /* una sola línea con elipsis */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+
+  /* si viene un “token” sin espacios (2000+ chars), que pueda partirse */
+  overflow-wrap: anywhere;   /* estándar moderno */
+  word-break: break-word;    /* fallback */
+}
+
+@media (max-width: 768px) {
+  /* en móvil puedes permitir 2 líneas */
+  .curp-col {
+    -webkit-line-clamp: 2;
+    max-width: none;
+  }
+}

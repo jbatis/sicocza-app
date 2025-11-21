@@ -1,0 +1,98 @@
+<div class="d-flex align-items-center flex-wrap">
+  <div class="d-flex mb-2 ms-auto" *ngIf="mostrarAperturar()">
+    <button
+      type="button"
+      class="btn btn-sm btn btn-primary"
+      [disabled]="!haySeleccion()"
+      (click)="onAperturarCedulasSeleccionadas()">
+      Aperturar Cédulas
+    </button>
+  </div>
+</div>
+<div class="table-responsive">
+  <table class="table table-bordered table-striped align-middle mb-0">
+    <thead class="table-light">
+      <tr>
+        <!-- Col 1: índice -->
+        <th scope="col" class="text-center" style="width: 3rem;">#</th>
+
+        <!-- Col 2 a 8 (7 columnas de datos previos) -->
+        <th scope="col">Evaluación</th>
+        <th scope="col">Fecha de Evaluación</th>
+        <th scope="col">Asistencia</th>
+        <th scope="col">Fecha de Cierre de Cédula</th>
+        <th scope="col">Riesgo</th>
+        <th scope="col">Evaluador</th>
+        <th scope="col">Estatus</th>
+
+        <!-- Col 9: Revisar -->
+        <th scope="col" class="text-center">Revisar Cédula</th>
+
+        <!-- Col 10: Aperturar (visible sólo si estatusIntegracion = REVISION) -->
+        <th scope="col" class="text-center" *ngIf="mostrarAperturar()">Aperturar Cédula</th>
+        <!-- Si quieres forzar 10 columnas visuales constantemente, quita el *ngIf de <th>
+             y en el <td> usa *ngIf y, si no aplica, deja un guion “—”. -->
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let fila of filas(); let i = index">
+        <!-- # -->
+        <td class="text-center fw-semibold">{{ i + 1 }}</td>
+
+        <!-- Datos -->
+        <td class="text-center">{{ fila.evaluacion }}</td>
+        <td class="text-center">{{ fila.fechaEvaluacion }}</td>
+        <td class="text-center">
+          <span class="badge"
+                [class.bg-success]="fila.asistencia === 'Asistencia'"
+                [class.bg-danger]="fila.asistencia === 'Inasistencia'"
+                [class.bg-warning]="fila.asistencia === 'Pendiente'">
+            {{ fila.asistencia }}
+          </span>
+        </td>
+        <td class="text-center">{{ fila.fechaCierreCedula }}</td>
+        <td class="text-center">
+          <span class="badge"
+                [class.bg-success]="fila.riesgo === 'Bajo'"
+                [class.bg-warning]="fila.riesgo === 'Medio'"
+                [class.bg-danger]="fila.riesgo === 'Alto'">
+            {{ fila.riesgo }}
+          </span>
+        </td>
+        <td class="text-center">{{ fila.evaluador | uppercase}}</td>
+        <td class="text-center">
+          <span class="estatus-pill" [attr.data-estatus]="fila.estatus">{{ fila.estatus | replaceUnderscore }}</span>
+        </td>
+
+        <!-- Revisar Cédula -->
+        <td class="text-center">
+          <button type="button"
+                  class="btn btn-sm btn-outline-primary"
+                  [disabled]="!fila.urlCedula"
+                  title="Descargar Cédula"
+                  (click)="onDescargarCedula(fila)">
+              <i class="bi bi-eye"></i>
+          </button>
+        </td>
+
+        <!-- Aperturar Cédula -->
+        <td class="text-center" *ngIf="mostrarAperturar()">
+          <input type="checkbox"
+                 class="form-check-input"
+                 [checked]="estaFilaSeleccionada(fila)"
+                 [disabled]="botonAperturarDeshabilitado(fila)"
+                 (change)="onToggleSeleccionFila(fila, $any($event.target).checked)">
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<app-notificacion></app-notificacion>
+<app-confirmacion #confirmDialog></app-confirmacion>
+<!-- Modal -->
+<app-confirma-reapertura-cedula
+  [open]="modalOpen"
+  (cancel)="onModalCancel()"
+  (confirm)="onModalConfirm($event)">
+</app-confirma-reapertura-cedula>
