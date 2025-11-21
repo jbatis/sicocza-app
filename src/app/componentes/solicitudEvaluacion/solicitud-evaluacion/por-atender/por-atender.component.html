@@ -59,22 +59,30 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
-            <td>{{ solicitud.nombre }} {{solicitud.apellidoPaterno}} {{solicitud.apellidoMaterno}}</td>
-            <td style="text-align: center;">{{ solicitud.rfc }}</td>
-            <td style="text-align: center;">{{ solicitud.fechaSolicitud | dayjsDateFormat  }}</td>
-            <td>{{ solicitud.institucion }}</td>
-            <td style="text-align: center;">{{ solicitud.estatus | replaceUnderscore }}</td>
-            <td class="text-center">
-              <div class="d-flex justify-content-center gap-2">
-                <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                  data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud(solicitud)"><i
-                    class="bi bi-clock"></i></button>
-                <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
-                  data-bs-placement="top" title="Consultar/Editar" (click)="doEditaSolicitud(solicitud)"><i class="bi bi-eye"></i></button>
-              </div>
-            </td>
-          </tr>
+          <ng-container *ngIf="datosFiltrados.length > 0; else noDatosBlock">
+            <tr *ngFor="let solicitud of datosFiltrados | paginate: { itemsPerPage: pageSize, currentPage: page }">
+              <td>{{ solicitud.nombre }} {{solicitud.apellidoPaterno}} {{solicitud.apellidoMaterno}}</td>
+              <td style="text-align: center;">{{ solicitud.rfc }}</td>
+              <td style="text-align: center;">{{ solicitud.fechaSolicitud | dayjsDateFormat  }}</td>
+              <td>{{ solicitud.institucion }}</td>
+              <td style="text-align: center;">{{ solicitud.estatus | replaceUnderscore }}</td>
+              <td class="text-center">
+                <div class="d-flex justify-content-center gap-2">
+                  <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                    data-bs-placement="top" title="Programar" (click)="doProgramarSolicitud(solicitud)"><i
+                      class="bi bi-clock"></i></button>
+                  <button style="width: auto;" class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip"
+                    data-bs-placement="top" title="Consultar/Editar" (click)="doEditaSolicitud(solicitud)"><i class="bi bi-eye"></i></button>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+          <ng-template #noDatosBlock>
+            <tr>
+              <td>No existen solicitudes</td>
+            </tr>
+          </ng-template>
+          
         </tbody>
       </table>
     </div>
