@@ -40,7 +40,7 @@ Asegúrate de que tu `angular.json` tenga correctamente definidos los `fileRepla
 ## 🐳 Construir imagen Docker
 
 ```bash
-docker build --build-arg ENV=development -t siec-frontend:dev .
+docker build --no-cache --progress=plain --build-arg ENV=development -t siec-frontend:dev .
 ```
 
 Otro ejemplo para `qa`:

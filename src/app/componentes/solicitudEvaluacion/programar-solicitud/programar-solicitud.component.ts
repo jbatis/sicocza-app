@@ -131,21 +131,21 @@ export class ProgramarSolicitudComponent implements OnInit {
   }
 
   async doGuardaPrograma(isProgramar: boolean = false) {
-    if (!this.doValidaFasesEvaluacion()) {
-      this.toastService.show('No se puede guardar la programación, existen fechas duplicadas para el mismo horario.', 'error');
+    if (this.doValidaFasesEvaluacion()) {
+      this.toastService.show('No se puede guardar la programación, existen fechas duplicadas para el mismo horario y sede.', 'error');
       return;
     }
     if (isProgramar === true) {
       const confirmed = await this.confirmDialog.confirm('¿Estás seguro de guardar la programación?');
       if (confirmed) {
         let fasesNoConfiguradas = this.obtenerFasesNoConfiguradas();
-        if (fasesNoConfiguradas > 0) {
-          let continuar = await this.confirmDialog1.confirm(`Existe ${fasesNoConfiguradas} fase(s) de evaluación que no estan configuradas, ¿desea continuar?`);
-          if (!continuar) { 
-            return;
-          } else {
-            this.doProgramaFasesEvaluacion();
-          }
+        if (fasesNoConfiguradas === 5) {
+          this.toastService.show('No se puede programar la evaluación, no hay fases de evaluación configuradas.', 'error');
+          return;
+        }
+        let continuar = await this.confirmDialog1.confirm(`Existe ${fasesNoConfiguradas} fase(s) de evaluación que no estan configuradas, ¿desea continuar?`);
+        if (!continuar) { 
+          return;
         } else {
           this.doProgramaFasesEvaluacion();
         }
@@ -230,18 +230,39 @@ export class ProgramarSolicitudComponent implements OnInit {
    * Permite validar las fases de evaluación, para que no se repitan las fechas y horarios.
    * @returns boolean; si hay duplicados, retorna false; si no hay duplicados, retorna true.
    */
-  private doValidaFasesEvaluacion() {
+  private doValidaFasesEvaluacion(): boolean {
     const fases = this.solicitudEvaluacion?.fasesEvaluacion ?? [];
-    // devuelve true si al menos un elemento cumple la condición; si ambos campos tienen valor, valida duplicados
-    const existeDuplicado = fases.some((fase, index, arr) => 
-      // Si algun campo: fechaEvaluacion y horarioEvaluacion es vacío, esa fase se ignora (no se valida duplicado).
-      fase.fechaEvaluacion && fase.horarioEvaluacion && 
-      arr.findIndex(f => 
-        f.fechaEvaluacion === fase.fechaEvaluacion &&
-        f.horarioEvaluacion === fase.horarioEvaluacion
-      ) !== index
+    // Normaliza la hora a formato HH:MM
+    const normalizarHora = (hora?: string | null) => {
+      if (!hora) { return ''; }
+      const partes = hora.split(':');
+      return partes.length >= 2 ? `${partes[0]}:${partes[1]}` : hora;
+    };
+    // Normaliza la fecha a formato YYYY-MM-DD
+    const normalizarFecha = (fecha: unknown) => {
+      if (!fecha) { return ''; }
+      // dayjs expone format; si ya viene texto, se toma la parte de fecha.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return (fecha as any).format ? (fecha as any).format('YYYY-MM-DD') : String(fecha).split('T')[0];
+    };
+
+    // true si existe otro registro con los tres campos iguales
+    return fases.some((fase, index, arr) =>
+      fase.sedeEvaluacion && fase.fechaEvaluacion && fase.horarioEvaluacion &&
+      arr.findIndex((f, i) => {
+        if (f.sedeEvaluacion && f.fechaEvaluacion && f.horarioEvaluacion) {
+          var resultado = 
+          i !== index && // evitar compararse consigo mismo
+          f.sedeEvaluacion?.value === fase.sedeEvaluacion?.value &&
+          normalizarFecha(f.fechaEvaluacion) === normalizarFecha(fase.fechaEvaluacion) &&
+          normalizarHora(f.horarioEvaluacion) === normalizarHora(fase.horarioEvaluacion);
+          return resultado;
+        }
+        else {
+          return false;
+        }
+      }) !== -1
     );
-    return !existeDuplicado;
   }
   
   /**
