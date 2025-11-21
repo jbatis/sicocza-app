@@ -18,19 +18,19 @@
     <div class="row mb-3">
       <div class="col-md-12">
         <textarea class="form-control form-control-sm" id="field_funciones" [(ngModel)]="detalleCancelacion" name="detalle"
-          rows="5" required maxlength="5000">
+          rows="5" required maxlength="500">
         </textarea>
       </div>
     </div>
 
     <div class="row mb-3">
-      <div class="col-md-9"></div>
-      <div class="col-md-3 d-flex align-items-end">
-        <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()"> Cancelar</button>
-        <button type="submit" class="btn btn-primary"
-          [disabled]="!this.motivoCancelacionSelected || this.detalleCancelacion.trim() == ''"
-          (click)="enviarFormulario()"> Aceptar</button>
-      </div>
+      <div class="col-md-7"></div>
+        <div class="col-md-5 d-flex align-items-end">
+          <button type="button" class="btn btn-secondary me-2" (click)="cerrar.emit()"> Cancelar</button>
+          <button type="submit" class="btn btn-primary"
+            [disabled]="!this.motivoCancelacionSelected || this.detalleCancelacion.trim() == ''"
+            (click)="enviarFormulario()"> Aceptar</button>
+        </div>
     </div>
   </div>
 </div>

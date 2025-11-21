@@ -15,6 +15,8 @@ import {
 import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
 import { CatalogoEvaluacionService } from '../service/catalogos-evaluacion.service';
 import { EstatusFlujoEnum } from '../../commons/enums/estatus.flujo.enum';
+import { ISolicitudEvaluacionCancelacion } from '../../control-asistencia/solicitud-control-asistencia.model';
+import { CancelarSolicitudEvaluacionComponent } from '../../commons/cancelar-solicitud-evaluacion/cancelar-solicitud-evaluacion.component';
 
 
 @Component({
@@ -24,7 +26,8 @@ import { EstatusFlujoEnum } from '../../commons/enums/estatus.flujo.enum';
     FormsModule,
     NotificacionComponent,
     ReactiveFormsModule,
-    ConfirmacionComponent
+    ConfirmacionComponent,
+    CancelarSolicitudEvaluacionComponent
   ],
   templateUrl: './nueva-solicitud.component.html',
   styleUrl: './nueva-solicitud.component.css',
@@ -386,7 +389,10 @@ export class NuevaSolicitudComponent implements OnInit {
    * Se muestra un diálogo de confirmación antes de proceder con la cancelación.
    */
   public doCancelarSolicitud() {
-    const msg = '¿Estás seguro de cancelar la solicitud?';
+
+    this.mostrarModal = true;
+
+    /* const msg = '¿Estás seguro de cancelar la solicitud?';
     this.mostrarDialogoConfirmacion(msg).subscribe( confirmado => {
       if (confirmado == true) {
         this.doCancelarSolicitud();
@@ -405,7 +411,7 @@ export class NuevaSolicitudComponent implements OnInit {
             }
           });
       }
-    })
+    }) */
   }
 
   public transformToUppercase(event: Event, controlName: string) {
@@ -419,4 +425,17 @@ export class NuevaSolicitudComponent implements OnInit {
   get esEdicion(): boolean {
     return this.tipoPantalla === 'UPDATE';
   }
+
+  /**
+   * Cierra el modal de cancelación.
+   */
+  public cerrarModal() {
+    this.mostrarModal = false;
+  }
+
+  public recibirDatos(solicitudEvaluacion: ISolicitudEvaluacionCancelacion) {
+    console.debug('Datos recibidos para cancelación:', solicitudEvaluacion);
+    let estatusCancelada = EstatusFlujoEnum.CANCELADA;
+  }
+
 }

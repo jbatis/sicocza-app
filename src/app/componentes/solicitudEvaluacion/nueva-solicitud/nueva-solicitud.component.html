@@ -310,3 +310,6 @@
 </div>
 <app-confirmacion #confirmDialog></app-confirmacion>
 <app-confirmacion #confirmDialogValidate></app-confirmacion>
+
+<modal-cancelar-solicitud-evaluacion *ngIf="mostrarModal" (cerrar)="cerrarModal()"
+  (enviarDatos)="recibirDatos($event)"></modal-cancelar-solicitud-evaluacion>

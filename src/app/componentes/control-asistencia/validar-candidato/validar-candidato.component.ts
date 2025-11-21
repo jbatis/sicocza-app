@@ -5,16 +5,16 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { NotificacionService } from '../../commons/notificacion/notificacion.service';
 import { SolicitudControlAsistenciaService } from '../service/solicitud-control-asistencia.service';
 import { Router } from '@angular/router';
-import { from, Observable, of, switchMap } from 'rxjs';
+import { from, of } from 'rxjs';
 import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
-import { CancelarSolicitudEvaluacionComponent } from '../modals/cancelar-solicitud-evaluacion/cancelar-solicitud-evaluacion.component';
-import { ISolicitudEvaluacionCancelacion,ITrValidarCandidato } from '../solicitud-control-asistencia.model';
+import { ISolicitudEvaluacionCancelacion } from '../solicitud-control-asistencia.model';
+import { CancelarSolicitudEvaluacionComponent } from '../../commons/cancelar-solicitud-evaluacion/cancelar-solicitud-evaluacion.component';
 
 @Component({
   selector: 'app-validar-candidato',
   imports: [CommonModule, FormsModule, ReactiveFormsModule, ConfirmacionComponent, CancelarSolicitudEvaluacionComponent],
   templateUrl: './validar-candidato.component.html',
-  styleUrl: './validar-candidato.component.css'
+  styleUrls: ['./validar-candidato.component.css']
 })
 export class ValidarCandidatoComponent {
 

@@ -1,14 +1,13 @@
-import { SolicitudControlAsistenciaService } from '../../service/solicitud-control-asistencia.service';
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ComboModel } from '../../../commons/models/combo.model';
-import { NotificacionService } from '../../../commons/notificacion/notificacion.service';
-import { ISolicitudEvaluacionCancelacion } from '../../solicitud-control-asistencia.model';
+import { ComboModel } from '../models/combo.model';
+import { ISolicitudEvaluacionCancelacion } from '../../control-asistencia/solicitud-control-asistencia.model';
 
 @Component({
   selector: 'modal-cancelar-solicitud-evaluacion',
   imports: [CommonModule, FormsModule],
+  standalone: true,
   templateUrl: './cancelar-solicitud-evaluacion.component.html',
   styleUrl: './cancelar-solicitud-evaluacion.component.css'
 })
@@ -42,20 +41,22 @@ export class CancelarSolicitudEvaluacionComponent {
   public enviarDatos = new EventEmitter<ISolicitudEvaluacionCancelacion>();
 
   /**
-   * Constructor de la clase.
-   * @param solicitudControlAsistenciaService Servicio de control de asistencia.
-   * @param toastService Servicio de notificaciones.
+   * Constructor de la clase
    */
-  public constructor(private solicitudControlAsistenciaService: SolicitudControlAsistenciaService,
-    private toastService: NotificacionService) {
-      this.solicitudControlAsistenciaService.getMotivosCancelacion().subscribe({
+  public constructor() {
+      /* this.solicitudControlAsistenciaService.getMotivosCancelacion().subscribe({
         next: (value) => {
           this.lstMotivosCancelacion = value;
         },
         error: (e: any) => {
           this.toastService.show("Error al cargar los motivos de cancelación", 'error');
         }
-      });
+      }); */
+      this.lstMotivosCancelacion = [
+        { value: 1, label: 'Candidato no se presenta' },
+        { value: 2, label: 'Error en la programación' },
+        { value: 3, label: 'Otro' }
+      ];
   }
 
   /**
