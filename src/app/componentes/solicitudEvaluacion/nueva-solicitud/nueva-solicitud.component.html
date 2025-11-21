@@ -75,7 +75,7 @@
       <div class="col-md-4 mb-2">
         <label for="field_numeroDocumento">Número de Documento</label><span class="obligatorio"> *</span>
         <input type="text" class="form-control form-control-sm" id="field_numeroDocumento" formControlName="numeroDocumento" name="numeroDocumento" required (input)="transformToUppercase($event, 'numeroDocumento')"
-        [ngClass]="{'is-invalid': solicitudForm.get('numeroDocumento')?.invalid && solicitudForm.get('numeroDocumento')?.touched}">
+        [ngClass]="{'is-invalid': solicitudForm.get('numeroDocumento')?.invalid && solicitudForm.get('numeroDocumento')?.touched}" maxlength="20">
         <div *ngIf="solicitudForm.get('numeroDocumento')?.invalid && solicitudForm.get('numeroDocumento')?.touched" class="invalid-feedback">
           <span *ngIf="solicitudForm.get('numeroDocumento')?.hasError('required')">El Número de Documento es obligatorio.</span>
         </div>
@@ -121,17 +121,17 @@
     <div class="row">
       <!-- Apellido Paterno -->
       <div class="col-md-4 mb-2">
-        <label for="field_apellidoPaterno">Apellido Paterno</label><span class="obligatorio"> *</span>
+        <label for="field_apellidoPaterno">Primer Apellido</label><span class="obligatorio"> *</span>
         <input type="text" class="form-control form-control-sm" id="field_apellidoPaterno" formControlName="apellidoPaterno" name="apellidoPaterno" required (input)="transformToUppercase($event, 'apellidoPaterno')"
-        [ngClass]="{'is-invalid': solicitudForm.get('apellidoPaterno')?.invalid && solicitudForm.get('apellidoPaterno')?.touched}">
+        [ngClass]="{'is-invalid': solicitudForm.get('apellidoPaterno')?.invalid && solicitudForm.get('apellidoPaterno')?.touched}" maxlength="30">
         <div *ngIf="solicitudForm.get('apellidoPaterno')?.invalid && solicitudForm.get('apellidoPaterno')?.touched" class="invalid-feedback">
-          <span *ngIf="solicitudForm.get('apellidoPaterno')?.hasError('required')">El Apellido Paterno es obligatorio.</span>
+          <span *ngIf="solicitudForm.get('apellidoPaterno')?.hasError('required')">El Primer Apellido es obligatorio.</span>
         </div>
       </div>
       <!-- Apellido Materno -->
       <div class="col-md-4 mb-2">
-        <label >Apellido Materno</label>
-        <input type="text" class="form-control form-control-sm" formControlName="apellidoMaterno" name="apellidoMaterno" (input)="transformToUppercase($event, 'apellidoMaterno')">
+        <label >Segundo Apellido</label>
+        <input type="text" class="form-control form-control-sm" formControlName="apellidoMaterno" name="apellidoMaterno" (input)="transformToUppercase($event, 'apellidoMaterno')" maxlength="30">
       </div>
       <!-- Nombre -->
       <div class="col-md-4 mb-2">

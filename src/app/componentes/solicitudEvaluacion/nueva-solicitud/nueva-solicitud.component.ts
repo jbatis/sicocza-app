@@ -315,7 +315,8 @@ export class NuevaSolicitudComponent implements OnInit {
     // Asegurar que idSolicitudEvaluacion sea null antes de llamar a doCreate
     const nuevaSolicitud: NewSolicitudEvaluacion = { ...solicitud, idSolicitudEvaluacion: null };
     const rfc = this.solicitudForm.get('rfc')?.value ?? '';
-    this.mostrarDialogoConfirmacion().subscribe( confirmado => {
+    const msg = '¿Está seguro de agregar a la persona con RFC '+ rfc +' ?';
+    this.mostrarDialogoConfirmacion(msg).subscribe( confirmado => {
       // si el usuario confirma que si decea guardar, entonces... 
       if (confirmado == true) {
         this.solicitudEvaluacionServiceService.validarSolicitudPorRfc(rfc).pipe(
