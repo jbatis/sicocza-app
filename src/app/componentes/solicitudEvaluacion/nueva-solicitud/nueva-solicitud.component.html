@@ -297,7 +297,7 @@
           <button type="button" class="btn btn-primary" (click)="regresar()"><i class="bi bi-arrow-left"></i> Regresar</button>
       </div>
       <div class="col-md-3 mb-2">
-        <button type="button" class="btn btn-primary" (click)="doCancelarSolicitud()"><i class="bi bi-x-circle"></i> Cancelar Solicitud</button>
+        <button type="button" class="btn btn-primary" (click)="doViewCancelacionSolicitud()"><i class="bi bi-x-circle"></i> Cancelar Solicitud</button>
     </div>
       <div class="col-md-2 mb-2">
           <div class="text-center">
@@ -311,5 +311,7 @@
 <app-confirmacion #confirmDialog></app-confirmacion>
 <app-confirmacion #confirmDialogValidate></app-confirmacion>
 
-<modal-cancelar-solicitud-evaluacion *ngIf="mostrarModal" (cerrar)="cerrarModal()"
-  (enviarDatos)="recibirDatos($event)"></modal-cancelar-solicitud-evaluacion>
+<modal-cancelar-solicitud-evaluacion *ngIf="mostrarModal" 
+  (cerrar)="cerrarModal()"
+  (enviarDatos)="doProcesaCancelacion($event)">
+</modal-cancelar-solicitud-evaluacion>

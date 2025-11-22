@@ -7,8 +7,8 @@ import { SolicitudControlAsistenciaService } from '../service/solicitud-control-
 import { Router } from '@angular/router';
 import { from, of } from 'rxjs';
 import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
-import { ISolicitudEvaluacionCancelacion } from '../solicitud-control-asistencia.model';
 import { CancelarSolicitudEvaluacionComponent } from '../../commons/cancelar-solicitud-evaluacion/cancelar-solicitud-evaluacion.component';
+import { CancelacionSolicitudRequest } from '../../commons/models/cancelacion-solicitud.models';
 
 @Component({
   selector: 'app-validar-candidato',
@@ -186,7 +186,7 @@ export class ValidarCandidatoComponent {
    * Maneja el evento de cancelar la solicitud de evaluación.
    * @param solicitudEvaluacion Solicitud de evaluación a cancelar.
    */
-  public recibirDatos(solicitudEvaluacion: ISolicitudEvaluacionCancelacion) {
+  public recibirDatos(solicitudEvaluacion: CancelacionSolicitudRequest) {
     /* this.solicitudEvaluacionService.postCancelarSolicitudEvaluacion(
       this.solicitud.id, solicitudEvaluacion).subscribe({
       next: (result) => {

@@ -14,9 +14,9 @@ import {
 } from '../solicitud-evaluacion.model';
 import { ConfirmacionComponent } from '../../commons/confirmacion/confirmacion.component';
 import { CatalogoEvaluacionService } from '../service/catalogos-evaluacion.service';
-import { EstatusFlujoEnum } from '../../commons/enums/estatus.flujo.enum';
-import { ISolicitudEvaluacionCancelacion } from '../../control-asistencia/solicitud-control-asistencia.model';
 import { CancelarSolicitudEvaluacionComponent } from '../../commons/cancelar-solicitud-evaluacion/cancelar-solicitud-evaluacion.component';
+import { CancelacionSolicitudRequest } from '../../commons/models/cancelacion-solicitud.models';
+import { CancelacionSolicitudService } from '../../commons/service/cancelacion-solicitud.service';
 
 
 @Component({
@@ -44,6 +44,8 @@ export class NuevaSolicitudComponent implements OnInit {
   private solicitudFormService = inject(SolicitudFormService);
   private solicitudEvaluacionServiceService = inject(SolicitudEvaluacionServiceService);
   private catalogoEvaluacionService = inject(CatalogoEvaluacionService);
+  private cancelacionSolicitudService = inject(CancelacionSolicitudService);
+  
   public mostrarModal = false;
 
   // Formulario de solicitud de evaluación
@@ -390,30 +392,21 @@ export class NuevaSolicitudComponent implements OnInit {
    * Se realiza la cancelación de la solicitud de evaluación.
    * Se muestra un diálogo de confirmación antes de proceder con la cancelación.
    */
-  public doCancelarSolicitud() {
-
-    this.mostrarModal = true;
-
-    /* const msg = '¿Estás seguro de cancelar la solicitud?';
-    this.mostrarDialogoConfirmacion(msg).subscribe( confirmado => {
-      if (confirmado == true) {
-        this.doCancelarSolicitud();
-          let estatusReprogramada = EstatusFlujoEnum.CANCELADA;
-          this.solicitudEvaluacionServiceService.doCambiaEstatusSolicitudEvaluacion(this.idSolicitudEvaluacion, estatusReprogramada).
-          subscribe({
-            next: (response) => {
-              this.toastService.show('Se Cancelo la solicitud.', 'success');
-              timer(1000).subscribe(() => {
-                this.regresar();
-              });
-            },
-            error: (error) => {
-              console.error('Error en el proceso:', error);
-              this.toastService.show('Error en en guardado!', 'error');
-            }
-          });
+  private doCancelarSolicitud(solicitudEvaluacion: CancelacionSolicitudRequest) {
+    solicitudEvaluacion.idSolicitudEvaluacion = this.idSolicitudEvaluacion;
+    this.cancelacionSolicitudService.doCancelaSolicitud(solicitudEvaluacion).
+    subscribe({
+      next: (response) => {
+        this.toastService.show('Se Cancelo la solicitud.', 'success');
+        timer(1000).subscribe(() => {
+          this.regresar();
+        });
+      },
+      error: (error) => {
+        console.error('Error en el proceso:', error);
+        this.toastService.show('Error en en guardado!', 'error');
       }
-    }) */
+    });
   }
 
   public transformToUppercase(event: Event, controlName: string) {
@@ -435,9 +428,21 @@ export class NuevaSolicitudComponent implements OnInit {
     this.mostrarModal = false;
   }
 
-  public recibirDatos(solicitudEvaluacion: ISolicitudEvaluacionCancelacion) {
-    console.debug('Datos recibidos para cancelación:', solicitudEvaluacion);
-    let estatusCancelada = EstatusFlujoEnum.CANCELADA;
+  // Procesa la cancelación de la solicitud de evaluación con los datos recibidos del modal.
+  public doProcesaCancelacion(solicitudEvaluacion: CancelacionSolicitudRequest) {
+    const msg = '¿Estás seguro de cancelar la solicitud?';
+    this.mostrarDialogoConfirmacion(msg).subscribe( confirmado => {
+      if (confirmado == true) {
+        this.doCancelarSolicitud(solicitudEvaluacion);
+      } else {
+        console.debug('Operación de cancelación cancelada por el usuario.');
+      }
+    });
+
+  }
+
+  public doViewCancelacionSolicitud() {
+    this.mostrarModal = true;
   }
 
 }

@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ComboModel } from '../models/combo.model';
-import { ISolicitudEvaluacionCancelacion } from '../../control-asistencia/solicitud-control-asistencia.model';
+import { CancelacionSolicitudRequest } from '../models/cancelacion-solicitud.models';
 
 @Component({
   selector: 'modal-cancelar-solicitud-evaluacion',
@@ -38,20 +38,12 @@ export class CancelarSolicitudEvaluacionComponent {
    * Emitter para enviar los datos.
    */
   @Output()
-  public enviarDatos = new EventEmitter<ISolicitudEvaluacionCancelacion>();
+  public enviarDatos = new EventEmitter<CancelacionSolicitudRequest>();
 
   /**
    * Constructor de la clase
    */
   public constructor() {
-      /* this.solicitudControlAsistenciaService.getMotivosCancelacion().subscribe({
-        next: (value) => {
-          this.lstMotivosCancelacion = value;
-        },
-        error: (e: any) => {
-          this.toastService.show("Error al cargar los motivos de cancelación", 'error');
-        }
-      }); */
       this.lstMotivosCancelacion = [
         { value: 1, label: 'Candidato no se presenta' },
         { value: 2, label: 'Error en la programación' },
@@ -63,8 +55,8 @@ export class CancelarSolicitudEvaluacionComponent {
    * Método para enviar la información capturada.
    */
   public enviarFormulario() {
-    const solicitudEvaluacion: ISolicitudEvaluacionCancelacion = {
-      motivoCancelacion: this.motivoCancelacionSelected,
+    const solicitudEvaluacion: CancelacionSolicitudRequest = {
+      motivoCancelacion: this.motivoCancelacionSelected?.label ?? '',      
       detalleCancelacion: this.detalleCancelacion
     };
     this.enviarDatos.emit(solicitudEvaluacion);
